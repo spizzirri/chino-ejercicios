@@ -1,0 +1,9544 @@
+[
+ {
+  "clave": "一",
+  "texto": "一",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "一|yī",
+  "texto": "一",
+  "pinyin": "yī",
+  "tipos": [
+   "popup",
+   "vocab"
+  ]
+ },
+ {
+  "clave": "一下",
+  "texto": "一下",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "一个",
+  "texto": "一个",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "一些",
+  "texto": "一些",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "一千五百二十八",
+  "texto": "一千五百二十八",
+  "tipos": [
+   "ejemplo",
+   "oracion"
+  ]
+ },
+ {
+  "clave": "一半",
+  "texto": "一半",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "一家",
+  "texto": "一家",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "一斤",
+  "texto": "一斤",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "一斤有四十个",
+  "texto": "一斤有四十个",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "一斤有四十个。",
+  "texto": "一斤有四十个。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "一本",
+  "texto": "一本",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "一杯",
+  "texto": "一杯",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "一点儿",
+  "texto": "一点儿",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "一百",
+  "texto": "一百",
+  "tipos": [
+   "unir"
+  ]
+ },
+ {
+  "clave": "一飞忙吗",
+  "texto": "一飞忙吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "一飞忙吗？",
+  "texto": "一飞忙吗？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "一飞忙吗？他很忙。他有多少个学生？他有二十个学生。",
+  "texto": "一飞忙吗？他很忙。他有多少个学生？他有二十个学生。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "七",
+  "texto": "七",
+  "tipos": [
+   "opcion_multiple.audio",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "七|qī",
+  "texto": "七",
+  "pinyin": "qī",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "万",
+  "texto": "万",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "万|wàn",
+  "texto": "万",
+  "pinyin": "wàn",
+  "tipos": [
+   "vocab"
+  ]
+ },
+ {
+  "clave": "三",
+  "texto": "三",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "三|sān",
+  "texto": "三",
+  "pinyin": "sān",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "上",
+  "texto": "上",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "上|shàng",
+  "texto": "上",
+  "pinyin": "shàng",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "上午",
+  "texto": "上午",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "上午八点四十。",
+  "texto": "上午八点四十。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "上学",
+  "texto": "上学",
+  "tipos": [
+   "vocab",
+   "opcion_multiple.audio",
+   "unir",
+   "popup"
+  ]
+ },
+ {
+  "clave": "上火车后，有些人睡觉了，有些人看书。陈天中看了一个电影，他没看见王老师。",
+  "texto": "上火车后，有些人睡觉了，有些人看书。陈天中看了一个电影，他没看见王老师。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "上班",
+  "texto": "上班",
+  "tipos": [
+   "vocab",
+   "ficha",
+   "popup"
+  ]
+ },
+ {
+  "clave": "上课",
+  "texto": "上课",
+  "tipos": [
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "下",
+  "texto": "下",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "下|xià",
+  "texto": "下",
+  "pinyin": "xià",
+  "tipos": [
+   "popup",
+   "vocab"
+  ]
+ },
+ {
+  "clave": "下午",
+  "texto": "下午",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "下午两点你能到吗？",
+  "texto": "下午两点你能到吗？",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "下午我还有事",
+  "texto": "下午我还有事",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "下午我还有事。",
+  "texto": "下午我还有事。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "下班",
+  "texto": "下班",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "unir",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "下课",
+  "texto": "下课",
+  "tipos": [
+   "unir"
+  ]
+ },
+ {
+  "clave": "下雨",
+  "texto": "下雨",
+  "tipos": [
+   "unir"
+  ]
+ },
+ {
+  "clave": "下雨了",
+  "texto": "下雨了",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "下雨了。",
+  "texto": "下雨了。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "下雪",
+  "texto": "下雪",
+  "tipos": [
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "不",
+  "texto": "不",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "不|bù",
+  "texto": "不",
+  "pinyin": "bù",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "不客气",
+  "texto": "不客气",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "不客气！",
+  "texto": "不客气！",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "不客气。你明天上午在哪儿？",
+  "texto": "不客气。你明天上午在哪儿？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "不客气你明天上午在哪儿",
+  "texto": "不客气你明天上午在哪儿",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "不是",
+  "texto": "不是",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "不能，这些是女孩子穿的衣服。",
+  "texto": "不能，这些是女孩子穿的衣服。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "不能这些是女孩子穿的衣服",
+  "texto": "不能这些是女孩子穿的衣服",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "不要",
+  "texto": "不要",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "不贵",
+  "texto": "不贵",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "东西",
+  "texto": "东西",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "两",
+  "texto": "两",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "两|liǎng",
+  "texto": "两",
+  "pinyin": "liǎng",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "两个",
+  "texto": "两个",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "两个人",
+  "texto": "两个人",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio",
+   "oracion"
+  ]
+ },
+ {
+  "clave": "两点",
+  "texto": "两点",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "个",
+  "texto": "个",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "个|gè",
+  "texto": "个",
+  "pinyin": "gè",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "中午",
+  "texto": "中午",
+  "tipos": [
+   "vocab",
+   "unir",
+   "popup"
+  ]
+ },
+ {
+  "clave": "中国",
+  "texto": "中国",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "中国人",
+  "texto": "中国人",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "中国菜",
+  "texto": "中国菜",
+  "tipos": [
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "中学",
+  "texto": "中学",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "中学生",
+  "texto": "中学生",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "中文",
+  "texto": "中文",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "中文书",
+  "texto": "中文书",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "乐",
+  "texto": "乐",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "乐|lè",
+  "texto": "乐",
+  "pinyin": "lè",
+  "tipos": [
+   "popup"
+  ]
+ },
+ {
+  "clave": "九",
+  "texto": "九",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "九|jiǔ",
+  "texto": "九",
+  "pinyin": "jiǔ",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "九月八号",
+  "texto": "九月八号",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "九月八号。",
+  "texto": "九月八号。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "九百九十九",
+  "texto": "九百九十九",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "也",
+  "texto": "也",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "也|yě",
+  "texto": "也",
+  "pinyin": "yě",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "书",
+  "texto": "书",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "书|shū",
+  "texto": "书",
+  "pinyin": "shū",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "书店",
+  "texto": "书店",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "买",
+  "texto": "买",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "买|mǎi",
+  "texto": "买",
+  "pinyin": "mǎi",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "买菜",
+  "texto": "买菜",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "了",
+  "texto": "了",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "了|le",
+  "texto": "了",
+  "pinyin": "le",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "事",
+  "texto": "事",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "事|shì",
+  "texto": "事",
+  "pinyin": "shì",
+  "tipos": [
+   "vocab"
+  ]
+ },
+ {
+  "clave": "二",
+  "texto": "二",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "二|èr",
+  "texto": "二",
+  "pinyin": "èr",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "二十",
+  "texto": "二十",
+  "tipos": [
+   "unir"
+  ]
+ },
+ {
+  "clave": "五",
+  "texto": "五",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "五|wǔ",
+  "texto": "五",
+  "pinyin": "wǔ",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "五块钱",
+  "texto": "五块钱",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "些",
+  "texto": "些",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "些|xiē",
+  "texto": "些",
+  "pinyin": "xiē",
+  "tipos": [
+   "popup"
+  ]
+ },
+ {
+  "clave": "人",
+  "texto": "人",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "人|rén",
+  "texto": "人",
+  "pinyin": "rén",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "什么",
+  "texto": "什么",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "什么时候",
+  "texto": "什么时候",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "今天",
+  "texto": "今天",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "今天九月八号，星期日。",
+  "texto": "今天九月八号，星期日。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "今天五月十号，星期日。今天我不上班，我休息。我会做饭，我做面条儿。明天星期一，我上班。",
+  "texto": "今天五月十号，星期日。今天我不上班，我休息。我会做饭，我做面条儿。明天星期一，我上班。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "今天他要去超市吗",
+  "texto": "今天他要去超市吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "今天他要去超市吗？",
+  "texto": "今天他要去超市吗？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "今天几号",
+  "texto": "今天几号",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "今天几号？",
+  "texto": "今天几号？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "今天几号？九月八号。今天星期几？星期日。今天我休息。",
+  "texto": "今天几号？九月八号。今天星期几？星期日。今天我休息。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "今天天气太热了！王一雪下班后没回家，她去超市买了一些水果和水。回家后，她喝了很多水，吃了两个苹果。",
+  "texto": "今天天气太热了！王一雪下班后没回家，她去超市买了一些水果和水。回家后，她喝了很多水，吃了两个苹果。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "今天天气怎么样",
+  "texto": "今天天气怎么样",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "今天我休息",
+  "texto": "今天我休息",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "今天星期几",
+  "texto": "今天星期几",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "今天星期几？",
+  "texto": "今天星期几？",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "今天星期日。",
+  "texto": "今天星期日。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "今年",
+  "texto": "今年",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "今年你们想去哪儿",
+  "texto": "今年你们想去哪儿",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "今年你们想去哪儿？",
+  "texto": "今年你们想去哪儿？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "今年你们想去哪儿？我和男朋友想去西安。我去年去了西安，非常好玩儿！今年我也想去北京。我和王老师明年去北京。",
+  "texto": "今年你们想去哪儿？我和男朋友想去西安。我去年去了西安，非常好玩儿！今年我也想去北京。我和王老师明年去北京。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "今年我也想去北京。",
+  "texto": "今年我也想去北京。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "他",
+  "texto": "他",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "他|tā",
+  "texto": "他",
+  "pinyin": "tā",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "他不是老师",
+  "texto": "他不是老师",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "他不是老师。",
+  "texto": "他不是老师。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "他五岁",
+  "texto": "他五岁",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "他五岁。",
+  "texto": "他五岁。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "他今天要和小朋友玩",
+  "texto": "他今天要和小朋友玩",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "他今天要和小朋友玩。",
+  "texto": "他今天要和小朋友玩。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "他很忙。",
+  "texto": "他很忙。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "他有二十个学生",
+  "texto": "他有二十个学生",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "他有二十个学生。",
+  "texto": "他有二十个学生。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "他有多少个学生？",
+  "texto": "他有多少个学生？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "们",
+  "texto": "们",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "们|men",
+  "texto": "们",
+  "pinyin": "men",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "件",
+  "texto": "件",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "件|jiàn",
+  "texto": "件",
+  "pinyin": "jiàn",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "休息",
+  "texto": "休息",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "会",
+  "texto": "会",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "会|huì",
+  "texto": "会",
+  "pinyin": "huì",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "住",
+  "texto": "住",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "住|zhù",
+  "texto": "住",
+  "pinyin": "zhù",
+  "tipos": [
+   "vocab",
+   "unir",
+   "popup"
+  ]
+ },
+ {
+  "clave": "你",
+  "texto": "你",
+  "tipos": [
+   "opcion_multiple.audio",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "你|nǐ",
+  "texto": "你",
+  "pinyin": "nǐ",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "你什么时候能到饭店？",
+  "texto": "你什么时候能到饭店？",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你们",
+  "texto": "你们",
+  "tipos": [
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "你们上火车后看见王老师了吗",
+  "texto": "你们上火车后看见王老师了吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你们上火车后看见王老师了吗？",
+  "texto": "你们上火车后看见王老师了吗？",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "你们上火车后看见王老师了吗？看见了。有些人睡觉了，我看了一个电影。",
+  "texto": "你们上火车后看见王老师了吗？看见了。有些人睡觉了，我看了一个电影。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "你们会说汉语了，也会写汉字吗？",
+  "texto": "你们会说汉语了，也会写汉字吗？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "你们会说汉语了，也会写汉字吗？我们都会写了。老师，我听不见。大家不要说话！听我的问题。",
+  "texto": "你们会说汉语了，也会写汉字吗？我们都会写了。老师，我听不见。大家不要说话！听我的问题。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "你们会说汉语了。",
+  "texto": "你们会说汉语了。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你们好",
+  "texto": "你们好",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你们好！",
+  "texto": "你们好！",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "你们爱吃哪个菜",
+  "texto": "你们爱吃哪个菜",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你们爱吃哪个菜？",
+  "texto": "你们爱吃哪个菜？",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "你们爱吃哪个菜？我喜欢这个，也喜欢那个。这些菜都好吃，还很好看。我爱吃中国菜，也喜欢做。大家多吃点儿。",
+  "texto": "你们爱吃哪个菜？我喜欢这个，也喜欢那个。这些菜都好吃，还很好看。我爱吃中国菜，也喜欢做。大家多吃点儿。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "你们的飞机到北京要几个小时",
+  "texto": "你们的飞机到北京要几个小时",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你们的飞机到北京要几个小时？",
+  "texto": "你们的飞机到北京要几个小时？",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你们的飞机到北京要几个小时？要三个小时。我家人都在北京，我姐姐去机场接你们。太好了！那我们大兴机场见！",
+  "texto": "你们的飞机到北京要几个小时？要三个小时。我家人都在北京，我姐姐去机场接你们。太好了！那我们大兴机场见！",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "你会做饭吗",
+  "texto": "你会做饭吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你会做饭吗？",
+  "texto": "你会做饭吗？",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "你会做饭吗？我会做面条儿，也会做一些菜。你会做饺子吗？我不会。",
+  "texto": "你会做饭吗？我会做面条儿，也会做一些菜。你会做饺子吗？我不会。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "你会做饺子吗",
+  "texto": "你会做饺子吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你会做饺子吗？",
+  "texto": "你会做饺子吗？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "你儿子几岁",
+  "texto": "你儿子几岁",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你儿子几岁？",
+  "texto": "你儿子几岁？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "你几点下课？",
+  "texto": "你几点下课？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "你去不去超市",
+  "texto": "你去不去超市",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你去不去超市？",
+  "texto": "你去不去超市？",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "你去哪儿",
+  "texto": "你去哪儿",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你去超市买什么",
+  "texto": "你去超市买什么",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你去超市买什么？",
+  "texto": "你去超市买什么？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你叫什么名字",
+  "texto": "你叫什么名字",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你叫什么名字？",
+  "texto": "你叫什么名字？",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "你可以打电话问一下",
+  "texto": "你可以打电话问一下",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你可以打电话问一下。",
+  "texto": "你可以打电话问一下。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "你可以问一下老师",
+  "texto": "你可以问一下老师",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你可以问一下老师。",
+  "texto": "你可以问一下老师。",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "你唱歌很好听",
+  "texto": "你唱歌很好听",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你唱歌很好听。",
+  "texto": "你唱歌很好听。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你在哪儿呢",
+  "texto": "你在哪儿呢",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你在哪儿呢？",
+  "texto": "你在哪儿呢？",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你女儿多大？",
+  "texto": "你女儿多大？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你女朋友是哪国人",
+  "texto": "你女朋友是哪国人",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你女朋友是哪国人？",
+  "texto": "你女朋友是哪国人？",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你好",
+  "texto": "你好",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "你好，安妮！",
+  "texto": "你好，安妮！",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "你好，安妮！你好，陈天中！我不是安妮，我是白家月。对不起！没关系！",
+  "texto": "你好，安妮！你好，陈天中！我不是安妮，我是白家月。对不起！没关系！",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "你好，李文！你什么时候能到饭店？",
+  "texto": "你好，李文！你什么时候能到饭店？",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "你好，李文！你什么时候能到饭店？还不知道，我正在找呢。它是不是在超市后边？是。你开车没开车？我没开车，坐车呢。",
+  "texto": "你好，李文！你什么时候能到饭店？还不知道，我正在找呢。它是不是在超市后边？是。你开车没开车？我没开车，坐车呢。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "你好，陈天中！我不是安妮，我是白家月。",
+  "texto": "你好，陈天中！我不是安妮，我是白家月。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "你好！我叫李文。",
+  "texto": "你好！我叫李文。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你好！我叫李文。你好！我叫白家月。很高兴认识你。认识你我也很高兴。",
+  "texto": "你好！我叫李文。你好！我叫白家月。很高兴认识你。认识你我也很高兴。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "你好！我叫白家月。",
+  "texto": "你好！我叫白家月。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你好安妮",
+  "texto": "你好安妮",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你好我叫李文",
+  "texto": "你好我叫李文",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你好我叫白家月",
+  "texto": "你好我叫白家月",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你好李文你什么时候能到饭店",
+  "texto": "你好李文你什么时候能到饭店",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你好陈天中我不是安妮我是白家月",
+  "texto": "你好陈天中我不是安妮我是白家月",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你家有几口人",
+  "texto": "你家有几口人",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你家有几口人？",
+  "texto": "你家有几口人？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你工作还忙吗",
+  "texto": "你工作还忙吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你工作还忙吗？",
+  "texto": "你工作还忙吗？",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "你开车没开车",
+  "texto": "你开车没开车",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你开车没开车？",
+  "texto": "你开车没开车？",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "你昨天没来公司",
+  "texto": "你昨天没来公司",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你昨天没来公司，生病了吗？",
+  "texto": "你昨天没来公司，生病了吗？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你昨天没来公司。",
+  "texto": "你昨天没来公司。",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你昨天没来公司生病了吗",
+  "texto": "你昨天没来公司生病了吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你是中国人吗",
+  "texto": "你是中国人吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你是中国人吗？",
+  "texto": "你是中国人吗？",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你是他的中文老师吗？",
+  "texto": "你是他的中文老师吗？",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你有几个妹妹",
+  "texto": "你有几个妹妹",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你有几个妹妹？",
+  "texto": "你有几个妹妹？",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你的",
+  "texto": "你的",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "你的手机号是多少",
+  "texto": "你的手机号是多少",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你的手机号是多少？",
+  "texto": "你的手机号是多少？",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "你还读大学呢",
+  "texto": "你还读大学呢",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "你还读大学呢？",
+  "texto": "你还读大学呢？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "你还读大学呢？是，我是大学生。学习忙吗？很忙。我学医，我们的课很多。",
+  "texto": "你还读大学呢？是，我是大学生。学习忙吗？很忙。我学医，我们的课很多。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "你那里今天天气怎么样？",
+  "texto": "你那里今天天气怎么样？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "你那里今天天气怎么样？这里天气不好，下雨了。雨大吗？有点儿大，我觉得很冷。",
+  "texto": "你那里今天天气怎么样？这里天气不好，下雨了。雨大吗？有点儿大，我觉得很冷。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "便宜",
+  "texto": "便宜",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "做",
+  "texto": "做",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "做|zuò",
+  "texto": "做",
+  "pinyin": "zuò",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "做饭",
+  "texto": "做饭",
+  "tipos": [
+   "unir"
+  ]
+ },
+ {
+  "clave": "儿|ér",
+  "texto": "儿",
+  "pinyin": "ér",
+  "tipos": [
+   "popup"
+  ]
+ },
+ {
+  "clave": "儿子",
+  "texto": "儿子",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "元",
+  "texto": "元",
+  "tipos": [
+   "opcion_multiple.audio",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "元|yuán",
+  "texto": "元",
+  "pinyin": "yuán",
+  "tipos": [
+   "vocab",
+   "unir"
+  ]
+ },
+ {
+  "clave": "先生",
+  "texto": "先生",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "先生，您要什么？",
+  "texto": "先生，您要什么？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "先生，您要什么？我要一斤饺子。一斤有四十个。太多了，我要一半吧。",
+  "texto": "先生，您要什么？我要一斤饺子。一斤有四十个。太多了，我要一半吧。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "先生您要什么",
+  "texto": "先生您要什么",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "八",
+  "texto": "八",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "八|bā",
+  "texto": "八",
+  "pinyin": "bā",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "公司",
+  "texto": "公司",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "六",
+  "texto": "六",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "六|liù",
+  "texto": "六",
+  "pinyin": "liù",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "六点半",
+  "texto": "六点半",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "再",
+  "texto": "再",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "再|zài",
+  "texto": "再",
+  "pinyin": "zài",
+  "tipos": [
+   "popup",
+   "vocab",
+   "unir"
+  ]
+ },
+ {
+  "clave": "再见",
+  "texto": "再见",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "写",
+  "texto": "写",
+  "tipos": [
+   "opcion_multiple.audio",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "写|xiě",
+  "texto": "写",
+  "pinyin": "xiě",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "冷",
+  "texto": "冷",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "冷|lěng",
+  "texto": "冷",
+  "pinyin": "lěng",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "几",
+  "texto": "几",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "几|jǐ",
+  "texto": "几",
+  "pinyin": "jǐ",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "出租车",
+  "texto": "出租车",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "分",
+  "texto": "分",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "分|fēn",
+  "texto": "分",
+  "pinyin": "fēn",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "分钟",
+  "texto": "分钟",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "刘小明",
+  "texto": "刘小明",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "刘小雪",
+  "texto": "刘小雪",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "刘小雪给妈妈打电话：“妈妈，我今天中午不回家吃饭了，我在学校吃。”妈妈说：“好的。晚上你想吃什么？”小雪说：“我想吃饺子！”",
+  "texto": "刘小雪给妈妈打电话：“妈妈，我今天中午不回家吃饭了，我在学校吃。”妈妈说：“好的。晚上你想吃什么？”小雪说：“我想吃饺子！”",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "刘明",
+  "texto": "刘明",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "刘明和王一雪在商店买衣服。这件衣服一百块，小雪能穿。这些是女孩子穿的衣服，男孩子的衣服在那儿。",
+  "texto": "刘明和王一雪在商店买衣服。这件衣服一百块，小雪能穿。这些是女孩子穿的衣服，男孩子的衣服在那儿。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "刘明在饭店吃饭。服务员说：“一斤饺子很多。”刘明说：“太多了，我要一半吧，再要一杯茶。”",
+  "texto": "刘明在饭店吃饭。服务员说：“一斤饺子很多。”刘明说：“太多了，我要一半吧，再要一杯茶。”",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "刘明是医生，他在大医院工作。大医院病人多，医生非常忙。胡医生的爸爸也是医生，他也在医院工作。",
+  "texto": "刘明是医生，他在大医院工作。大医院病人多，医生非常忙。胡医生的爸爸也是医生，他也在医院工作。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "到",
+  "texto": "到",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "到|dào",
+  "texto": "到",
+  "pinyin": "dào",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "前",
+  "texto": "前",
+  "tipos": [
+   "escuchar_elegir.audio",
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "前|qián",
+  "texto": "前",
+  "pinyin": "qián",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "前边",
+  "texto": "前边",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "包子",
+  "texto": "包子",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "北京",
+  "texto": "北京",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "医生",
+  "texto": "医生",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "医生，我病了。",
+  "texto": "医生，我病了。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "医生，我病了。我看一看。你觉得怎么样？我觉得很冷。吃一点儿药，今天休息半天吧。回家后再喝些热水。",
+  "texto": "医生，我病了。我看一看。你觉得怎么样？我觉得很冷。吃一点儿药，今天休息半天吧。回家后再喝些热水。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "医生我病了",
+  "texto": "医生我病了",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "医院",
+  "texto": "医院",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "十",
+  "texto": "十",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "十|shí",
+  "texto": "十",
+  "pinyin": "shí",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "十二",
+  "texto": "十二",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "十点十分",
+  "texto": "十点十分",
+  "tipos": [
+   "ejemplo",
+   "oracion"
+  ]
+ },
+ {
+  "clave": "千",
+  "texto": "千",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "千|qiān",
+  "texto": "千",
+  "pinyin": "qiān",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "午饭",
+  "texto": "午饭",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "半",
+  "texto": "半",
+  "tipos": [
+   "opcion_multiple.audio",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "半|bàn",
+  "texto": "半",
+  "pinyin": "bàn",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "半天",
+  "texto": "半天",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "卖",
+  "texto": "卖",
+  "tipos": [
+   "opcion_multiple.audio",
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "卖|mài",
+  "texto": "卖",
+  "pinyin": "mài",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "去",
+  "texto": "去",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "去|qù",
+  "texto": "去",
+  "pinyin": "qù",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "去了",
+  "texto": "去了",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "去年",
+  "texto": "去年",
+  "tipos": [
+   "vocab",
+   "popup",
+   "opcion_multiple.audio",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "去年安妮和男朋友去了西安。白家月前几年去了西安，非常好玩儿。今年她们都想去北京。",
+  "texto": "去年安妮和男朋友去了西安。白家月前几年去了西安，非常好玩儿。今年她们都想去北京。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "去年我和男朋友去了西安",
+  "texto": "去年我和男朋友去了西安",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "去年我和男朋友去了西安。",
+  "texto": "去年我和男朋友去了西安。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "口",
+  "texto": "口",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "口|kǒu",
+  "texto": "口",
+  "pinyin": "kǒu",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "只",
+  "texto": "只",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "只|zhī",
+  "texto": "只",
+  "pinyin": "zhī",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "叫",
+  "texto": "叫",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "叫|jiào",
+  "texto": "叫",
+  "pinyin": "jiào",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "可以",
+  "texto": "可以",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "可以。什么问题？",
+  "texto": "可以。什么问题？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "号",
+  "texto": "号",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "号|hào",
+  "texto": "号",
+  "pinyin": "hào",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "吃",
+  "texto": "吃",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "吃|chī",
+  "texto": "吃",
+  "pinyin": "chī",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "吃一点儿药，今天休息半天吧。",
+  "texto": "吃一点儿药，今天休息半天吧。",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "吃一点儿药，今天休息半天吧。回家后再喝些热水。",
+  "texto": "吃一点儿药，今天休息半天吧。回家后再喝些热水。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "吃一点儿药今天休息半天吧",
+  "texto": "吃一点儿药今天休息半天吧",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "同",
+  "texto": "同",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "同|tóng",
+  "texto": "同",
+  "pinyin": "tóng",
+  "tipos": [
+   "popup"
+  ]
+ },
+ {
+  "clave": "同乐，你下班吗？",
+  "texto": "同乐，你下班吗？",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "同乐，你下班吗？是的。这是你的新电脑吗？是，我很喜欢它。它很好看！",
+  "texto": "同乐，你下班吗？是的。这是你的新电脑吗？是，我很喜欢它。它很好看！",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "同乐你下班吗",
+  "texto": "同乐你下班吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "同学",
+  "texto": "同学",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "同学们，再见！",
+  "texto": "同学们，再见！",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "同学们再见",
+  "texto": "同学们再见",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "同学们好",
+  "texto": "同学们好",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "同学们好！",
+  "texto": "同学们好！",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "同学们都会说汉语了，也会写汉字了。王老师说：“请大家不要说话！”陈天中会写很多字。",
+  "texto": "同学们都会说汉语了，也会写汉字了。王老师说：“请大家不要说话！”陈天中会写很多字。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "名字",
+  "texto": "名字",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "后",
+  "texto": "后",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "后|hòu",
+  "texto": "后",
+  "pinyin": "hòu",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "后边",
+  "texto": "后边",
+  "tipos": [
+   "vocab",
+   "popup",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "吗",
+  "texto": "吗",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "吗|ma",
+  "texto": "吗",
+  "pinyin": "ma",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "吧",
+  "texto": "吧",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "吧|ba",
+  "texto": "吧",
+  "pinyin": "ba",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "听",
+  "texto": "听",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "听|tīng",
+  "texto": "听",
+  "pinyin": "tīng",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "听不见",
+  "texto": "听不见",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "听见",
+  "texto": "听见",
+  "tipos": [
+   "vocab",
+   "opcion_multiple.audio",
+   "unir",
+   "ficha",
+   "popup"
+  ]
+ },
+ {
+  "clave": "呢",
+  "texto": "呢",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "呢|ne",
+  "texto": "呢",
+  "pinyin": "ne",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "和",
+  "texto": "和",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "和|hé",
+  "texto": "和",
+  "pinyin": "hé",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "哥哥",
+  "texto": "哥哥",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "哪",
+  "texto": "哪",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "哪|nǎ",
+  "texto": "哪",
+  "pinyin": "nǎ",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "哪些",
+  "texto": "哪些",
+  "tipos": [
+   "vocab",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "popup"
+  ]
+ },
+ {
+  "clave": "哪儿",
+  "texto": "哪儿",
+  "tipos": [
+   "vocab",
+   "popup",
+   "opcion_multiple.audio",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "哪国人",
+  "texto": "哪国人",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "哪里",
+  "texto": "哪里",
+  "tipos": [
+   "vocab",
+   "ficha",
+   "popup"
+  ]
+ },
+ {
+  "clave": "售货员",
+  "texto": "售货员",
+  "tipos": [
+   "vocab",
+   "ficha",
+   "unir",
+   "popup"
+  ]
+ },
+ {
+  "clave": "唱|chàng",
+  "texto": "唱",
+  "pinyin": "chàng",
+  "tipos": [
+   "popup"
+  ]
+ },
+ {
+  "clave": "唱歌",
+  "texto": "唱歌",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "商店",
+  "texto": "商店",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "喂",
+  "texto": "喂",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "喂，一飞！",
+  "texto": "喂，一飞！",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "喂，一飞！姐姐！你工作还忙吗？对，我还很忙。你也忙吗？我不忙。我们很想你。我也想你们。",
+  "texto": "喂，一飞！姐姐！你工作还忙吗？对，我还很忙。你也忙吗？我不忙。我们很想你。我也想你们。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "喂，你在哪儿呢？",
+  "texto": "喂，你在哪儿呢？",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "喂，你在哪儿呢？我在家呢。我晚上六点半下班。你去店里买菜吧。好，我十分钟后去。",
+  "texto": "喂，你在哪儿呢？我在家呢。我晚上六点半下班。你去店里买菜吧。好，我十分钟后去。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "喂|wéi",
+  "texto": "喂",
+  "pinyin": "wéi",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "喂一飞",
+  "texto": "喂一飞",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "喂你在哪儿呢",
+  "texto": "喂你在哪儿呢",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "喜欢",
+  "texto": "喜欢",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "喝",
+  "texto": "喝",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "喝|hē",
+  "texto": "喝",
+  "pinyin": "hē",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "四",
+  "texto": "四",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "四|sì",
+  "texto": "四",
+  "pinyin": "sì",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "回",
+  "texto": "回",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "回|huí",
+  "texto": "回",
+  "pinyin": "huí",
+  "tipos": [
+   "vocab"
+  ]
+ },
+ {
+  "clave": "回家",
+  "texto": "回家",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "回家后再喝些热水。",
+  "texto": "回家后再喝些热水。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "国",
+  "texto": "国",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "国|guó",
+  "texto": "国",
+  "pinyin": "guó",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "在",
+  "texto": "在",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "在|zài",
+  "texto": "在",
+  "pinyin": "zài",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "在学校书店前见吧",
+  "texto": "在学校书店前见吧",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "在学校书店前见吧。",
+  "texto": "在学校书店前见吧。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "在桌子下",
+  "texto": "在桌子下",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "在桌子下。",
+  "texto": "在桌子下。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "坐",
+  "texto": "坐",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "坐|zuò",
+  "texto": "坐",
+  "pinyin": "zuò",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "块",
+  "texto": "块",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "块|kuài",
+  "texto": "块",
+  "pinyin": "kuài",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "外",
+  "texto": "外",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "外|wài",
+  "texto": "外",
+  "pinyin": "wài",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "外边",
+  "texto": "外边",
+  "tipos": [
+   "vocab",
+   "popup",
+   "opcion_multiple.audio",
+   "ficha",
+   "escuchar_elegir.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "多",
+  "texto": "多",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "多|duō",
+  "texto": "多",
+  "pinyin": "duō",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "多大",
+  "texto": "多大",
+  "tipos": [
+   "vocab",
+   "popup",
+   "opcion_multiple.audio",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "多少",
+  "texto": "多少",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "大",
+  "texto": "大",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "大|dà",
+  "texto": "大",
+  "pinyin": "dà",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "大兴机场",
+  "texto": "大兴机场",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "大医院病人多",
+  "texto": "大医院病人多",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "大医院病人多。",
+  "texto": "大医院病人多。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "大学",
+  "texto": "大学",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "大学生",
+  "texto": "大学生",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "大家",
+  "texto": "大家",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "大家不要说话",
+  "texto": "大家不要说话",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "大家不要说话！",
+  "texto": "大家不要说话！",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "大家不要说话！听我的问题。",
+  "texto": "大家不要说话！听我的问题。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "大家不要说话听我的问题",
+  "texto": "大家不要说话听我的问题",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "大家多吃点儿。",
+  "texto": "大家多吃点儿。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "大家好",
+  "texto": "大家好",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "大家好！",
+  "texto": "大家好！",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "大家好！老师，您好！同学们好！",
+  "texto": "大家好！老师，您好！同学们好！",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "天",
+  "texto": "天",
+  "tipos": [
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "天|tiān",
+  "texto": "天",
+  "pinyin": "tiān",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "天气",
+  "texto": "天气",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "太",
+  "texto": "太",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "太|tài",
+  "texto": "太",
+  "pinyin": "tài",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "太多了，我要一半吧。",
+  "texto": "太多了，我要一半吧。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "太多了我要一半吧",
+  "texto": "太多了我要一半吧",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "太好了！那我们大兴机场见！",
+  "texto": "太好了！那我们大兴机场见！",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "太好了那我们大兴机场见",
+  "texto": "太好了那我们大兴机场见",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "太晚了，睡觉吧。",
+  "texto": "太晚了，睡觉吧。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "太晚了睡觉吧",
+  "texto": "太晚了睡觉吧",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "女",
+  "texto": "女",
+  "tipos": [
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "女|nǚ",
+  "texto": "女",
+  "pinyin": "nǚ",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "女儿",
+  "texto": "女儿",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "女朋友",
+  "texto": "女朋友",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "她",
+  "texto": "她",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "她|tā",
+  "texto": "她",
+  "pinyin": "tā",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "她也是泰国人",
+  "texto": "她也是泰国人",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "她也是泰国人。",
+  "texto": "她也是泰国人。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "她今年十二岁",
+  "texto": "她今年十二岁",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "她今年十二岁。",
+  "texto": "她今年十二岁。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "她是你的老师吗",
+  "texto": "她是你的老师吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "她是你的老师吗？",
+  "texto": "她是你的老师吗？",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "她是法国人。",
+  "texto": "她是法国人。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "她有一个姐姐。",
+  "texto": "她有一个姐姐。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "她有二十个学生",
+  "texto": "她有二十个学生",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "她有二十个学生。",
+  "texto": "她有二十个学生。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "好",
+  "texto": "好",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "好，我们七点在电影院外边见。",
+  "texto": "好，我们七点在电影院外边见。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "好，我们下午两点见吧。",
+  "texto": "好，我们下午两点见吧。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "好，我十分钟后去。",
+  "texto": "好，我十分钟后去。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "好。下午两点你能到吗？",
+  "texto": "好。下午两点你能到吗？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "好。小明能穿吗？",
+  "texto": "好。小明能穿吗？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "好。我们怎么去？",
+  "texto": "好。我们怎么去？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "好|hǎo",
+  "texto": "好",
+  "pinyin": "hǎo",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "好下午两点你能到吗",
+  "texto": "好下午两点你能到吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "好吃",
+  "texto": "好吃",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "好听",
+  "texto": "好听",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "好小明能穿吗",
+  "texto": "好小明能穿吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "好我们七点在电影院外边见",
+  "texto": "好我们七点在电影院外边见",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "好我们下午两点见吧",
+  "texto": "好我们下午两点见吧",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "好我们怎么去",
+  "texto": "好我们怎么去",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "好我十分钟后去",
+  "texto": "好我十分钟后去",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "好玩儿",
+  "texto": "好玩儿",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "好的",
+  "texto": "好的",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "好的。",
+  "texto": "好的。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "好的。您还要什么？",
+  "texto": "好的。您还要什么？",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "好的您还要什么",
+  "texto": "好的您还要什么",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "好看",
+  "texto": "好看",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "妈妈",
+  "texto": "妈妈",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "妈妈，我不想吃包子，我想吃米饭。",
+  "texto": "妈妈，我不想吃包子，我想吃米饭。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "妈妈我不想吃包子我想吃米饭",
+  "texto": "妈妈我不想吃包子我想吃米饭",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "妈妈我想吃米饭",
+  "texto": "妈妈我想吃米饭",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "妹妹",
+  "texto": "妹妹",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "姐姐",
+  "texto": "姐姐",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "姐姐！",
+  "texto": "姐姐！",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "姐姐工作还忙吗",
+  "texto": "姐姐工作还忙吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "字",
+  "texto": "字",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "字|zì",
+  "texto": "字",
+  "pinyin": "zì",
+  "tipos": [
+   "vocab",
+   "unir",
+   "popup"
+  ]
+ },
+ {
+  "clave": "学习",
+  "texto": "学习",
+  "tipos": [
+   "vocab",
+   "popup",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "学习忙吗",
+  "texto": "学习忙吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "学习忙吗？",
+  "texto": "学习忙吗？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "学医",
+  "texto": "学医",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "学校",
+  "texto": "学校",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "学校前边有一家电影院",
+  "texto": "学校前边有一家电影院",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "学校前边有一家电影院。",
+  "texto": "学校前边有一家电影院。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "学校前边有一家电影院。是吗？我们晚上去看电影吧。好，我们七点在电影院外边见。",
+  "texto": "学校前边有一家电影院。是吗？我们晚上去看电影吧。好，我们七点在电影院外边见。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "学校前边有一家电影院。李文和白家月晚上去那个电影院看电影。他们七点在电影院外边见。",
+  "texto": "学校前边有一家电影院。李文和白家月晚上去那个电影院看电影。他们七点在电影院外边见。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "学生",
+  "texto": "学生",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "学生们",
+  "texto": "学生们",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "学生们：老师好！",
+  "texto": "学生们：老师好！",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "学生们在上课呢",
+  "texto": "学生们在上课呢",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "学生们在上课呢。",
+  "texto": "学生们在上课呢。",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "学生们老师好",
+  "texto": "学生们老师好",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "孩子",
+  "texto": "孩子",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "opcion_multiple.audio",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "它",
+  "texto": "它",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "它|tā",
+  "texto": "它",
+  "pinyin": "tā",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "它很好看",
+  "texto": "它很好看",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "它很好看！",
+  "texto": "它很好看！",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "它是不是在超市后边",
+  "texto": "它是不是在超市后边",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "它是不是在超市后边？",
+  "texto": "它是不是在超市后边？",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "安妮",
+  "texto": "安妮",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "安妮很爱中国。去年她在西安住了三个月，她觉得那里非常好玩儿，也很喜欢吃那里的面条儿。明年她想早一点儿去北京，在那儿学习汉语。",
+  "texto": "安妮很爱中国。去年她在西安住了三个月，她觉得那里非常好玩儿，也很喜欢吃那里的面条儿。明年她想早一点儿去北京，在那儿学习汉语。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "家",
+  "texto": "家",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "家|jiā",
+  "texto": "家",
+  "pinyin": "jiā",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "家人",
+  "texto": "家人",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "家月，你去哪儿？",
+  "texto": "家月，你去哪儿？",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "家月，你去哪儿？我想去超市。你去超市买什么？我想买些牛奶。",
+  "texto": "家月，你去哪儿？我想去超市。你去超市买什么？我想买些牛奶。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "家月，你的手机号是多少？",
+  "texto": "家月，你的手机号是多少？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "家月，你的手机号是多少？我的手机号是一三九……我的手机号是一八六……好的。",
+  "texto": "家月，你的手机号是多少？我的手机号是一三九……我的手机号是一八六……好的。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "家月你去哪儿",
+  "texto": "家月你去哪儿",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "家月你的手机号是多少",
+  "texto": "家月你的手机号是多少",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "对",
+  "texto": "对",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "对，我还很忙。你也忙吗？",
+  "texto": "对，我还很忙。你也忙吗？",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "对。儿子也上小学了。",
+  "texto": "对。儿子也上小学了。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "对|duì",
+  "texto": "对",
+  "pinyin": "duì",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "对不起",
+  "texto": "对不起",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "对不起！",
+  "texto": "对不起！",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "对不起。",
+  "texto": "对不起。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "对儿子也上小学了",
+  "texto": "对儿子也上小学了",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "对我还很忙你也忙吗",
+  "texto": "对我还很忙你也忙吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "小",
+  "texto": "小",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "小|xiǎo",
+  "texto": "小",
+  "pinyin": "xiǎo",
+  "tipos": [
+   "popup"
+  ]
+ },
+ {
+  "clave": "小学",
+  "texto": "小学",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "小学生",
+  "texto": "小学生",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "小时",
+  "texto": "小时",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "小朋友",
+  "texto": "小朋友",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "小狗",
+  "texto": "小狗",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "小猫",
+  "texto": "小猫",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "小猫在桌子下",
+  "texto": "小猫在桌子下",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "小猫在桌子下。",
+  "texto": "小猫在桌子下。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "小胡，你还没吃午饭吗？",
+  "texto": "小胡，你还没吃午饭吗？",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "小胡，你还没吃午饭吗？没有。今天病人很多。大医院病人多。是。我爸爸也在医院工作，他也是医生。",
+  "texto": "小胡，你还没吃午饭吗？没有。今天病人很多。大医院病人多。是。我爸爸也在医院工作，他也是医生。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "小胡你还没吃午饭吗",
+  "texto": "小胡你还没吃午饭吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "小语",
+  "texto": "小语",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "小语，你好！",
+  "texto": "小语，你好！",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "小语，你好！王老师，您好！",
+  "texto": "小语，你好！王老师，您好！",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "小语：“王老师，你好！”王老师：“小语，你好！谢谢！”小语：“不客气。老师，再见！”王老师：“再见！”",
+  "texto": "小语：“王老师，你好！”王老师：“小语，你好！谢谢！”小语：“不客气。老师，再见！”王老师：“再见！”",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "小语你好",
+  "texto": "小语你好",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "小雪的手机在桌子上呢。",
+  "texto": "小雪的手机在桌子上呢。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "小雪能穿。我们买一件吧。",
+  "texto": "小雪能穿。我们买一件吧。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "少|shao",
+  "texto": "少",
+  "pinyin": "shao",
+  "tipos": [
+   "popup"
+  ]
+ },
+ {
+  "clave": "岁",
+  "texto": "岁",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "岁|suì",
+  "texto": "岁",
+  "pinyin": "suì",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "工作",
+  "texto": "工作",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "年",
+  "texto": "年",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "年|nián",
+  "texto": "年",
+  "pinyin": "nián",
+  "tipos": [
+   "vocab",
+   "unir",
+   "popup"
+  ]
+ },
+ {
+  "clave": "店",
+  "texto": "店",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "店|diàn",
+  "texto": "店",
+  "pinyin": "diàn",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "开",
+  "texto": "开",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "开|kāi",
+  "texto": "开",
+  "pinyin": "kāi",
+  "tipos": [
+   "vocab"
+  ]
+ },
+ {
+  "clave": "开车",
+  "texto": "开车",
+  "tipos": [
+   "vocab",
+   "popup",
+   "opcion_multiple.audio",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "弟弟",
+  "texto": "弟弟",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "弟弟起床没起床",
+  "texto": "弟弟起床没起床",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "弟弟起床没起床？",
+  "texto": "弟弟起床没起床？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "弟弟起床没起床？没起床，他还在睡觉呢。今天他要去超市吗？我昨天问他，他说不去。他要和小朋友玩。",
+  "texto": "弟弟起床没起床？没起床，他还在睡觉呢。今天他要去超市吗？我昨天问他，他说不去。他要和小朋友玩。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "弟弟还在睡觉呢。",
+  "texto": "弟弟还在睡觉呢。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "很",
+  "texto": "很",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "很|hěn",
+  "texto": "很",
+  "pinyin": "hěn",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "很好看，也不贵。",
+  "texto": "很好看，也不贵。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "很好看也不贵",
+  "texto": "很好看也不贵",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "很忙。我学医，我们的课很多。",
+  "texto": "很忙。我学医，我们的课很多。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "很高兴认识你",
+  "texto": "很高兴认识你",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "很高兴认识你。",
+  "texto": "很高兴认识你。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "忙",
+  "texto": "忙",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "忙|máng",
+  "texto": "忙",
+  "pinyin": "máng",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "怎么",
+  "texto": "怎么",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "怎么样",
+  "texto": "怎么样",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "您",
+  "texto": "您",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "您|nín",
+  "texto": "您",
+  "pinyin": "nín",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "您女儿多大？",
+  "texto": "您女儿多大？",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "您好",
+  "texto": "您好",
+  "tipos": [
+   "unir"
+  ]
+ },
+ {
+  "clave": "想",
+  "texto": "想",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "想|xiǎng",
+  "texto": "想",
+  "pinyin": "xiǎng",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "我",
+  "texto": "我",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我|wǒ",
+  "texto": "我",
+  "pinyin": "wǒ",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "我上午十点十分有课",
+  "texto": "我上午十点十分有课",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我上午十点十分有课。",
+  "texto": "我上午十点十分有课。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我下午还有事",
+  "texto": "我下午还有事",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我不会",
+  "texto": "我不会",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我不会。",
+  "texto": "我不会。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我不会做菜。",
+  "texto": "我不会做菜。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我不会做饺子",
+  "texto": "我不会做饺子",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我不会做饺子。",
+  "texto": "我不会做饺子。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我不叫李文",
+  "texto": "我不叫李文",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我不叫李文。",
+  "texto": "我不叫李文。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我不忙。我们很想你。",
+  "texto": "我不忙。我们很想你。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "我不忙我们很想你",
+  "texto": "我不忙我们很想你",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我不想吃包子",
+  "texto": "我不想吃包子",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我不想吃包子。",
+  "texto": "我不想吃包子。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我不想看电影。下午我还有事。",
+  "texto": "我不想看电影。下午我还有事。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我不想看电影下午我还有事",
+  "texto": "我不想看电影下午我还有事",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我不是安妮",
+  "texto": "我不是安妮",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我不是安妮。",
+  "texto": "我不是安妮。",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我不是安妮我是白家月",
+  "texto": "我不是安妮我是白家月",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我不知道。你可以打电话问一下。",
+  "texto": "我不知道。你可以打电话问一下。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "我不知道你可以打电话问一下",
+  "texto": "我不知道你可以打电话问一下",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我不能去。",
+  "texto": "我不能去。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我不能去学校吃午饭。",
+  "texto": "我不能去学校吃午饭。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我也很喜欢它。",
+  "texto": "我也很喜欢它。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我也想你们",
+  "texto": "我也想你们",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我也想你们。",
+  "texto": "我也想你们。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我买这个吧",
+  "texto": "我买这个吧",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我买这个吧。",
+  "texto": "我买这个吧。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我今年二十岁，你呢？",
+  "texto": "我今年二十岁，你呢？",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我今年二十岁你呢",
+  "texto": "我今年二十岁你呢",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我们",
+  "texto": "我们",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "我们七点在电影院外边见",
+  "texto": "我们七点在电影院外边见",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我们七点在电影院外边见。",
+  "texto": "我们七点在电影院外边见。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我们下午两点见吧",
+  "texto": "我们下午两点见吧",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我们下午两点见吧。",
+  "texto": "我们下午两点见吧。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我们去看电影吧",
+  "texto": "我们去看电影吧",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我们去看电影吧。",
+  "texto": "我们去看电影吧。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我们在哪儿见",
+  "texto": "我们在哪儿见",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我们在哪儿见？",
+  "texto": "我们在哪儿见？",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我们在哪儿见？在学校书店前见吧。好。下午两点你能到吗？能。我在学校吃午饭。",
+  "texto": "我们在哪儿见？在学校书店前见吧。好。下午两点你能到吗？能。我在学校吃午饭。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "我们在大兴机场见吧",
+  "texto": "我们在大兴机场见吧",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我们在学校书店前见吧",
+  "texto": "我们在学校书店前见吧",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我们在学校书店前见吧。",
+  "texto": "我们在学校书店前见吧。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我们坐出租车去。",
+  "texto": "我们坐出租车去。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "我们坐出租车去西安饭店",
+  "texto": "我们坐出租车去西安饭店",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我们家有一个中学生和一个小学生了。",
+  "texto": "我们家有一个中学生和一个小学生了。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我们怎么去",
+  "texto": "我们怎么去",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我们怎么去？",
+  "texto": "我们怎么去？",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我们晚上去电影院看电影吧",
+  "texto": "我们晚上去电影院看电影吧",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我们晚上去电影院看电影吧。",
+  "texto": "我们晚上去电影院看电影吧。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "我们晚上去电影院看电影吧。我不想看电影。下午我还有事。你几点下课？我四点半下课。",
+  "texto": "我们晚上去电影院看电影吧。我不想看电影。下午我还有事。你几点下课？我四点半下课。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "我们都会写了",
+  "texto": "我们都会写了",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我们都会写了。",
+  "texto": "我们都会写了。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我们都会写汉字了。",
+  "texto": "我们都会写汉字了。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我会做面条儿",
+  "texto": "我会做面条儿",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我会做面条儿，也会做一些菜。",
+  "texto": "我会做面条儿，也会做一些菜。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "我会做面条儿。",
+  "texto": "我会做面条儿。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我会做面条儿也会做一些菜",
+  "texto": "我会做面条儿也会做一些菜",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我去年去了西安，非常好玩儿！今年我也想去北京。",
+  "texto": "我去年去了西安，非常好玩儿！今年我也想去北京。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我去超市买东西",
+  "texto": "我去超市买东西",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我去超市买东西。",
+  "texto": "我去超市买东西。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我叫李文",
+  "texto": "我叫李文",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我叫李文，我是中国人。白家月是法国人。我们的中文老师是王老师，他也是中国人。",
+  "texto": "我叫李文，我是中国人。白家月是法国人。我们的中文老师是王老师，他也是中国人。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "我叫李文。",
+  "texto": "我叫李文。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我叫李文。我是学生，我不是老师。我认识白家月，我很高兴。",
+  "texto": "我叫李文。我是学生，我不是老师。我认识白家月，我很高兴。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "我叫杨同乐。我家有四口人：爸爸、妈妈、妹妹和我。我没有哥哥。我妹妹今年十二岁。",
+  "texto": "我叫杨同乐。我家有四口人：爸爸、妈妈、妹妹和我。我没有哥哥。我妹妹今年十二岁。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "我叫陈天中",
+  "texto": "我叫陈天中",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我叫陈天中。",
+  "texto": "我叫陈天中。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我可以再问您一个问题吗",
+  "texto": "我可以再问您一个问题吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我可以再问您一个问题吗？",
+  "texto": "我可以再问您一个问题吗？",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我和王老师明年去北京",
+  "texto": "我和王老师明年去北京",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我和王老师明年去北京。",
+  "texto": "我和王老师明年去北京。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我和男朋友想去西安",
+  "texto": "我和男朋友想去西安",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我和男朋友想去西安。",
+  "texto": "我和男朋友想去西安。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我喜欢这个，也喜欢那个。",
+  "texto": "我喜欢这个，也喜欢那个。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我喜欢这个也喜欢那个",
+  "texto": "我喜欢这个也喜欢那个",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我四点半下课",
+  "texto": "我四点半下课",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我四点半下课。",
+  "texto": "我四点半下课。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我在学校吃午饭",
+  "texto": "我在学校吃午饭",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我在学校吃午饭。",
+  "texto": "我在学校吃午饭。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我在家做饭、看电视，和小狗玩。",
+  "texto": "我在家做饭、看电视，和小狗玩。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我在家做饭看电视和小狗玩",
+  "texto": "我在家做饭看电视和小狗玩",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我在家呢",
+  "texto": "我在家呢",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我在家呢。",
+  "texto": "我在家呢。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我在家里做饭、看电视。",
+  "texto": "我在家里做饭、看电视。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我女儿今年十二岁",
+  "texto": "我女儿今年十二岁",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我女儿十二岁",
+  "texto": "我女儿十二岁",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我女儿十二岁。",
+  "texto": "我女儿十二岁。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我姐姐去机场接你们",
+  "texto": "我姐姐去机场接你们",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我学医，我们的课很多。",
+  "texto": "我学医，我们的课很多。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我家人都在北京",
+  "texto": "我家人都在北京",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我家人都在北京，我姐姐去机场接你们。",
+  "texto": "我家人都在北京，我姐姐去机场接你们。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我家有四口人",
+  "texto": "我家有四口人",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我家有四口人，爸爸、妈妈、妹妹和我。",
+  "texto": "我家有四口人，爸爸、妈妈、妹妹和我。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "我家有四口人。",
+  "texto": "我家有四口人。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我弟弟今年六岁，他很喜欢玩。星期天他九点起床，下午和小朋友去外边玩，晚上九点睡觉。我问他：“你什么时候学习？”他说：“明天！”",
+  "texto": "我弟弟今年六岁，他很喜欢玩。星期天他九点起床，下午和小朋友去外边玩，晚上九点睡觉。我问他：“你什么时候学习？”他说：“明天！”",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "我想买些牛奶",
+  "texto": "我想买些牛奶",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我想买些牛奶。",
+  "texto": "我想买些牛奶。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我想再去西安饭店。",
+  "texto": "我想再去西安饭店。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "我想去超市",
+  "texto": "我想去超市",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我想去超市。",
+  "texto": "我想去超市。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我想去超市买东西",
+  "texto": "我想去超市买东西",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我想去饭店吃晚饭",
+  "texto": "我想去饭店吃晚饭",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我想去饭店吃晚饭。",
+  "texto": "我想去饭店吃晚饭。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我明天上午在学校学习",
+  "texto": "我明天上午在学校学习",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我明天上午在学校学习。",
+  "texto": "我明天上午在学校学习。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "我昨天去医院看病了",
+  "texto": "我昨天去医院看病了",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我昨天去医院看病了。",
+  "texto": "我昨天去医院看病了。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我昨天没去商店",
+  "texto": "我昨天没去商店",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我昨天没去商店。",
+  "texto": "我昨天没去商店。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我昨天问他，他说不去。他要和小朋友玩。",
+  "texto": "我昨天问他，他说不去。他要和小朋友玩。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "我是中国人",
+  "texto": "我是中国人",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我是中国人，我的中文老师也是中国人。",
+  "texto": "我是中国人，我的中文老师也是中国人。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我是中国人。",
+  "texto": "我是中国人。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我是中国人。你是哪国人？",
+  "texto": "我是中国人。你是哪国人？",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我是中国人。你是哪国人？我是法国人。我的中文老师也是中国人。",
+  "texto": "我是中国人。你是哪国人？我是法国人。我的中文老师也是中国人。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "我是中国人你是哪国人",
+  "texto": "我是中国人你是哪国人",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我是法国人。我的中文老师也是中国人。",
+  "texto": "我是法国人。我的中文老师也是中国人。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我是白家月",
+  "texto": "我是白家月",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我是白家月。",
+  "texto": "我是白家月。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我晚上六点半下班",
+  "texto": "我晚上六点半下班",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我晚上六点半下班。",
+  "texto": "我晚上六点半下班。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我晚上六点半下班。你去店里买菜吧。",
+  "texto": "我晚上六点半下班。你去店里买菜吧。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我有两个哥哥，你呢？",
+  "texto": "我有两个哥哥，你呢？",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我有两个哥哥，你呢？我没有哥哥。你家有几口人？我家有四口人，爸爸、妈妈、妹妹和我。",
+  "texto": "我有两个哥哥，你呢？我没有哥哥。你家有几口人？我家有四口人，爸爸、妈妈、妹妹和我。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "我有两个哥哥你呢",
+  "texto": "我有两个哥哥你呢",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我有两个孩子",
+  "texto": "我有两个孩子",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我有两个孩子。",
+  "texto": "我有两个孩子。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我正在找呢",
+  "texto": "我正在找呢",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我正在找呢。",
+  "texto": "我正在找呢。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我没开车，坐车呢。",
+  "texto": "我没开车，坐车呢。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我没开车坐车呢",
+  "texto": "我没开车坐车呢",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我没有哥哥",
+  "texto": "我没有哥哥",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我没有哥哥。",
+  "texto": "我没有哥哥。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我没有姐姐。",
+  "texto": "我没有姐姐。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我没看见。",
+  "texto": "我没看见。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我没看见。它在哪儿？",
+  "texto": "我没看见。它在哪儿？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "我没看见它在哪儿",
+  "texto": "我没看见它在哪儿",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我爱吃中国菜，也喜欢做。",
+  "texto": "我爱吃中国菜，也喜欢做。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我爱吃中国菜，也喜欢做。大家多吃点儿。",
+  "texto": "我爱吃中国菜，也喜欢做。大家多吃点儿。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我爱吃中国菜也喜欢做",
+  "texto": "我爱吃中国菜也喜欢做",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我爸爸也在医院工作",
+  "texto": "我爸爸也在医院工作",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我爸爸也在医院工作。",
+  "texto": "我爸爸也在医院工作。",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我病了",
+  "texto": "我病了",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我病了。",
+  "texto": "我病了。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我的",
+  "texto": "我的",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "我的中文老师也是中国人",
+  "texto": "我的中文老师也是中国人",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我的中文老师是中国人",
+  "texto": "我的中文老师是中国人",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我的中文老师是中国人。",
+  "texto": "我的中文老师是中国人。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我的房间不大",
+  "texto": "我的房间不大",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我的房间不大。",
+  "texto": "我的房间不大。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我的手机号是一三九",
+  "texto": "我的手机号是一三九",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我的手机号是一三九……",
+  "texto": "我的手机号是一三九……",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我的手机号是一八六",
+  "texto": "我的手机号是一八六",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我的手机号是一八六……",
+  "texto": "我的手机号是一八六……",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "我看一下",
+  "texto": "我看一下",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我看一下。",
+  "texto": "我看一下。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我看一下。请给我一杯牛奶。",
+  "texto": "我看一下。请给我一杯牛奶。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "我看一下请给我一杯牛奶",
+  "texto": "我看一下请给我一杯牛奶",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我看一看。你觉得怎么样？",
+  "texto": "我看一看。你觉得怎么样？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我看一看你觉得怎么样",
+  "texto": "我看一看你觉得怎么样",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我看了一个电影",
+  "texto": "我看了一个电影",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我看了一个电影。",
+  "texto": "我看了一个电影。",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我能到",
+  "texto": "我能到",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我能到。",
+  "texto": "我能到。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我要一斤饺子",
+  "texto": "我要一斤饺子",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我要一斤饺子。",
+  "texto": "我要一斤饺子。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我要去超市",
+  "texto": "我要去超市",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我要去超市。",
+  "texto": "我要去超市。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我觉得很冷",
+  "texto": "我觉得很冷",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我觉得很冷。",
+  "texto": "我觉得很冷。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我觉得有点儿冷",
+  "texto": "我觉得有点儿冷",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我觉得有点儿冷。",
+  "texto": "我觉得有点儿冷。",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我读大学呢",
+  "texto": "我读大学呢",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我读大学呢。",
+  "texto": "我读大学呢。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "我还没吃早饭，请给我面包和鸡蛋。",
+  "texto": "我还没吃早饭，请给我面包和鸡蛋。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "我还没吃早饭。",
+  "texto": "我还没吃早饭。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "我问老师一个问题",
+  "texto": "我问老师一个问题",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "我问老师一个问题。",
+  "texto": "我问老师一个问题。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "房间",
+  "texto": "房间",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "房间外有一只小猫",
+  "texto": "房间外有一只小猫",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "房间外有一只小猫。",
+  "texto": "房间外有一只小猫。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "房间外有一只小猫。我没看见。它在哪儿？在桌子下。这只小猫真漂亮！",
+  "texto": "房间外有一只小猫。我没看见。它在哪儿？在桌子下。这只小猫真漂亮！",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "手机",
+  "texto": "手机",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "手机在桌子上",
+  "texto": "手机在桌子上",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "手机在桌子上。",
+  "texto": "手机在桌子上。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "打",
+  "texto": "打",
+  "tipos": [
+   "opcion_multiple.audio",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "打|dǎ",
+  "texto": "打",
+  "pinyin": "dǎ",
+  "tipos": [
+   "vocab"
+  ]
+ },
+ {
+  "clave": "打电话",
+  "texto": "打电话",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "找",
+  "texto": "找",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "找|zhǎo",
+  "texto": "找",
+  "pinyin": "zhǎo",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "接",
+  "texto": "接",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "接|jiē",
+  "texto": "接",
+  "pinyin": "jiē",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "斤",
+  "texto": "斤",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "斤|jīn",
+  "texto": "斤",
+  "pinyin": "jīn",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "新",
+  "texto": "新",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "新|xīn",
+  "texto": "新",
+  "pinyin": "xīn",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "日",
+  "texto": "日",
+  "tipos": [
+   "opcion_multiple.audio",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "日|rì",
+  "texto": "日",
+  "pinyin": "rì",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "早",
+  "texto": "早",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "早|zǎo",
+  "texto": "早",
+  "pinyin": "zǎo",
+  "tipos": [
+   "vocab",
+   "unir",
+   "popup"
+  ]
+ },
+ {
+  "clave": "早饭",
+  "texto": "早饭",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "时候",
+  "texto": "时候",
+  "tipos": [
+   "vocab",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "时间",
+  "texto": "时间",
+  "tipos": [
+   "vocab",
+   "ficha",
+   "unir",
+   "popup"
+  ]
+ },
+ {
+  "clave": "明",
+  "texto": "明",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "明|míng",
+  "texto": "明",
+  "pinyin": "míng",
+  "tipos": [
+   "popup"
+  ]
+ },
+ {
+  "clave": "明天",
+  "texto": "明天",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "明天不是星期一",
+  "texto": "明天不是星期一",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "明天不是星期一。",
+  "texto": "明天不是星期一。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "明天几号",
+  "texto": "明天几号",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "明天几号？",
+  "texto": "明天几号？",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "明天星期六，你做什么？",
+  "texto": "明天星期六，你做什么？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "明天星期六，你做什么？白天我在家读书，晚上和朋友们去外边唱歌。你唱歌很好听。谢谢！你做什么？我在家做饭、看电视，和小狗玩。",
+  "texto": "明天星期六，你做什么？白天我在家读书，晚上和朋友们去外边唱歌。你唱歌很好听。谢谢！你做什么？我在家做饭、看电视，和小狗玩。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "明天星期六。杨同乐白天在家里读书，晚上和朋友们去外边唱歌。王一雪在家里做饭、看电视，和孩子们、小狗玩。",
+  "texto": "明天星期六。杨同乐白天在家里读书，晚上和朋友们去外边唱歌。王一雪在家里做饭、看电视，和孩子们、小狗玩。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "明天星期六你做什么",
+  "texto": "明天星期六你做什么",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "明天是星期天",
+  "texto": "明天是星期天",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "明天白家月想去超市买东西。她想买些牛奶。陈天中也想去超市，他想买面条儿。",
+  "texto": "明天白家月想去超市买东西。她想买些牛奶。陈天中也想去超市，他想买面条儿。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "明年",
+  "texto": "明年",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "明年刘明的女儿上中学，儿子上小学。他们家有了一个中学生，还有了一个小学生。上学后，孩子们都忙了。",
+  "texto": "明年刘明的女儿上中学，儿子上小学。他们家有了一个中学生，还有了一个小学生。上学后，孩子们都忙了。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "明年女儿上中学",
+  "texto": "明年女儿上中学",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "明年女儿上中学。",
+  "texto": "明年女儿上中学。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "明年女儿上中学。对。儿子也上小学了。我们家有一个中学生和一个小学生了。是。太晚了，睡觉吧。",
+  "texto": "明年女儿上中学。对。儿子也上小学了。我们家有一个中学生和一个小学生了。是。太晚了，睡觉吧。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "星期",
+  "texto": "星期",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "星期六上午，刘明要去医院。弟弟没起床，还在睡觉呢。弟弟今天不去超市，他要和小朋友玩。",
+  "texto": "星期六上午，刘明要去医院。弟弟没起床，还在睡觉呢。弟弟今天不去超市，他要和小朋友玩。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "星期天",
+  "texto": "星期天",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "星期天刘明一家人去西安饭店吃晚饭。那边的包子非常好吃。刘小雪想吃包子，刘小明不想吃包子，他想吃米饭。他们坐出租车去。",
+  "texto": "星期天刘明一家人去西安饭店吃晚饭。那边的包子非常好吃。刘小雪想吃包子，刘小明不想吃包子，他想吃米饭。他们坐出租车去。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "星期天我们去哪儿吃晚饭",
+  "texto": "星期天我们去哪儿吃晚饭",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "星期天我们去哪儿吃晚饭？",
+  "texto": "星期天我们去哪儿吃晚饭？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "星期天我们去哪儿吃晚饭？我想再去西安饭店。那边的包子非常好吃，我想吃。妈妈，我不想吃包子，我想吃米饭。好。我们怎么去？我们坐出租车去。",
+  "texto": "星期天我们去哪儿吃晚饭？我想再去西安饭店。那边的包子非常好吃，我想吃。妈妈，我不想吃包子，我想吃米饭。好。我们怎么去？我们坐出租车去。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "星期日。今天我休息。",
+  "texto": "星期日。今天我休息。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "昨天",
+  "texto": "昨天",
+  "tipos": [
+   "vocab",
+   "popup",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio",
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "昨天下雪了",
+  "texto": "昨天下雪了",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "昨天下雪了。",
+  "texto": "昨天下雪了。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "昨天下雪了。是，太冷了。你昨天没来公司，生病了吗？是，我昨天去医院看病了。",
+  "texto": "昨天下雪了。是，太冷了。你昨天没来公司，生病了吗？是，我昨天去医院看病了。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "昨天晚上，王一飞坐火车回家。火车上有的人在说话，有的人在睡觉。王一飞听见有人唱歌，他觉得很好听。火车晚上十一点到，太晚了！",
+  "texto": "昨天晚上，王一飞坐火车回家。火车上有的人在说话，有的人在睡觉。王一飞听见有人唱歌，他觉得很好听。火车晚上十一点到，太晚了！",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "是",
+  "texto": "是",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "是，太冷了。",
+  "texto": "是，太冷了。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "是，我很喜欢它。",
+  "texto": "是，我很喜欢它。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "是，我昨天去医院看病了。",
+  "texto": "是，我昨天去医院看病了。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "是，我是大学生。",
+  "texto": "是，我是大学生。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "是。你开车没开车？",
+  "texto": "是。你开车没开车？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "是。太晚了，睡觉吧。",
+  "texto": "是。太晚了，睡觉吧。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "是。我爸爸也在医院工作，他也是医生。",
+  "texto": "是。我爸爸也在医院工作，他也是医生。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "是|shì",
+  "texto": "是",
+  "pinyin": "shì",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "是不是",
+  "texto": "是不是",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "是你开车没开车",
+  "texto": "是你开车没开车",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "是吗？我们晚上去看电影吧。",
+  "texto": "是吗？我们晚上去看电影吧。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "是吗我们晚上去看电影吧",
+  "texto": "是吗我们晚上去看电影吧",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "是太冷了",
+  "texto": "是太冷了",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "是太晚了睡觉吧",
+  "texto": "是太晚了睡觉吧",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "是我很喜欢它",
+  "texto": "是我很喜欢它",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "是我昨天去医院看病了",
+  "texto": "是我昨天去医院看病了",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "是我是大学生",
+  "texto": "是我是大学生",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "是我的书，谢谢！这是我的第二本中文书。",
+  "texto": "是我的书，谢谢！这是我的第二本中文书。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "是的",
+  "texto": "是的",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "是的。",
+  "texto": "是的。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "是的。我有两个孩子。",
+  "texto": "是的。我有两个孩子。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "是的我有两个孩子",
+  "texto": "是的我有两个孩子",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "晚",
+  "texto": "晚",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "晚|wǎn",
+  "texto": "晚",
+  "pinyin": "wǎn",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "晚上",
+  "texto": "晚上",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "晚上和朋友们去外边唱歌",
+  "texto": "晚上和朋友们去外边唱歌",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "晚饭",
+  "texto": "晚饭",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "月",
+  "texto": "月",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "月|yuè",
+  "texto": "月",
+  "pinyin": "yuè",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "有",
+  "texto": "有",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "有|yǒu",
+  "texto": "有",
+  "pinyin": "yǒu",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "有事",
+  "texto": "有事",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "有些",
+  "texto": "有些",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "有些人睡觉了",
+  "texto": "有些人睡觉了",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "有些人睡觉了。",
+  "texto": "有些人睡觉了。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "有点儿",
+  "texto": "有点儿",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "有点儿大，我觉得很冷。",
+  "texto": "有点儿大，我觉得很冷。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "有点儿大我觉得很冷",
+  "texto": "有点儿大我觉得很冷",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "有的",
+  "texto": "有的",
+  "tipos": [
+   "vocab",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio",
+   "popup"
+  ]
+ },
+ {
+  "clave": "朋友",
+  "texto": "朋友",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "朋友们",
+  "texto": "朋友们",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "服务员",
+  "texto": "服务员",
+  "tipos": [
+   "vocab",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir",
+   "popup"
+  ]
+ },
+ {
+  "clave": "本",
+  "texto": "本",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "本|běn",
+  "texto": "本",
+  "pinyin": "běn",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "机场",
+  "texto": "机场",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "李文",
+  "texto": "李文",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "李文下午想去电影院看电影。白家月下午有事，不想去。她明天下午两点还上课呢，四点半下课。",
+  "texto": "李文下午想去电影院看电影。白家月下午有事，不想去。她明天下午两点还上课呢，四点半下课。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "李文正在找饭店。王一飞问他：“你什么时候能到？”李文说：“还不知道。”饭店在超市后边。李文没开车，他坐车呢。",
+  "texto": "李文正在找饭店。王一飞问他：“你什么时候能到？”李文说：“还不知道。”饭店在超市后边。李文没开车，他坐车呢。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "李文爱吃中国菜，也喜欢做。白家月喜欢这个菜，也喜欢那个菜。陈天中说这些菜都好吃，还很好看。",
+  "texto": "李文爱吃中国菜，也喜欢做。白家月喜欢这个菜，也喜欢那个菜。陈天中说这些菜都好吃，还很好看。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "李文还在读大学，他是大学生。他学医，他们的课很多，学习非常忙。",
+  "texto": "李文还在读大学，他是大学生。他学医，他们的课很多，学习非常忙。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "来",
+  "texto": "来",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "来|lái",
+  "texto": "来",
+  "pinyin": "lái",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "杨同乐",
+  "texto": "杨同乐",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "杨同乐昨天没来公司。他生病了，去医院看病了。今天他来公司了。",
+  "texto": "杨同乐昨天没来公司。他生病了，去医院看病了。今天他来公司了。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "杨同乐有一个新电脑。他很喜欢它，它很好看。杨同乐会做饺子，也会做一些菜。星期天他也做饭。",
+  "texto": "杨同乐有一个新电脑。他很喜欢它，它很好看。杨同乐会做饺子，也会做一些菜。星期天他也做饭。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "杨同乐的儿子今年七岁，上小学了。他会写一些汉字了，还会唱汉语歌。杨同乐问他：“你会写哪些字？”儿子说：“我会写‘大’、‘小’、‘人’和‘口’！”",
+  "texto": "杨同乐的儿子今年七岁，上小学了。他会写一些汉字了，还会唱汉语歌。杨同乐问他：“你会写哪些字？”儿子说：“我会写‘大’、‘小’、‘人’和‘口’！”",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "杯",
+  "texto": "杯",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "杯|bēi",
+  "texto": "杯",
+  "pinyin": "bēi",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "杯子",
+  "texto": "杯子",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "桌子",
+  "texto": "桌子",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "椅子",
+  "texto": "椅子",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "椅子上",
+  "texto": "椅子上",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "椅子上有一本中文书",
+  "texto": "椅子上有一本中文书",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "椅子上有一本中文书，那是谁的书？",
+  "texto": "椅子上有一本中文书，那是谁的书？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "椅子上有一本中文书，那是谁的书？是我的书，谢谢！这是我的第二本中文书。不客气。你明天上午在哪儿？我明天上午在学校学习。",
+  "texto": "椅子上有一本中文书，那是谁的书？是我的书，谢谢！这是我的第二本中文书。不客气。你明天上午在哪儿？我明天上午在学校学习。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "椅子上有一本中文书。",
+  "texto": "椅子上有一本中文书。",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "椅子上有一本中文书。那是陈天中的书，是他的第二本中文书。陈天中明天上午在学校学习。",
+  "texto": "椅子上有一本中文书。那是陈天中的书，是他的第二本中文书。陈天中明天上午在学校学习。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "椅子上的书是谁的？",
+  "texto": "椅子上的书是谁的？",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "歌|gē",
+  "texto": "歌",
+  "pinyin": "gē",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "正在",
+  "texto": "正在",
+  "tipos": [
+   "vocab",
+   "popup",
+   "opcion_multiple.audio",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "毛",
+  "texto": "毛",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "毛|máo",
+  "texto": "毛",
+  "pinyin": "máo",
+  "tipos": [
+   "vocab"
+  ]
+ },
+ {
+  "clave": "水",
+  "texto": "水",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "水|shuǐ",
+  "texto": "水",
+  "pinyin": "shuǐ",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "水果",
+  "texto": "水果",
+  "tipos": [
+   "vocab",
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio",
+   "unir",
+   "popup"
+  ]
+ },
+ {
+  "clave": "汉字",
+  "texto": "汉字",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "汉语",
+  "texto": "汉语",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "没",
+  "texto": "没",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "没|méi",
+  "texto": "没",
+  "pinyin": "méi",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "没事",
+  "texto": "没事",
+  "tipos": [
+   "vocab",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "没关系",
+  "texto": "没关系",
+  "tipos": [
+   "vocab",
+   "popup",
+   "opcion_multiple.audio",
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "没关系！",
+  "texto": "没关系！",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "没关系。",
+  "texto": "没关系。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "没有",
+  "texto": "没有",
+  "tipos": [
+   "unir"
+  ]
+ },
+ {
+  "clave": "没有。今天病人很多。",
+  "texto": "没有。今天病人很多。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "没有今天病人很多",
+  "texto": "没有今天病人很多",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "没起床，他还在睡觉呢。",
+  "texto": "没起床，他还在睡觉呢。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "没起床他还在睡觉呢",
+  "texto": "没起床他还在睡觉呢",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "法国",
+  "texto": "法国",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "泰国",
+  "texto": "泰国",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "漂亮",
+  "texto": "漂亮",
+  "tipos": [
+   "vocab",
+   "popup",
+   "escuchar_elegir.audio",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "火车",
+  "texto": "火车",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "点",
+  "texto": "点",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "点|diǎn",
+  "texto": "点",
+  "pinyin": "diǎn",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "热",
+  "texto": "热",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "热|rè",
+  "texto": "热",
+  "pinyin": "rè",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "热水",
+  "texto": "热水",
+  "tipos": [
+   "unir"
+  ]
+ },
+ {
+  "clave": "爱",
+  "texto": "爱",
+  "tipos": [
+   "opcion_multiple.audio",
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "爱|ài",
+  "texto": "爱",
+  "pinyin": "ài",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "爱吃",
+  "texto": "爱吃",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "爸爸",
+  "texto": "爸爸",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "牛奶",
+  "texto": "牛奶",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "狗",
+  "texto": "狗",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "狗|gǒu",
+  "texto": "狗",
+  "pinyin": "gǒu",
+  "tipos": [
+   "vocab"
+  ]
+ },
+ {
+  "clave": "猫",
+  "texto": "猫",
+  "tipos": [
+   "opcion_multiple.audio",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "猫|māo",
+  "texto": "猫",
+  "pinyin": "māo",
+  "tipos": [
+   "vocab"
+  ]
+ },
+ {
+  "clave": "王",
+  "texto": "王",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "王|wáng",
+  "texto": "王",
+  "pinyin": "wáng",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "王一雪",
+  "texto": "王一雪",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "王一雪想买杯子。售货员：“这些五块钱一个，那些十块钱一个。”王一雪：“我买这个吧。”",
+  "texto": "王一雪想买杯子。售货员：“这些五块钱一个，那些十块钱一个。”王一雪：“我买这个吧。”",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "王一雪晚上六点半下班。刘明在家里。王一雪：“你去店里买些菜吧。”刘明：“好，我十分钟后去。”",
+  "texto": "王一雪晚上六点半下班。刘明在家里。王一雪：“你去店里买些菜吧。”刘明：“好，我十分钟后去。”",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "王一雪有两个孩子，一个儿子，一个女儿。她女儿今年十二岁，她儿子今年五岁。王一雪的姐姐是老师，她有二十个学生。",
+  "texto": "王一雪有两个孩子，一个儿子，一个女儿。她女儿今年十二岁，她儿子今年五岁。王一雪的姐姐是老师，她有二十个学生。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "王一雪还没吃早饭。她对服务员说：“请给我一杯茶。”她还要一个面包和鸡蛋。",
+  "texto": "王一雪还没吃早饭。她对服务员说：“请给我一杯茶。”她还要一个面包和鸡蛋。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "王一飞",
+  "texto": "王一飞",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "王一飞的家人都住在北京。今年他没有时间回家，他的爸爸妈妈想坐飞机来看他。王一飞说：“太好了！我去机场接你们。”",
+  "texto": "王一飞的家人都住在北京。今年他没有时间回家，他的爸爸妈妈想坐飞机来看他。王一飞说：“太好了！我去机场接你们。”",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "王一飞那儿昨天下雪了，今天下雨了。雨有点儿大，他觉得很冷。",
+  "texto": "王一飞那儿昨天下雪了，今天下雨了。雨有点儿大，他觉得很冷。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "王先生去商店买水果。他问售货员：“苹果多少钱一斤？”售货员说：“六块。”王先生说：“请给我两斤。可以便宜一点儿吗？”售货员说：“可以，十块吧。”",
+  "texto": "王先生去商店买水果。他问售货员：“苹果多少钱一斤？”售货员说：“六块。”王先生说：“请给我两斤。可以便宜一点儿吗？”售货员说：“可以，十块吧。”",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "王老师，您好！",
+  "texto": "王老师，您好！",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "王老师，我可以再问您一个问题吗？",
+  "texto": "王老师，我可以再问您一个问题吗？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "王老师，我可以再问您一个问题吗？可以。什么问题？那个小店卖不卖中文书？我不知道。你可以打电话问一下。",
+  "texto": "王老师，我可以再问您一个问题吗？可以。什么问题？那个小店卖不卖中文书？我不知道。你可以打电话问一下。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "王老师：“大家好！”学生们：“老师，您好！”王老师：“同学们好！”",
+  "texto": "王老师：“大家好！”学生们：“老师，您好！”王老师：“同学们好！”",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "王老师你好",
+  "texto": "王老师你好",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "王老师您好",
+  "texto": "王老师您好",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "玩",
+  "texto": "玩",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "玩|wán",
+  "texto": "玩",
+  "pinyin": "wán",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "现在",
+  "texto": "现在",
+  "tipos": [
+   "vocab",
+   "popup",
+   "opcion_multiple.audio",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "现在上午九点。白家月十点十分有课。下午两点她和安妮见。",
+  "texto": "现在上午九点。白家月十点十分有课。下午两点她和安妮见。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "现在上午八点四十",
+  "texto": "现在上午八点四十",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "现在上午八点四十。",
+  "texto": "现在上午八点四十。",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "现在几点",
+  "texto": "现在几点",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "现在几点？",
+  "texto": "现在几点？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "现在几点？上午八点四十。我上午十点十分有课。好，我们下午两点见吧。",
+  "texto": "现在几点？上午八点四十。我上午十点十分有课。好，我们下午两点见吧。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "生病",
+  "texto": "生病",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "电影",
+  "texto": "电影",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "电影院",
+  "texto": "电影院",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "电影院前边是一家超市",
+  "texto": "电影院前边是一家超市",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "电影院前边是一家超市。",
+  "texto": "电影院前边是一家超市。",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "电视",
+  "texto": "电视",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "电脑",
+  "texto": "电脑",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "电话",
+  "texto": "电话",
+  "tipos": [
+   "vocab",
+   "opcion_multiple.audio",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "男",
+  "texto": "男",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "男|nán",
+  "texto": "男",
+  "pinyin": "nán",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "男孩子的衣服在那儿。",
+  "texto": "男孩子的衣服在那儿。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "男朋友",
+  "texto": "男朋友",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "病",
+  "texto": "病",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "病|bìng",
+  "texto": "病",
+  "pinyin": "bìng",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "病人",
+  "texto": "病人",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "白天",
+  "texto": "白天",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "白天我在家读书，晚上和朋友们去外边唱歌。",
+  "texto": "白天我在家读书，晚上和朋友们去外边唱歌。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "白家月",
+  "texto": "白家月",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "白家月和安妮坐飞机去北京，要九个小时。王老师的家人都在北京。星期天她姐姐有时间，可以去大兴机场接她们，她们也可以住王老师家。",
+  "texto": "白家月和安妮坐飞机去北京，要九个小时。王老师的家人都在北京。星期天她姐姐有时间，可以去大兴机场接她们，她们也可以住王老师家。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "白家月和李文下午在学校书店前见。李文中午在学校吃午饭，下午两点能到。",
+  "texto": "白家月和李文下午在学校书店前见。李文中午在学校吃午饭，下午两点能到。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "白家月和陈天中在王一飞家。房间外有一只小猫。小猫在桌子下。陈天中：“这只小猫真漂亮！”",
+  "texto": "白家月和陈天中在王一飞家。房间外有一只小猫。小猫在桌子下。陈天中：“这只小猫真漂亮！”",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "白家月是法国人",
+  "texto": "白家月是法国人",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "白家月是法国人。",
+  "texto": "白家月是法国人。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "白家月来中国三个月了。她觉得这里的天气有点儿冷，星期一下雪了，星期三下雨了。她没生病，她很喜欢这里。",
+  "texto": "白家月来中国三个月了。她觉得这里的天气有点儿冷，星期一下雪了，星期三下雨了。她没生病，她很喜欢这里。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "白家月问王老师：“我可以再问您一个问题吗？那个小店卖不卖手机？”王老师说：“我不知道，你可以打电话问一下。”",
+  "texto": "白家月问王老师：“我可以再问您一个问题吗？那个小店卖不卖手机？”王老师说：“我不知道，你可以打电话问一下。”",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "百",
+  "texto": "百",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "百|bǎi",
+  "texto": "百",
+  "pinyin": "bǎi",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "的",
+  "texto": "的",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "的|de",
+  "texto": "的",
+  "pinyin": "de",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "看",
+  "texto": "看",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "看|kàn",
+  "texto": "看",
+  "pinyin": "kàn",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "看了",
+  "texto": "看了",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "看病",
+  "texto": "看病",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "看见",
+  "texto": "看见",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "看见了。有些人睡觉了，我看了一个电影。",
+  "texto": "看见了。有些人睡觉了，我看了一个电影。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "真",
+  "texto": "真",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "真|zhēn",
+  "texto": "真",
+  "pinyin": "zhēn",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "睡",
+  "texto": "睡",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "睡|shuì",
+  "texto": "睡",
+  "pinyin": "shuì",
+  "tipos": [
+   "vocab"
+  ]
+ },
+ {
+  "clave": "睡觉",
+  "texto": "睡觉",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "知道",
+  "texto": "知道",
+  "tipos": [
+   "vocab",
+   "popup",
+   "opcion_multiple.audio",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "穿",
+  "texto": "穿",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "穿|chuān",
+  "texto": "穿",
+  "pinyin": "chuān",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "第",
+  "texto": "第",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "第|dì",
+  "texto": "第",
+  "pinyin": "dì",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "第一个",
+  "texto": "第一个",
+  "tipos": [
+   "ejemplo",
+   "oracion",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "米饭",
+  "texto": "米饭",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "给",
+  "texto": "给",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "给|gěi",
+  "texto": "给",
+  "pinyin": "gěi",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "老师",
+  "texto": "老师",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "老师，再见！",
+  "texto": "老师，再见！",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "老师，您好！",
+  "texto": "老师，您好！",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "老师，我听不见。",
+  "texto": "老师，我听不见。",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "老师再见",
+  "texto": "老师再见",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "老师好",
+  "texto": "老师好",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "老师好！",
+  "texto": "老师好！",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "老师您好",
+  "texto": "老师您好",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "老师我听不见",
+  "texto": "老师我听不见",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "胡",
+  "texto": "胡",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "胡|hú",
+  "texto": "胡",
+  "pinyin": "hú",
+  "tipos": [
+   "popup"
+  ]
+ },
+ {
+  "clave": "胡医生",
+  "texto": "胡医生",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "胡医生说：“吃一点儿药，今天休息半天吧。回家后再喝些热水。”杨同乐说：“好的，谢谢医生！”",
+  "texto": "胡医生说：“吃一点儿药，今天休息半天吧。回家后再喝些热水。”杨同乐说：“好的，谢谢医生！”",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "能",
+  "texto": "能",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "能。我在学校吃午饭。",
+  "texto": "能。我在学校吃午饭。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "能|néng",
+  "texto": "能",
+  "pinyin": "néng",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "能我在学校吃午饭",
+  "texto": "能我在学校吃午饭",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "苹果",
+  "texto": "苹果",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "苹果三块五一斤",
+  "texto": "苹果三块五一斤",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "苹果三块五一斤。",
+  "texto": "苹果三块五一斤。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "苹果多少钱一斤",
+  "texto": "苹果多少钱一斤",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "苹果多少钱一斤？",
+  "texto": "苹果多少钱一斤？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "苹果多少钱一斤？苹果三块五一斤。这儿的苹果真便宜！",
+  "texto": "苹果多少钱一斤？苹果三块五一斤。这儿的苹果真便宜！",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "茶",
+  "texto": "茶",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "茶|chá",
+  "texto": "茶",
+  "pinyin": "chá",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "药",
+  "texto": "药",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "药|yào",
+  "texto": "药",
+  "pinyin": "yào",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "菜",
+  "texto": "菜",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "菜|cài",
+  "texto": "菜",
+  "pinyin": "cài",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "衣服",
+  "texto": "衣服",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "西安",
+  "texto": "西安",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "西安饭店",
+  "texto": "西安饭店",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "要",
+  "texto": "要",
+  "tipos": [
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "要|yào",
+  "texto": "要",
+  "pinyin": "yào",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "要三个小时",
+  "texto": "要三个小时",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "要三个小时。",
+  "texto": "要三个小时。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "见",
+  "texto": "见",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "见|jiàn",
+  "texto": "见",
+  "pinyin": "jiàn",
+  "tipos": [
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "觉得",
+  "texto": "觉得",
+  "tipos": [
+   "vocab",
+   "popup",
+   "opcion_multiple.audio",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "认识",
+  "texto": "认识",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "认识你我也很高兴",
+  "texto": "认识你我也很高兴",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "认识你我也很高兴。",
+  "texto": "认识你我也很高兴。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "话|huà",
+  "texto": "话",
+  "pinyin": "huà",
+  "tipos": [
+   "vocab"
+  ]
+ },
+ {
+  "clave": "说",
+  "texto": "说",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "说|shuō",
+  "texto": "说",
+  "pinyin": "shuō",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "说话",
+  "texto": "说话",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "请",
+  "texto": "请",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "请|qǐng",
+  "texto": "请",
+  "pinyin": "qǐng",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "请坐，您喝什么？",
+  "texto": "请坐，您喝什么？",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "请坐！您喝什么？",
+  "texto": "请坐！您喝什么？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "请坐！您喝什么？我看一下。请给我一杯牛奶。好的。您还要什么？我还没吃早饭，请给我面包和鸡蛋。",
+  "texto": "请坐！您喝什么？我看一下。请给我一杯牛奶。好的。您还要什么？我还没吃早饭，请给我面包和鸡蛋。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "请坐您喝什么",
+  "texto": "请坐您喝什么",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "请给我一杯牛奶",
+  "texto": "请给我一杯牛奶",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "请给我一杯牛奶。",
+  "texto": "请给我一杯牛奶。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "请给我一杯茶",
+  "texto": "请给我一杯茶",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "请给我一杯茶。",
+  "texto": "请给我一杯茶。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "请问",
+  "texto": "请问",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "请问，你叫什么名字？",
+  "texto": "请问，你叫什么名字？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "请问，你叫什么名字？我叫陈天中。",
+  "texto": "请问，你叫什么名字？我叫陈天中。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "请问你叫什么名字",
+  "texto": "请问你叫什么名字",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "读",
+  "texto": "读",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "读|dú",
+  "texto": "读",
+  "pinyin": "dú",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "读书",
+  "texto": "读书",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "课",
+  "texto": "课",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "课|kè",
+  "texto": "课",
+  "pinyin": "kè",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "谁",
+  "texto": "谁",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "谁|shéi",
+  "texto": "谁",
+  "pinyin": "shéi",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "谢谢",
+  "texto": "谢谢",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "谢谢！",
+  "texto": "谢谢！",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "谢谢！不客气！",
+  "texto": "谢谢！不客气！",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "谢谢！你做什么？",
+  "texto": "谢谢！你做什么？",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "谢谢不客气",
+  "texto": "谢谢不客气",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "谢谢你做什么",
+  "texto": "谢谢你做什么",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "谢谢小语",
+  "texto": "谢谢小语",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "谢谢小语！",
+  "texto": "谢谢小语！",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "谢谢小语！不客气！同学们，再见！老师，再见！",
+  "texto": "谢谢小语！不客气！同学们，再见！老师，再见！",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "谢谢老师",
+  "texto": "谢谢老师",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "谢谢老师！",
+  "texto": "谢谢老师！",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "贵",
+  "texto": "贵",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "贵|guì",
+  "texto": "贵",
+  "pinyin": "guì",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "起床",
+  "texto": "起床",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "超市",
+  "texto": "超市",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "车",
+  "texto": "车",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "车|chē",
+  "texto": "车",
+  "pinyin": "chē",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "边|biān",
+  "texto": "边",
+  "pinyin": "biān",
+  "tipos": [
+   "popup"
+  ]
+ },
+ {
+  "clave": "还",
+  "texto": "还",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "还|hái",
+  "texto": "还",
+  "pinyin": "hái",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "还不知道，我正在找呢。它是不是在超市后边？",
+  "texto": "还不知道，我正在找呢。它是不是在超市后边？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "还不知道正在找呢",
+  "texto": "还不知道正在找呢",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这",
+  "texto": "这",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "这|zhè",
+  "texto": "这",
+  "pinyin": "zhè",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "这个",
+  "texto": "这个",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "这个商店的衣服真多！这件衣服怎么样？",
+  "texto": "这个商店的衣服真多！这件衣服怎么样？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "这个商店的衣服真多！这件衣服怎么样？很好看，也不贵。小雪能穿。我们买一件吧。好。小明能穿吗？不能，这些是女孩子穿的衣服。",
+  "texto": "这个商店的衣服真多！这件衣服怎么样？很好看，也不贵。小雪能穿。我们买一件吧。好。小明能穿吗？不能，这些是女孩子穿的衣服。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "这个杯子多少钱",
+  "texto": "这个杯子多少钱",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这个杯子多少钱？",
+  "texto": "这个杯子多少钱？",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "这个杯子多少钱？这边的杯子五块钱一个。我买这个吧。",
+  "texto": "这个杯子多少钱？这边的杯子五块钱一个。我买这个吧。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "这个杯子太小了",
+  "texto": "这个杯子太小了",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这个杯子怎么样",
+  "texto": "这个杯子怎么样",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这个杯子怎么样？",
+  "texto": "这个杯子怎么样？",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "这个菜怎么做？",
+  "texto": "这个菜怎么做？",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "这些",
+  "texto": "这些",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "这些五块钱一个",
+  "texto": "这些五块钱一个",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这些五块钱一个。",
+  "texto": "这些五块钱一个。",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "这些菜都好吃",
+  "texto": "这些菜都好吃",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这些菜都好吃，还很好看。",
+  "texto": "这些菜都好吃，还很好看。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "这些菜都好吃。",
+  "texto": "这些菜都好吃。",
+  "tipos": [
+   "ejemplo",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "这些菜都好吃还很好看",
+  "texto": "这些菜都好吃还很好看",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这件",
+  "texto": "这件",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "这件一百。",
+  "texto": "这件一百。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "这件衣服不贵",
+  "texto": "这件衣服不贵",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这件衣服不贵。",
+  "texto": "这件衣服不贵。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "这件衣服很好看也不贵",
+  "texto": "这件衣服很好看也不贵",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这件衣服怎么样",
+  "texto": "这件衣服怎么样",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这件衣服怎么样？",
+  "texto": "这件衣服怎么样？",
+  "tipos": [
+   "ejemplo",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "这儿",
+  "texto": "这儿",
+  "tipos": [
+   "vocab",
+   "popup",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "这儿的",
+  "texto": "这儿的",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "这儿的水果真不少。苹果三块五一斤，真便宜！王一雪想买一些苹果。",
+  "texto": "这儿的水果真不少。苹果三块五一斤，真便宜！王一雪想买一些苹果。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "这儿的苹果真便宜",
+  "texto": "这儿的苹果真便宜",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这儿的苹果真便宜！",
+  "texto": "这儿的苹果真便宜！",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "这只",
+  "texto": "这只",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "这只小猫真漂亮",
+  "texto": "这只小猫真漂亮",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这只小猫真漂亮！",
+  "texto": "这只小猫真漂亮！",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "这是你儿子吗",
+  "texto": "这是你儿子吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这是你儿子吗？",
+  "texto": "这是你儿子吗？",
+  "tipos": [
+   "dialogo-linea"
+  ]
+ },
+ {
+  "clave": "这是你儿子吗？是的。我有两个孩子。你儿子几岁？他五岁。你女儿多大？她今年十二岁。",
+  "texto": "这是你儿子吗？是的。我有两个孩子。你儿子几岁？他五岁。你女儿多大？她今年十二岁。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "这是你的新电脑吗",
+  "texto": "这是你的新电脑吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这是你的新电脑吗？",
+  "texto": "这是你的新电脑吗？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "这是我的女朋友",
+  "texto": "这是我的女朋友",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这是我的女朋友。",
+  "texto": "这是我的女朋友。",
+  "tipos": [
+   "ejemplo",
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "这是我的第二本中文书",
+  "texto": "这是我的第二本中文书",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这是我的第二本中文书。",
+  "texto": "这是我的第二本中文书。",
+  "tipos": [
+   "ejemplo"
+  ]
+ },
+ {
+  "clave": "这是谁",
+  "texto": "这是谁",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这是谁？",
+  "texto": "这是谁？",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "这是谁？这是我的女朋友。你女朋友是哪国人？她也是泰国人。",
+  "texto": "这是谁？这是我的女朋友。你女朋友是哪国人？她也是泰国人。",
+  "tipos": [
+   "dialogo-completo"
+  ]
+ },
+ {
+  "clave": "这是陈天中的女朋友。她不是中国人，她是泰国人。陈天中也是泰国人。他们是学生。",
+  "texto": "这是陈天中的女朋友。她不是中国人，她是泰国人。陈天中也是泰国人。他们是学生。",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "这边",
+  "texto": "这边",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "这边的杯子五块钱一个",
+  "texto": "这边的杯子五块钱一个",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "这边的杯子五块钱一个。",
+  "texto": "这边的杯子五块钱一个。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "这里",
+  "texto": "这里",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "这里天气不好，下雨了。",
+  "texto": "这里天气不好，下雨了。",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "这里天气不好下雨了",
+  "texto": "这里天气不好下雨了",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "那",
+  "texto": "那",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "那|nà",
+  "texto": "那",
+  "pinyin": "nà",
+  "tipos": [
+   "popup",
+   "vocab",
+   "unir"
+  ]
+ },
+ {
+  "clave": "那个",
+  "texto": "那个",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "那个小店卖不卖中文书",
+  "texto": "那个小店卖不卖中文书",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "那个小店卖不卖中文书？",
+  "texto": "那个小店卖不卖中文书？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "那个小店卖不卖手机？",
+  "texto": "那个小店卖不卖手机？",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "那些",
+  "texto": "那些",
+  "tipos": [
+   "vocab",
+   "opcion_multiple.audio",
+   "ficha",
+   "popup"
+  ]
+ },
+ {
+  "clave": "那边",
+  "texto": "那边",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "那边的包子非常好吃，我想吃。",
+  "texto": "那边的包子非常好吃，我想吃。",
+  "tipos": [
+   "dialogo-linea",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "那边的包子非常好吃。",
+  "texto": "那边的包子非常好吃。",
+  "tipos": [
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "那里",
+  "texto": "那里",
+  "tipos": [
+   "vocab",
+   "popup",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "都",
+  "texto": "都",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "都|dōu",
+  "texto": "都",
+  "pinyin": "dōu",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "里",
+  "texto": "里",
+  "tipos": [
+   "opcion_multiple.audio",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "里|li",
+  "texto": "里",
+  "pinyin": "li",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "钱",
+  "texto": "钱",
+  "tipos": [
+   "ficha",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "钱|qián",
+  "texto": "钱",
+  "pinyin": "qián",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "问",
+  "texto": "问",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "问|wèn",
+  "texto": "问",
+  "pinyin": "wèn",
+  "tipos": [
+   "vocab",
+   "popup",
+   "unir"
+  ]
+ },
+ {
+  "clave": "问题",
+  "texto": "问题",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "陈天中",
+  "texto": "陈天中",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "陈天中：“你好，安妮！”白家月：“我不是安妮，我是白家月。”陈天中：“对不起！”白家月：“没关系。”",
+  "texto": "陈天中：“你好，安妮！”白家月：“我不是安妮，我是白家月。”陈天中：“对不起！”白家月：“没关系。”",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "陈天中正在找他的手机。他问妈妈：“我的手机在哪里？”妈妈说：“我不知道。是不是在你的房间里？”陈天中说：“不在那里。”妈妈说：“你看，在桌子下边呢！”",
+  "texto": "陈天中正在找他的手机。他问妈妈：“我的手机在哪里？”妈妈说：“我不知道。是不是在你的房间里？”陈天中说：“不在那里。”妈妈说：“你看，在桌子下边呢！”",
+  "tipos": [
+   "comprension_lectora.audio",
+   "lectura"
+  ]
+ },
+ {
+  "clave": "雨",
+  "texto": "雨",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "雨|yǔ",
+  "texto": "雨",
+  "pinyin": "yǔ",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "雨大吗",
+  "texto": "雨大吗",
+  "tipos": [
+   "oracion"
+  ]
+ },
+ {
+  "clave": "雨大吗？",
+  "texto": "雨大吗？",
+  "tipos": [
+   "dialogo-linea",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "雪",
+  "texto": "雪",
+  "tipos": [
+   "escuchar_elegir.audio",
+   "ficha"
+  ]
+ },
+ {
+  "clave": "雪|xuě",
+  "texto": "雪",
+  "pinyin": "xuě",
+  "tipos": [
+   "popup",
+   "vocab"
+  ]
+ },
+ {
+  "clave": "零",
+  "texto": "零",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "零|líng",
+  "texto": "零",
+  "pinyin": "líng",
+  "tipos": [
+   "vocab"
+  ]
+ },
+ {
+  "clave": "非常",
+  "texto": "非常",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "面包",
+  "texto": "面包",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir"
+  ]
+ },
+ {
+  "clave": "面条儿",
+  "texto": "面条儿",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "飞",
+  "texto": "飞",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "飞|fēi",
+  "texto": "飞",
+  "pinyin": "fēi",
+  "tipos": [
+   "popup"
+  ]
+ },
+ {
+  "clave": "飞机",
+  "texto": "飞机",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "unir",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "饭",
+  "texto": "饭",
+  "tipos": [
+   "ficha"
+  ]
+ },
+ {
+  "clave": "饭|fàn",
+  "texto": "饭",
+  "pinyin": "fàn",
+  "tipos": [
+   "vocab",
+   "popup"
+  ]
+ },
+ {
+  "clave": "饭店",
+  "texto": "饭店",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio"
+  ]
+ },
+ {
+  "clave": "饺子",
+  "texto": "饺子",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "unir",
+   "opcion_multiple.audio"
+  ]
+ },
+ {
+  "clave": "高兴",
+  "texto": "高兴",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "escuchar_elegir.audio",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ },
+ {
+  "clave": "鸡蛋",
+  "texto": "鸡蛋",
+  "tipos": [
+   "vocab",
+   "popup",
+   "ficha",
+   "opcion_multiple.audio",
+   "unir"
+  ]
+ }
+]

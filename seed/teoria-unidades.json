@@ -1,0 +1,4472 @@
+[
+  {
+    "unidad": 1,
+    "titulo": "AI小语，你好!",
+    "titulo_es": "¡Hola, AI Xiaoyu!",
+    "objetivos": [
+      "Saludar con 你好 y, con respeto, con 您好.",
+      "Saludar a un grupo con 大家 y 们.",
+      "Agradecer (谢谢), responder (不客气) y despedirte (再见)."
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "Saludar: 你好 y 您好",
+        "descripcion": "Saludo básico, el 您 de respeto y saludar por nombre o cargo (王老师)."
+      },
+      {
+        "numero": 2,
+        "titulo": "Saludos en el aula",
+        "descripcion": "大家好, 同学们 y 学生: cómo se saludan el profe y los alumnos."
+      },
+      {
+        "numero": 3,
+        "titulo": "Gracias y chau",
+        "descripcion": "谢谢 / 不客气 y despedirse con 再见."
+      },
+      {
+        "numero": 4,
+        "titulo": "Lectura y comprensión",
+        "descripcion": "2 párrafos con lo visto hasta esta unidad, con audio y preguntas."
+      }
+    ],
+    "vocabulario": [
+      {
+        "hanzi": "你",
+        "pinyin": "nǐ",
+        "significado": "vos, tú"
+      },
+      {
+        "hanzi": "好",
+        "pinyin": "hǎo",
+        "significado": "bien, bueno"
+      },
+      {
+        "hanzi": "你好",
+        "pinyin": "nǐ hǎo",
+        "significado": "hola"
+      },
+      {
+        "hanzi": "您",
+        "pinyin": "nín",
+        "significado": "usted (respeto)"
+      },
+      {
+        "hanzi": "老师",
+        "pinyin": "lǎoshī",
+        "significado": "profesor/a"
+      },
+      {
+        "hanzi": "大家",
+        "pinyin": "dàjiā",
+        "significado": "todos"
+      },
+      {
+        "hanzi": "们",
+        "pinyin": "men",
+        "significado": "sufijo de plural (personas)"
+      },
+      {
+        "hanzi": "学生",
+        "pinyin": "xuésheng",
+        "significado": "alumno, estudiante"
+      },
+      {
+        "hanzi": "同学",
+        "pinyin": "tóngxué",
+        "significado": "compañero de clase"
+      },
+      {
+        "hanzi": "谢谢",
+        "pinyin": "xièxie",
+        "significado": "gracias"
+      },
+      {
+        "hanzi": "不客气",
+        "pinyin": "bú kèqi",
+        "significado": "de nada"
+      },
+      {
+        "hanzi": "再见",
+        "pinyin": "zàijiàn",
+        "significado": "chau, hasta luego"
+      },
+      {
+        "hanzi": "王",
+        "pinyin": "Wáng",
+        "significado": "Wang (apellido)"
+      },
+      {
+        "hanzi": "小语",
+        "pinyin": "Xiǎoyǔ",
+        "significado": "Xiaoyu (la asistente AI del libro)"
+      }
+    ],
+    "gramatica": [
+      {
+        "titulo": "Nota · Saludo: nombre o cargo + 你好/您好",
+        "explicacion": "La Unidad 1 no tiene 小语讲堂: el foco es la pronunciación y los saludos. Para saludar a alguien decís primero a quién (nombre o cargo) y después 你好. Con el profe o gente mayor usás 您好.",
+        "estructura": "Nombre / cargo + 你好 / 您好",
+        "ejemplos": [
+          {
+            "hanzi": "小语，你好！",
+            "pinyin": "Xiǎoyǔ, nǐ hǎo!",
+            "es": "¡Hola, Xiaoyu!"
+          },
+          {
+            "hanzi": "王老师，您好！",
+            "pinyin": "Wáng lǎoshī, nín hǎo!",
+            "es": "¡Hola, profe Wang! (con respeto)"
+          },
+          {
+            "hanzi": "老师好！",
+            "pinyin": "Lǎoshī hǎo!",
+            "es": "¡Hola, profe!"
+          }
+        ]
+      },
+      {
+        "titulo": "Nota · 们: plural de personas",
+        "explicacion": "们 se pega a pronombres y a palabras de personas para hacerlas plural. No se usa con cosas.",
+        "estructura": "你 / 同学 / 学生 + 们",
+        "ejemplos": [
+          {
+            "hanzi": "你们好！",
+            "pinyin": "Nǐmen hǎo!",
+            "es": "¡Hola a ustedes!"
+          },
+          {
+            "hanzi": "同学们好！",
+            "pinyin": "Tóngxuémen hǎo!",
+            "es": "¡Hola, chicos!"
+          },
+          {
+            "hanzi": "学生们：老师好！",
+            "pinyin": "Xuéshengmen: lǎoshī hǎo!",
+            "es": "Los alumnos: ¡Hola, profe!"
+          }
+        ]
+      },
+      {
+        "titulo": "Nota · Tonos de 不 en 不客气",
+        "explicacion": "不 es bù (4.º tono), pero antes de otro 4.º tono cambia a 2.º: 不客气 se dice bú kèqi. Es la respuesta a 谢谢.",
+        "estructura": "谢谢 → 不客气",
+        "ejemplos": [
+          {
+            "hanzi": "谢谢！不客气！",
+            "pinyin": "Xièxie! Bú kèqi!",
+            "es": "¡Gracias! ¡De nada!"
+          },
+          {
+            "hanzi": "谢谢老师！",
+            "pinyin": "Xièxie lǎoshī!",
+            "es": "¡Gracias, profe!"
+          }
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "titulo": "Hola, Xiaoyu",
+        "contexto": "En la oficina, el profe Wang saluda a la asistente AI Xiaoyu.",
+        "lineas": [
+          {
+            "hablante": "王老师",
+            "hanzi": "小语，你好！",
+            "pinyin": "Xiǎoyǔ, nǐ hǎo!",
+            "es": "¡Hola, Xiaoyu!"
+          },
+          {
+            "hablante": "小语",
+            "hanzi": "王老师，您好！",
+            "pinyin": "Wáng lǎoshī, nín hǎo!",
+            "es": "¡Hola, profe Wang!"
+          }
+        ]
+      },
+      {
+        "titulo": "En el aula",
+        "contexto": "El profe Wang entra al aula con Xiaoyu.",
+        "lineas": [
+          {
+            "hablante": "王老师",
+            "hanzi": "大家好！",
+            "pinyin": "Dàjiā hǎo!",
+            "es": "¡Hola a todos!"
+          },
+          {
+            "hablante": "学生们",
+            "hanzi": "老师，您好！",
+            "pinyin": "Lǎoshī, nín hǎo!",
+            "es": "¡Hola, profe!"
+          },
+          {
+            "hablante": "小语",
+            "hanzi": "同学们好！",
+            "pinyin": "Tóngxuémen hǎo!",
+            "es": "¡Hola, chicos!"
+          }
+        ]
+      },
+      {
+        "titulo": "Gracias y chau",
+        "contexto": "Termina la clase.",
+        "lineas": [
+          {
+            "hablante": "学生们",
+            "hanzi": "谢谢小语！",
+            "pinyin": "Xièxie Xiǎoyǔ!",
+            "es": "¡Gracias, Xiaoyu!"
+          },
+          {
+            "hablante": "小语",
+            "hanzi": "不客气！",
+            "pinyin": "Bú kèqi!",
+            "es": "¡De nada!"
+          },
+          {
+            "hablante": "王老师",
+            "hanzi": "同学们，再见！",
+            "pinyin": "Tóngxuémen, zàijiàn!",
+            "es": "¡Chau, chicos!"
+          },
+          {
+            "hablante": "学生们",
+            "hanzi": "老师，再见！",
+            "pinyin": "Lǎoshī, zàijiàn!",
+            "es": "¡Chau, profe!"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "unidad": 2,
+    "titulo": "我叫李文",
+    "titulo_es": "Me llamo Li Wen",
+    "objetivos": [
+      "Preguntar y decir el nombre con 叫 y 什么.",
+      "Pedir perdón (对不起) y responder (没关系 / 没事).",
+      "Presentarte y decir «mucho gusto».",
+      "Entender el orden básico de la oración china."
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "¿Cómo te llamás?",
+        "descripcion": "请问, 叫, 什么, 名字: preguntar y decir el nombre."
+      },
+      {
+        "numero": 2,
+        "titulo": "Perdón, no soy Annie",
+        "descripcion": "是 / 不是, 对不起 y 没关系 / 没事."
+      },
+      {
+        "numero": 3,
+        "titulo": "Mucho gusto",
+        "descripcion": "很高兴认识你 y 也: la primera vez que te conocen."
+      },
+      {
+        "numero": 4,
+        "titulo": "Lectura y comprensión",
+        "descripcion": "2 párrafos con lo visto hasta esta unidad, con audio y preguntas."
+      }
+    ],
+    "vocabulario": [
+      {
+        "hanzi": "请问",
+        "pinyin": "qǐngwèn",
+        "significado": "disculpá, una pregunta"
+      },
+      {
+        "hanzi": "叫",
+        "pinyin": "jiào",
+        "significado": "llamarse"
+      },
+      {
+        "hanzi": "什么",
+        "pinyin": "shénme",
+        "significado": "qué"
+      },
+      {
+        "hanzi": "名字",
+        "pinyin": "míngzi",
+        "significado": "nombre"
+      },
+      {
+        "hanzi": "我",
+        "pinyin": "wǒ",
+        "significado": "yo"
+      },
+      {
+        "hanzi": "是",
+        "pinyin": "shì",
+        "significado": "ser"
+      },
+      {
+        "hanzi": "不",
+        "pinyin": "bù",
+        "significado": "no"
+      },
+      {
+        "hanzi": "对不起",
+        "pinyin": "duìbuqǐ",
+        "significado": "perdón"
+      },
+      {
+        "hanzi": "没关系",
+        "pinyin": "méi guānxi",
+        "significado": "no pasa nada"
+      },
+      {
+        "hanzi": "没事",
+        "pinyin": "méishì",
+        "significado": "no hay problema"
+      },
+      {
+        "hanzi": "很",
+        "pinyin": "hěn",
+        "significado": "muy"
+      },
+      {
+        "hanzi": "高兴",
+        "pinyin": "gāoxìng",
+        "significado": "contento"
+      },
+      {
+        "hanzi": "认识",
+        "pinyin": "rènshi",
+        "significado": "conocer (a alguien)"
+      },
+      {
+        "hanzi": "也",
+        "pinyin": "yě",
+        "significado": "también"
+      },
+      {
+        "hanzi": "陈天中",
+        "pinyin": "Chén Tiānzhōng",
+        "significado": "Chen Tianzhong"
+      },
+      {
+        "hanzi": "白家月",
+        "pinyin": "Bái Jiāyuè",
+        "significado": "Bai Jiayue"
+      },
+      {
+        "hanzi": "安妮",
+        "pinyin": "Ānní",
+        "significado": "Annie"
+      },
+      {
+        "hanzi": "李文",
+        "pinyin": "Lǐ Wén",
+        "significado": "Li Wen"
+      },
+      {
+        "hanzi": "王一飞",
+        "pinyin": "Wáng Yīfēi",
+        "significado": "Wang Yifei (el profe Wang)"
+      }
+    ],
+    "gramatica": [
+      {
+        "titulo": "小语讲堂 · Orden básico de la oración",
+        "explicacion": "El chino no conjuga verbos: el orden lo es todo. Va sujeto + verbo + objeto, como en castellano, pero las palabras de pregunta (什么) quedan en el lugar de la respuesta.",
+        "estructura": "Sujeto + Verbo + Objeto",
+        "ejemplos": [
+          {
+            "hanzi": "我叫李文。",
+            "pinyin": "Wǒ jiào Lǐ Wén.",
+            "es": "Me llamo Li Wen."
+          },
+          {
+            "hanzi": "你叫什么名字？",
+            "pinyin": "Nǐ jiào shénme míngzi?",
+            "es": "¿Cómo te llamás? (lit. vos llamarte qué nombre)"
+          },
+          {
+            "hanzi": "我是白家月。",
+            "pinyin": "Wǒ shì Bái Jiāyuè.",
+            "es": "Soy Bai Jiayue."
+          }
+        ]
+      },
+      {
+        "titulo": "Nota · Negar con 不",
+        "explicacion": "不 va siempre antes del verbo o adjetivo que niega.",
+        "estructura": "Sujeto + 不 + Verbo",
+        "ejemplos": [
+          {
+            "hanzi": "我不是安妮。",
+            "pinyin": "Wǒ bú shì Ānní.",
+            "es": "No soy Annie."
+          },
+          {
+            "hanzi": "我不叫李文。",
+            "pinyin": "Wǒ bú jiào Lǐ Wén.",
+            "es": "No me llamo Li Wen."
+          }
+        ]
+      },
+      {
+        "titulo": "Nota · 也 y 很 van antes del verbo/adjetivo",
+        "explicacion": "也 (también) y 很 (muy) se ponen después del sujeto y antes de lo que modifican.",
+        "estructura": "Sujeto + 也 + 很 + Adjetivo",
+        "ejemplos": [
+          {
+            "hanzi": "很高兴认识你。",
+            "pinyin": "Hěn gāoxìng rènshi nǐ.",
+            "es": "Mucho gusto en conocerte."
+          },
+          {
+            "hanzi": "认识你我也很高兴。",
+            "pinyin": "Rènshi nǐ wǒ yě hěn gāoxìng.",
+            "es": "Yo también estoy contento de conocerte."
+          }
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "titulo": "¿Cómo te llamás?",
+        "contexto": "En clase, el profe Wang le pregunta el nombre a un alumno nuevo.",
+        "lineas": [
+          {
+            "hablante": "王一飞",
+            "hanzi": "请问，你叫什么名字？",
+            "pinyin": "Qǐngwèn, nǐ jiào shénme míngzi?",
+            "es": "Disculpá, ¿cómo te llamás?"
+          },
+          {
+            "hablante": "陈天中",
+            "hanzi": "我叫陈天中。",
+            "pinyin": "Wǒ jiào Chén Tiānzhōng.",
+            "es": "Me llamo Chen Tianzhong."
+          }
+        ]
+      },
+      {
+        "titulo": "No soy Annie",
+        "contexto": "Chen Tianzhong confunde a Bai Jiayue con Annie.",
+        "lineas": [
+          {
+            "hablante": "陈天中",
+            "hanzi": "你好，安妮！",
+            "pinyin": "Nǐ hǎo, Ānní!",
+            "es": "¡Hola, Annie!"
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "你好，陈天中！我不是安妮，我是白家月。",
+            "pinyin": "Nǐ hǎo, Chén Tiānzhōng! Wǒ bú shì Ānní, wǒ shì Bái Jiāyuè.",
+            "es": "¡Hola, Chen Tianzhong! No soy Annie, soy Bai Jiayue."
+          },
+          {
+            "hablante": "陈天中",
+            "hanzi": "对不起！",
+            "pinyin": "Duìbuqǐ!",
+            "es": "¡Perdón!"
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "没关系！",
+            "pinyin": "Méi guānxi!",
+            "es": "¡No pasa nada!"
+          }
+        ]
+      },
+      {
+        "titulo": "Mucho gusto",
+        "contexto": "En el campus, Li Wen y Bai Jiayue se conocen.",
+        "lineas": [
+          {
+            "hablante": "李文",
+            "hanzi": "你好！我叫李文。",
+            "pinyin": "Nǐ hǎo! Wǒ jiào Lǐ Wén.",
+            "es": "¡Hola! Me llamo Li Wen."
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "你好！我叫白家月。",
+            "pinyin": "Nǐ hǎo! Wǒ jiào Bái Jiāyuè.",
+            "es": "¡Hola! Me llamo Bai Jiayue."
+          },
+          {
+            "hablante": "李文",
+            "hanzi": "很高兴认识你。",
+            "pinyin": "Hěn gāoxìng rènshi nǐ.",
+            "es": "Mucho gusto en conocerte."
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "认识你我也很高兴。",
+            "pinyin": "Rènshi nǐ wǒ yě hěn gāoxìng.",
+            "es": "Yo también estoy contenta de conocerte."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "unidad": 3,
+    "titulo": "我是中国人",
+    "titulo_es": "Soy chino",
+    "objetivos": [
+      "Decir tu nacionalidad con 是 (A 是 B).",
+      "Marcar posesión con 的 y preguntar «¿quién?» con 谁.",
+      "Hacer preguntas de sí o no con 吗.",
+      "Charlar por teléfono: 喂, 忙, 想."
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "¿De dónde sos?",
+        "descripcion": "Oraciones con 是 y nacionalidades: 中国人, 法国人, 中文."
+      },
+      {
+        "numero": 2,
+        "titulo": "¿Quién es?",
+        "descripcion": "这是谁？, 的 de posesión y 哪国人 con la novia de Chen Tianzhong."
+      },
+      {
+        "numero": 3,
+        "titulo": "Llamada familiar",
+        "descripcion": "喂, 吗, 还, 忙 y 想: Wang Yixue llama a su hermano."
+      },
+      {
+        "numero": 4,
+        "titulo": "Lectura y comprensión",
+        "descripcion": "2 párrafos con lo visto hasta esta unidad, con audio y preguntas."
+      }
+    ],
+    "vocabulario": [
+      {
+        "hanzi": "中国",
+        "pinyin": "Zhōngguó",
+        "significado": "China"
+      },
+      {
+        "hanzi": "人",
+        "pinyin": "rén",
+        "significado": "persona"
+      },
+      {
+        "hanzi": "法国",
+        "pinyin": "Fǎguó",
+        "significado": "Francia"
+      },
+      {
+        "hanzi": "中文",
+        "pinyin": "Zhōngwén",
+        "significado": "idioma chino"
+      },
+      {
+        "hanzi": "的",
+        "pinyin": "de",
+        "significado": "partícula de posesión"
+      },
+      {
+        "hanzi": "吗",
+        "pinyin": "ma",
+        "significado": "partícula de pregunta sí/no"
+      },
+      {
+        "hanzi": "这",
+        "pinyin": "zhè",
+        "significado": "este, esto"
+      },
+      {
+        "hanzi": "谁",
+        "pinyin": "shéi",
+        "significado": "quién"
+      },
+      {
+        "hanzi": "女朋友",
+        "pinyin": "nǚpéngyou",
+        "significado": "novia"
+      },
+      {
+        "hanzi": "哪",
+        "pinyin": "nǎ",
+        "significado": "cuál, qué"
+      },
+      {
+        "hanzi": "国",
+        "pinyin": "guó",
+        "significado": "país"
+      },
+      {
+        "hanzi": "泰国",
+        "pinyin": "Tàiguó",
+        "significado": "Tailandia"
+      },
+      {
+        "hanzi": "她",
+        "pinyin": "tā",
+        "significado": "ella"
+      },
+      {
+        "hanzi": "他",
+        "pinyin": "tā",
+        "significado": "él"
+      },
+      {
+        "hanzi": "喂",
+        "pinyin": "wéi",
+        "significado": "¿hola? (al teléfono)"
+      },
+      {
+        "hanzi": "姐姐",
+        "pinyin": "jiějie",
+        "significado": "hermana mayor"
+      },
+      {
+        "hanzi": "工作",
+        "pinyin": "gōngzuò",
+        "significado": "trabajo; trabajar"
+      },
+      {
+        "hanzi": "还",
+        "pinyin": "hái",
+        "significado": "todavía"
+      },
+      {
+        "hanzi": "忙",
+        "pinyin": "máng",
+        "significado": "ocupado"
+      },
+      {
+        "hanzi": "对",
+        "pinyin": "duì",
+        "significado": "correcto, sí"
+      },
+      {
+        "hanzi": "我们",
+        "pinyin": "wǒmen",
+        "significado": "nosotros"
+      },
+      {
+        "hanzi": "想",
+        "pinyin": "xiǎng",
+        "significado": "extrañar; pensar"
+      },
+      {
+        "hanzi": "王一雪",
+        "pinyin": "Wáng Yīxuě",
+        "significado": "Wang Yixue"
+      }
+    ],
+    "gramatica": [
+      {
+        "titulo": "小语讲堂 · Oraciones con 是",
+        "explicacion": "是 une dos sustantivos: dice qué es algo o a qué grupo pertenece. Se niega con 不是.",
+        "estructura": "A + 是 + B  ·  A + 不是 + B",
+        "ejemplos": [
+          {
+            "hanzi": "我是中国人。",
+            "pinyin": "Wǒ shì Zhōngguórén.",
+            "es": "Soy chino."
+          },
+          {
+            "hanzi": "白家月是法国人。",
+            "pinyin": "Bái Jiāyuè shì Fǎguórén.",
+            "es": "Bai Jiayue es francesa."
+          },
+          {
+            "hanzi": "他不是老师。",
+            "pinyin": "Tā bú shì lǎoshī.",
+            "es": "Él no es profesor."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · La partícula 的",
+        "explicacion": "的 marca posesión, como el «de» castellano pero al revés: primero el dueño. Con familia, pareja o grupos cercanos se puede omitir (我姐姐, 你女朋友).",
+        "estructura": "Dueño + 的 + Cosa/Persona",
+        "ejemplos": [
+          {
+            "hanzi": "这是我的女朋友。",
+            "pinyin": "Zhè shì wǒ de nǚpéngyou.",
+            "es": "Esta es mi novia."
+          },
+          {
+            "hanzi": "我的中文老师是中国人。",
+            "pinyin": "Wǒ de Zhōngwén lǎoshī shì Zhōngguórén.",
+            "es": "Mi profe de chino es chino."
+          },
+          {
+            "hanzi": "你女朋友是哪国人？",
+            "pinyin": "Nǐ nǚpéngyou shì nǎ guó rén?",
+            "es": "¿De qué país es tu novia?"
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · Preguntas con 吗",
+        "explicacion": "Agregás 吗 al final de una afirmación y se vuelve pregunta de sí o no. El orden no cambia.",
+        "estructura": "Afirmación + 吗？",
+        "ejemplos": [
+          {
+            "hanzi": "你是中国人吗？",
+            "pinyin": "Nǐ shì Zhōngguórén ma?",
+            "es": "¿Sos chino?"
+          },
+          {
+            "hanzi": "你工作还忙吗？",
+            "pinyin": "Nǐ gōngzuò hái máng ma?",
+            "es": "¿Seguís con mucho trabajo?"
+          },
+          {
+            "hanzi": "她是你的老师吗？",
+            "pinyin": "Tā shì nǐ de lǎoshī ma?",
+            "es": "¿Ella es tu profe?"
+          }
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "titulo": "¿De dónde sos?",
+        "contexto": "Li Wen y Bai Jiayue hablan de sus países.",
+        "lineas": [
+          {
+            "hablante": "李文",
+            "hanzi": "我是中国人。你是哪国人？",
+            "pinyin": "Wǒ shì Zhōngguórén. Nǐ shì nǎ guó rén?",
+            "es": "Soy chino. ¿De qué país sos?"
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "我是法国人。我的中文老师也是中国人。",
+            "pinyin": "Wǒ shì Fǎguórén. Wǒ de Zhōngwén lǎoshī yě shì Zhōngguórén.",
+            "es": "Soy francesa. Mi profe de chino también es chino."
+          }
+        ]
+      },
+      {
+        "titulo": "¿Quién es?",
+        "contexto": "Annie ve una foto en el celular de Chen Tianzhong.",
+        "lineas": [
+          {
+            "hablante": "安妮",
+            "hanzi": "这是谁？",
+            "pinyin": "Zhè shì shéi?",
+            "es": "¿Quién es?"
+          },
+          {
+            "hablante": "陈天中",
+            "hanzi": "这是我的女朋友。",
+            "pinyin": "Zhè shì wǒ de nǚpéngyou.",
+            "es": "Es mi novia."
+          },
+          {
+            "hablante": "安妮",
+            "hanzi": "你女朋友是哪国人？",
+            "pinyin": "Nǐ nǚpéngyou shì nǎ guó rén?",
+            "es": "¿De qué país es tu novia?"
+          },
+          {
+            "hablante": "陈天中",
+            "hanzi": "她也是泰国人。",
+            "pinyin": "Tā yě shì Tàiguórén.",
+            "es": "Ella también es tailandesa."
+          }
+        ]
+      },
+      {
+        "titulo": "¡Hola, Yifei!",
+        "contexto": "Wang Yixue hace una videollamada a su hermano Wang Yifei.",
+        "lineas": [
+          {
+            "hablante": "王一雪",
+            "hanzi": "喂，一飞！",
+            "pinyin": "Wéi, Yīfēi!",
+            "es": "¡Hola, Yifei!"
+          },
+          {
+            "hablante": "王一飞",
+            "hanzi": "姐姐！",
+            "pinyin": "Jiějie!",
+            "es": "¡Hermana!"
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "你工作还忙吗？",
+            "pinyin": "Nǐ gōngzuò hái máng ma?",
+            "es": "¿Seguís con mucho trabajo?"
+          },
+          {
+            "hablante": "王一飞",
+            "hanzi": "对，我还很忙。你也忙吗？",
+            "pinyin": "Duì, wǒ hái hěn máng. Nǐ yě máng ma?",
+            "es": "Sí, sigo muy ocupado. ¿Vos también estás ocupada?"
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "我不忙。我们很想你。",
+            "pinyin": "Wǒ bù máng. Wǒmen hěn xiǎng nǐ.",
+            "es": "No estoy ocupada. Te extrañamos mucho."
+          },
+          {
+            "hablante": "王一飞",
+            "hanzi": "我也想你们。",
+            "pinyin": "Wǒ yě xiǎng nǐmen.",
+            "es": "Yo también los extraño."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "unidad": 4,
+    "titulo": "我有两个孩子",
+    "titulo_es": "Tengo dos hijos",
+    "objetivos": [
+      "Decir lo que tenés (o no) con 有 / 没有.",
+      "Contar del 0 al 9999 y usar 二 / 两.",
+      "Usar número + clasificador + sustantivo (两个孩子, 四口人).",
+      "Preguntar la edad (几岁 / 多大) y devolver la pregunta con 呢."
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "Tener y contar",
+        "descripcion": "有 / 没有, 多少 y los números: «tiene veinte alumnos»."
+      },
+      {
+        "numero": 2,
+        "titulo": "¿Cuántos son en tu familia?",
+        "descripcion": "Familia, 几口人, 和 y la pregunta corta con 呢."
+      },
+      {
+        "numero": 3,
+        "titulo": "Hijos y edades",
+        "descripcion": "两个孩子, 儿子, 女儿, 多大, 几岁 y 今年."
+      },
+      {
+        "numero": 4,
+        "titulo": "Lectura y comprensión",
+        "descripcion": "2 párrafos con lo visto hasta esta unidad, con audio y preguntas."
+      }
+    ],
+    "vocabulario": [
+      {
+        "hanzi": "有",
+        "pinyin": "yǒu",
+        "significado": "tener; haber"
+      },
+      {
+        "hanzi": "没",
+        "pinyin": "méi",
+        "significado": "no (niega 有)"
+      },
+      {
+        "hanzi": "多少",
+        "pinyin": "duōshao",
+        "significado": "cuánto(s)"
+      },
+      {
+        "hanzi": "个",
+        "pinyin": "gè",
+        "significado": "clasificador general"
+      },
+      {
+        "hanzi": "一",
+        "pinyin": "yī",
+        "significado": "uno"
+      },
+      {
+        "hanzi": "二",
+        "pinyin": "èr",
+        "significado": "dos"
+      },
+      {
+        "hanzi": "三",
+        "pinyin": "sān",
+        "significado": "tres"
+      },
+      {
+        "hanzi": "四",
+        "pinyin": "sì",
+        "significado": "cuatro"
+      },
+      {
+        "hanzi": "五",
+        "pinyin": "wǔ",
+        "significado": "cinco"
+      },
+      {
+        "hanzi": "六",
+        "pinyin": "liù",
+        "significado": "seis"
+      },
+      {
+        "hanzi": "七",
+        "pinyin": "qī",
+        "significado": "siete"
+      },
+      {
+        "hanzi": "八",
+        "pinyin": "bā",
+        "significado": "ocho"
+      },
+      {
+        "hanzi": "九",
+        "pinyin": "jiǔ",
+        "significado": "nueve"
+      },
+      {
+        "hanzi": "十",
+        "pinyin": "shí",
+        "significado": "diez"
+      },
+      {
+        "hanzi": "百",
+        "pinyin": "bǎi",
+        "significado": "cien"
+      },
+      {
+        "hanzi": "千",
+        "pinyin": "qiān",
+        "significado": "mil"
+      },
+      {
+        "hanzi": "万",
+        "pinyin": "wàn",
+        "significado": "diez mil"
+      },
+      {
+        "hanzi": "零",
+        "pinyin": "líng",
+        "significado": "cero"
+      },
+      {
+        "hanzi": "哥哥",
+        "pinyin": "gēge",
+        "significado": "hermano mayor"
+      },
+      {
+        "hanzi": "妹妹",
+        "pinyin": "mèimei",
+        "significado": "hermana menor"
+      },
+      {
+        "hanzi": "几",
+        "pinyin": "jǐ",
+        "significado": "cuántos (pocos)"
+      },
+      {
+        "hanzi": "口",
+        "pinyin": "kǒu",
+        "significado": "clasificador de miembros de la familia"
+      },
+      {
+        "hanzi": "家",
+        "pinyin": "jiā",
+        "significado": "casa, familia"
+      },
+      {
+        "hanzi": "爸爸",
+        "pinyin": "bàba",
+        "significado": "papá"
+      },
+      {
+        "hanzi": "妈妈",
+        "pinyin": "māma",
+        "significado": "mamá"
+      },
+      {
+        "hanzi": "和",
+        "pinyin": "hé",
+        "significado": "y (entre sustantivos)"
+      },
+      {
+        "hanzi": "呢",
+        "pinyin": "ne",
+        "significado": "¿y…? (pregunta corta)"
+      },
+      {
+        "hanzi": "两",
+        "pinyin": "liǎng",
+        "significado": "dos (antes de clasificador)"
+      },
+      {
+        "hanzi": "孩子",
+        "pinyin": "háizi",
+        "significado": "hijo/a, chico/a"
+      },
+      {
+        "hanzi": "儿子",
+        "pinyin": "érzi",
+        "significado": "hijo"
+      },
+      {
+        "hanzi": "女儿",
+        "pinyin": "nǚ'ér",
+        "significado": "hija"
+      },
+      {
+        "hanzi": "多大",
+        "pinyin": "duō dà",
+        "significado": "qué edad"
+      },
+      {
+        "hanzi": "岁",
+        "pinyin": "suì",
+        "significado": "años (de edad)"
+      },
+      {
+        "hanzi": "今年",
+        "pinyin": "jīnnián",
+        "significado": "este año"
+      },
+      {
+        "hanzi": "刘明",
+        "pinyin": "Liú Míng",
+        "significado": "Liu Ming"
+      },
+      {
+        "hanzi": "杨同乐",
+        "pinyin": "Yáng Tónglè",
+        "significado": "Yang Tongle"
+      }
+    ],
+    "gramatica": [
+      {
+        "titulo": "小语讲堂 · Oraciones con 有 (1): posesión",
+        "explicacion": "有 indica que alguien tiene algo. Para negarlo NO se usa 不: se dice 没有 (o 没).",
+        "estructura": "Sujeto + 有 + Objeto  ·  Sujeto + 没(有) + Objeto",
+        "ejemplos": [
+          {
+            "hanzi": "她有二十个学生。",
+            "pinyin": "Tā yǒu èrshí gè xuésheng.",
+            "es": "Tiene veinte alumnos."
+          },
+          {
+            "hanzi": "她有一个姐姐。",
+            "pinyin": "Tā yǒu yí ge jiějie.",
+            "es": "Tiene una hermana mayor."
+          },
+          {
+            "hanzi": "我没有姐姐。",
+            "pinyin": "Wǒ méi yǒu jiějie.",
+            "es": "No tengo hermana mayor."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · Los números",
+        "explicacion": "Se arman como un ábaco: 二十二 = 2×10+2. Un cero intermedio se lee 零 (二百零八 = 208). El 2 se dice 二 al contar y en ordinales, y 两 antes de un clasificador.",
+        "estructura": "二十二 · 一百二十 · 两个 / 两口",
+        "ejemplos": [
+          {
+            "hanzi": "九百九十九",
+            "pinyin": "Jiǔbǎi jiǔshíjiǔ",
+            "es": "999"
+          },
+          {
+            "hanzi": "一千五百二十八",
+            "pinyin": "Yìqiān wǔbǎi èrshíbā",
+            "es": "1528"
+          },
+          {
+            "hanzi": "两个人",
+            "pinyin": "Liǎng ge rén",
+            "es": "dos personas"
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · La partícula 呢 (1)",
+        "explicacion": "Después de contar algo, «…，你呢？» devuelve la misma pregunta: «¿y vos?».",
+        "estructura": "Sustantivo/Pronombre + 呢？",
+        "ejemplos": [
+          {
+            "hanzi": "我有两个哥哥，你呢？",
+            "pinyin": "Wǒ yǒu liǎng ge gēge, nǐ ne?",
+            "es": "Tengo dos hermanos mayores, ¿y vos?"
+          },
+          {
+            "hanzi": "我今年二十岁，你呢？",
+            "pinyin": "Wǒ jīnnián èrshí suì, nǐ ne?",
+            "es": "Este año cumplo veinte, ¿y vos?"
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · Clasificadores: número + clasificador + sustantivo",
+        "explicacion": "En chino no se dice «dos hijos» directo: entre el número y el sustantivo va un clasificador. 个 es el comodín; 口 se usa para contar la familia.",
+        "estructura": "Número + Clasificador + (Sustantivo)",
+        "ejemplos": [
+          {
+            "hanzi": "我有两个孩子。",
+            "pinyin": "Wǒ yǒu liǎng ge háizi.",
+            "es": "Tengo dos hijos."
+          },
+          {
+            "hanzi": "我家有四口人。",
+            "pinyin": "Wǒ jiā yǒu sì kǒu rén.",
+            "es": "En mi familia somos cuatro."
+          },
+          {
+            "hanzi": "你有几个妹妹？",
+            "pinyin": "Nǐ yǒu jǐ ge mèimei?",
+            "es": "¿Cuántas hermanas menores tenés?"
+          }
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "titulo": "Veinte alumnos",
+        "contexto": "En casa, Liu Ming y Wang Yixue charlan sobre Yifei.",
+        "lineas": [
+          {
+            "hablante": "刘明",
+            "hanzi": "一飞忙吗？",
+            "pinyin": "Yīfēi máng ma?",
+            "es": "¿Yifei está ocupado?"
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "他很忙。",
+            "pinyin": "Tā hěn máng.",
+            "es": "Está muy ocupado."
+          },
+          {
+            "hablante": "刘明",
+            "hanzi": "他有多少个学生？",
+            "pinyin": "Tā yǒu duōshao gè xuésheng?",
+            "es": "¿Cuántos alumnos tiene?"
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "他有二十个学生。",
+            "pinyin": "Tā yǒu èrshí gè xuésheng.",
+            "es": "Tiene veinte alumnos."
+          }
+        ]
+      },
+      {
+        "titulo": "Cuatro en la familia",
+        "contexto": "En la empresa, Wang Yixue y Yang Tongle charlan en el descanso.",
+        "lineas": [
+          {
+            "hablante": "王一雪",
+            "hanzi": "我有两个哥哥，你呢？",
+            "pinyin": "Wǒ yǒu liǎng ge gēge, nǐ ne?",
+            "es": "Tengo dos hermanos mayores, ¿y vos?"
+          },
+          {
+            "hablante": "杨同乐",
+            "hanzi": "我没有哥哥。",
+            "pinyin": "Wǒ méi yǒu gēge.",
+            "es": "No tengo hermanos mayores."
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "你家有几口人？",
+            "pinyin": "Nǐ jiā yǒu jǐ kǒu rén?",
+            "es": "¿Cuántos son en tu familia?"
+          },
+          {
+            "hablante": "杨同乐",
+            "hanzi": "我家有四口人，爸爸、妈妈、妹妹和我。",
+            "pinyin": "Wǒ jiā yǒu sì kǒu rén, bàba, māma, mèimei hé wǒ.",
+            "es": "Somos cuatro: papá, mamá, mi hermana menor y yo."
+          }
+        ]
+      },
+      {
+        "titulo": "¿Cuántos años tiene?",
+        "contexto": "Yang Tongle ve una foto de los hijos de Wang Yixue.",
+        "lineas": [
+          {
+            "hablante": "杨同乐",
+            "hanzi": "这是你儿子吗？",
+            "pinyin": "Zhè shì nǐ érzi ma?",
+            "es": "¿Este es tu hijo?"
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "是的。我有两个孩子。",
+            "pinyin": "Shì de. Wǒ yǒu liǎng ge háizi.",
+            "es": "Sí. Tengo dos hijos."
+          },
+          {
+            "hablante": "杨同乐",
+            "hanzi": "你儿子几岁？",
+            "pinyin": "Nǐ érzi jǐ suì?",
+            "es": "¿Cuántos años tiene tu hijo?"
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "他五岁。",
+            "pinyin": "Tā wǔ suì.",
+            "es": "Tiene cinco."
+          },
+          {
+            "hablante": "杨同乐",
+            "hanzi": "你女儿多大？",
+            "pinyin": "Nǐ nǚ'ér duō dà?",
+            "es": "¿Y tu hija qué edad tiene?"
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "她今年十二岁。",
+            "pinyin": "Tā jīnnián shí'èr suì.",
+            "es": "Este año cumple doce."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "unidad": 5,
+    "titulo": "今天我休息",
+    "titulo_es": "Hoy descanso",
+    "objetivos": [
+      "Decir y preguntar la fecha y el día de la semana.",
+      "Armar oraciones sin verbo con fechas y edades (今天星期日).",
+      "Contar qué sabés hacer con 会.",
+      "Hablar de cosas que te gustan: 喜欢, 好看."
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "¿Qué día es hoy?",
+        "descripcion": "Fechas (年, 月, 号/日), 星期 y 休息."
+      },
+      {
+        "numero": 2,
+        "titulo": "Sé cocinar",
+        "descripcion": "会 + verbo: 做饭, 面条儿, 饺子, 菜."
+      },
+      {
+        "numero": 3,
+        "titulo": "Mi computadora nueva",
+        "descripcion": "上班 / 下班, 新, 电脑, 喜欢, 它 y 好看."
+      },
+      {
+        "numero": 4,
+        "titulo": "Lectura y comprensión",
+        "descripcion": "2 párrafos con lo visto hasta esta unidad, con audio y preguntas."
+      }
+    ],
+    "vocabulario": [
+      {
+        "hanzi": "今天",
+        "pinyin": "jīntiān",
+        "significado": "hoy"
+      },
+      {
+        "hanzi": "天",
+        "pinyin": "tiān",
+        "significado": "día"
+      },
+      {
+        "hanzi": "号",
+        "pinyin": "hào",
+        "significado": "día del mes (oral)"
+      },
+      {
+        "hanzi": "月",
+        "pinyin": "yuè",
+        "significado": "mes; luna"
+      },
+      {
+        "hanzi": "日",
+        "pinyin": "rì",
+        "significado": "día del mes (escrito)"
+      },
+      {
+        "hanzi": "星期",
+        "pinyin": "xīngqī",
+        "significado": "semana"
+      },
+      {
+        "hanzi": "休息",
+        "pinyin": "xiūxi",
+        "significado": "descansar"
+      },
+      {
+        "hanzi": "年",
+        "pinyin": "nián",
+        "significado": "año"
+      },
+      {
+        "hanzi": "明天",
+        "pinyin": "míngtiān",
+        "significado": "mañana"
+      },
+      {
+        "hanzi": "会",
+        "pinyin": "huì",
+        "significado": "saber (hacer algo aprendido)"
+      },
+      {
+        "hanzi": "做",
+        "pinyin": "zuò",
+        "significado": "hacer"
+      },
+      {
+        "hanzi": "饭",
+        "pinyin": "fàn",
+        "significado": "comida"
+      },
+      {
+        "hanzi": "面条儿",
+        "pinyin": "miàntiáor",
+        "significado": "fideos"
+      },
+      {
+        "hanzi": "饺子",
+        "pinyin": "jiǎozi",
+        "significado": "ravioles chinos (jiaozi)"
+      },
+      {
+        "hanzi": "一些",
+        "pinyin": "yìxiē",
+        "significado": "algunos, un poco"
+      },
+      {
+        "hanzi": "菜",
+        "pinyin": "cài",
+        "significado": "plato; verdura"
+      },
+      {
+        "hanzi": "上班",
+        "pinyin": "shàngbān",
+        "significado": "ir a trabajar"
+      },
+      {
+        "hanzi": "下班",
+        "pinyin": "xiàbān",
+        "significado": "salir del trabajo"
+      },
+      {
+        "hanzi": "新",
+        "pinyin": "xīn",
+        "significado": "nuevo"
+      },
+      {
+        "hanzi": "电脑",
+        "pinyin": "diànnǎo",
+        "significado": "computadora"
+      },
+      {
+        "hanzi": "喜欢",
+        "pinyin": "xǐhuan",
+        "significado": "gustar"
+      },
+      {
+        "hanzi": "它",
+        "pinyin": "tā",
+        "significado": "eso/ello (cosas, animales)"
+      },
+      {
+        "hanzi": "好看",
+        "pinyin": "hǎokàn",
+        "significado": "lindo"
+      }
+    ],
+    "gramatica": [
+      {
+        "titulo": "小语讲堂 · La fecha (1)",
+        "explicacion": "Va de lo grande a lo chico: año → mes → día → día de la semana. Los años se leen dígito por dígito. 星期 + número = lunes a sábado; el domingo es 星期日 o 星期天.",
+        "estructura": "…年…月…号/日，星期…",
+        "ejemplos": [
+          {
+            "hanzi": "今天九月八号，星期日。",
+            "pinyin": "Jīntiān jiǔ yuè bā hào, xīngqīrì.",
+            "es": "Hoy es 8 de septiembre, domingo."
+          },
+          {
+            "hanzi": "明天几号？",
+            "pinyin": "Míngtiān jǐ hào?",
+            "es": "¿Qué fecha es mañana?"
+          },
+          {
+            "hanzi": "今天星期几？",
+            "pinyin": "Jīntiān xīngqī jǐ?",
+            "es": "¿Qué día es hoy?"
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · Oraciones de predicado nominal",
+        "explicacion": "Con fechas, días, edades y precios el verbo 是 se puede omitir. Pero al negar sí hace falta: 不是.",
+        "estructura": "Sujeto + Fecha/Edad  ·  Sujeto + 不是 + …",
+        "ejemplos": [
+          {
+            "hanzi": "今天星期日。",
+            "pinyin": "Jīntiān xīngqīrì.",
+            "es": "Hoy es domingo."
+          },
+          {
+            "hanzi": "我女儿十二岁。",
+            "pinyin": "Wǒ nǚ'ér shí'èr suì.",
+            "es": "Mi hija tiene doce años."
+          },
+          {
+            "hanzi": "明天不是星期一。",
+            "pinyin": "Míngtiān bú shì xīngqī yī.",
+            "es": "Mañana no es lunes."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · El verbo modal 会",
+        "explicacion": "会 + verbo = saber hacer algo porque lo aprendiste (cocinar, un idioma). La negación es 不会.",
+        "estructura": "Sujeto + (不)会 + Verbo",
+        "ejemplos": [
+          {
+            "hanzi": "我会做面条儿。",
+            "pinyin": "Wǒ huì zuò miàntiáor.",
+            "es": "Sé hacer fideos."
+          },
+          {
+            "hanzi": "我不会做饺子。",
+            "pinyin": "Wǒ bú huì zuò jiǎozi.",
+            "es": "No sé hacer jiaozi."
+          },
+          {
+            "hanzi": "你会做饭吗？",
+            "pinyin": "Nǐ huì zuò fàn ma?",
+            "es": "¿Sabés cocinar?"
+          }
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "titulo": "Hoy descanso",
+        "contexto": "En casa, Liu Ming y Wang Yixue charlan.",
+        "lineas": [
+          {
+            "hablante": "王一雪",
+            "hanzi": "今天几号？",
+            "pinyin": "Jīntiān jǐ hào?",
+            "es": "¿Qué fecha es hoy?"
+          },
+          {
+            "hablante": "刘明",
+            "hanzi": "九月八号。",
+            "pinyin": "Jiǔ yuè bā hào.",
+            "es": "8 de septiembre."
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "今天星期几？",
+            "pinyin": "Jīntiān xīngqī jǐ?",
+            "es": "¿Qué día es hoy?"
+          },
+          {
+            "hablante": "刘明",
+            "hanzi": "星期日。今天我休息。",
+            "pinyin": "Xīngqīrì. Jīntiān wǒ xiūxi.",
+            "es": "Domingo. Hoy descanso."
+          }
+        ]
+      },
+      {
+        "titulo": "Sé hacer fideos",
+        "contexto": "Wang Yixue y Yang Tongle hablan de cocina.",
+        "lineas": [
+          {
+            "hablante": "王一雪",
+            "hanzi": "你会做饭吗？",
+            "pinyin": "Nǐ huì zuò fàn ma?",
+            "es": "¿Sabés cocinar?"
+          },
+          {
+            "hablante": "杨同乐",
+            "hanzi": "我会做面条儿，也会做一些菜。",
+            "pinyin": "Wǒ huì zuò miàntiáor, yě huì zuò yìxiē cài.",
+            "es": "Sé hacer fideos y también algunos platos."
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "你会做饺子吗？",
+            "pinyin": "Nǐ huì zuò jiǎozi ma?",
+            "es": "¿Sabés hacer jiaozi?"
+          },
+          {
+            "hablante": "杨同乐",
+            "hanzi": "我不会。",
+            "pinyin": "Wǒ bú huì.",
+            "es": "No sé."
+          }
+        ]
+      },
+      {
+        "titulo": "La computadora nueva",
+        "contexto": "En la empresa, a la salida del trabajo.",
+        "lineas": [
+          {
+            "hablante": "王一雪",
+            "hanzi": "同乐，你下班吗？",
+            "pinyin": "Tónglè, nǐ xiàbān ma?",
+            "es": "Tongle, ¿ya salís?"
+          },
+          {
+            "hablante": "杨同乐",
+            "hanzi": "是的。",
+            "pinyin": "Shì de.",
+            "es": "Sí."
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "这是你的新电脑吗？",
+            "pinyin": "Zhè shì nǐ de xīn diànnǎo ma?",
+            "es": "¿Esta es tu computadora nueva?"
+          },
+          {
+            "hablante": "杨同乐",
+            "hanzi": "是，我很喜欢它。",
+            "pinyin": "Shì, wǒ hěn xǐhuan tā.",
+            "es": "Sí, me gusta mucho."
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "它很好看！",
+            "pinyin": "Tā hěn hǎokàn!",
+            "es": "¡Es muy linda!"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "unidad": 6,
+    "titulo": "你的手机号是多少?",
+    "titulo_es": "¿Cuál es tu número de celular?",
+    "objetivos": [
+      "Pedir y dictar un número de teléfono (1 = yāo).",
+      "Decir lo que querés hacer con 想.",
+      "Encadenar verbos: 去超市买东西, 坐出租车去.",
+      "Preguntar cómo se hace algo con 怎么."
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "¿Cuál es tu número?",
+        "descripcion": "手机, 电话 y números de teléfono con 多少."
+      },
+      {
+        "numero": 2,
+        "titulo": "Voy al súper",
+        "descripcion": "想 + verbo, 去哪儿, 超市, 买东西, 牛奶."
+      },
+      {
+        "numero": 3,
+        "titulo": "Cena en el restaurante",
+        "descripcion": "吃晚饭, 包子, 米饭, 非常好吃, 怎么去 y 坐出租车."
+      },
+      {
+        "numero": 4,
+        "titulo": "Lectura y comprensión",
+        "descripcion": "2 párrafos con lo visto hasta esta unidad, con audio y preguntas."
+      }
+    ],
+    "vocabulario": [
+      {
+        "hanzi": "手机",
+        "pinyin": "shǒujī",
+        "significado": "celular"
+      },
+      {
+        "hanzi": "电话",
+        "pinyin": "diànhuà",
+        "significado": "teléfono"
+      },
+      {
+        "hanzi": "去",
+        "pinyin": "qù",
+        "significado": "ir"
+      },
+      {
+        "hanzi": "哪儿",
+        "pinyin": "nǎr",
+        "significado": "dónde"
+      },
+      {
+        "hanzi": "超市",
+        "pinyin": "chāoshì",
+        "significado": "supermercado"
+      },
+      {
+        "hanzi": "买",
+        "pinyin": "mǎi",
+        "significado": "comprar"
+      },
+      {
+        "hanzi": "东西",
+        "pinyin": "dōngxi",
+        "significado": "cosas"
+      },
+      {
+        "hanzi": "牛奶",
+        "pinyin": "niúnǎi",
+        "significado": "leche"
+      },
+      {
+        "hanzi": "吃",
+        "pinyin": "chī",
+        "significado": "comer"
+      },
+      {
+        "hanzi": "晚饭",
+        "pinyin": "wǎnfàn",
+        "significado": "cena"
+      },
+      {
+        "hanzi": "饭店",
+        "pinyin": "fàndiàn",
+        "significado": "restaurante"
+      },
+      {
+        "hanzi": "包子",
+        "pinyin": "bāozi",
+        "significado": "baozi (bollo al vapor)"
+      },
+      {
+        "hanzi": "好吃",
+        "pinyin": "hǎochī",
+        "significado": "rico"
+      },
+      {
+        "hanzi": "非常",
+        "pinyin": "fēicháng",
+        "significado": "muy, re"
+      },
+      {
+        "hanzi": "那边",
+        "pinyin": "nàbiān",
+        "significado": "allá, ahí"
+      },
+      {
+        "hanzi": "米饭",
+        "pinyin": "mǐfàn",
+        "significado": "arroz"
+      },
+      {
+        "hanzi": "怎么",
+        "pinyin": "zěnme",
+        "significado": "cómo"
+      },
+      {
+        "hanzi": "坐",
+        "pinyin": "zuò",
+        "significado": "ir en (transporte); sentarse"
+      },
+      {
+        "hanzi": "出租车",
+        "pinyin": "chūzūchē",
+        "significado": "taxi"
+      },
+      {
+        "hanzi": "西安饭店",
+        "pinyin": "Xī'ān Fàndiàn",
+        "significado": "restaurante Xi'an"
+      },
+      {
+        "hanzi": "刘小雪",
+        "pinyin": "Liú Xiǎoxuě",
+        "significado": "Liu Xiaoxue"
+      },
+      {
+        "hanzi": "刘小明",
+        "pinyin": "Liú Xiǎomíng",
+        "significado": "Liu Xiaoming"
+      }
+    ],
+    "gramatica": [
+      {
+        "titulo": "Nota · Números de teléfono",
+        "explicacion": "Se pregunta con 多少 y se dicta dígito por dígito. El 1 se lee yāo para no confundirlo con 七 (qī).",
+        "estructura": "你的手机号是多少？",
+        "ejemplos": [
+          {
+            "hanzi": "你的手机号是多少？",
+            "pinyin": "Nǐ de shǒujīhào shì duōshao?",
+            "es": "¿Cuál es tu número de celular?"
+          },
+          {
+            "hanzi": "我的手机号是一三九……",
+            "pinyin": "Wǒ de shǒujīhào shì yāo sān jiǔ…",
+            "es": "Mi número es 139…"
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · El verbo modal 想",
+        "explicacion": "想 + verbo = querer / tener ganas de hacer algo. Se niega con 不想.",
+        "estructura": "Sujeto + (不)想 + Verbo",
+        "ejemplos": [
+          {
+            "hanzi": "我想去超市。",
+            "pinyin": "Wǒ xiǎng qù chāoshì.",
+            "es": "Quiero ir al súper."
+          },
+          {
+            "hanzi": "我想买些牛奶。",
+            "pinyin": "Wǒ xiǎng mǎi xiē niúnǎi.",
+            "es": "Quiero comprar un poco de leche."
+          },
+          {
+            "hanzi": "我不想吃包子。",
+            "pinyin": "Wǒ bù xiǎng chī bāozi.",
+            "es": "No quiero comer baozi."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · Verbos en serie (1)",
+        "explicacion": "Dos verbos seguidos con el mismo sujeto: el segundo dice para qué (去超市买东西) o el primero dice cómo (坐出租车去).",
+        "estructura": "Sujeto + V1 (+O1) + V2 (+O2)",
+        "ejemplos": [
+          {
+            "hanzi": "我去超市买东西。",
+            "pinyin": "Wǒ qù chāoshì mǎi dōngxi.",
+            "es": "Voy al súper a comprar cosas."
+          },
+          {
+            "hanzi": "我们坐出租车去。",
+            "pinyin": "Wǒmen zuò chūzūchē qù.",
+            "es": "Vamos en taxi."
+          },
+          {
+            "hanzi": "我想去饭店吃晚饭。",
+            "pinyin": "Wǒ xiǎng qù fàndiàn chī wǎnfàn.",
+            "es": "Quiero ir a cenar a un restaurante."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · El pronombre 怎么",
+        "explicacion": "怎么 + verbo pregunta la manera de hacer algo: ¿cómo?",
+        "estructura": "Sujeto + 怎么 + Verbo？",
+        "ejemplos": [
+          {
+            "hanzi": "我们怎么去？",
+            "pinyin": "Wǒmen zěnme qù?",
+            "es": "¿Cómo vamos?"
+          },
+          {
+            "hanzi": "这个菜怎么做？",
+            "pinyin": "Zhège cài zěnme zuò?",
+            "es": "¿Cómo se hace este plato?"
+          }
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "titulo": "El número de celular",
+        "contexto": "En el campus, Li Wen le pide el número a Bai Jiayue.",
+        "lineas": [
+          {
+            "hablante": "李文",
+            "hanzi": "家月，你的手机号是多少？",
+            "pinyin": "Jiāyuè, nǐ de shǒujīhào shì duōshao?",
+            "es": "Jiayue, ¿cuál es tu número de celular?"
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "我的手机号是一三九……",
+            "pinyin": "Wǒ de shǒujīhào shì yāo sān jiǔ…",
+            "es": "Mi número es 139…"
+          },
+          {
+            "hablante": "李文",
+            "hanzi": "我的手机号是一八六……",
+            "pinyin": "Wǒ de shǒujīhào shì yāo bā liù…",
+            "es": "El mío es 186…"
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "好的。",
+            "pinyin": "Hǎo de.",
+            "es": "Dale."
+          }
+        ]
+      },
+      {
+        "titulo": "Voy al súper",
+        "contexto": "Chen Tianzhong se cruza con Bai Jiayue.",
+        "lineas": [
+          {
+            "hablante": "陈天中",
+            "hanzi": "家月，你去哪儿？",
+            "pinyin": "Jiāyuè, nǐ qù nǎr?",
+            "es": "Jiayue, ¿a dónde vas?"
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "我想去超市。",
+            "pinyin": "Wǒ xiǎng qù chāoshì.",
+            "es": "Quiero ir al súper."
+          },
+          {
+            "hablante": "陈天中",
+            "hanzi": "你去超市买什么？",
+            "pinyin": "Nǐ qù chāoshì mǎi shénme?",
+            "es": "¿Qué vas a comprar?"
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "我想买些牛奶。",
+            "pinyin": "Wǒ xiǎng mǎi xiē niúnǎi.",
+            "es": "Quiero comprar un poco de leche."
+          }
+        ]
+      },
+      {
+        "titulo": "Cena del domingo",
+        "contexto": "En casa, la familia de Wang Yixue arma el plan para cenar.",
+        "lineas": [
+          {
+            "hablante": "王一雪",
+            "hanzi": "星期天我们去哪儿吃晚饭？",
+            "pinyin": "Xīngqītiān wǒmen qù nǎr chī wǎnfàn?",
+            "es": "¿Dónde cenamos el domingo?"
+          },
+          {
+            "hablante": "刘明",
+            "hanzi": "我想再去西安饭店。",
+            "pinyin": "Wǒ xiǎng zài qù Xī'ān Fàndiàn.",
+            "es": "Quiero volver al restaurante Xi'an."
+          },
+          {
+            "hablante": "刘小雪",
+            "hanzi": "那边的包子非常好吃，我想吃。",
+            "pinyin": "Nàbiān de bāozi fēicháng hǎochī, wǒ xiǎng chī.",
+            "es": "Los baozi de ahí son riquísimos, quiero comer."
+          },
+          {
+            "hablante": "刘小明",
+            "hanzi": "妈妈，我不想吃包子，我想吃米饭。",
+            "pinyin": "Māma, wǒ bù xiǎng chī bāozi, wǒ xiǎng chī mǐfàn.",
+            "es": "Mamá, no quiero baozi, quiero arroz."
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "好。我们怎么去？",
+            "pinyin": "Hǎo. Wǒmen zěnme qù?",
+            "es": "Bueno. ¿Cómo vamos?"
+          },
+          {
+            "hablante": "刘明",
+            "hanzi": "我们坐出租车去。",
+            "pinyin": "Wǒmen zuò chūzūchē qù.",
+            "es": "Vamos en taxi."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "unidad": 7,
+    "titulo": "我晚上六点半下班",
+    "titulo_es": "Salgo del trabajo a las 6:30 de la tarde",
+    "objetivos": [
+      "Decir la hora (点, 分, 半) y las partes del día.",
+      "Proponer planes con 吧.",
+      "Ubicar bien la hora y los adverbios antes del verbo.",
+      "Preguntar «¿dónde estás?» con 在…呢."
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "¿Qué hora es?",
+        "descripcion": "现在几点, 点 / 分 / 半, 上午 / 下午 y proponer con 吧."
+      },
+      {
+        "numero": 2,
+        "titulo": "¿Vamos al cine?",
+        "descripcion": "电影, 电影院, 有事 y dónde va la hora en la oración."
+      },
+      {
+        "numero": 3,
+        "titulo": "¿Dónde estás?",
+        "descripcion": "在…呢, 买菜, 店里 y 十分钟后."
+      },
+      {
+        "numero": 4,
+        "titulo": "Lectura y comprensión",
+        "descripcion": "3 párrafos con lo visto hasta esta unidad, con audio y preguntas."
+      }
+    ],
+    "vocabulario": [
+      {
+        "hanzi": "现在",
+        "pinyin": "xiànzài",
+        "significado": "ahora"
+      },
+      {
+        "hanzi": "点",
+        "pinyin": "diǎn",
+        "significado": "hora (en punto)"
+      },
+      {
+        "hanzi": "分",
+        "pinyin": "fēn",
+        "significado": "minuto"
+      },
+      {
+        "hanzi": "半",
+        "pinyin": "bàn",
+        "significado": "media"
+      },
+      {
+        "hanzi": "上午",
+        "pinyin": "shàngwǔ",
+        "significado": "mañana (antes del mediodía)"
+      },
+      {
+        "hanzi": "中午",
+        "pinyin": "zhōngwǔ",
+        "significado": "mediodía"
+      },
+      {
+        "hanzi": "下午",
+        "pinyin": "xiàwǔ",
+        "significado": "tarde"
+      },
+      {
+        "hanzi": "晚上",
+        "pinyin": "wǎnshang",
+        "significado": "noche, a la noche"
+      },
+      {
+        "hanzi": "课",
+        "pinyin": "kè",
+        "significado": "clase"
+      },
+      {
+        "hanzi": "吧",
+        "pinyin": "ba",
+        "significado": "partícula de sugerencia"
+      },
+      {
+        "hanzi": "电影",
+        "pinyin": "diànyǐng",
+        "significado": "película"
+      },
+      {
+        "hanzi": "电影院",
+        "pinyin": "diànyǐngyuàn",
+        "significado": "cine"
+      },
+      {
+        "hanzi": "有事",
+        "pinyin": "yǒu shì",
+        "significado": "estar ocupado, tener cosas que hacer"
+      },
+      {
+        "hanzi": "事",
+        "pinyin": "shì",
+        "significado": "asunto, cosa"
+      },
+      {
+        "hanzi": "在",
+        "pinyin": "zài",
+        "significado": "estar en"
+      },
+      {
+        "hanzi": "店",
+        "pinyin": "diàn",
+        "significado": "negocio, tienda"
+      },
+      {
+        "hanzi": "里",
+        "pinyin": "li",
+        "significado": "dentro"
+      },
+      {
+        "hanzi": "买菜",
+        "pinyin": "mǎi cài",
+        "significado": "hacer las compras"
+      },
+      {
+        "hanzi": "分钟",
+        "pinyin": "fēnzhōng",
+        "significado": "minuto (duración)"
+      },
+      {
+        "hanzi": "后",
+        "pinyin": "hòu",
+        "significado": "después"
+      },
+      {
+        "hanzi": "看",
+        "pinyin": "kàn",
+        "significado": "mirar, ver"
+      }
+    ],
+    "gramatica": [
+      {
+        "titulo": "小语讲堂 · La hora (2)",
+        "explicacion": "点 = hora, 分 = minutos, 半 = y media. Se dice primero la franja (上午, 下午, 晚上) y después la hora. Con 10 minutos o menos no se omite 分.",
+        "estructura": "Franja + …点…分 / 点半",
+        "ejemplos": [
+          {
+            "hanzi": "现在上午八点四十。",
+            "pinyin": "Xiànzài shàngwǔ bā diǎn sìshí.",
+            "es": "Son las 8:40 de la mañana."
+          },
+          {
+            "hanzi": "我晚上六点半下班。",
+            "pinyin": "Wǒ wǎnshang liù diǎn bàn xiàbān.",
+            "es": "Salgo del trabajo a las 6:30 de la tarde."
+          },
+          {
+            "hanzi": "十点十分",
+            "pinyin": "Shí diǎn shí fēn",
+            "es": "10:10"
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · La partícula 吧 (1)",
+        "explicacion": "吧 al final convierte la frase en una propuesta o sugerencia suave: «dale, hagamos…».",
+        "estructura": "Oración + 吧",
+        "ejemplos": [
+          {
+            "hanzi": "我们下午两点见吧。",
+            "pinyin": "Wǒmen xiàwǔ liǎng diǎn jiàn ba.",
+            "es": "Veámonos a las dos de la tarde."
+          },
+          {
+            "hanzi": "我们去看电影吧。",
+            "pinyin": "Wǒmen qù kàn diànyǐng ba.",
+            "es": "Vamos al cine."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · Dónde van la hora y los adverbios",
+        "explicacion": "La hora y los adverbios (也, 还, 很) van antes del verbo. La hora puede ir antes o después del sujeto, nunca al final.",
+        "estructura": "Sujeto + Hora + Adverbio + Verbo",
+        "ejemplos": [
+          {
+            "hanzi": "我上午十点十分有课。",
+            "pinyin": "Wǒ shàngwǔ shí diǎn shí fēn yǒu kè.",
+            "es": "Tengo clase a las 10:10 de la mañana."
+          },
+          {
+            "hanzi": "下午我还有事。",
+            "pinyin": "Xiàwǔ wǒ hái yǒu shì.",
+            "es": "A la tarde todavía tengo cosas que hacer."
+          },
+          {
+            "hanzi": "我四点半下课。",
+            "pinyin": "Wǒ sì diǎn bàn xià kè.",
+            "es": "Salgo de clase a las 4:30."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · La partícula 呢 (2)",
+        "explicacion": "En preguntas con palabra interrogativa, 呢 al final suaviza o da curiosidad: 你在哪儿呢？ = ¿dónde estás?",
+        "estructura": "Pregunta + 呢？",
+        "ejemplos": [
+          {
+            "hanzi": "你在哪儿呢？",
+            "pinyin": "Nǐ zài nǎr ne?",
+            "es": "¿Dónde estás?"
+          },
+          {
+            "hanzi": "我在家呢。",
+            "pinyin": "Wǒ zài jiā ne.",
+            "es": "Estoy en casa."
+          }
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "titulo": "Nos vemos a las dos",
+        "contexto": "Bai Jiayue y Annie hablan por teléfono.",
+        "lineas": [
+          {
+            "hablante": "白家月",
+            "hanzi": "现在几点？",
+            "pinyin": "Xiànzài jǐ diǎn?",
+            "es": "¿Qué hora es?"
+          },
+          {
+            "hablante": "安妮",
+            "hanzi": "上午八点四十。",
+            "pinyin": "Shàngwǔ bā diǎn sìshí.",
+            "es": "Las 8:40 de la mañana."
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "我上午十点十分有课。",
+            "pinyin": "Wǒ shàngwǔ shí diǎn shí fēn yǒu kè.",
+            "es": "Tengo clase a las 10:10."
+          },
+          {
+            "hablante": "安妮",
+            "hanzi": "好，我们下午两点见吧。",
+            "pinyin": "Hǎo, wǒmen xiàwǔ liǎng diǎn jiàn ba.",
+            "es": "Bueno, veámonos a las dos de la tarde."
+          }
+        ]
+      },
+      {
+        "titulo": "¿Vamos al cine?",
+        "contexto": "Li Wen invita a Bai Jiayue al cine.",
+        "lineas": [
+          {
+            "hablante": "李文",
+            "hanzi": "我们晚上去电影院看电影吧。",
+            "pinyin": "Wǒmen wǎnshang qù diànyǐngyuàn kàn diànyǐng ba.",
+            "es": "Vamos al cine esta noche."
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "我不想看电影。下午我还有事。",
+            "pinyin": "Wǒ bù xiǎng kàn diànyǐng. Xiàwǔ wǒ hái yǒu shì.",
+            "es": "No tengo ganas de ver una peli. A la tarde tengo cosas."
+          },
+          {
+            "hablante": "李文",
+            "hanzi": "你几点下课？",
+            "pinyin": "Nǐ jǐ diǎn xià kè?",
+            "es": "¿A qué hora salís de clase?"
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "我四点半下课。",
+            "pinyin": "Wǒ sì diǎn bàn xià kè.",
+            "es": "Salgo a las 4:30."
+          }
+        ]
+      },
+      {
+        "titulo": "¿Dónde estás?",
+        "contexto": "Wang Yixue llama a Liu Ming.",
+        "lineas": [
+          {
+            "hablante": "王一雪",
+            "hanzi": "喂，你在哪儿呢？",
+            "pinyin": "Wéi, nǐ zài nǎr ne?",
+            "es": "Hola, ¿dónde estás?"
+          },
+          {
+            "hablante": "刘明",
+            "hanzi": "我在家呢。",
+            "pinyin": "Wǒ zài jiā ne.",
+            "es": "Estoy en casa."
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "我晚上六点半下班。你去店里买菜吧。",
+            "pinyin": "Wǒ wǎnshang liù diǎn bàn xiàbān. Nǐ qù diàn li mǎi cài ba.",
+            "es": "Salgo a las 6:30. Andá a comprar verduras al negocio."
+          },
+          {
+            "hablante": "刘明",
+            "hanzi": "好，我十分钟后去。",
+            "pinyin": "Hǎo, wǒ shí fēnzhōng hòu qù.",
+            "es": "Dale, voy en diez minutos."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "unidad": 8,
+    "titulo": "我爸爸也在医院工作",
+    "titulo_es": "Mi papá también trabaja en el hospital",
+    "objetivos": [
+      "Ubicar cosas con palabras de posición (上, 下, 外, 前).",
+      "Decir dónde hacés algo con 在 + lugar + verbo.",
+      "Expresar posibilidad con 能 / 不能.",
+      "Contar animales con 只 y exclamar con 真."
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "¿Dónde está el gatito?",
+        "descripcion": "小猫, 房间外, 桌子上 / 下 y 真漂亮."
+      },
+      {
+        "numero": 2,
+        "titulo": "Nos vemos en la librería",
+        "descripcion": "在 + lugar + verbo, 前, 书店, 学校, 到 y 能."
+      },
+      {
+        "numero": 3,
+        "titulo": "En el hospital",
+        "descripcion": "医院, 医生, 病人, 多 y 大: la charla con el doctor Hu."
+      },
+      {
+        "numero": 4,
+        "titulo": "Lectura y comprensión",
+        "descripcion": "3 párrafos con lo visto hasta esta unidad, con audio y preguntas."
+      }
+    ],
+    "vocabulario": [
+      {
+        "hanzi": "小猫",
+        "pinyin": "xiǎomāo",
+        "significado": "gatito"
+      },
+      {
+        "hanzi": "猫",
+        "pinyin": "māo",
+        "significado": "gato"
+      },
+      {
+        "hanzi": "只",
+        "pinyin": "zhī",
+        "significado": "clasificador de animales"
+      },
+      {
+        "hanzi": "房间",
+        "pinyin": "fángjiān",
+        "significado": "habitación"
+      },
+      {
+        "hanzi": "外",
+        "pinyin": "wài",
+        "significado": "afuera"
+      },
+      {
+        "hanzi": "看见",
+        "pinyin": "kànjiàn",
+        "significado": "ver"
+      },
+      {
+        "hanzi": "桌子",
+        "pinyin": "zhuōzi",
+        "significado": "mesa"
+      },
+      {
+        "hanzi": "上",
+        "pinyin": "shàng",
+        "significado": "arriba, sobre"
+      },
+      {
+        "hanzi": "下",
+        "pinyin": "xià",
+        "significado": "abajo, debajo"
+      },
+      {
+        "hanzi": "前",
+        "pinyin": "qián",
+        "significado": "delante"
+      },
+      {
+        "hanzi": "漂亮",
+        "pinyin": "piàoliang",
+        "significado": "lindo"
+      },
+      {
+        "hanzi": "真",
+        "pinyin": "zhēn",
+        "significado": "realmente, ¡qué…!"
+      },
+      {
+        "hanzi": "书店",
+        "pinyin": "shūdiàn",
+        "significado": "librería"
+      },
+      {
+        "hanzi": "书",
+        "pinyin": "shū",
+        "significado": "libro"
+      },
+      {
+        "hanzi": "学校",
+        "pinyin": "xuéxiào",
+        "significado": "escuela"
+      },
+      {
+        "hanzi": "到",
+        "pinyin": "dào",
+        "significado": "llegar"
+      },
+      {
+        "hanzi": "能",
+        "pinyin": "néng",
+        "significado": "poder"
+      },
+      {
+        "hanzi": "午饭",
+        "pinyin": "wǔfàn",
+        "significado": "almuerzo"
+      },
+      {
+        "hanzi": "医院",
+        "pinyin": "yīyuàn",
+        "significado": "hospital"
+      },
+      {
+        "hanzi": "医生",
+        "pinyin": "yīshēng",
+        "significado": "médico"
+      },
+      {
+        "hanzi": "病人",
+        "pinyin": "bìngrén",
+        "significado": "paciente"
+      },
+      {
+        "hanzi": "多",
+        "pinyin": "duō",
+        "significado": "mucho(s)"
+      },
+      {
+        "hanzi": "大",
+        "pinyin": "dà",
+        "significado": "grande"
+      },
+      {
+        "hanzi": "胡医生",
+        "pinyin": "Hú yīshēng",
+        "significado": "doctor Hu"
+      }
+    ],
+    "gramatica": [
+      {
+        "titulo": "小语讲堂 · Palabras de posición",
+        "explicacion": "上, 下, 外, 前 van DESPUÉS del sustantivo: «la mesa-arriba» = sobre la mesa.",
+        "estructura": "Sustantivo + 上/下/外/前",
+        "ejemplos": [
+          {
+            "hanzi": "房间外有一只小猫。",
+            "pinyin": "Fángjiān wài yǒu yì zhī xiǎomāo.",
+            "es": "Afuera de la habitación hay un gatito."
+          },
+          {
+            "hanzi": "小猫在桌子下。",
+            "pinyin": "Xiǎomāo zài zhuōzi xià.",
+            "es": "El gatito está debajo de la mesa."
+          },
+          {
+            "hanzi": "手机在桌子上。",
+            "pinyin": "Shǒujī zài zhuōzi shàng.",
+            "es": "El celular está sobre la mesa."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · La preposición 在",
+        "explicacion": "在 + lugar va antes del verbo para decir dónde pasa la acción.",
+        "estructura": "Sujeto + 在 + Lugar + Verbo",
+        "ejemplos": [
+          {
+            "hanzi": "我在学校吃午饭。",
+            "pinyin": "Wǒ zài xuéxiào chī wǔfàn.",
+            "es": "Almuerzo en la escuela."
+          },
+          {
+            "hanzi": "我爸爸也在医院工作。",
+            "pinyin": "Wǒ bàba yě zài yīyuàn gōngzuò.",
+            "es": "Mi papá también trabaja en el hospital."
+          },
+          {
+            "hanzi": "我们在学校书店前见吧。",
+            "pinyin": "Wǒmen zài xuéxiào shūdiàn qián jiàn ba.",
+            "es": "Veámonos frente a la librería de la escuela."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · El verbo modal 能",
+        "explicacion": "能 + verbo = poder (tener la posibilidad o las condiciones). Se niega con 不能.",
+        "estructura": "Sujeto + (不)能 + Verbo",
+        "ejemplos": [
+          {
+            "hanzi": "下午两点你能到吗？",
+            "pinyin": "Xiàwǔ liǎng diǎn nǐ néng dào ma?",
+            "es": "¿Podés llegar a las dos de la tarde?"
+          },
+          {
+            "hanzi": "我能到。",
+            "pinyin": "Wǒ néng dào.",
+            "es": "Puedo llegar."
+          },
+          {
+            "hanzi": "我不能去。",
+            "pinyin": "Wǒ bù néng qù.",
+            "es": "No puedo ir."
+          }
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "titulo": "El gatito",
+        "contexto": "Bai Jiayue y Chen Tianzhong encuentran un gatito.",
+        "lineas": [
+          {
+            "hablante": "白家月",
+            "hanzi": "房间外有一只小猫。",
+            "pinyin": "Fángjiān wài yǒu yì zhī xiǎomāo.",
+            "es": "Afuera de la habitación hay un gatito."
+          },
+          {
+            "hablante": "陈天中",
+            "hanzi": "我没看见。它在哪儿？",
+            "pinyin": "Wǒ méi kànjiàn. Tā zài nǎr?",
+            "es": "No lo vi. ¿Dónde está?"
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "在桌子下。",
+            "pinyin": "Zài zhuōzi xià.",
+            "es": "Debajo de la mesa."
+          },
+          {
+            "hablante": "陈天中",
+            "hanzi": "这只小猫真漂亮！",
+            "pinyin": "Zhè zhī xiǎomāo zhēn piàoliang!",
+            "es": "¡Qué lindo este gatito!"
+          }
+        ]
+      },
+      {
+        "titulo": "Frente a la librería",
+        "contexto": "Después de clase, Bai Jiayue llama a Li Wen.",
+        "lineas": [
+          {
+            "hablante": "白家月",
+            "hanzi": "我们在哪儿见？",
+            "pinyin": "Wǒmen zài nǎr jiàn?",
+            "es": "¿Dónde nos vemos?"
+          },
+          {
+            "hablante": "李文",
+            "hanzi": "在学校书店前见吧。",
+            "pinyin": "Zài xuéxiào shūdiàn qián jiàn ba.",
+            "es": "Veámonos frente a la librería de la escuela."
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "好。下午两点你能到吗？",
+            "pinyin": "Hǎo. Xiàwǔ liǎng diǎn nǐ néng dào ma?",
+            "es": "Bueno. ¿Podés llegar a las dos de la tarde?"
+          },
+          {
+            "hablante": "李文",
+            "hanzi": "能。我在学校吃午饭。",
+            "pinyin": "Néng. Wǒ zài xuéxiào chī wǔfàn.",
+            "es": "Sí. Almuerzo en la escuela."
+          }
+        ]
+      },
+      {
+        "titulo": "Mucho trabajo en el hospital",
+        "contexto": "En el hospital, Liu Ming charla con su colega, el doctor Hu.",
+        "lineas": [
+          {
+            "hablante": "刘明",
+            "hanzi": "小胡，你还没吃午饭吗？",
+            "pinyin": "Xiǎo Hú, nǐ hái méi chī wǔfàn ma?",
+            "es": "Xiao Hu, ¿todavía no almorzaste?"
+          },
+          {
+            "hablante": "胡医生",
+            "hanzi": "没有。今天病人很多。",
+            "pinyin": "Méi yǒu. Jīntiān bìngrén hěn duō.",
+            "es": "No. Hoy hay muchos pacientes."
+          },
+          {
+            "hablante": "刘明",
+            "hanzi": "大医院病人多。",
+            "pinyin": "Dà yīyuàn bìngrén duō.",
+            "es": "En los hospitales grandes hay muchos pacientes."
+          },
+          {
+            "hablante": "胡医生",
+            "hanzi": "是。我爸爸也在医院工作，他也是医生。",
+            "pinyin": "Shì. Wǒ bàba yě zài yīyuàn gōngzuò, tā yě shì yīshēng.",
+            "es": "Sí. Mi papá también trabaja en un hospital, también es médico."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "unidad": 9,
+    "titulo": "我明天上午在学校学习",
+    "titulo_es": "Mañana a la mañana estudio en la escuela",
+    "objetivos": [
+      "Decir qué hay en un lugar (存现句): 学校前边有一家电影院.",
+      "Ordenar tiempo y lugar antes del verbo.",
+      "Contar ordinales con 第.",
+      "Hablar de planes de fin de semana."
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "¿Qué hay delante de la escuela?",
+        "descripcion": "Lugar + 有 + cosa: 前边, 外边, 那个, 家 como clasificador."
+      },
+      {
+        "numero": 2,
+        "titulo": "Mi segundo libro de chino",
+        "descripcion": "椅子, 本, 第 y tiempo + lugar: 我明天上午在学校学习."
+      },
+      {
+        "numero": 3,
+        "titulo": "El sábado",
+        "descripcion": "小狗, 电视, 唱歌, 好听, 读书, 朋友 y 玩."
+      },
+      {
+        "numero": 4,
+        "titulo": "Lectura y comprensión",
+        "descripcion": "3 párrafos con lo visto hasta esta unidad, con audio y preguntas."
+      }
+    ],
+    "vocabulario": [
+      {
+        "hanzi": "前边",
+        "pinyin": "qiánbian",
+        "significado": "delante"
+      },
+      {
+        "hanzi": "家",
+        "pinyin": "jiā",
+        "significado": "clasificador de negocios"
+      },
+      {
+        "hanzi": "那个",
+        "pinyin": "nàge",
+        "significado": "ese, aquel"
+      },
+      {
+        "hanzi": "外边",
+        "pinyin": "wàibian",
+        "significado": "afuera"
+      },
+      {
+        "hanzi": "椅子",
+        "pinyin": "yǐzi",
+        "significado": "silla"
+      },
+      {
+        "hanzi": "本",
+        "pinyin": "běn",
+        "significado": "clasificador de libros"
+      },
+      {
+        "hanzi": "第",
+        "pinyin": "dì",
+        "significado": "prefijo de ordinal"
+      },
+      {
+        "hanzi": "学习",
+        "pinyin": "xuéxí",
+        "significado": "estudiar"
+      },
+      {
+        "hanzi": "小狗",
+        "pinyin": "xiǎogǒu",
+        "significado": "perrito"
+      },
+      {
+        "hanzi": "狗",
+        "pinyin": "gǒu",
+        "significado": "perro"
+      },
+      {
+        "hanzi": "电视",
+        "pinyin": "diànshì",
+        "significado": "televisión"
+      },
+      {
+        "hanzi": "唱歌",
+        "pinyin": "chàng gē",
+        "significado": "cantar"
+      },
+      {
+        "hanzi": "歌",
+        "pinyin": "gē",
+        "significado": "canción"
+      },
+      {
+        "hanzi": "好听",
+        "pinyin": "hǎotīng",
+        "significado": "lindo (de oír)"
+      },
+      {
+        "hanzi": "白天",
+        "pinyin": "báitiān",
+        "significado": "de día"
+      },
+      {
+        "hanzi": "读书",
+        "pinyin": "dú shū",
+        "significado": "leer, estudiar"
+      },
+      {
+        "hanzi": "读",
+        "pinyin": "dú",
+        "significado": "leer"
+      },
+      {
+        "hanzi": "朋友",
+        "pinyin": "péngyou",
+        "significado": "amigo"
+      },
+      {
+        "hanzi": "玩",
+        "pinyin": "wán",
+        "significado": "jugar, divertirse"
+      }
+    ],
+    "gramatica": [
+      {
+        "titulo": "小语讲堂 · Oraciones de existencia (1)",
+        "explicacion": "Para decir qué hay en un lugar, el lugar va primero: Lugar + 有 + número + clasificador + cosa. Con 是 decís qué es lo que está ahí.",
+        "estructura": "Lugar + 有 / 是 + Cosa",
+        "ejemplos": [
+          {
+            "hanzi": "学校前边有一家电影院。",
+            "pinyin": "Xuéxiào qiánbian yǒu yì jiā diànyǐngyuàn.",
+            "es": "Delante de la escuela hay un cine."
+          },
+          {
+            "hanzi": "椅子上有一本中文书。",
+            "pinyin": "Yǐzi shàng yǒu yì běn Zhōngwén shū.",
+            "es": "Sobre la silla hay un libro de chino."
+          },
+          {
+            "hanzi": "电影院前边是一家超市。",
+            "pinyin": "Diànyǐngyuàn qiánbian shì yì jiā chāoshì.",
+            "es": "Delante del cine está un súper."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · Tiempo y lugar juntos",
+        "explicacion": "Si aparecen los dos antes del verbo, primero va el tiempo y después el lugar.",
+        "estructura": "Sujeto + Tiempo + 在 + Lugar + Verbo",
+        "ejemplos": [
+          {
+            "hanzi": "我明天上午在学校学习。",
+            "pinyin": "Wǒ míngtiān shàngwǔ zài xuéxiào xuéxí.",
+            "es": "Mañana a la mañana estudio en la escuela."
+          },
+          {
+            "hanzi": "我们七点在电影院外边见。",
+            "pinyin": "Wǒmen qī diǎn zài diànyǐngyuàn wàibian jiàn.",
+            "es": "Nos vemos a las 7 afuera del cine."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · Ordinales con 第",
+        "explicacion": "第 + número forma ordinales: 第一 (primero), 第二 (segundo). Con sustantivo lleva clasificador.",
+        "estructura": "第 + Número + Clasificador + Sustantivo",
+        "ejemplos": [
+          {
+            "hanzi": "这是我的第二本中文书。",
+            "pinyin": "Zhè shì wǒ de dì-èr běn Zhōngwén shū.",
+            "es": "Este es mi segundo libro de chino."
+          },
+          {
+            "hanzi": "第一个",
+            "pinyin": "Dì-yī gè",
+            "es": "el primero"
+          }
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "titulo": "Un cine delante de la escuela",
+        "contexto": "En el campus, Li Wen y Bai Jiayue charlan.",
+        "lineas": [
+          {
+            "hablante": "李文",
+            "hanzi": "学校前边有一家电影院。",
+            "pinyin": "Xuéxiào qiánbian yǒu yì jiā diànyǐngyuàn.",
+            "es": "Delante de la escuela hay un cine."
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "是吗？我们晚上去看电影吧。",
+            "pinyin": "Shì ma? Wǒmen wǎnshang qù kàn diànyǐng ba.",
+            "es": "¿En serio? Vamos a ver una peli a la noche."
+          },
+          {
+            "hablante": "李文",
+            "hanzi": "好，我们七点在电影院外边见。",
+            "pinyin": "Hǎo, wǒmen qī diǎn zài diànyǐngyuàn wàibian jiàn.",
+            "es": "Dale, nos vemos a las 7 afuera del cine."
+          }
+        ]
+      },
+      {
+        "titulo": "¿De quién es el libro?",
+        "contexto": "Bai Jiayue encuentra un libro sobre una silla.",
+        "lineas": [
+          {
+            "hablante": "白家月",
+            "hanzi": "椅子上有一本中文书，那是谁的书？",
+            "pinyin": "Yǐzi shàng yǒu yì běn Zhōngwén shū, nà shì shéi de shū?",
+            "es": "Sobre la silla hay un libro de chino, ¿de quién es?"
+          },
+          {
+            "hablante": "陈天中",
+            "hanzi": "是我的书，谢谢！这是我的第二本中文书。",
+            "pinyin": "Shì wǒ de shū, xièxie! Zhè shì wǒ de dì-èr běn Zhōngwén shū.",
+            "es": "Es mío, ¡gracias! Es mi segundo libro de chino."
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "不客气。你明天上午在哪儿？",
+            "pinyin": "Bú kèqi. Nǐ míngtiān shàngwǔ zài nǎr?",
+            "es": "De nada. ¿Dónde vas a estar mañana a la mañana?"
+          },
+          {
+            "hablante": "陈天中",
+            "hanzi": "我明天上午在学校学习。",
+            "pinyin": "Wǒ míngtiān shàngwǔ zài xuéxiào xuéxí.",
+            "es": "Mañana a la mañana estudio en la escuela."
+          }
+        ]
+      },
+      {
+        "titulo": "El sábado",
+        "contexto": "Wang Yixue y Yang Tongle hablan del fin de semana.",
+        "lineas": [
+          {
+            "hablante": "王一雪",
+            "hanzi": "明天星期六，你做什么？",
+            "pinyin": "Míngtiān xīngqīliù, nǐ zuò shénme?",
+            "es": "Mañana es sábado, ¿qué hacés?"
+          },
+          {
+            "hablante": "杨同乐",
+            "hanzi": "白天我在家读书，晚上和朋友们去外边唱歌。",
+            "pinyin": "Báitiān wǒ zài jiā dú shū, wǎnshang hé péngyoumen qù wàibian chàng gē.",
+            "es": "De día leo en casa y a la noche salgo a cantar con amigos."
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "你唱歌很好听。",
+            "pinyin": "Nǐ chàng gē hěn hǎotīng.",
+            "es": "Cantás muy lindo."
+          },
+          {
+            "hablante": "杨同乐",
+            "hanzi": "谢谢！你做什么？",
+            "pinyin": "Xièxie! Nǐ zuò shénme?",
+            "es": "¡Gracias! ¿Y vos qué hacés?"
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "我在家做饭、看电视，和小狗玩。",
+            "pinyin": "Wǒ zài jiā zuò fàn, kàn diànshì, hé xiǎogǒu wán.",
+            "es": "Cocino en casa, miro tele y juego con el perrito."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "unidad": 10,
+    "titulo": "这儿的苹果真便宜!",
+    "titulo_es": "¡Las manzanas de acá son muy baratas!",
+    "objetivos": [
+      "Decir precios: 元/块, 角/毛, 分.",
+      "Describir con adjetivos sin 是 (这儿的苹果很便宜).",
+      "Pedir opinión con 怎么样.",
+      "Comprar en un negocio o en el mercado."
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "¿Cuánto sale?",
+        "descripcion": "钱, 块, 元, 毛: precios y comprar un vaso."
+      },
+      {
+        "numero": 2,
+        "titulo": "En el mercado",
+        "descripcion": "水果, 苹果, 斤, 便宜 / 贵 y el predicado adjetivo."
+      },
+      {
+        "numero": 3,
+        "titulo": "¿Qué te parece la ropa?",
+        "descripcion": "衣服, 件, 商店, 穿, 女 / 男 y 怎么样."
+      },
+      {
+        "numero": 4,
+        "titulo": "Lectura y comprensión",
+        "descripcion": "3 párrafos con lo visto hasta esta unidad, con audio y preguntas."
+      }
+    ],
+    "vocabulario": [
+      {
+        "hanzi": "这儿",
+        "pinyin": "zhèr",
+        "significado": "acá"
+      },
+      {
+        "hanzi": "杯子",
+        "pinyin": "bēizi",
+        "significado": "vaso, taza"
+      },
+      {
+        "hanzi": "售货员",
+        "pinyin": "shòuhuòyuán",
+        "significado": "vendedor/a"
+      },
+      {
+        "hanzi": "这边",
+        "pinyin": "zhèbiān",
+        "significado": "de este lado"
+      },
+      {
+        "hanzi": "这些",
+        "pinyin": "zhèxiē",
+        "significado": "estos"
+      },
+      {
+        "hanzi": "那些",
+        "pinyin": "nàxiē",
+        "significado": "esos"
+      },
+      {
+        "hanzi": "钱",
+        "pinyin": "qián",
+        "significado": "plata, dinero"
+      },
+      {
+        "hanzi": "块",
+        "pinyin": "kuài",
+        "significado": "yuan (oral)"
+      },
+      {
+        "hanzi": "水果",
+        "pinyin": "shuǐguǒ",
+        "significado": "fruta"
+      },
+      {
+        "hanzi": "苹果",
+        "pinyin": "píngguǒ",
+        "significado": "manzana"
+      },
+      {
+        "hanzi": "斤",
+        "pinyin": "jīn",
+        "significado": "medio kilo"
+      },
+      {
+        "hanzi": "便宜",
+        "pinyin": "piányi",
+        "significado": "barato"
+      },
+      {
+        "hanzi": "衣服",
+        "pinyin": "yīfu",
+        "significado": "ropa"
+      },
+      {
+        "hanzi": "件",
+        "pinyin": "jiàn",
+        "significado": "clasificador de ropa"
+      },
+      {
+        "hanzi": "商店",
+        "pinyin": "shāngdiàn",
+        "significado": "negocio, tienda"
+      },
+      {
+        "hanzi": "穿",
+        "pinyin": "chuān",
+        "significado": "ponerse, vestir"
+      },
+      {
+        "hanzi": "女",
+        "pinyin": "nǚ",
+        "significado": "femenino"
+      },
+      {
+        "hanzi": "男",
+        "pinyin": "nán",
+        "significado": "masculino"
+      },
+      {
+        "hanzi": "贵",
+        "pinyin": "guì",
+        "significado": "caro"
+      },
+      {
+        "hanzi": "怎么样",
+        "pinyin": "zěnmeyàng",
+        "significado": "qué tal"
+      },
+      {
+        "hanzi": "元",
+        "pinyin": "yuán",
+        "significado": "yuan (escrito)"
+      },
+      {
+        "hanzi": "毛",
+        "pinyin": "máo",
+        "significado": "décimo de yuan (oral)"
+      }
+    ],
+    "gramatica": [
+      {
+        "titulo": "小语讲堂 · Cómo decir precios",
+        "explicacion": "Escrito: 元 / 角 / 分. Hablando: 块 / 毛 / 分. La última unidad se puede omitir: 三块五 = ¥3,50. Para preguntar: 多少钱？",
+        "estructura": "Número + 块 + Número (+毛)",
+        "ejemplos": [
+          {
+            "hanzi": "苹果三块五一斤。",
+            "pinyin": "Píngguǒ sān kuài wǔ yì jīn.",
+            "es": "Las manzanas salen 3,50 el jin."
+          },
+          {
+            "hanzi": "这个杯子多少钱？",
+            "pinyin": "Zhège bēizi duōshao qián?",
+            "es": "¿Cuánto sale este vaso?"
+          },
+          {
+            "hanzi": "这些五块钱一个。",
+            "pinyin": "Zhèxiē wǔ kuài qián yí ge.",
+            "es": "Estos salen cinco yuanes cada uno."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · Predicado adjetivo",
+        "explicacion": "Con adjetivos NO va 是: se usa 很 (casi sin significado) o 真, 非常. Sin 很 suena a comparación.",
+        "estructura": "Sujeto + 很/真/不 + Adjetivo",
+        "ejemplos": [
+          {
+            "hanzi": "这儿的苹果真便宜！",
+            "pinyin": "Zhèr de píngguǒ zhēn piányi!",
+            "es": "¡Las manzanas de acá son muy baratas!"
+          },
+          {
+            "hanzi": "这件衣服不贵。",
+            "pinyin": "Zhè jiàn yīfu bú guì.",
+            "es": "Esta ropa no es cara."
+          },
+          {
+            "hanzi": "我的房间不大。",
+            "pinyin": "Wǒ de fángjiān bú dà.",
+            "es": "Mi habitación no es grande."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · El pronombre 怎么样",
+        "explicacion": "怎么样 al final pide una opinión o el estado de algo: ¿qué tal?",
+        "estructura": "Algo + 怎么样？",
+        "ejemplos": [
+          {
+            "hanzi": "这件衣服怎么样？",
+            "pinyin": "Zhè jiàn yīfu zěnmeyàng?",
+            "es": "¿Qué tal esta ropa?"
+          },
+          {
+            "hanzi": "这个杯子怎么样？",
+            "pinyin": "Zhège bēizi zěnmeyàng?",
+            "es": "¿Qué te parece este vaso?"
+          }
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "titulo": "Comprar un vaso",
+        "contexto": "En un negocio, Wang Yixue compra un vaso.",
+        "lineas": [
+          {
+            "hablante": "王一雪",
+            "hanzi": "这个杯子多少钱？",
+            "pinyin": "Zhège bēizi duōshao qián?",
+            "es": "¿Cuánto sale este vaso?"
+          },
+          {
+            "hablante": "售货员",
+            "hanzi": "这边的杯子五块钱一个。",
+            "pinyin": "Zhèbiān de bēizi wǔ kuài qián yí ge.",
+            "es": "Los vasos de este lado salen cinco yuanes."
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "我买这个吧。",
+            "pinyin": "Wǒ mǎi zhège ba.",
+            "es": "Me llevo este."
+          }
+        ]
+      },
+      {
+        "titulo": "Manzanas baratas",
+        "contexto": "En el mercado, Wang Yixue compra fruta.",
+        "lineas": [
+          {
+            "hablante": "王一雪",
+            "hanzi": "苹果多少钱一斤？",
+            "pinyin": "Píngguǒ duōshao qián yì jīn?",
+            "es": "¿Cuánto sale el jin de manzanas?"
+          },
+          {
+            "hablante": "售货员",
+            "hanzi": "苹果三块五一斤。",
+            "pinyin": "Píngguǒ sān kuài wǔ yì jīn.",
+            "es": "3,50 el jin."
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "这儿的苹果真便宜！",
+            "pinyin": "Zhèr de píngguǒ zhēn piányi!",
+            "es": "¡Las manzanas acá son muy baratas!"
+          }
+        ]
+      },
+      {
+        "titulo": "¿Qué tal esta ropa?",
+        "contexto": "Wang Yixue y Liu Ming compran ropa para los chicos.",
+        "lineas": [
+          {
+            "hablante": "王一雪",
+            "hanzi": "这个商店的衣服真多！这件衣服怎么样？",
+            "pinyin": "Zhège shāngdiàn de yīfu zhēn duō! Zhè jiàn yīfu zěnmeyàng?",
+            "es": "¡Cuánta ropa hay en este negocio! ¿Qué tal esta?"
+          },
+          {
+            "hablante": "刘明",
+            "hanzi": "很好看，也不贵。",
+            "pinyin": "Hěn hǎokàn, yě bú guì.",
+            "es": "Muy linda, y no es cara."
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "小雪能穿。我们买一件吧。",
+            "pinyin": "Xiǎoxuě néng chuān. Wǒmen mǎi yí jiàn ba.",
+            "es": "Le va a Xiaoxue. Compremos una."
+          },
+          {
+            "hablante": "刘明",
+            "hanzi": "好。小明能穿吗？",
+            "pinyin": "Hǎo. Xiǎomíng néng chuān ma?",
+            "es": "Dale. ¿Le va a Xiaoming?"
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "不能，这些是女孩子穿的衣服。",
+            "pinyin": "Bù néng, zhèxiē shì nǚháizi chuān de yīfu.",
+            "es": "No, esta es ropa de nena."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "unidad": 11,
+    "titulo": "我读大学呢",
+    "titulo_es": "Estoy en la universidad",
+    "objetivos": [
+      "Preguntar con la forma afirmativa-negativa (是不是, 开车没开车).",
+      "Decir que algo está pasando ahora con 在 / 正在…呢.",
+      "Expresar intención con 要.",
+      "Hablar de la facultad y la rutina (起床, 睡觉)."
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "¿Estás manejando?",
+        "descripcion": "Preguntas afirmativo-negativas, 什么时候, 知道, 找, 开车."
+      },
+      {
+        "numero": 2,
+        "titulo": "Estoy en la universidad",
+        "descripcion": "在 / 正在 + verbo + 呢: 我读大学呢, 学医."
+      },
+      {
+        "numero": 3,
+        "titulo": "¿Ya se levantó tu hermano?",
+        "descripcion": "起床, 睡觉, 昨天, 问, 说 y 要 + verbo."
+      },
+      {
+        "numero": 4,
+        "titulo": "Lectura y comprensión",
+        "descripcion": "5 párrafos con lo visto hasta esta unidad, con audio y preguntas."
+      }
+    ],
+    "vocabulario": [
+      {
+        "hanzi": "什么时候",
+        "pinyin": "shénme shíhou",
+        "significado": "cuándo"
+      },
+      {
+        "hanzi": "时候",
+        "pinyin": "shíhou",
+        "significado": "momento"
+      },
+      {
+        "hanzi": "知道",
+        "pinyin": "zhīdào",
+        "significado": "saber (un dato)"
+      },
+      {
+        "hanzi": "正在",
+        "pinyin": "zhèngzài",
+        "significado": "estar (haciendo algo)"
+      },
+      {
+        "hanzi": "找",
+        "pinyin": "zhǎo",
+        "significado": "buscar"
+      },
+      {
+        "hanzi": "后边",
+        "pinyin": "hòubian",
+        "significado": "detrás"
+      },
+      {
+        "hanzi": "开车",
+        "pinyin": "kāi chē",
+        "significado": "manejar"
+      },
+      {
+        "hanzi": "开",
+        "pinyin": "kāi",
+        "significado": "manejar; abrir"
+      },
+      {
+        "hanzi": "车",
+        "pinyin": "chē",
+        "significado": "auto"
+      },
+      {
+        "hanzi": "大学",
+        "pinyin": "dàxué",
+        "significado": "universidad"
+      },
+      {
+        "hanzi": "大学生",
+        "pinyin": "dàxuéshēng",
+        "significado": "universitario/a"
+      },
+      {
+        "hanzi": "学医",
+        "pinyin": "xué yī",
+        "significado": "estudiar medicina"
+      },
+      {
+        "hanzi": "起床",
+        "pinyin": "qǐ chuáng",
+        "significado": "levantarse"
+      },
+      {
+        "hanzi": "睡觉",
+        "pinyin": "shuì jiào",
+        "significado": "dormir"
+      },
+      {
+        "hanzi": "睡",
+        "pinyin": "shuì",
+        "significado": "dormir"
+      },
+      {
+        "hanzi": "那里",
+        "pinyin": "nàli",
+        "significado": "allá"
+      },
+      {
+        "hanzi": "哪里",
+        "pinyin": "nǎli",
+        "significado": "dónde"
+      },
+      {
+        "hanzi": "昨天",
+        "pinyin": "zuótiān",
+        "significado": "ayer"
+      },
+      {
+        "hanzi": "问",
+        "pinyin": "wèn",
+        "significado": "preguntar"
+      },
+      {
+        "hanzi": "说",
+        "pinyin": "shuō",
+        "significado": "decir, hablar"
+      },
+      {
+        "hanzi": "要",
+        "pinyin": "yào",
+        "significado": "querer, ir a"
+      },
+      {
+        "hanzi": "小朋友",
+        "pinyin": "xiǎopéngyou",
+        "significado": "nene/a, amiguito"
+      },
+      {
+        "hanzi": "弟弟",
+        "pinyin": "dìdi",
+        "significado": "hermano menor"
+      }
+    ],
+    "gramatica": [
+      {
+        "titulo": "小语讲堂 · Preguntas afirmativo-negativas",
+        "explicacion": "En vez de 吗, ponés el verbo o adjetivo en positivo y en negativo seguidos. Para acciones pasadas: V + 没 + V.",
+        "estructura": "V + 不 + V？ · V + 没 + V？",
+        "ejemplos": [
+          {
+            "hanzi": "它是不是在超市后边？",
+            "pinyin": "Tā shì bú shì zài chāoshì hòubian?",
+            "es": "¿Está atrás del súper?"
+          },
+          {
+            "hanzi": "你开车没开车？",
+            "pinyin": "Nǐ kāi chē méi kāi chē?",
+            "es": "¿Viniste manejando o no?"
+          },
+          {
+            "hanzi": "你去不去超市？",
+            "pinyin": "Nǐ qù bú qù chāoshì?",
+            "es": "¿Vas al súper o no?"
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · 在 / 正在: acción en curso",
+        "explicacion": "在 o 正在 antes del verbo (y muchas veces 呢 al final) dicen que la acción está pasando ahora. Para negar: 没(在).",
+        "estructura": "Sujeto + (正)在 + Verbo + (呢)",
+        "ejemplos": [
+          {
+            "hanzi": "我正在找呢。",
+            "pinyin": "Wǒ zhèngzài zhǎo ne.",
+            "es": "Lo estoy buscando."
+          },
+          {
+            "hanzi": "我读大学呢。",
+            "pinyin": "Wǒ dú dàxué ne.",
+            "es": "Estoy en la universidad."
+          },
+          {
+            "hanzi": "学生们在上课呢。",
+            "pinyin": "Xuéshengmen zài shàng kè ne.",
+            "es": "Los alumnos están en clase."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · El verbo modal 要",
+        "explicacion": "要 + verbo = querer hacer o tener planeado hacer algo. La negación habitual es 不想.",
+        "estructura": "Sujeto + 要 + Verbo",
+        "ejemplos": [
+          {
+            "hanzi": "他今天要和小朋友玩。",
+            "pinyin": "Tā jīntiān yào hé xiǎopéngyou wán.",
+            "es": "Hoy va a jugar con sus amiguitos."
+          },
+          {
+            "hanzi": "我要去超市。",
+            "pinyin": "Wǒ yào qù chāoshì.",
+            "es": "Voy a ir al súper."
+          }
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "titulo": "¿Cuándo llegás?",
+        "contexto": "Li Wen busca el restaurante y Wang Yifei lo llama.",
+        "lineas": [
+          {
+            "hablante": "王一飞",
+            "hanzi": "你好，李文！你什么时候能到饭店？",
+            "pinyin": "Nǐ hǎo, Lǐ Wén! Nǐ shénme shíhou néng dào fàndiàn?",
+            "es": "¡Hola, Li Wen! ¿Cuándo llegás al restaurante?"
+          },
+          {
+            "hablante": "李文",
+            "hanzi": "还不知道，我正在找呢。它是不是在超市后边？",
+            "pinyin": "Hái bù zhīdào, wǒ zhèngzài zhǎo ne. Tā shì bú shì zài chāoshì hòubian?",
+            "es": "Todavía no sé, lo estoy buscando. ¿Está atrás del súper?"
+          },
+          {
+            "hablante": "王一飞",
+            "hanzi": "是。你开车没开车？",
+            "pinyin": "Shì. Nǐ kāi chē méi kāi chē?",
+            "es": "Sí. ¿Venís manejando?"
+          },
+          {
+            "hablante": "李文",
+            "hanzi": "我没开车，坐车呢。",
+            "pinyin": "Wǒ méi kāi chē, zuò chē ne.",
+            "es": "No manejo, voy en auto con alguien."
+          }
+        ]
+      },
+      {
+        "titulo": "Estudio medicina",
+        "contexto": "Wang Yifei charla con Li Wen sobre la facultad.",
+        "lineas": [
+          {
+            "hablante": "王一飞",
+            "hanzi": "你还读大学呢？",
+            "pinyin": "Nǐ hái dú dàxué ne?",
+            "es": "¿Seguís en la facultad?"
+          },
+          {
+            "hablante": "李文",
+            "hanzi": "是，我是大学生。",
+            "pinyin": "Shì, wǒ shì dàxuéshēng.",
+            "es": "Sí, soy universitario."
+          },
+          {
+            "hablante": "王一飞",
+            "hanzi": "学习忙吗？",
+            "pinyin": "Xuéxí máng ma?",
+            "es": "¿Estás con mucho estudio?"
+          },
+          {
+            "hablante": "李文",
+            "hanzi": "很忙。我学医，我们的课很多。",
+            "pinyin": "Hěn máng. Wǒ xué yī, wǒmen de kè hěn duō.",
+            "es": "Muy ocupado. Estudio medicina y tenemos muchas clases."
+          }
+        ]
+      },
+      {
+        "titulo": "Todavía duerme",
+        "contexto": "Antes de irse al hospital, Liu Ming habla con su hija.",
+        "lineas": [
+          {
+            "hablante": "刘明",
+            "hanzi": "弟弟起床没起床？",
+            "pinyin": "Dìdi qǐ chuáng méi qǐ chuáng?",
+            "es": "¿Tu hermano ya se levantó?"
+          },
+          {
+            "hablante": "刘小雪",
+            "hanzi": "没起床，他还在睡觉呢。",
+            "pinyin": "Méi qǐ chuáng, tā hái zài shuì jiào ne.",
+            "es": "No, todavía está durmiendo."
+          },
+          {
+            "hablante": "刘明",
+            "hanzi": "今天他要去超市吗？",
+            "pinyin": "Jīntiān tā yào qù chāoshì ma?",
+            "es": "¿Hoy va a ir al súper?"
+          },
+          {
+            "hablante": "刘小雪",
+            "hanzi": "我昨天问他，他说不去。他要和小朋友玩。",
+            "pinyin": "Wǒ zuótiān wèn tā, tā shuō bú qù. Tā yào hé xiǎopéngyou wán.",
+            "es": "Ayer le pregunté y dijo que no. Va a jugar con sus amiguitos."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "unidad": 12,
+    "titulo": "昨天下雪了",
+    "titulo_es": "Ayer nevó",
+    "objetivos": [
+      "Hablar del clima con oraciones sin sujeto (下雨了).",
+      "Marcar cambios y situaciones nuevas con 了.",
+      "Decir cómo te sentís: 有点儿, 觉得, 冷 / 热.",
+      "Ir al médico y seguir sus consejos."
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "¿Cómo está el tiempo?",
+        "descripcion": "天气, 下雨 / 下雪, 有点儿 y oraciones sin sujeto."
+      },
+      {
+        "numero": 2,
+        "titulo": "Ayer nevó",
+        "descripcion": "了 para cambios, 公司, 来, 生病 y 看病."
+      },
+      {
+        "numero": 3,
+        "titulo": "En el consultorio",
+        "descripcion": "热, 药, 半天, 再, 喝水, 回家 y 一点儿."
+      },
+      {
+        "numero": 4,
+        "titulo": "Lectura y comprensión",
+        "descripcion": "5 párrafos con lo visto hasta esta unidad, con audio y preguntas."
+      }
+    ],
+    "vocabulario": [
+      {
+        "hanzi": "天气",
+        "pinyin": "tiānqì",
+        "significado": "clima"
+      },
+      {
+        "hanzi": "雪",
+        "pinyin": "xuě",
+        "significado": "nieve"
+      },
+      {
+        "hanzi": "雨",
+        "pinyin": "yǔ",
+        "significado": "lluvia"
+      },
+      {
+        "hanzi": "了",
+        "pinyin": "le",
+        "significado": "partícula de cambio / acción cumplida"
+      },
+      {
+        "hanzi": "有点儿",
+        "pinyin": "yǒudiǎnr",
+        "significado": "un poco (algo negativo)"
+      },
+      {
+        "hanzi": "觉得",
+        "pinyin": "juéde",
+        "significado": "sentir, parecer"
+      },
+      {
+        "hanzi": "冷",
+        "pinyin": "lěng",
+        "significado": "frío"
+      },
+      {
+        "hanzi": "公司",
+        "pinyin": "gōngsī",
+        "significado": "empresa"
+      },
+      {
+        "hanzi": "来",
+        "pinyin": "lái",
+        "significado": "venir"
+      },
+      {
+        "hanzi": "生病",
+        "pinyin": "shēng bìng",
+        "significado": "enfermarse"
+      },
+      {
+        "hanzi": "病",
+        "pinyin": "bìng",
+        "significado": "enfermedad; enfermo"
+      },
+      {
+        "hanzi": "看病",
+        "pinyin": "kàn bìng",
+        "significado": "ir al médico"
+      },
+      {
+        "hanzi": "太",
+        "pinyin": "tài",
+        "significado": "demasiado"
+      },
+      {
+        "hanzi": "热",
+        "pinyin": "rè",
+        "significado": "calor; caliente"
+      },
+      {
+        "hanzi": "药",
+        "pinyin": "yào",
+        "significado": "remedio"
+      },
+      {
+        "hanzi": "半天",
+        "pinyin": "bàntiān",
+        "significado": "medio día"
+      },
+      {
+        "hanzi": "再",
+        "pinyin": "zài",
+        "significado": "después, otra vez"
+      },
+      {
+        "hanzi": "水",
+        "pinyin": "shuǐ",
+        "significado": "agua"
+      },
+      {
+        "hanzi": "喝",
+        "pinyin": "hē",
+        "significado": "tomar, beber"
+      },
+      {
+        "hanzi": "回家",
+        "pinyin": "huí jiā",
+        "significado": "volver a casa"
+      },
+      {
+        "hanzi": "回",
+        "pinyin": "huí",
+        "significado": "volver"
+      },
+      {
+        "hanzi": "这里",
+        "pinyin": "zhèli",
+        "significado": "acá"
+      },
+      {
+        "hanzi": "一点儿",
+        "pinyin": "yìdiǎnr",
+        "significado": "un poco"
+      }
+    ],
+    "gramatica": [
+      {
+        "titulo": "小语讲堂 · Oraciones sin sujeto",
+        "explicacion": "Para fenómenos del clima no hace falta sujeto: 下雨 (llueve), 下雪 (nieva).",
+        "estructura": "下雨 / 下雪 (+了)",
+        "ejemplos": [
+          {
+            "hanzi": "下雨了。",
+            "pinyin": "Xià yǔ le.",
+            "es": "Está lloviendo (empezó a llover)."
+          },
+          {
+            "hanzi": "昨天下雪了。",
+            "pinyin": "Zuótiān xià xuě le.",
+            "es": "Ayer nevó."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · La partícula 了 (1)",
+        "explicacion": "了 al final de la oración marca un cambio o algo nuevo. Para negar se usa 没 (sin 了).",
+        "estructura": "Oración + 了  ·  没 + Verbo",
+        "ejemplos": [
+          {
+            "hanzi": "我病了。",
+            "pinyin": "Wǒ bìng le.",
+            "es": "Me enfermé."
+          },
+          {
+            "hanzi": "我昨天去医院看病了。",
+            "pinyin": "Wǒ zuótiān qù yīyuàn kàn bìng le.",
+            "es": "Ayer fui al médico."
+          },
+          {
+            "hanzi": "你昨天没来公司。",
+            "pinyin": "Nǐ zuótiān méi lái gōngsī.",
+            "es": "Ayer no viniste a la empresa."
+          }
+        ]
+      },
+      {
+        "titulo": "Nota · 有点儿 vs. 一点儿",
+        "explicacion": "有点儿 va ANTES del adjetivo y suele ser algo negativo (有点儿冷). 一点儿 va DESPUÉS del verbo o adjetivo: una cantidad chica (吃一点儿药).",
+        "estructura": "有点儿 + Adj · Verbo + 一点儿 + Sust.",
+        "ejemplos": [
+          {
+            "hanzi": "我觉得有点儿冷。",
+            "pinyin": "Wǒ juéde yǒudiǎnr lěng.",
+            "es": "Siento un poco de frío."
+          },
+          {
+            "hanzi": "吃一点儿药，今天休息半天吧。",
+            "pinyin": "Chī yìdiǎnr yào, jīntiān xiūxi bàntiān ba.",
+            "es": "Tomá un poco de remedio y hoy descansá medio día."
+          }
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "titulo": "¿Cómo está el tiempo?",
+        "contexto": "Wang Yixue llama a Wang Yifei.",
+        "lineas": [
+          {
+            "hablante": "王一雪",
+            "hanzi": "你那里今天天气怎么样？",
+            "pinyin": "Nǐ nàli jīntiān tiānqì zěnmeyàng?",
+            "es": "¿Cómo está el tiempo hoy por allá?"
+          },
+          {
+            "hablante": "王一飞",
+            "hanzi": "这里天气不好，下雨了。",
+            "pinyin": "Zhèli tiānqì bù hǎo, xià yǔ le.",
+            "es": "Acá no está lindo, está lloviendo."
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "雨大吗？",
+            "pinyin": "Yǔ dà ma?",
+            "es": "¿Llueve fuerte?"
+          },
+          {
+            "hablante": "王一飞",
+            "hanzi": "有点儿大，我觉得很冷。",
+            "pinyin": "Yǒudiǎnr dà, wǒ juéde hěn lěng.",
+            "es": "Bastante, y tengo mucho frío."
+          }
+        ]
+      },
+      {
+        "titulo": "Ayer nevó",
+        "contexto": "En la empresa, Wang Yixue charla con Yang Tongle.",
+        "lineas": [
+          {
+            "hablante": "王一雪",
+            "hanzi": "昨天下雪了。",
+            "pinyin": "Zuótiān xià xuě le.",
+            "es": "Ayer nevó."
+          },
+          {
+            "hablante": "杨同乐",
+            "hanzi": "是，太冷了。",
+            "pinyin": "Shì, tài lěng le.",
+            "es": "Sí, hacía muchísimo frío."
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "你昨天没来公司，生病了吗？",
+            "pinyin": "Nǐ zuótiān méi lái gōngsī, shēng bìng le ma?",
+            "es": "Ayer no viniste a la empresa, ¿te enfermaste?"
+          },
+          {
+            "hablante": "杨同乐",
+            "hanzi": "是，我昨天去医院看病了。",
+            "pinyin": "Shì, wǒ zuótiān qù yīyuàn kàn bìng le.",
+            "es": "Sí, ayer fui al médico."
+          }
+        ]
+      },
+      {
+        "titulo": "En el consultorio",
+        "contexto": "Yang Tongle va a ver al doctor Hu.",
+        "lineas": [
+          {
+            "hablante": "杨同乐",
+            "hanzi": "医生，我病了。",
+            "pinyin": "Yīshēng, wǒ bìng le.",
+            "es": "Doctor, me enfermé."
+          },
+          {
+            "hablante": "胡医生",
+            "hanzi": "我看一看。你觉得怎么样？",
+            "pinyin": "Wǒ kàn yi kàn. Nǐ juéde zěnmeyàng?",
+            "es": "A ver. ¿Cómo te sentís?"
+          },
+          {
+            "hablante": "杨同乐",
+            "hanzi": "我觉得很冷。",
+            "pinyin": "Wǒ juéde hěn lěng.",
+            "es": "Tengo mucho frío."
+          },
+          {
+            "hablante": "胡医生",
+            "hanzi": "吃一点儿药，今天休息半天吧。回家后再喝些热水。",
+            "pinyin": "Chī yìdiǎnr yào, jīntiān xiūxi bàntiān ba. Huí jiā hòu zài hē xiē rè shuǐ.",
+            "es": "Tomá un poco de remedio y hoy descansá medio día. Al volver a casa, tomá agua caliente."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "unidad": 13,
+    "titulo": "请给我一杯茶",
+    "titulo_es": "Por favor, dame una taza de té",
+    "objetivos": [
+      "Pedir permiso con 可以.",
+      "Suavizar acciones con verbo + 一下.",
+      "Pedir cosas con dos objetos: 请给我一杯茶.",
+      "Pedir en un café o restaurante."
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "¿Puedo preguntarle algo?",
+        "descripcion": "可以, 问题, 一下 y 打电话: Bai Jiayue consulta al profe."
+      },
+      {
+        "numero": 2,
+        "titulo": "Un vaso de leche, por favor",
+        "descripcion": "请给我…: doble objeto, 杯, 茶, 服务员, 早饭, 面包, 鸡蛋."
+      },
+      {
+        "numero": 3,
+        "titulo": "Pedir comida",
+        "descripcion": "斤, 饺子, 一半 y 先生 en el restaurante."
+      },
+      {
+        "numero": 4,
+        "titulo": "Lectura y comprensión",
+        "descripcion": "5 párrafos con lo visto hasta esta unidad, con audio y preguntas."
+      }
+    ],
+    "vocabulario": [
+      {
+        "hanzi": "请",
+        "pinyin": "qǐng",
+        "significado": "por favor; invitar"
+      },
+      {
+        "hanzi": "给",
+        "pinyin": "gěi",
+        "significado": "dar"
+      },
+      {
+        "hanzi": "杯",
+        "pinyin": "bēi",
+        "significado": "vaso (clasificador)"
+      },
+      {
+        "hanzi": "茶",
+        "pinyin": "chá",
+        "significado": "té"
+      },
+      {
+        "hanzi": "可以",
+        "pinyin": "kěyǐ",
+        "significado": "poder (permiso)"
+      },
+      {
+        "hanzi": "问题",
+        "pinyin": "wèntí",
+        "significado": "pregunta, problema"
+      },
+      {
+        "hanzi": "卖",
+        "pinyin": "mài",
+        "significado": "vender"
+      },
+      {
+        "hanzi": "打电话",
+        "pinyin": "dǎ diànhuà",
+        "significado": "llamar por teléfono"
+      },
+      {
+        "hanzi": "打",
+        "pinyin": "dǎ",
+        "significado": "hacer (una llamada)"
+      },
+      {
+        "hanzi": "一下",
+        "pinyin": "yíxià",
+        "significado": "un poquito, un rato"
+      },
+      {
+        "hanzi": "服务员",
+        "pinyin": "fúwùyuán",
+        "significado": "mozo/a"
+      },
+      {
+        "hanzi": "早饭",
+        "pinyin": "zǎofàn",
+        "significado": "desayuno"
+      },
+      {
+        "hanzi": "面包",
+        "pinyin": "miànbāo",
+        "significado": "pan"
+      },
+      {
+        "hanzi": "鸡蛋",
+        "pinyin": "jīdàn",
+        "significado": "huevo"
+      },
+      {
+        "hanzi": "一半",
+        "pinyin": "yíbàn",
+        "significado": "la mitad"
+      },
+      {
+        "hanzi": "先生",
+        "pinyin": "xiānsheng",
+        "significado": "señor"
+      },
+      {
+        "hanzi": "坐",
+        "pinyin": "zuò",
+        "significado": "sentarse"
+      }
+    ],
+    "gramatica": [
+      {
+        "titulo": "小语讲堂 · El verbo modal 可以",
+        "explicacion": "可以 + verbo = poder, tener permiso. Para negar el permiso se usa 不能.",
+        "estructura": "Sujeto + 可以 + Verbo (+吗)？",
+        "ejemplos": [
+          {
+            "hanzi": "我可以再问您一个问题吗？",
+            "pinyin": "Wǒ kěyǐ zài wèn nín yí ge wèntí ma?",
+            "es": "¿Le puedo hacer otra pregunta?"
+          },
+          {
+            "hanzi": "你可以打电话问一下。",
+            "pinyin": "Nǐ kěyǐ dǎ diànhuà wèn yíxià.",
+            "es": "Podés llamar y preguntar."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · Verbo + 一下",
+        "explicacion": "一下 después del verbo hace la acción breve o más amable: «un toque».",
+        "estructura": "Verbo + 一下",
+        "ejemplos": [
+          {
+            "hanzi": "我看一下。",
+            "pinyin": "Wǒ kàn yíxià.",
+            "es": "Déjeme ver un momento."
+          },
+          {
+            "hanzi": "你可以问一下老师。",
+            "pinyin": "Nǐ kěyǐ wèn yíxià lǎoshī.",
+            "es": "Podés preguntarle al profe."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · Doble objeto (1)",
+        "explicacion": "Algunos verbos (给, 问) llevan dos objetos: primero la persona y después la cosa.",
+        "estructura": "Sujeto + 给/问 + Persona + Cosa",
+        "ejemplos": [
+          {
+            "hanzi": "请给我一杯茶。",
+            "pinyin": "Qǐng gěi wǒ yì bēi chá.",
+            "es": "Por favor, deme una taza de té."
+          },
+          {
+            "hanzi": "请给我一杯牛奶。",
+            "pinyin": "Qǐng gěi wǒ yì bēi niúnǎi.",
+            "es": "Por favor, deme un vaso de leche."
+          },
+          {
+            "hanzi": "我问老师一个问题。",
+            "pinyin": "Wǒ wèn lǎoshī yí ge wèntí.",
+            "es": "Le hago una pregunta al profe."
+          }
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "titulo": "Una pregunta más",
+        "contexto": "Después de clase, Bai Jiayue le consulta al profe Wang.",
+        "lineas": [
+          {
+            "hablante": "白家月",
+            "hanzi": "王老师，我可以再问您一个问题吗？",
+            "pinyin": "Wáng lǎoshī, wǒ kěyǐ zài wèn nín yí ge wèntí ma?",
+            "es": "Profe Wang, ¿le puedo hacer otra pregunta?"
+          },
+          {
+            "hablante": "王一飞",
+            "hanzi": "可以。什么问题？",
+            "pinyin": "Kěyǐ. Shénme wèntí?",
+            "es": "Sí. ¿Qué pregunta?"
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "那个小店卖不卖中文书？",
+            "pinyin": "Nàge xiǎo diàn mài bú mài Zhōngwén shū?",
+            "es": "¿Ese negocito vende libros en chino?"
+          },
+          {
+            "hablante": "王一飞",
+            "hanzi": "我不知道。你可以打电话问一下。",
+            "pinyin": "Wǒ bù zhīdào. Nǐ kěyǐ dǎ diànhuà wèn yíxià.",
+            "es": "No sé. Podés llamar y preguntar."
+          }
+        ]
+      },
+      {
+        "titulo": "En el café",
+        "contexto": "Wang Yixue pide el desayuno.",
+        "lineas": [
+          {
+            "hablante": "服务员",
+            "hanzi": "请坐！您喝什么？",
+            "pinyin": "Qǐng zuò! Nín hē shénme?",
+            "es": "¡Siéntese, por favor! ¿Qué va a tomar?"
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "我看一下。请给我一杯牛奶。",
+            "pinyin": "Wǒ kàn yíxià. Qǐng gěi wǒ yì bēi niúnǎi.",
+            "es": "Déjeme ver. Un vaso de leche, por favor."
+          },
+          {
+            "hablante": "服务员",
+            "hanzi": "好的。您还要什么？",
+            "pinyin": "Hǎo de. Nín hái yào shénme?",
+            "es": "Bien. ¿Qué más quiere?"
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "我还没吃早饭，请给我面包和鸡蛋。",
+            "pinyin": "Wǒ hái méi chī zǎofàn, qǐng gěi wǒ miànbāo hé jīdàn.",
+            "es": "Todavía no desayuné; pan y huevo, por favor."
+          }
+        ]
+      },
+      {
+        "titulo": "Medio jin de jiaozi",
+        "contexto": "En el restaurante, Liu Ming pide comida.",
+        "lineas": [
+          {
+            "hablante": "服务员",
+            "hanzi": "先生，您要什么？",
+            "pinyin": "Xiānsheng, nín yào shénme?",
+            "es": "Señor, ¿qué va a pedir?"
+          },
+          {
+            "hablante": "刘明",
+            "hanzi": "我要一斤饺子。",
+            "pinyin": "Wǒ yào yì jīn jiǎozi.",
+            "es": "Un jin de jiaozi."
+          },
+          {
+            "hablante": "服务员",
+            "hanzi": "一斤有四十个。",
+            "pinyin": "Yì jīn yǒu sìshí ge.",
+            "es": "Un jin son cuarenta."
+          },
+          {
+            "hablante": "刘明",
+            "hanzi": "太多了，我要一半吧。",
+            "pinyin": "Tài duō le, wǒ yào yíbàn ba.",
+            "es": "Es demasiado, deme la mitad."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "unidad": 14,
+    "titulo": "我看了一个电影",
+    "titulo_es": "Vi una película",
+    "objetivos": [
+      "Contar acciones terminadas con V + 了 + objeto.",
+      "Usar verbos separables (说话, 睡觉, 上课).",
+      "Generalizar con 都.",
+      "Hablar de la escuela de los chicos (小学, 中学)."
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "Vi una película",
+        "descripcion": "了 (2) de acción cumplida, 火车, 有些 / 有的."
+      },
+      {
+        "numero": 2,
+        "titulo": "Ya escribimos hanzi",
+        "descripcion": "汉语, 写, 汉字, 都, 听见 y 不要说话."
+      },
+      {
+        "numero": 3,
+        "titulo": "La escuela de los chicos",
+        "descripcion": "明年, 上学, 小学, 中学 y 晚."
+      },
+      {
+        "numero": 4,
+        "titulo": "Lectura y comprensión",
+        "descripcion": "5 párrafos con lo visto hasta esta unidad, con audio y preguntas."
+      }
+    ],
+    "vocabulario": [
+      {
+        "hanzi": "火车",
+        "pinyin": "huǒchē",
+        "significado": "tren"
+      },
+      {
+        "hanzi": "有些",
+        "pinyin": "yǒuxiē",
+        "significado": "algunos"
+      },
+      {
+        "hanzi": "有的",
+        "pinyin": "yǒude",
+        "significado": "algunos"
+      },
+      {
+        "hanzi": "汉语",
+        "pinyin": "Hànyǔ",
+        "significado": "idioma chino"
+      },
+      {
+        "hanzi": "写",
+        "pinyin": "xiě",
+        "significado": "escribir"
+      },
+      {
+        "hanzi": "汉字",
+        "pinyin": "Hànzì",
+        "significado": "caracteres chinos"
+      },
+      {
+        "hanzi": "字",
+        "pinyin": "zì",
+        "significado": "carácter, letra"
+      },
+      {
+        "hanzi": "都",
+        "pinyin": "dōu",
+        "significado": "todos, todo"
+      },
+      {
+        "hanzi": "听",
+        "pinyin": "tīng",
+        "significado": "escuchar"
+      },
+      {
+        "hanzi": "听见",
+        "pinyin": "tīngjiàn",
+        "significado": "oír"
+      },
+      {
+        "hanzi": "不要",
+        "pinyin": "búyào",
+        "significado": "no (hagas)"
+      },
+      {
+        "hanzi": "说话",
+        "pinyin": "shuō huà",
+        "significado": "hablar"
+      },
+      {
+        "hanzi": "话",
+        "pinyin": "huà",
+        "significado": "palabras"
+      },
+      {
+        "hanzi": "明年",
+        "pinyin": "míngnián",
+        "significado": "el año que viene"
+      },
+      {
+        "hanzi": "上学",
+        "pinyin": "shàng xué",
+        "significado": "ir a la escuela"
+      },
+      {
+        "hanzi": "小学",
+        "pinyin": "xiǎoxué",
+        "significado": "primaria"
+      },
+      {
+        "hanzi": "中学",
+        "pinyin": "zhōngxué",
+        "significado": "secundaria"
+      },
+      {
+        "hanzi": "小学生",
+        "pinyin": "xiǎoxuéshēng",
+        "significado": "alumno de primaria"
+      },
+      {
+        "hanzi": "中学生",
+        "pinyin": "zhōngxuéshēng",
+        "significado": "alumno de secundaria"
+      },
+      {
+        "hanzi": "晚",
+        "pinyin": "wǎn",
+        "significado": "tarde"
+      },
+      {
+        "hanzi": "哪些",
+        "pinyin": "nǎxiē",
+        "significado": "cuáles"
+      }
+    ],
+    "gramatica": [
+      {
+        "titulo": "小语讲堂 · 了 (2): acción cumplida",
+        "explicacion": "了 después del verbo dice que la acción se completó. Si hay objeto, suele llevar número + clasificador. Negación: 没 + verbo, sin 了.",
+        "estructura": "Sujeto + Verbo + 了 + (Núm+Clas) + Objeto",
+        "ejemplos": [
+          {
+            "hanzi": "我看了一个电影。",
+            "pinyin": "Wǒ kàn le yí ge diànyǐng.",
+            "es": "Vi una película."
+          },
+          {
+            "hanzi": "你们上火车后看见王老师了吗？",
+            "pinyin": "Nǐmen shàng huǒchē hòu kànjiàn Wáng lǎoshī le ma?",
+            "es": "Cuando subieron al tren, ¿vieron al profe Wang?"
+          },
+          {
+            "hanzi": "我昨天没去商店。",
+            "pinyin": "Wǒ zuótiān méi qù shāngdiàn.",
+            "es": "Ayer no fui al negocio."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · Verbos separables (1)",
+        "explicacion": "Palabras como 说话, 睡觉, 上课, 下班 son verbo + objeto: no llevan otro objeto detrás y se pueden separar.",
+        "estructura": "说话 · 睡觉 · 上课",
+        "ejemplos": [
+          {
+            "hanzi": "大家不要说话！",
+            "pinyin": "Dàjiā búyào shuō huà!",
+            "es": "¡No hablen, todos!"
+          },
+          {
+            "hanzi": "太晚了，睡觉吧。",
+            "pinyin": "Tài wǎn le, shuì jiào ba.",
+            "es": "Es muy tarde, vamos a dormir."
+          }
+        ]
+      },
+      {
+        "titulo": "小语讲堂 · El adverbio 都",
+        "explicacion": "都 = todos / todo. Va antes del verbo y lo que generaliza va ANTES de 都.",
+        "estructura": "Sujeto (plural) + 都 + Verbo",
+        "ejemplos": [
+          {
+            "hanzi": "我们都会写了。",
+            "pinyin": "Wǒmen dōu huì xiě le.",
+            "es": "Ya todos sabemos escribirlos."
+          },
+          {
+            "hanzi": "这些菜都好吃。",
+            "pinyin": "Zhèxiē cài dōu hǎochī.",
+            "es": "Todos estos platos son ricos."
+          }
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "titulo": "En el tren",
+        "contexto": "Chen Tianzhong cuenta su viaje.",
+        "lineas": [
+          {
+            "hablante": "白家月",
+            "hanzi": "你们上火车后看见王老师了吗？",
+            "pinyin": "Nǐmen shàng huǒchē hòu kànjiàn Wáng lǎoshī le ma?",
+            "es": "Cuando subieron al tren, ¿vieron al profe Wang?"
+          },
+          {
+            "hablante": "陈天中",
+            "hanzi": "看见了。有些人睡觉了，我看了一个电影。",
+            "pinyin": "Kànjiàn le. Yǒuxiē rén shuì jiào le, wǒ kàn le yí ge diànyǐng.",
+            "es": "Sí. Algunos se durmieron y yo vi una película."
+          }
+        ]
+      },
+      {
+        "titulo": "¿Saben escribir hanzi?",
+        "contexto": "En clase, el profe Wang pregunta cómo van.",
+        "lineas": [
+          {
+            "hablante": "王一飞",
+            "hanzi": "你们会说汉语了，也会写汉字吗？",
+            "pinyin": "Nǐmen huì shuō Hànyǔ le, yě huì xiě Hànzì ma?",
+            "es": "Ya saben hablar chino, ¿también saben escribir hanzi?"
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "我们都会写了。",
+            "pinyin": "Wǒmen dōu huì xiě le.",
+            "es": "Ya todos sabemos escribirlos."
+          },
+          {
+            "hablante": "陈天中",
+            "hanzi": "老师，我听不见。",
+            "pinyin": "Lǎoshī, wǒ tīng bu jiàn.",
+            "es": "Profe, no escucho."
+          },
+          {
+            "hablante": "王一飞",
+            "hanzi": "大家不要说话！听我的问题。",
+            "pinyin": "Dàjiā búyào shuō huà! Tīng wǒ de wèntí.",
+            "es": "¡No hablen! Escuchen mi pregunta."
+          }
+        ]
+      },
+      {
+        "titulo": "La escuela de los chicos",
+        "contexto": "En casa, Liu Ming y Wang Yixue hablan de sus hijos.",
+        "lineas": [
+          {
+            "hablante": "刘明",
+            "hanzi": "明年女儿上中学。",
+            "pinyin": "Míngnián nǚ'ér shàng zhōngxué.",
+            "es": "El año que viene nuestra hija empieza la secundaria."
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "对。儿子也上小学了。",
+            "pinyin": "Duì. Érzi yě shàng xiǎoxué le.",
+            "es": "Sí. Y el nene empieza primaria."
+          },
+          {
+            "hablante": "刘明",
+            "hanzi": "我们家有一个中学生和一个小学生了。",
+            "pinyin": "Wǒmen jiā yǒu yí ge zhōngxuéshēng hé yí ge xiǎoxuéshēng le.",
+            "es": "Vamos a tener una de secundaria y uno de primaria."
+          },
+          {
+            "hablante": "王一雪",
+            "hanzi": "是。太晚了，睡觉吧。",
+            "pinyin": "Shì. Tài wǎn le, shuì jiào ba.",
+            "es": "Sí. Es muy tarde, vamos a dormir."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "unidad": 15,
+    "titulo": "大兴机场见!",
+    "titulo_es": "¡Nos vemos en el aeropuerto de Daxing!",
+    "objetivos": [
+      "Sumar ideas con «…，还/也…».",
+      "Hablar de viajes y planes (去年, 今年, 明年).",
+      "Decir cuánto tarda algo con 要 + tiempo.",
+      "Organizar un encuentro en el aeropuerto."
+    ],
+    "lecciones": [
+      {
+        "numero": 1,
+        "titulo": "La cena en lo de Li Wen",
+        "descripcion": "爱, 还/也 para sumar ideas y 大家多吃点儿."
+      },
+      {
+        "numero": 2,
+        "titulo": "¿A dónde quieren viajar?",
+        "descripcion": "去年, 男朋友, 好玩儿, 西安 y 北京."
+      },
+      {
+        "numero": 3,
+        "titulo": "Nos vemos en Daxing",
+        "descripcion": "飞机, 小时, 时间, 机场, 接 y 住."
+      },
+      {
+        "numero": 4,
+        "titulo": "Lectura y comprensión",
+        "descripcion": "5 párrafos con lo visto hasta esta unidad, con audio y preguntas."
+      }
+    ],
+    "vocabulario": [
+      {
+        "hanzi": "爱",
+        "pinyin": "ài",
+        "significado": "amar, encantar"
+      },
+      {
+        "hanzi": "去年",
+        "pinyin": "qùnián",
+        "significado": "el año pasado"
+      },
+      {
+        "hanzi": "男朋友",
+        "pinyin": "nánpéngyou",
+        "significado": "novio"
+      },
+      {
+        "hanzi": "好玩儿",
+        "pinyin": "hǎowánr",
+        "significado": "divertido"
+      },
+      {
+        "hanzi": "西安",
+        "pinyin": "Xī'ān",
+        "significado": "Xi'an"
+      },
+      {
+        "hanzi": "北京",
+        "pinyin": "Běijīng",
+        "significado": "Beijing"
+      },
+      {
+        "hanzi": "飞机",
+        "pinyin": "fēijī",
+        "significado": "avión"
+      },
+      {
+        "hanzi": "小时",
+        "pinyin": "xiǎoshí",
+        "significado": "hora (duración)"
+      },
+      {
+        "hanzi": "家人",
+        "pinyin": "jiārén",
+        "significado": "familia"
+      },
+      {
+        "hanzi": "时间",
+        "pinyin": "shíjiān",
+        "significado": "tiempo"
+      },
+      {
+        "hanzi": "机场",
+        "pinyin": "jīchǎng",
+        "significado": "aeropuerto"
+      },
+      {
+        "hanzi": "接",
+        "pinyin": "jiē",
+        "significado": "ir a buscar"
+      },
+      {
+        "hanzi": "住",
+        "pinyin": "zhù",
+        "significado": "vivir, alojarse"
+      },
+      {
+        "hanzi": "那",
+        "pinyin": "nà",
+        "significado": "entonces; ese"
+      },
+      {
+        "hanzi": "大兴机场",
+        "pinyin": "Dàxīng Jīchǎng",
+        "significado": "aeropuerto de Daxing"
+      },
+      {
+        "hanzi": "早",
+        "pinyin": "zǎo",
+        "significado": "temprano"
+      }
+    ],
+    "gramatica": [
+      {
+        "titulo": "小语讲堂 · «…，还/也…»",
+        "explicacion": "Dos ideas del mismo nivel se unen con 还 (además) o 也 (también) en la segunda parte, antes del verbo o adjetivo.",
+        "estructura": "A…，还/也 + B…",
+        "ejemplos": [
+          {
+            "hanzi": "这些菜都好吃，还很好看。",
+            "pinyin": "Zhèxiē cài dōu hǎochī, hái hěn hǎokàn.",
+            "es": "Todos estos platos son ricos y además lindos."
+          },
+          {
+            "hanzi": "我喜欢这个，也喜欢那个。",
+            "pinyin": "Wǒ xǐhuan zhège, yě xǐhuan nàge.",
+            "es": "Me gusta este y también aquel."
+          },
+          {
+            "hanzi": "我爱吃中国菜，也喜欢做。",
+            "pinyin": "Wǒ ài chī Zhōngguó cài, yě xǐhuan zuò.",
+            "es": "Me encanta comer comida china y también cocinarla."
+          }
+        ]
+      },
+      {
+        "titulo": "Nota · 要 + tiempo: cuánto tarda",
+        "explicacion": "要 + duración dice cuánto tiempo hace falta.",
+        "estructura": "Viaje + 要 + Duración",
+        "ejemplos": [
+          {
+            "hanzi": "你们的飞机到北京要几个小时？",
+            "pinyin": "Nǐmen de fēijī dào Běijīng yào jǐ ge xiǎoshí?",
+            "es": "¿Cuántas horas tarda su avión a Beijing?"
+          },
+          {
+            "hanzi": "要三个小时。",
+            "pinyin": "Yào sān gè xiǎoshí.",
+            "es": "Tarda tres horas."
+          }
+        ]
+      }
+    ],
+    "dialogos": [
+      {
+        "titulo": "La cena en lo de Li Wen",
+        "contexto": "Li Wen invita a sus amigos a comer comida china.",
+        "lineas": [
+          {
+            "hablante": "李文",
+            "hanzi": "你们爱吃哪个菜？",
+            "pinyin": "Nǐmen ài chī nǎge cài?",
+            "es": "¿Qué plato les gusta más?"
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "我喜欢这个，也喜欢那个。",
+            "pinyin": "Wǒ xǐhuan zhège, yě xǐhuan nàge.",
+            "es": "Me gusta este y también aquel."
+          },
+          {
+            "hablante": "陈天中",
+            "hanzi": "这些菜都好吃，还很好看。",
+            "pinyin": "Zhèxiē cài dōu hǎochī, hái hěn hǎokàn.",
+            "es": "Todos estos platos son ricos y además lindos."
+          },
+          {
+            "hablante": "李文",
+            "hanzi": "我爱吃中国菜，也喜欢做。大家多吃点儿。",
+            "pinyin": "Wǒ ài chī Zhōngguó cài, yě xǐhuan zuò. Dàjiā duō chī diǎnr.",
+            "es": "Me encanta la comida china y también cocinarla. Coman más, todos."
+          }
+        ]
+      },
+      {
+        "titulo": "Planes de viaje",
+        "contexto": "En la casa de Li Wen hablan de las vacaciones.",
+        "lineas": [
+          {
+            "hablante": "李文",
+            "hanzi": "今年你们想去哪儿？",
+            "pinyin": "Jīnnián nǐmen xiǎng qù nǎr?",
+            "es": "¿A dónde quieren ir este año?"
+          },
+          {
+            "hablante": "安妮",
+            "hanzi": "我和男朋友想去西安。",
+            "pinyin": "Wǒ hé nánpéngyou xiǎng qù Xī'ān.",
+            "es": "Mi novio y yo queremos ir a Xi'an."
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "我去年去了西安，非常好玩儿！今年我也想去北京。",
+            "pinyin": "Wǒ qùnián qù le Xī'ān, fēicháng hǎowánr! Jīnnián wǒ yě xiǎng qù Běijīng.",
+            "es": "Fui a Xi'an el año pasado, ¡re divertido! Este año también quiero ir a Beijing."
+          },
+          {
+            "hablante": "李文",
+            "hanzi": "我和王老师明年去北京。",
+            "pinyin": "Wǒ hé Wáng lǎoshī míngnián qù Běijīng.",
+            "es": "El profe Wang y yo vamos a Beijing el año que viene."
+          }
+        ]
+      },
+      {
+        "titulo": "Nos vemos en Daxing",
+        "contexto": "Hablan de los vuelos a Beijing.",
+        "lineas": [
+          {
+            "hablante": "王一飞",
+            "hanzi": "你们的飞机到北京要几个小时？",
+            "pinyin": "Nǐmen de fēijī dào Běijīng yào jǐ ge xiǎoshí?",
+            "es": "¿Cuántas horas tarda su avión a Beijing?"
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "要三个小时。",
+            "pinyin": "Yào sān gè xiǎoshí.",
+            "es": "Tres horas."
+          },
+          {
+            "hablante": "王一飞",
+            "hanzi": "我家人都在北京，我姐姐去机场接你们。",
+            "pinyin": "Wǒ jiārén dōu zài Běijīng, wǒ jiějie qù jīchǎng jiē nǐmen.",
+            "es": "Toda mi familia está en Beijing; mi hermana los va a buscar al aeropuerto."
+          },
+          {
+            "hablante": "白家月",
+            "hanzi": "太好了！那我们大兴机场见！",
+            "pinyin": "Tài hǎo le! Nà wǒmen Dàxīng Jīchǎng jiàn!",
+            "es": "¡Genial! ¡Entonces nos vemos en Daxing!"
+          }
+        ]
+      }
+    ]
+  }
+]

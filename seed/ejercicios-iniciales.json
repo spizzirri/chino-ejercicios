@@ -1,0 +1,239 @@
+[
+  {
+    "id": "saludos-001",
+    "tipo": "opcion_multiple",
+    "consigna": "¿Qué significa 你好?",
+    "opciones": [
+      "Hola",
+      "Gracias",
+      "Adiós",
+      "Perdón"
+    ],
+    "respuesta": "Hola",
+    "tema": "Saludos",
+    "fecha": "2026-12-11",
+    "audio": "你好",
+    "explicacion": "你好 (nǐ hǎo) es el saludo más común: 你 = vos, 好 = bien."
+  },
+  {
+    "id": "saludos-002",
+    "tipo": "escuchar_elegir",
+    "consigna": "Escuchá y elegí lo que significa.",
+    "audio": "谢谢",
+    "opciones": [
+      "Gracias",
+      "Hola",
+      "Perdón",
+      "Nos vemos"
+    ],
+    "respuesta": "Gracias",
+    "tema": "Saludos",
+    "fecha": "2026-12-11",
+    "explicacion": "谢谢 (xièxie) = gracias. La respuesta típica es 不客气 (bú kèqi)."
+  },
+  {
+    "id": "saludos-003",
+    "tipo": "unir_hanzi_pinyin",
+    "consigna": "Uní cada hanzi con su pinyin.",
+    "opciones": [
+      {
+        "hanzi": "你好",
+        "pinyin": "nǐ hǎo"
+      },
+      {
+        "hanzi": "谢谢",
+        "pinyin": "xièxie"
+      },
+      {
+        "hanzi": "再见",
+        "pinyin": "zàijiàn"
+      },
+      {
+        "hanzi": "对不起",
+        "pinyin": "duìbuqǐ"
+      }
+    ],
+    "respuesta": {
+      "你好": "nǐ hǎo",
+      "谢谢": "xièxie",
+      "再见": "zàijiàn",
+      "对不起": "duìbuqǐ"
+    },
+    "tema": "Saludos",
+    "fecha": "2026-12-11"
+  },
+  {
+    "id": "numeros-001",
+    "tipo": "opcion_multiple",
+    "consigna": "¿Qué número es 八?",
+    "opciones": [
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "respuesta": "8",
+    "tema": "Números",
+    "fecha": "2026-12-11",
+    "audio": "八",
+    "explicacion": "八 (bā) = 8. Es el número de la suerte en China."
+  },
+  {
+    "id": "numeros-002",
+    "tipo": "escuchar_elegir",
+    "consigna": "Escuchá el número y elegí el correcto.",
+    "audio": "十五",
+    "opciones": [
+      "15",
+      "50",
+      "5",
+      "51"
+    ],
+    "respuesta": "15",
+    "tema": "Números",
+    "fecha": "2026-12-11",
+    "explicacion": "十五 (shíwǔ) = 10 + 5. En cambio 五十 (wǔshí) = 5 × 10 = 50."
+  },
+  {
+    "id": "numeros-003",
+    "tipo": "unir_hanzi_pinyin",
+    "consigna": "Uní cada número con su pinyin.",
+    "opciones": [
+      {
+        "hanzi": "一",
+        "pinyin": "yī"
+      },
+      {
+        "hanzi": "三",
+        "pinyin": "sān"
+      },
+      {
+        "hanzi": "四",
+        "pinyin": "sì"
+      },
+      {
+        "hanzi": "十",
+        "pinyin": "shí"
+      }
+    ],
+    "respuesta": {
+      "一": "yī",
+      "三": "sān",
+      "四": "sì",
+      "十": "shí"
+    },
+    "tema": "Números",
+    "fecha": "2026-12-11"
+  },
+  {
+    "id": "familia-001",
+    "tipo": "opcion_multiple",
+    "consigna": "¿Cómo se dice «mamá» en chino?",
+    "opciones": [
+      "爸爸",
+      "妈妈",
+      "哥哥",
+      "姐姐"
+    ],
+    "respuesta": "妈妈",
+    "tema": "Familia",
+    "fecha": "2026-12-11",
+    "audio": "妈妈",
+    "explicacion": "妈妈 (māma) = mamá; 爸爸 (bàba) = papá."
+  },
+  {
+    "id": "familia-002",
+    "tipo": "ordenar_oracion",
+    "consigna": "Ordená: «Este es mi papá».",
+    "opciones": [
+      "爸爸",
+      "是",
+      "这",
+      "我"
+    ],
+    "respuesta": [
+      "这",
+      "是",
+      "我",
+      "爸爸"
+    ],
+    "tema": "Familia",
+    "fecha": "2026-12-11",
+    "audio": "这是我爸爸",
+    "explicacion": "这是我爸爸 (zhè shì wǒ bàba). Con familiares cercanos se suele omitir 的."
+  },
+  {
+    "id": "familia-003",
+    "tipo": "escuchar_elegir",
+    "consigna": "Escuchá y elegí quién es.",
+    "audio": "哥哥",
+    "opciones": [
+      "Hermano mayor",
+      "Hermana mayor",
+      "Hermano menor",
+      "Hermana menor"
+    ],
+    "respuesta": "Hermano mayor",
+    "tema": "Familia",
+    "fecha": "2026-12-11",
+    "explicacion": "哥哥 (gēge) = hermano mayor; 弟弟 (dìdi) = hermano menor."
+  },
+  {
+    "id": "comida-001",
+    "tipo": "opcion_multiple",
+    "consigna": "¿Qué significa 喝茶?",
+    "opciones": [
+      "Tomar té",
+      "Comer arroz",
+      "Tomar agua",
+      "Comer fruta"
+    ],
+    "respuesta": "Tomar té",
+    "tema": "Comida y vida diaria",
+    "fecha": "2026-12-11",
+    "audio": "喝茶",
+    "explicacion": "喝 (hē) = tomar/beber, 茶 (chá) = té."
+  },
+  {
+    "id": "comida-002",
+    "tipo": "ordenar_oracion",
+    "consigna": "Ordená: «Yo como arroz».",
+    "opciones": [
+      "米饭",
+      "我",
+      "吃"
+    ],
+    "respuesta": [
+      "我",
+      "吃",
+      "米饭"
+    ],
+    "tema": "Comida y vida diaria",
+    "fecha": "2026-12-11",
+    "audio": "我吃米饭",
+    "explicacion": "Orden básico: sujeto + verbo + objeto → 我吃米饭 (wǒ chī mǐfàn)."
+  },
+  {
+    "id": "comida-003",
+    "tipo": "ordenar_oracion",
+    "consigna": "Ordená: «¿Querés tomar agua?»",
+    "opciones": [
+      "喝",
+      "你",
+      "吗",
+      "水",
+      "想"
+    ],
+    "respuesta": [
+      "你",
+      "想",
+      "喝",
+      "水",
+      "吗"
+    ],
+    "tema": "Comida y vida diaria",
+    "fecha": "2026-12-11",
+    "audio": "你想喝水吗",
+    "explicacion": "吗 (ma) al final convierte la oración en pregunta de sí/no."
+  }
+]

@@ -1,0 +1,57 @@
+// Service worker: app shell precacheada + network-first para TODO (API y estáticos), con caché solo como respaldo offline.
+// Network-first en estáticos evita mezclar módulos viejos y nuevos tras un deploy (el Worker responde con ETag, así que es barato).
+const VERSION = "chinito-v9-audio";
+// Audios MP3: cache-first a demanda (no se precachean). Caché aparte que sobrevive a los cambios de versión:
+// el nombre del archivo es un hash del texto, así que si el audio cambia, cambia la URL.
+const AUDIO_CACHE = "chinito-audio-v1";
+const API_CACHE = "chinito-api-v6";
+// Solo URLs que responden 200 directo (nada de /index.html: el Worker lo redirige con 307 a "/").
+const SHELL = [
+  "/", "/styles.css", "/config.js", "/manifest.webmanifest",
+  "/js/app.js", "/js/examen.js", "/js/api.js", "/js/storage.js", "/js/tts.js", "/js/ui.js", "/js/lineas.js", "/js/palabras.js", "/js/diccionario.js", "/js/popup.js", "/js/audio-clave.js", "/audio/manifest.json",
+  "/js/tipos/opcion_multiple.js", "/js/tipos/unir_hanzi_pinyin.js", "/js/tipos/ordenar_oracion.js", "/js/tipos/escuchar_elegir.js", "/js/tipos/comprension_lectora.js",
+  "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png",
+];
+
+self.addEventListener("install", (e) => {
+  // cache: "reload" salta la caché HTTP del navegador para que el precache sea de la versión recién desplegada.
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION && k !== API_CACHE && k !== AUDIO_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+const esAPI = (p) => p.startsWith("/ejercicios") || p === "/temas" || p === "/unidades" || p.startsWith("/unidades/");
+
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  if (esAPI(url.pathname)) {
+    // Network-first: siempre lo último de D1; si no hay red, lo último guardado.
+    e.respondWith(fetch(req).then((res) => {
+      if (res.ok) { const copia = res.clone(); caches.open(API_CACHE).then((c) => c.put(req, copia)); }
+      return res;
+    }).catch(() => caches.match(req).then((r) => r || new Response(JSON.stringify({ ejercicios: [], temas: [], unidades: [], total: 0, offline: true }), { headers: { "Content-Type": "application/json" } }))));
+    return;
+  }
+  if (url.pathname.startsWith("/audio/") && url.pathname.endsWith(".mp3")) {
+    // <audio> puede pedir rangos (206, no se pueden guardar): se cachea la respuesta completa y se sirve esa.
+    e.respondWith(caches.open(AUDIO_CACHE).then((c) => c.match(url.pathname).then((hit) => hit || fetch(url.pathname).then((res) => {
+      if (res.ok && res.status === 200) c.put(url.pathname, res.clone());
+      return res;
+    }))).catch(() => Response.error()));
+    return;
+  }
+  if (req.mode === "navigate") {
+    // Navegación: red; si falla, la app shell guardada ("/", nunca una respuesta redirigida).
+    e.respondWith(fetch(req).catch(() => caches.match("/", { ignoreSearch: true }).then((r) => r || Response.error())));
+    return;
+  }
+  // Estáticos (js, css, iconos): network-first con respaldo en caché; si la red devuelve 200 se actualiza la copia.
+  e.respondWith(fetch(req).then((res) => {
+    if (res.ok && !res.redirected) { const c = res.clone(); caches.open(VERSION).then((cc) => cc.put(req, c)); }
+    return res;
+  }).catch(() => caches.match(req).then((r) => r || Response.error())));
+});

@@ -1,0 +1,12552 @@
+{
+"一|yī": {
+"texto": "一",
+"src": [
+"syl",
+"yi1"
+],
+"archivo": "b1a3962b441f.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"popup",
+"vocab"
+]
+},
+"一下": {
+"texto": "一下",
+"src": [
+"hsk",
+"一下"
+],
+"archivo": "a682cf4c9cd8.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"一个": {
+"texto": "一个",
+"src": [
+"tts",
+"一个"
+],
+"archivo": "d8e3ae229f05.mp3",
+"tipos": [
+"ficha"
+]
+},
+"一些": {
+"texto": "一些",
+"src": [
+"hsk",
+"一些"
+],
+"archivo": "b86b2e837c6f.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha"
+]
+},
+"一千五百二十八": {
+"texto": "一千五百二十八",
+"src": [
+"tts",
+"一千五百二十八"
+],
+"archivo": "48675b17949e.mp3",
+"tipos": [
+"ejemplo",
+"oracion"
+]
+},
+"一半": {
+"texto": "一半",
+"src": [
+"hsk",
+"一半"
+],
+"archivo": "a8601c41f22b.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"一家": {
+"texto": "一家",
+"src": [
+"tts",
+"一家"
+],
+"archivo": "a6784ed5c1eb.mp3",
+"tipos": [
+"ficha"
+]
+},
+"一斤": {
+"texto": "一斤",
+"src": [
+"tts",
+"一斤"
+],
+"archivo": "93603866cae3.mp3",
+"tipos": [
+"ficha"
+]
+},
+"一斤有四十个": {
+"texto": "一斤有四十个",
+"src": [
+"tts",
+"一斤有四十个"
+],
+"archivo": "7ff20e0a7898.mp3",
+"tipos": [
+"oracion"
+]
+},
+"一斤有四十个。": {
+"texto": "一斤有四十个。",
+"src": [
+"tts",
+"一斤有四十个。"
+],
+"archivo": "bb21e5c04889.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"一本": {
+"texto": "一本",
+"src": [
+"tts",
+"一本"
+],
+"archivo": "597f7d7862cf.mp3",
+"tipos": [
+"ficha"
+]
+},
+"一杯": {
+"texto": "一杯",
+"src": [
+"tts",
+"一杯"
+],
+"archivo": "74bd10b802ed.mp3",
+"tipos": [
+"ficha"
+]
+},
+"一点儿": {
+"texto": "一点儿",
+"src": [
+"hsk",
+"一点儿"
+],
+"archivo": "b34e4ca73460.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha"
+]
+},
+"一百": {
+"texto": "一百",
+"src": [
+"apunte",
+"4e00-767e"
+],
+"archivo": "2a7cbc17dce2.mp3",
+"tipos": [
+"unir"
+]
+},
+"一飞忙吗": {
+"texto": "一飞忙吗",
+"src": [
+"tts",
+"一飞忙吗"
+],
+"archivo": "7ff5f0f9cde8.mp3",
+"tipos": [
+"oracion"
+]
+},
+"一飞忙吗？": {
+"texto": "一飞忙吗？",
+"src": [
+"tts",
+"一飞忙吗？"
+],
+"archivo": "32fe0c7b014b.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"一飞忙吗？他很忙。他有多少个学生？他有二十个学生。": {
+"texto": "一飞忙吗？他很忙。他有多少个学生？他有二十个学生。",
+"src": [
+"tts",
+"一飞忙吗？他很忙。他有多少个学生？他有二十个学生。"
+],
+"archivo": "d7d4d6095934.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"七|qī": {
+"texto": "七",
+"src": [
+"syl",
+"qi1"
+],
+"archivo": "245439877a89.mp3",
+"tipos": [
+"opcion_multiple.audio",
+"ficha",
+"vocab",
+"popup"
+]
+},
+"万|wàn": {
+"texto": "万",
+"src": [
+"syl",
+"wan4"
+],
+"archivo": "77f5eefbe078.mp3",
+"tipos": [
+"ficha",
+"vocab"
+]
+},
+"三|sān": {
+"texto": "三",
+"src": [
+"syl",
+"san1"
+],
+"archivo": "fdd6d096cd43.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"上|shàng": {
+"texto": "上",
+"src": [
+"syl",
+"shang4"
+],
+"archivo": "6c7147c8a165.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"上午": {
+"texto": "上午",
+"src": [
+"hsk",
+"上午"
+],
+"archivo": "e214ee22dd6c.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"上午八点四十。": {
+"texto": "上午八点四十。",
+"src": [
+"tts",
+"上午八点四十。"
+],
+"archivo": "294b1df551b6.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"上学": {
+"texto": "上学",
+"src": [
+"hsk",
+"上学"
+],
+"archivo": "b18de936add8.mp3",
+"tipos": [
+"vocab",
+"opcion_multiple.audio",
+"unir",
+"popup"
+]
+},
+"上火车后，有些人睡觉了，有些人看书。陈天中看了一个电影，他没看见王老师。": {
+"texto": "上火车后，有些人睡觉了，有些人看书。陈天中看了一个电影，他没看见王老师。",
+"src": [
+"tts",
+"上火车后，有些人睡觉了，有些人看书。陈天中看了一个电影，他没看见王老师。"
+],
+"archivo": "7512bce14f12.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"上班": {
+"texto": "上班",
+"src": [
+"hsk",
+"上班"
+],
+"archivo": "2d85d609b919.mp3",
+"tipos": [
+"vocab",
+"ficha",
+"popup"
+]
+},
+"上课": {
+"texto": "上课",
+"src": [
+"hsk",
+"上课"
+],
+"archivo": "14f4569aeb9a.mp3",
+"tipos": [
+"unir",
+"ficha"
+]
+},
+"下|xià": {
+"texto": "下",
+"src": [
+"syl",
+"xia4"
+],
+"archivo": "523404a7d1cb.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"popup",
+"vocab"
+]
+},
+"下午": {
+"texto": "下午",
+"src": [
+"hsk",
+"下午"
+],
+"archivo": "1dfaab6548e1.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"下午两点你能到吗？": {
+"texto": "下午两点你能到吗？",
+"src": [
+"tts",
+"下午两点你能到吗？"
+],
+"archivo": "4032f73c7334.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"下午我还有事": {
+"texto": "下午我还有事",
+"src": [
+"tts",
+"下午我还有事"
+],
+"archivo": "2e831b9ef3d9.mp3",
+"tipos": [
+"oracion"
+]
+},
+"下午我还有事。": {
+"texto": "下午我还有事。",
+"src": [
+"tts",
+"下午我还有事。"
+],
+"archivo": "fbdcf54fd9db.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"下班": {
+"texto": "下班",
+"src": [
+"hsk",
+"下班"
+],
+"archivo": "cb9667be3556.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"unir",
+"opcion_multiple.audio"
+]
+},
+"下课": {
+"texto": "下课",
+"src": [
+"hsk",
+"下课"
+],
+"archivo": "30c20c563d64.mp3",
+"tipos": [
+"unir"
+]
+},
+"下雨": {
+"texto": "下雨",
+"src": [
+"apunte",
+"4e0b-96e8"
+],
+"archivo": "b94ed83e391b.mp3",
+"tipos": [
+"unir"
+]
+},
+"下雨了": {
+"texto": "下雨了",
+"src": [
+"tts",
+"下雨了"
+],
+"archivo": "46d8d6cecc17.mp3",
+"tipos": [
+"oracion"
+]
+},
+"下雨了。": {
+"texto": "下雨了。",
+"src": [
+"apunte",
+"4e0b-96e8-4e86-3002"
+],
+"archivo": "fdcba14c7ccd.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"下雪": {
+"texto": "下雪",
+"src": [
+"apunte",
+"4e0b-96ea"
+],
+"archivo": "e192f627f1d6.mp3",
+"tipos": [
+"ficha",
+"unir"
+]
+},
+"不|bù": {
+"texto": "不",
+"src": [
+"syl",
+"bu4"
+],
+"archivo": "d55086b92b31.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"不客气": {
+"texto": "不客气",
+"src": [
+"tts",
+"不客气"
+],
+"archivo": "bbc044d7ea13.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"unir"
+]
+},
+"不客气！": {
+"texto": "不客气！",
+"src": [
+"tts",
+"不客气！"
+],
+"archivo": "f881cde091ec.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"不客气。你明天上午在哪儿？": {
+"texto": "不客气。你明天上午在哪儿？",
+"src": [
+"tts",
+"不客气。你明天上午在哪儿？"
+],
+"archivo": "b7f26380b0ae.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"不客气你明天上午在哪儿": {
+"texto": "不客气你明天上午在哪儿",
+"src": [
+"tts",
+"不客气你明天上午在哪儿"
+],
+"archivo": "e69c13525a03.mp3",
+"tipos": [
+"oracion"
+]
+},
+"不是": {
+"texto": "不是",
+"src": [
+"hsk",
+"不是"
+],
+"archivo": "e5d9c6c8a8ec.mp3",
+"tipos": [
+"ficha"
+]
+},
+"不能，这些是女孩子穿的衣服。": {
+"texto": "不能，这些是女孩子穿的衣服。",
+"src": [
+"tts",
+"不能，这些是女孩子穿的衣服。"
+],
+"archivo": "7930ef5fdf50.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"不能这些是女孩子穿的衣服": {
+"texto": "不能这些是女孩子穿的衣服",
+"src": [
+"tts",
+"不能这些是女孩子穿的衣服"
+],
+"archivo": "4968f5daf611.mp3",
+"tipos": [
+"oracion"
+]
+},
+"不要": {
+"texto": "不要",
+"src": [
+"hsk",
+"不要"
+],
+"archivo": "adbe24684427.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"不贵": {
+"texto": "不贵",
+"src": [
+"tts",
+"不贵"
+],
+"archivo": "18762a912725.mp3",
+"tipos": [
+"ficha"
+]
+},
+"东西": {
+"texto": "东西",
+"src": [
+"hsk",
+"东西"
+],
+"archivo": "949fb2e91418.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"ficha"
+]
+},
+"两|liǎng": {
+"texto": "两",
+"src": [
+"syl",
+"liang3"
+],
+"archivo": "7609ce72450a.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"两个": {
+"texto": "两个",
+"src": [
+"tts",
+"两个"
+],
+"archivo": "e8fbb0340c3a.mp3",
+"tipos": [
+"ficha"
+]
+},
+"两个人": {
+"texto": "两个人",
+"src": [
+"apunte",
+"4e24-4e2a-4eba"
+],
+"archivo": "dc433016f165.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio",
+"oracion"
+]
+},
+"两点": {
+"texto": "两点",
+"src": [
+"tts",
+"两点"
+],
+"archivo": "5ba5d609e791.mp3",
+"tipos": [
+"ficha"
+]
+},
+"个|gè": {
+"texto": "个",
+"src": [
+"syl",
+"ge4"
+],
+"archivo": "062b8c12e8ca.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"中午": {
+"texto": "中午",
+"src": [
+"hsk",
+"中午"
+],
+"archivo": "0c5382c1dbbb.mp3",
+"tipos": [
+"vocab",
+"unir",
+"popup"
+]
+},
+"中国": {
+"texto": "中国",
+"src": [
+"apunte",
+"4e2d-56fd"
+],
+"archivo": "101806f57c32.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"中国人": {
+"texto": "中国人",
+"src": [
+"apunte",
+"4e2d-56fd-4eba"
+],
+"archivo": "bf72e07ef4f6.mp3",
+"tipos": [
+"ficha"
+]
+},
+"中国菜": {
+"texto": "中国菜",
+"src": [
+"apunte",
+"4e2d-56fd-83dc"
+],
+"archivo": "d8fcfae4cabc.mp3",
+"tipos": [
+"ficha",
+"unir"
+]
+},
+"中学": {
+"texto": "中学",
+"src": [
+"hsk",
+"中学"
+],
+"archivo": "57b7065539d3.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"unir"
+]
+},
+"中学生": {
+"texto": "中学生",
+"src": [
+"tts",
+"中学生"
+],
+"archivo": "c292a963ca57.mp3",
+"tipos": [
+"vocab",
+"popup"
+]
+},
+"中文": {
+"texto": "中文",
+"src": [
+"hsk",
+"中文"
+],
+"archivo": "7be2d2d20c10.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"中文书": {
+"texto": "中文书",
+"src": [
+"tts",
+"中文书"
+],
+"archivo": "ff9a8db827d6.mp3",
+"tipos": [
+"ficha"
+]
+},
+"乐|lè": {
+"texto": "乐",
+"src": [
+"syl",
+"le4"
+],
+"archivo": "80e1e5c9a0c3.mp3",
+"tipos": [
+"ficha",
+"popup"
+]
+},
+"九|jiǔ": {
+"texto": "九",
+"src": [
+"syl",
+"jiu3"
+],
+"archivo": "95580cb76646.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"九月八号": {
+"texto": "九月八号",
+"src": [
+"tts",
+"九月八号"
+],
+"archivo": "57998605d1ff.mp3",
+"tipos": [
+"oracion"
+]
+},
+"九月八号。": {
+"texto": "九月八号。",
+"src": [
+"tts",
+"九月八号。"
+],
+"archivo": "71e83d569b54.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"九百九十九": {
+"texto": "九百九十九",
+"src": [
+"tts",
+"九百九十九"
+],
+"archivo": "2a499fd00c49.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"也|yě": {
+"texto": "也",
+"src": [
+"syl",
+"ye3"
+],
+"archivo": "c3b6be9a48a0.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"书|shū": {
+"texto": "书",
+"src": [
+"syl",
+"shu1"
+],
+"archivo": "0c90257d6e45.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"书店": {
+"texto": "书店",
+"src": [
+"hsk",
+"书店"
+],
+"archivo": "0b084710a960.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"买|mǎi": {
+"texto": "买",
+"src": [
+"syl",
+"mai3"
+],
+"archivo": "7ca610e1577b.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"买菜": {
+"texto": "买菜",
+"src": [
+"tts",
+"买菜"
+],
+"archivo": "665b3047a22c.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir"
+]
+},
+"了|le": {
+"texto": "了",
+"src": [
+"syl",
+"liao3"
+],
+"archivo": "d3a11ca0674d.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"事|shì": {
+"texto": "事",
+"src": [
+"syl",
+"shi4"
+],
+"archivo": "df551ddb7019.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab"
+]
+},
+"二|èr": {
+"texto": "二",
+"src": [
+"syl",
+"er4"
+],
+"archivo": "6f97593951d7.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"二十": {
+"texto": "二十",
+"src": [
+"tts",
+"二十"
+],
+"archivo": "64545f0c2fba.mp3",
+"tipos": [
+"unir"
+]
+},
+"五|wǔ": {
+"texto": "五",
+"src": [
+"syl",
+"wu3"
+],
+"archivo": "e9ced34c06f4.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"vocab",
+"popup"
+]
+},
+"五块钱": {
+"texto": "五块钱",
+"src": [
+"tts",
+"五块钱"
+],
+"archivo": "845780140630.mp3",
+"tipos": [
+"ficha"
+]
+},
+"些|xiē": {
+"texto": "些",
+"src": [
+"syl",
+"xie1"
+],
+"archivo": "1764d1158088.mp3",
+"tipos": [
+"ficha",
+"popup"
+]
+},
+"人|rén": {
+"texto": "人",
+"src": [
+"syl",
+"ren2"
+],
+"archivo": "7ffaafffba1a.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup"
+]
+},
+"什么": {
+"texto": "什么",
+"src": [
+"hsk",
+"什么"
+],
+"archivo": "1d57c0fe68f2.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"什么时候": {
+"texto": "什么时候",
+"src": [
+"tts",
+"什么时候"
+],
+"archivo": "1418b1c645b2.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha"
+]
+},
+"今天": {
+"texto": "今天",
+"src": [
+"hsk",
+"今天"
+],
+"archivo": "17e83cc25e22.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"今天九月八号，星期日。": {
+"texto": "今天九月八号，星期日。",
+"src": [
+"tts",
+"今天九月八号，星期日。"
+],
+"archivo": "de6cbaf3ee42.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"今天五月十号，星期日。今天我不上班，我休息。我会做饭，我做面条儿。明天星期一，我上班。": {
+"texto": "今天五月十号，星期日。今天我不上班，我休息。我会做饭，我做面条儿。明天星期一，我上班。",
+"src": [
+"tts",
+"今天五月十号，星期日。今天我不上班，我休息。我会做饭，我做面条儿。明天星期一，我上班。"
+],
+"archivo": "87a5fc84aa50.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"今天他要去超市吗": {
+"texto": "今天他要去超市吗",
+"src": [
+"tts",
+"今天他要去超市吗"
+],
+"archivo": "1db87c9042b4.mp3",
+"tipos": [
+"oracion"
+]
+},
+"今天他要去超市吗？": {
+"texto": "今天他要去超市吗？",
+"src": [
+"tts",
+"今天他要去超市吗？"
+],
+"archivo": "3d4fd1960b6e.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"今天几号": {
+"texto": "今天几号",
+"src": [
+"tts",
+"今天几号"
+],
+"archivo": "9e8aba717d94.mp3",
+"tipos": [
+"oracion"
+]
+},
+"今天几号？": {
+"texto": "今天几号？",
+"src": [
+"apunte",
+"4eca-5929-51e0-53f7-ff1f"
+],
+"archivo": "9004b4779af3.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"今天几号？九月八号。今天星期几？星期日。今天我休息。": {
+"texto": "今天几号？九月八号。今天星期几？星期日。今天我休息。",
+"src": [
+"tts",
+"今天几号？九月八号。今天星期几？星期日。今天我休息。"
+],
+"archivo": "738bb8786422.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"今天天气太热了！王一雪下班后没回家，她去超市买了一些水果和水。回家后，她喝了很多水，吃了两个苹果。": {
+"texto": "今天天气太热了！王一雪下班后没回家，她去超市买了一些水果和水。回家后，她喝了很多水，吃了两个苹果。",
+"src": [
+"tts",
+"今天天气太热了！王一雪下班后没回家，她去超市买了一些水果和水。回家后，她喝了很多水，吃了两个苹果。"
+],
+"archivo": "df7a06f049e5.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"今天天气怎么样": {
+"texto": "今天天气怎么样",
+"src": [
+"tts",
+"今天天气怎么样"
+],
+"archivo": "f1a224b1179d.mp3",
+"tipos": [
+"oracion"
+]
+},
+"今天我休息": {
+"texto": "今天我休息",
+"src": [
+"tts",
+"今天我休息"
+],
+"archivo": "cc38495aa7fd.mp3",
+"tipos": [
+"oracion"
+]
+},
+"今天星期几": {
+"texto": "今天星期几",
+"src": [
+"tts",
+"今天星期几"
+],
+"archivo": "17f4a65d1181.mp3",
+"tipos": [
+"oracion"
+]
+},
+"今天星期几？": {
+"texto": "今天星期几？",
+"src": [
+"apunte",
+"4eca-5929-661f-671f-51e0-ff1f"
+],
+"archivo": "4fb1a28804b1.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea"
+]
+},
+"今天星期日。": {
+"texto": "今天星期日。",
+"src": [
+"tts",
+"今天星期日。"
+],
+"archivo": "9790386f9c10.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"今年": {
+"texto": "今年",
+"src": [
+"hsk",
+"今年"
+],
+"archivo": "fe9ea3f07077.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"今年你们想去哪儿": {
+"texto": "今年你们想去哪儿",
+"src": [
+"tts",
+"今年你们想去哪儿"
+],
+"archivo": "acd86deb2660.mp3",
+"tipos": [
+"oracion"
+]
+},
+"今年你们想去哪儿？": {
+"texto": "今年你们想去哪儿？",
+"src": [
+"tts",
+"今年你们想去哪儿？"
+],
+"archivo": "04efbda9c56c.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"今年你们想去哪儿？我和男朋友想去西安。我去年去了西安，非常好玩儿！今年我也想去北京。我和王老师明年去北京。": {
+"texto": "今年你们想去哪儿？我和男朋友想去西安。我去年去了西安，非常好玩儿！今年我也想去北京。我和王老师明年去北京。",
+"src": [
+"tts",
+"今年你们想去哪儿？我和男朋友想去西安。我去年去了西安，非常好玩儿！今年我也想去北京。我和王老师明年去北京。"
+],
+"archivo": "0e4195527e78.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"今年我也想去北京。": {
+"texto": "今年我也想去北京。",
+"src": [
+"tts",
+"今年我也想去北京。"
+],
+"archivo": "36d1bf4400bd.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"他|tā": {
+"texto": "他",
+"src": [
+"syl",
+"ta1"
+],
+"archivo": "5ea2d9d6cd8f.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"他不是老师": {
+"texto": "他不是老师",
+"src": [
+"tts",
+"他不是老师"
+],
+"archivo": "c244efefd265.mp3",
+"tipos": [
+"oracion"
+]
+},
+"他不是老师。": {
+"texto": "他不是老师。",
+"src": [
+"tts",
+"他不是老师。"
+],
+"archivo": "97f702bf11b1.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"他五岁": {
+"texto": "他五岁",
+"src": [
+"tts",
+"他五岁"
+],
+"archivo": "7e47429a3eec.mp3",
+"tipos": [
+"oracion"
+]
+},
+"他五岁。": {
+"texto": "他五岁。",
+"src": [
+"tts",
+"他五岁。"
+],
+"archivo": "bfbb88f9a770.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"他今天要和小朋友玩": {
+"texto": "他今天要和小朋友玩",
+"src": [
+"tts",
+"他今天要和小朋友玩"
+],
+"archivo": "dca45fbff52f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"他今天要和小朋友玩。": {
+"texto": "他今天要和小朋友玩。",
+"src": [
+"tts",
+"他今天要和小朋友玩。"
+],
+"archivo": "900151f65580.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"他很忙。": {
+"texto": "他很忙。",
+"src": [
+"tts",
+"他很忙。"
+],
+"archivo": "8c38ff4f7511.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"他有二十个学生": {
+"texto": "他有二十个学生",
+"src": [
+"tts",
+"他有二十个学生"
+],
+"archivo": "92cbeda7f41f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"他有二十个学生。": {
+"texto": "他有二十个学生。",
+"src": [
+"tts",
+"他有二十个学生。"
+],
+"archivo": "20e296c42e28.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"他有多少个学生？": {
+"texto": "他有多少个学生？",
+"src": [
+"tts",
+"他有多少个学生？"
+],
+"archivo": "fa06ae0d1ccf.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"们|men": {
+"texto": "们",
+"src": [
+"syl",
+"men2"
+],
+"archivo": "425c624ae901.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"件|jiàn": {
+"texto": "件",
+"src": [
+"syl",
+"jian4"
+],
+"archivo": "80203e9d14d4.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"休息": {
+"texto": "休息",
+"src": [
+"hsk",
+"休息"
+],
+"archivo": "da11d57634b6.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"会|huì": {
+"texto": "会",
+"src": [
+"syl",
+"hui4"
+],
+"archivo": "e39e654c6e42.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"住|zhù": {
+"texto": "住",
+"src": [
+"syl",
+"zhu4"
+],
+"archivo": "4188cdd048ae.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"unir",
+"popup"
+]
+},
+"你|nǐ": {
+"texto": "你",
+"src": [
+"syl",
+"ni3"
+],
+"archivo": "7992db525dbd.mp3",
+"tipos": [
+"opcion_multiple.audio",
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"你什么时候能到饭店？": {
+"texto": "你什么时候能到饭店？",
+"src": [
+"tts",
+"你什么时候能到饭店？"
+],
+"archivo": "c65ca83084ba.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"你们": {
+"texto": "你们",
+"src": [
+"hsk",
+"你们"
+],
+"archivo": "2fda3d6ec667.mp3",
+"tipos": [
+"unir",
+"ficha"
+]
+},
+"你们上火车后看见王老师了吗": {
+"texto": "你们上火车后看见王老师了吗",
+"src": [
+"tts",
+"你们上火车后看见王老师了吗"
+],
+"archivo": "4129a2cf29f2.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你们上火车后看见王老师了吗？": {
+"texto": "你们上火车后看见王老师了吗？",
+"src": [
+"tts",
+"你们上火车后看见王老师了吗？"
+],
+"archivo": "d1b5f4eaec84.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"你们上火车后看见王老师了吗？看见了。有些人睡觉了，我看了一个电影。": {
+"texto": "你们上火车后看见王老师了吗？看见了。有些人睡觉了，我看了一个电影。",
+"src": [
+"tts",
+"你们上火车后看见王老师了吗？看见了。有些人睡觉了，我看了一个电影。"
+],
+"archivo": "f56f918ef6db.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"你们会说汉语了，也会写汉字吗？": {
+"texto": "你们会说汉语了，也会写汉字吗？",
+"src": [
+"tts",
+"你们会说汉语了，也会写汉字吗？"
+],
+"archivo": "a490a2e748af.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"你们会说汉语了，也会写汉字吗？我们都会写了。老师，我听不见。大家不要说话！听我的问题。": {
+"texto": "你们会说汉语了，也会写汉字吗？我们都会写了。老师，我听不见。大家不要说话！听我的问题。",
+"src": [
+"tts",
+"你们会说汉语了，也会写汉字吗？我们都会写了。老师，我听不见。大家不要说话！听我的问题。"
+],
+"archivo": "244c056c6644.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"你们会说汉语了。": {
+"texto": "你们会说汉语了。",
+"src": [
+"tts",
+"你们会说汉语了。"
+],
+"archivo": "054d657d21f4.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"你们好": {
+"texto": "你们好",
+"src": [
+"tts",
+"你们好"
+],
+"archivo": "567ed4ac611f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你们好！": {
+"texto": "你们好！",
+"src": [
+"apunte",
+"4f60-4eec-597d-ff01"
+],
+"archivo": "322b8c2e6f24.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"你们爱吃哪个菜": {
+"texto": "你们爱吃哪个菜",
+"src": [
+"tts",
+"你们爱吃哪个菜"
+],
+"archivo": "84b9c705b014.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你们爱吃哪个菜？": {
+"texto": "你们爱吃哪个菜？",
+"src": [
+"tts",
+"你们爱吃哪个菜？"
+],
+"archivo": "125ebec1156c.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"你们爱吃哪个菜？我喜欢这个，也喜欢那个。这些菜都好吃，还很好看。我爱吃中国菜，也喜欢做。大家多吃点儿。": {
+"texto": "你们爱吃哪个菜？我喜欢这个，也喜欢那个。这些菜都好吃，还很好看。我爱吃中国菜，也喜欢做。大家多吃点儿。",
+"src": [
+"tts",
+"你们爱吃哪个菜？我喜欢这个，也喜欢那个。这些菜都好吃，还很好看。我爱吃中国菜，也喜欢做。大家多吃点儿。"
+],
+"archivo": "f1c3bd849826.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"你们的飞机到北京要几个小时": {
+"texto": "你们的飞机到北京要几个小时",
+"src": [
+"tts",
+"你们的飞机到北京要几个小时"
+],
+"archivo": "25b2053ae416.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你们的飞机到北京要几个小时？": {
+"texto": "你们的飞机到北京要几个小时？",
+"src": [
+"tts",
+"你们的飞机到北京要几个小时？"
+],
+"archivo": "9d93e133c0e3.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"你们的飞机到北京要几个小时？要三个小时。我家人都在北京，我姐姐去机场接你们。太好了！那我们大兴机场见！": {
+"texto": "你们的飞机到北京要几个小时？要三个小时。我家人都在北京，我姐姐去机场接你们。太好了！那我们大兴机场见！",
+"src": [
+"tts",
+"你们的飞机到北京要几个小时？要三个小时。我家人都在北京，我姐姐去机场接你们。太好了！那我们大兴机场见！"
+],
+"archivo": "00b784e1c2a1.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"你会做饭吗": {
+"texto": "你会做饭吗",
+"src": [
+"tts",
+"你会做饭吗"
+],
+"archivo": "f92924132f2c.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你会做饭吗？": {
+"texto": "你会做饭吗？",
+"src": [
+"tts",
+"你会做饭吗？"
+],
+"archivo": "b960bc76a3e3.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"你会做饭吗？我会做面条儿，也会做一些菜。你会做饺子吗？我不会。": {
+"texto": "你会做饭吗？我会做面条儿，也会做一些菜。你会做饺子吗？我不会。",
+"src": [
+"tts",
+"你会做饭吗？我会做面条儿，也会做一些菜。你会做饺子吗？我不会。"
+],
+"archivo": "94181b5f7c1f.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"你会做饺子吗": {
+"texto": "你会做饺子吗",
+"src": [
+"tts",
+"你会做饺子吗"
+],
+"archivo": "b3c9013f3dab.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你会做饺子吗？": {
+"texto": "你会做饺子吗？",
+"src": [
+"tts",
+"你会做饺子吗？"
+],
+"archivo": "71c2f9341643.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"你儿子几岁": {
+"texto": "你儿子几岁",
+"src": [
+"tts",
+"你儿子几岁"
+],
+"archivo": "67be37ace0a5.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你儿子几岁？": {
+"texto": "你儿子几岁？",
+"src": [
+"tts",
+"你儿子几岁？"
+],
+"archivo": "11e755a3bd53.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"你几点下课？": {
+"texto": "你几点下课？",
+"src": [
+"tts",
+"你几点下课？"
+],
+"archivo": "ce9ac9ef097a.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"你去不去超市": {
+"texto": "你去不去超市",
+"src": [
+"tts",
+"你去不去超市"
+],
+"archivo": "a6964cc0fb05.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你去不去超市？": {
+"texto": "你去不去超市？",
+"src": [
+"tts",
+"你去不去超市？"
+],
+"archivo": "f97627fbb64a.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"你去哪儿": {
+"texto": "你去哪儿",
+"src": [
+"tts",
+"你去哪儿"
+],
+"archivo": "c308a1f1f128.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你去超市买什么": {
+"texto": "你去超市买什么",
+"src": [
+"tts",
+"你去超市买什么"
+],
+"archivo": "374b75107386.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你去超市买什么？": {
+"texto": "你去超市买什么？",
+"src": [
+"tts",
+"你去超市买什么？"
+],
+"archivo": "7a9cc5566c4e.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"你叫什么名字": {
+"texto": "你叫什么名字",
+"src": [
+"tts",
+"你叫什么名字"
+],
+"archivo": "29d3e04e56a7.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你叫什么名字？": {
+"texto": "你叫什么名字？",
+"src": [
+"apunte",
+"4f60-53eb-4ec0-4e48-540d-5b57-ff1f"
+],
+"archivo": "be97f872b234.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"你可以打电话问一下": {
+"texto": "你可以打电话问一下",
+"src": [
+"tts",
+"你可以打电话问一下"
+],
+"archivo": "86464ed171e1.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你可以打电话问一下。": {
+"texto": "你可以打电话问一下。",
+"src": [
+"tts",
+"你可以打电话问一下。"
+],
+"archivo": "b500a87de067.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"你可以问一下老师": {
+"texto": "你可以问一下老师",
+"src": [
+"tts",
+"你可以问一下老师"
+],
+"archivo": "894f5bbcf68b.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你可以问一下老师。": {
+"texto": "你可以问一下老师。",
+"src": [
+"tts",
+"你可以问一下老师。"
+],
+"archivo": "5d1a2c249813.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio"
+]
+},
+"你唱歌很好听": {
+"texto": "你唱歌很好听",
+"src": [
+"tts",
+"你唱歌很好听"
+],
+"archivo": "6b709b004136.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你唱歌很好听。": {
+"texto": "你唱歌很好听。",
+"src": [
+"tts",
+"你唱歌很好听。"
+],
+"archivo": "53057a605e73.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"你在哪儿呢": {
+"texto": "你在哪儿呢",
+"src": [
+"tts",
+"你在哪儿呢"
+],
+"archivo": "1b2b18b2b6c6.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你在哪儿呢？": {
+"texto": "你在哪儿呢？",
+"src": [
+"tts",
+"你在哪儿呢？"
+],
+"archivo": "ddb0e2a353d8.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"你女儿多大？": {
+"texto": "你女儿多大？",
+"src": [
+"tts",
+"你女儿多大？"
+],
+"archivo": "e23b966a53f6.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"你女朋友是哪国人": {
+"texto": "你女朋友是哪国人",
+"src": [
+"tts",
+"你女朋友是哪国人"
+],
+"archivo": "60232e3ccd69.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你女朋友是哪国人？": {
+"texto": "你女朋友是哪国人？",
+"src": [
+"tts",
+"你女朋友是哪国人？"
+],
+"archivo": "f44ec1bd7ad9.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"你好": {
+"texto": "你好",
+"src": [
+"apunte",
+"4f60-597d"
+],
+"archivo": "440ee0853ad1.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"你好，安妮！": {
+"texto": "你好，安妮！",
+"src": [
+"tts",
+"你好，安妮！"
+],
+"archivo": "c7b66076b010.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"你好，安妮！你好，陈天中！我不是安妮，我是白家月。对不起！没关系！": {
+"texto": "你好，安妮！你好，陈天中！我不是安妮，我是白家月。对不起！没关系！",
+"src": [
+"tts",
+"你好，安妮！你好，陈天中！我不是安妮，我是白家月。对不起！没关系！"
+],
+"archivo": "521e666d798c.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"你好，李文！你什么时候能到饭店？": {
+"texto": "你好，李文！你什么时候能到饭店？",
+"src": [
+"tts",
+"你好，李文！你什么时候能到饭店？"
+],
+"archivo": "82b17efe82b6.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"你好，李文！你什么时候能到饭店？还不知道，我正在找呢。它是不是在超市后边？是。你开车没开车？我没开车，坐车呢。": {
+"texto": "你好，李文！你什么时候能到饭店？还不知道，我正在找呢。它是不是在超市后边？是。你开车没开车？我没开车，坐车呢。",
+"src": [
+"tts",
+"你好，李文！你什么时候能到饭店？还不知道，我正在找呢。它是不是在超市后边？是。你开车没开车？我没开车，坐车呢。"
+],
+"archivo": "99ee61b80758.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"你好，陈天中！我不是安妮，我是白家月。": {
+"texto": "你好，陈天中！我不是安妮，我是白家月。",
+"src": [
+"tts",
+"你好，陈天中！我不是安妮，我是白家月。"
+],
+"archivo": "f31ca13b61e6.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"你好！我叫李文。": {
+"texto": "你好！我叫李文。",
+"src": [
+"tts",
+"你好！我叫李文。"
+],
+"archivo": "023d0ce58f43.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"你好！我叫李文。你好！我叫白家月。很高兴认识你。认识你我也很高兴。": {
+"texto": "你好！我叫李文。你好！我叫白家月。很高兴认识你。认识你我也很高兴。",
+"src": [
+"tts",
+"你好！我叫李文。你好！我叫白家月。很高兴认识你。认识你我也很高兴。"
+],
+"archivo": "8ab787e7223a.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"你好！我叫白家月。": {
+"texto": "你好！我叫白家月。",
+"src": [
+"tts",
+"你好！我叫白家月。"
+],
+"archivo": "7810e584b973.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"你好安妮": {
+"texto": "你好安妮",
+"src": [
+"tts",
+"你好安妮"
+],
+"archivo": "110a1fc43f6f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你好我叫李文": {
+"texto": "你好我叫李文",
+"src": [
+"tts",
+"你好我叫李文"
+],
+"archivo": "5da1beeefcac.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你好我叫白家月": {
+"texto": "你好我叫白家月",
+"src": [
+"tts",
+"你好我叫白家月"
+],
+"archivo": "70b02c79158b.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你好李文你什么时候能到饭店": {
+"texto": "你好李文你什么时候能到饭店",
+"src": [
+"tts",
+"你好李文你什么时候能到饭店"
+],
+"archivo": "4f485a706000.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你好陈天中我不是安妮我是白家月": {
+"texto": "你好陈天中我不是安妮我是白家月",
+"src": [
+"tts",
+"你好陈天中我不是安妮我是白家月"
+],
+"archivo": "dae204aea9cb.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你家有几口人": {
+"texto": "你家有几口人",
+"src": [
+"tts",
+"你家有几口人"
+],
+"archivo": "a0099a18970e.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你家有几口人？": {
+"texto": "你家有几口人？",
+"src": [
+"apunte",
+"4f60-5bb6-6709-51e0-53e3-4eba-ff1f"
+],
+"archivo": "203ca7672450.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"你工作还忙吗": {
+"texto": "你工作还忙吗",
+"src": [
+"tts",
+"你工作还忙吗"
+],
+"archivo": "7544299c0e87.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你工作还忙吗？": {
+"texto": "你工作还忙吗？",
+"src": [
+"tts",
+"你工作还忙吗？"
+],
+"archivo": "e4d6bc195412.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea"
+]
+},
+"你开车没开车": {
+"texto": "你开车没开车",
+"src": [
+"tts",
+"你开车没开车"
+],
+"archivo": "3070a8c93e55.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你开车没开车？": {
+"texto": "你开车没开车？",
+"src": [
+"tts",
+"你开车没开车？"
+],
+"archivo": "0d4dd98d914d.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"你昨天没来公司": {
+"texto": "你昨天没来公司",
+"src": [
+"tts",
+"你昨天没来公司"
+],
+"archivo": "6afcc9886016.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你昨天没来公司，生病了吗？": {
+"texto": "你昨天没来公司，生病了吗？",
+"src": [
+"tts",
+"你昨天没来公司，生病了吗？"
+],
+"archivo": "3f1f1c8c6225.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"你昨天没来公司。": {
+"texto": "你昨天没来公司。",
+"src": [
+"tts",
+"你昨天没来公司。"
+],
+"archivo": "6e3ddfcea6b4.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"你昨天没来公司生病了吗": {
+"texto": "你昨天没来公司生病了吗",
+"src": [
+"tts",
+"你昨天没来公司生病了吗"
+],
+"archivo": "7b55540a1610.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你是中国人吗": {
+"texto": "你是中国人吗",
+"src": [
+"tts",
+"你是中国人吗"
+],
+"archivo": "bf0a278ea292.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你是中国人吗？": {
+"texto": "你是中国人吗？",
+"src": [
+"tts",
+"你是中国人吗？"
+],
+"archivo": "133d3bb2e391.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"你是他的中文老师吗？": {
+"texto": "你是他的中文老师吗？",
+"src": [
+"tts",
+"你是他的中文老师吗？"
+],
+"archivo": "16e080a0d2a2.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"你有几个妹妹": {
+"texto": "你有几个妹妹",
+"src": [
+"tts",
+"你有几个妹妹"
+],
+"archivo": "451955841b6b.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你有几个妹妹？": {
+"texto": "你有几个妹妹？",
+"src": [
+"tts",
+"你有几个妹妹？"
+],
+"archivo": "f119ad618c97.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"你的": {
+"texto": "你的",
+"src": [
+"tts",
+"你的"
+],
+"archivo": "06a360a3fc5e.mp3",
+"tipos": [
+"ficha"
+]
+},
+"你的手机号是多少": {
+"texto": "你的手机号是多少",
+"src": [
+"tts",
+"你的手机号是多少"
+],
+"archivo": "826a8eb934dd.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你的手机号是多少？": {
+"texto": "你的手机号是多少？",
+"src": [
+"tts",
+"你的手机号是多少？"
+],
+"archivo": "1471968f2c89.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"你还读大学呢": {
+"texto": "你还读大学呢",
+"src": [
+"tts",
+"你还读大学呢"
+],
+"archivo": "3ec7e1acd259.mp3",
+"tipos": [
+"oracion"
+]
+},
+"你还读大学呢？": {
+"texto": "你还读大学呢？",
+"src": [
+"tts",
+"你还读大学呢？"
+],
+"archivo": "146c03423f0d.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"你还读大学呢？是，我是大学生。学习忙吗？很忙。我学医，我们的课很多。": {
+"texto": "你还读大学呢？是，我是大学生。学习忙吗？很忙。我学医，我们的课很多。",
+"src": [
+"tts",
+"你还读大学呢？是，我是大学生。学习忙吗？很忙。我学医，我们的课很多。"
+],
+"archivo": "ab5f6200aa43.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"你那里今天天气怎么样？": {
+"texto": "你那里今天天气怎么样？",
+"src": [
+"tts",
+"你那里今天天气怎么样？"
+],
+"archivo": "e4d1e1e85c8c.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"你那里今天天气怎么样？这里天气不好，下雨了。雨大吗？有点儿大，我觉得很冷。": {
+"texto": "你那里今天天气怎么样？这里天气不好，下雨了。雨大吗？有点儿大，我觉得很冷。",
+"src": [
+"tts",
+"你那里今天天气怎么样？这里天气不好，下雨了。雨大吗？有点儿大，我觉得很冷。"
+],
+"archivo": "ae0149ade76f.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"便宜": {
+"texto": "便宜",
+"src": [
+"hsk",
+"便宜"
+],
+"archivo": "0177d9ff3d50.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"做|zuò": {
+"texto": "做",
+"src": [
+"syl",
+"zuo4"
+],
+"archivo": "28d509726eb7.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"做饭": {
+"texto": "做饭",
+"src": [
+"apunte",
+"505a-996d"
+],
+"archivo": "da2ad6fb7f9c.mp3",
+"tipos": [
+"unir"
+]
+},
+"儿|ér": {
+"texto": "儿",
+"src": [
+"syl",
+"er2"
+],
+"archivo": "1622bdd641a3.mp3",
+"tipos": [
+"popup"
+]
+},
+"儿子": {
+"texto": "儿子",
+"src": [
+"hsk",
+"儿子"
+],
+"archivo": "7b47d70bc78d.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"元|yuán": {
+"texto": "元",
+"src": [
+"syl",
+"yuan2"
+],
+"archivo": "6c834cdacc96.mp3",
+"tipos": [
+"opcion_multiple.audio",
+"ficha",
+"vocab",
+"unir"
+]
+},
+"先生": {
+"texto": "先生",
+"src": [
+"hsk",
+"先生"
+],
+"archivo": "a6e9f6d97089.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"先生，您要什么？": {
+"texto": "先生，您要什么？",
+"src": [
+"tts",
+"先生，您要什么？"
+],
+"archivo": "a3741d8dc86b.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"先生，您要什么？我要一斤饺子。一斤有四十个。太多了，我要一半吧。": {
+"texto": "先生，您要什么？我要一斤饺子。一斤有四十个。太多了，我要一半吧。",
+"src": [
+"tts",
+"先生，您要什么？我要一斤饺子。一斤有四十个。太多了，我要一半吧。"
+],
+"archivo": "ba4facdb8b9c.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"先生您要什么": {
+"texto": "先生您要什么",
+"src": [
+"tts",
+"先生您要什么"
+],
+"archivo": "b38736e6e4c6.mp3",
+"tipos": [
+"oracion"
+]
+},
+"八|bā": {
+"texto": "八",
+"src": [
+"syl",
+"ba1"
+],
+"archivo": "41a416fe3330.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"公司": {
+"texto": "公司",
+"src": [
+"hsk",
+"公司"
+],
+"archivo": "5d80806d7f55.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"六|liù": {
+"texto": "六",
+"src": [
+"syl",
+"liu4"
+],
+"archivo": "908f44dfa58c.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"六点半": {
+"texto": "六点半",
+"src": [
+"tts",
+"六点半"
+],
+"archivo": "1daa852c807b.mp3",
+"tipos": [
+"ficha"
+]
+},
+"再|zài": {
+"texto": "再",
+"src": [
+"syl",
+"zai4"
+],
+"archivo": "9f05ee2e49bf.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"popup",
+"vocab",
+"unir"
+]
+},
+"再见": {
+"texto": "再见",
+"src": [
+"hsk",
+"再见"
+],
+"archivo": "82202bb725d7.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"unir"
+]
+},
+"写|xiě": {
+"texto": "写",
+"src": [
+"syl",
+"xie3"
+],
+"archivo": "174a364c3454.mp3",
+"tipos": [
+"opcion_multiple.audio",
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"冷|lěng": {
+"texto": "冷",
+"src": [
+"syl",
+"leng3"
+],
+"archivo": "2a162d41943f.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"几|jǐ": {
+"texto": "几",
+"src": [
+"syl",
+"ji3"
+],
+"archivo": "481852645bbf.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"出租车": {
+"texto": "出租车",
+"src": [
+"apunte",
+"51fa-79df-8f66"
+],
+"archivo": "14534d703d56.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"分|fēn": {
+"texto": "分",
+"src": [
+"syl",
+"fen1"
+],
+"archivo": "5f3426059f9f.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"分钟": {
+"texto": "分钟",
+"src": [
+"hsk",
+"分钟"
+],
+"archivo": "28bf227b9bf7.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"刘小明": {
+"texto": "刘小明",
+"src": [
+"tts",
+"刘小明"
+],
+"archivo": "d43e167f2399.mp3",
+"tipos": [
+"vocab",
+"popup"
+]
+},
+"刘小雪": {
+"texto": "刘小雪",
+"src": [
+"tts",
+"刘小雪"
+],
+"archivo": "70a39e2572ee.mp3",
+"tipos": [
+"vocab",
+"popup"
+]
+},
+"刘小雪给妈妈打电话：“妈妈，我今天中午不回家吃饭了，我在学校吃。”妈妈说：“好的。晚上你想吃什么？”小雪说：“我想吃饺子！”": {
+"texto": "刘小雪给妈妈打电话：“妈妈，我今天中午不回家吃饭了，我在学校吃。”妈妈说：“好的。晚上你想吃什么？”小雪说：“我想吃饺子！”",
+"src": [
+"tts",
+"刘小雪给妈妈打电话：“妈妈，我今天中午不回家吃饭了，我在学校吃。”妈妈说：“好的。晚上你想吃什么？”小雪说：“我想吃饺子！”"
+],
+"archivo": "e37f0c2e81e0.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"刘明": {
+"texto": "刘明",
+"src": [
+"tts",
+"刘明"
+],
+"archivo": "0d0b1c0e4002.mp3",
+"tipos": [
+"vocab",
+"popup"
+]
+},
+"刘明和王一雪在商店买衣服。这件衣服一百块，小雪能穿。这些是女孩子穿的衣服，男孩子的衣服在那儿。": {
+"texto": "刘明和王一雪在商店买衣服。这件衣服一百块，小雪能穿。这些是女孩子穿的衣服，男孩子的衣服在那儿。",
+"src": [
+"tts",
+"刘明和王一雪在商店买衣服。这件衣服一百块，小雪能穿。这些是女孩子穿的衣服，男孩子的衣服在那儿。"
+],
+"archivo": "91be3f1eb024.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"刘明在饭店吃饭。服务员说：“一斤饺子很多。”刘明说：“太多了，我要一半吧，再要一杯茶。”": {
+"texto": "刘明在饭店吃饭。服务员说：“一斤饺子很多。”刘明说：“太多了，我要一半吧，再要一杯茶。”",
+"src": [
+"tts",
+"刘明在饭店吃饭。服务员说：“一斤饺子很多。”刘明说：“太多了，我要一半吧，再要一杯茶。”"
+],
+"archivo": "01a772f04d44.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"刘明是医生，他在大医院工作。大医院病人多，医生非常忙。胡医生的爸爸也是医生，他也在医院工作。": {
+"texto": "刘明是医生，他在大医院工作。大医院病人多，医生非常忙。胡医生的爸爸也是医生，他也在医院工作。",
+"src": [
+"tts",
+"刘明是医生，他在大医院工作。大医院病人多，医生非常忙。胡医生的爸爸也是医生，他也在医院工作。"
+],
+"archivo": "50317bd994ce.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"到|dào": {
+"texto": "到",
+"src": [
+"syl",
+"dao4"
+],
+"archivo": "c7ebfa2840ea.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"前|qián": {
+"texto": "前",
+"src": [
+"syl",
+"qian2"
+],
+"archivo": "3c2b479f66ee.mp3",
+"tipos": [
+"escuchar_elegir.audio",
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"前边": {
+"texto": "前边",
+"src": [
+"hsk",
+"前边"
+],
+"archivo": "a5b467a9c927.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"包子": {
+"texto": "包子",
+"src": [
+"hsk",
+"包子"
+],
+"archivo": "bd1c010834ff.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"北京": {
+"texto": "北京",
+"src": [
+"apunte",
+"5317-4eac"
+],
+"archivo": "685e151824a0.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"医生": {
+"texto": "医生",
+"src": [
+"hsk",
+"医生"
+],
+"archivo": "552caeb5bd54.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"医生，我病了。": {
+"texto": "医生，我病了。",
+"src": [
+"tts",
+"医生，我病了。"
+],
+"archivo": "8f398c88254d.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"医生，我病了。我看一看。你觉得怎么样？我觉得很冷。吃一点儿药，今天休息半天吧。回家后再喝些热水。": {
+"texto": "医生，我病了。我看一看。你觉得怎么样？我觉得很冷。吃一点儿药，今天休息半天吧。回家后再喝些热水。",
+"src": [
+"tts",
+"医生，我病了。我看一看。你觉得怎么样？我觉得很冷。吃一点儿药，今天休息半天吧。回家后再喝些热水。"
+],
+"archivo": "4372861c10ef.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"医生我病了": {
+"texto": "医生我病了",
+"src": [
+"tts",
+"医生我病了"
+],
+"archivo": "a0c9bcf17992.mp3",
+"tipos": [
+"oracion"
+]
+},
+"医院": {
+"texto": "医院",
+"src": [
+"hsk",
+"医院"
+],
+"archivo": "41deb7341269.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"十|shí": {
+"texto": "十",
+"src": [
+"syl",
+"shi2"
+],
+"archivo": "384be1d1c088.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"十二": {
+"texto": "十二",
+"src": [
+"tts",
+"十二"
+],
+"archivo": "08fdd3fc4243.mp3",
+"tipos": [
+"ficha"
+]
+},
+"十点十分": {
+"texto": "十点十分",
+"src": [
+"tts",
+"十点十分"
+],
+"archivo": "752ee84947fc.mp3",
+"tipos": [
+"ejemplo",
+"oracion"
+]
+},
+"千|qiān": {
+"texto": "千",
+"src": [
+"syl",
+"qian1"
+],
+"archivo": "3cc392a272a7.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"午饭": {
+"texto": "午饭",
+"src": [
+"hsk",
+"午饭"
+],
+"archivo": "b530790b35fa.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"unir"
+]
+},
+"半|bàn": {
+"texto": "半",
+"src": [
+"syl",
+"ban4"
+],
+"archivo": "26cab3a6016d.mp3",
+"tipos": [
+"opcion_multiple.audio",
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"半天": {
+"texto": "半天",
+"src": [
+"hsk",
+"半天"
+],
+"archivo": "3e213a8ac5be.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"卖|mài": {
+"texto": "卖",
+"src": [
+"syl",
+"mai4"
+],
+"archivo": "efa442b34a6b.mp3",
+"tipos": [
+"opcion_multiple.audio",
+"ficha",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"去|qù": {
+"texto": "去",
+"src": [
+"syl",
+"qu4"
+],
+"archivo": "2570c6eaa08b.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"去了": {
+"texto": "去了",
+"src": [
+"tts",
+"去了"
+],
+"archivo": "8a29d4a41f80.mp3",
+"tipos": [
+"ficha"
+]
+},
+"去年": {
+"texto": "去年",
+"src": [
+"hsk",
+"去年"
+],
+"archivo": "1fd586b4aaaa.mp3",
+"tipos": [
+"vocab",
+"popup",
+"opcion_multiple.audio",
+"ficha",
+"unir"
+]
+},
+"去年安妮和男朋友去了西安。白家月前几年去了西安，非常好玩儿。今年她们都想去北京。": {
+"texto": "去年安妮和男朋友去了西安。白家月前几年去了西安，非常好玩儿。今年她们都想去北京。",
+"src": [
+"tts",
+"去年安妮和男朋友去了西安。白家月前几年去了西安，非常好玩儿。今年她们都想去北京。"
+],
+"archivo": "8b48a014601c.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"去年我和男朋友去了西安": {
+"texto": "去年我和男朋友去了西安",
+"src": [
+"tts",
+"去年我和男朋友去了西安"
+],
+"archivo": "daae1081b4f9.mp3",
+"tipos": [
+"oracion"
+]
+},
+"去年我和男朋友去了西安。": {
+"texto": "去年我和男朋友去了西安。",
+"src": [
+"tts",
+"去年我和男朋友去了西安。"
+],
+"archivo": "e7189ee3e433.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"口|kǒu": {
+"texto": "口",
+"src": [
+"syl",
+"kou3"
+],
+"archivo": "d180edb58400.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"只|zhī": {
+"texto": "只",
+"src": [
+"syl",
+"zhi1"
+],
+"archivo": "507f82301fcd.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"叫|jiào": {
+"texto": "叫",
+"src": [
+"syl",
+"jiao4"
+],
+"archivo": "e319692f7d87.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"可以": {
+"texto": "可以",
+"src": [
+"hsk",
+"可以"
+],
+"archivo": "79176103e6df.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"可以。什么问题？": {
+"texto": "可以。什么问题？",
+"src": [
+"tts",
+"可以。什么问题？"
+],
+"archivo": "23dcebfd91fd.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"号|hào": {
+"texto": "号",
+"src": [
+"syl",
+"hao4"
+],
+"archivo": "2f6cda4c4b5c.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"吃|chī": {
+"texto": "吃",
+"src": [
+"syl",
+"chi1"
+],
+"archivo": "c2ba1f2b9935.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"吃一点儿药，今天休息半天吧。": {
+"texto": "吃一点儿药，今天休息半天吧。",
+"src": [
+"tts",
+"吃一点儿药，今天休息半天吧。"
+],
+"archivo": "0cc09fed1811.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"吃一点儿药，今天休息半天吧。回家后再喝些热水。": {
+"texto": "吃一点儿药，今天休息半天吧。回家后再喝些热水。",
+"src": [
+"tts",
+"吃一点儿药，今天休息半天吧。回家后再喝些热水。"
+],
+"archivo": "d870d107a826.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"吃一点儿药今天休息半天吧": {
+"texto": "吃一点儿药今天休息半天吧",
+"src": [
+"tts",
+"吃一点儿药今天休息半天吧"
+],
+"archivo": "4d4e42649b77.mp3",
+"tipos": [
+"oracion"
+]
+},
+"同|tóng": {
+"texto": "同",
+"src": [
+"syl",
+"tong2"
+],
+"archivo": "2c4a42a2dc7d.mp3",
+"tipos": [
+"ficha",
+"popup"
+]
+},
+"同乐，你下班吗？": {
+"texto": "同乐，你下班吗？",
+"src": [
+"tts",
+"同乐，你下班吗？"
+],
+"archivo": "fd94d100b481.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"同乐，你下班吗？是的。这是你的新电脑吗？是，我很喜欢它。它很好看！": {
+"texto": "同乐，你下班吗？是的。这是你的新电脑吗？是，我很喜欢它。它很好看！",
+"src": [
+"tts",
+"同乐，你下班吗？是的。这是你的新电脑吗？是，我很喜欢它。它很好看！"
+],
+"archivo": "42cd41b08327.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"同乐你下班吗": {
+"texto": "同乐你下班吗",
+"src": [
+"tts",
+"同乐你下班吗"
+],
+"archivo": "815350d7ae82.mp3",
+"tipos": [
+"oracion"
+]
+},
+"同学": {
+"texto": "同学",
+"src": [
+"hsk",
+"同学"
+],
+"archivo": "c560c19c26ed.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"同学们，再见！": {
+"texto": "同学们，再见！",
+"src": [
+"tts",
+"同学们，再见！"
+],
+"archivo": "6baa8aa1336a.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"同学们再见": {
+"texto": "同学们再见",
+"src": [
+"tts",
+"同学们再见"
+],
+"archivo": "153032f73ce3.mp3",
+"tipos": [
+"oracion"
+]
+},
+"同学们好": {
+"texto": "同学们好",
+"src": [
+"tts",
+"同学们好"
+],
+"archivo": "f6810d088719.mp3",
+"tipos": [
+"oracion"
+]
+},
+"同学们好！": {
+"texto": "同学们好！",
+"src": [
+"tts",
+"同学们好！"
+],
+"archivo": "4f798384eeae.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"同学们都会说汉语了，也会写汉字了。王老师说：“请大家不要说话！”陈天中会写很多字。": {
+"texto": "同学们都会说汉语了，也会写汉字了。王老师说：“请大家不要说话！”陈天中会写很多字。",
+"src": [
+"tts",
+"同学们都会说汉语了，也会写汉字了。王老师说：“请大家不要说话！”陈天中会写很多字。"
+],
+"archivo": "9d66d945588d.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"名字": {
+"texto": "名字",
+"src": [
+"hsk",
+"名字"
+],
+"archivo": "364bd1bf0580.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"后|hòu": {
+"texto": "后",
+"src": [
+"syl",
+"hou4"
+],
+"archivo": "4a0a075395e9.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup"
+]
+},
+"后边": {
+"texto": "后边",
+"src": [
+"hsk",
+"后边"
+],
+"archivo": "fc812d12d7fe.mp3",
+"tipos": [
+"vocab",
+"popup",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"ficha",
+"unir"
+]
+},
+"吗|ma": {
+"texto": "吗",
+"src": [
+"syl",
+"ma2"
+],
+"archivo": "5cd9a6e6ff54.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"吧|ba": {
+"texto": "吧",
+"src": [
+"syl",
+"ba5"
+],
+"archivo": "5470d010a47c.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"听|tīng": {
+"texto": "听",
+"src": [
+"syl",
+"ting1"
+],
+"archivo": "c197dcd1e0f9.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"听不见": {
+"texto": "听不见",
+"src": [
+"tts",
+"听不见"
+],
+"archivo": "5f5e593e40f7.mp3",
+"tipos": [
+"ficha"
+]
+},
+"听见": {
+"texto": "听见",
+"src": [
+"hsk",
+"听见"
+],
+"archivo": "68c24e93aee4.mp3",
+"tipos": [
+"vocab",
+"opcion_multiple.audio",
+"unir",
+"ficha",
+"popup"
+]
+},
+"呢|ne": {
+"texto": "呢",
+"src": [
+"syl",
+"ni2"
+],
+"archivo": "217acfcd2fc6.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup"
+]
+},
+"和|hé": {
+"texto": "和",
+"src": [
+"syl",
+"he2"
+],
+"archivo": "5b874283a97c.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"哥哥": {
+"texto": "哥哥",
+"src": [
+"hsk",
+"哥哥"
+],
+"archivo": "b91fac808bde.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"哪|nǎ": {
+"texto": "哪",
+"src": [
+"syl",
+"na3"
+],
+"archivo": "c50baf49f584.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"哪些": {
+"texto": "哪些",
+"src": [
+"hsk",
+"哪些"
+],
+"archivo": "8cb6f6508561.mp3",
+"tipos": [
+"vocab",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"popup"
+]
+},
+"哪儿": {
+"texto": "哪儿",
+"src": [
+"tts",
+"哪儿"
+],
+"archivo": "dce81b447549.mp3",
+"tipos": [
+"vocab",
+"popup",
+"opcion_multiple.audio",
+"ficha",
+"unir"
+]
+},
+"哪国人": {
+"texto": "哪国人",
+"src": [
+"tts",
+"哪国人"
+],
+"archivo": "389386495fa0.mp3",
+"tipos": [
+"ficha"
+]
+},
+"哪里": {
+"texto": "哪里",
+"src": [
+"hsk",
+"哪里"
+],
+"archivo": "5bfeda744c86.mp3",
+"tipos": [
+"vocab",
+"ficha",
+"popup"
+]
+},
+"售货员": {
+"texto": "售货员",
+"src": [
+"tts",
+"售货员"
+],
+"archivo": "f127a032733c.mp3",
+"tipos": [
+"vocab",
+"ficha",
+"unir",
+"popup"
+]
+},
+"唱|chàng": {
+"texto": "唱",
+"src": [
+"syl",
+"chang4"
+],
+"archivo": "44f3286c8ed5.mp3",
+"tipos": [
+"popup"
+]
+},
+"唱歌": {
+"texto": "唱歌",
+"src": [
+"tts",
+"唱歌"
+],
+"archivo": "646478a9b069.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"商店": {
+"texto": "商店",
+"src": [
+"hsk",
+"商店"
+],
+"archivo": "83eff41a2e6c.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"喂|wéi": {
+"texto": "喂",
+"src": [
+"syl",
+"wei2"
+],
+"archivo": "5cbaf296a89b.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"喂，一飞！": {
+"texto": "喂，一飞！",
+"src": [
+"tts",
+"喂，一飞！"
+],
+"archivo": "34d68666c80c.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"喂，一飞！姐姐！你工作还忙吗？对，我还很忙。你也忙吗？我不忙。我们很想你。我也想你们。": {
+"texto": "喂，一飞！姐姐！你工作还忙吗？对，我还很忙。你也忙吗？我不忙。我们很想你。我也想你们。",
+"src": [
+"tts",
+"喂，一飞！姐姐！你工作还忙吗？对，我还很忙。你也忙吗？我不忙。我们很想你。我也想你们。"
+],
+"archivo": "fb50899ee4db.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"喂，你在哪儿呢？": {
+"texto": "喂，你在哪儿呢？",
+"src": [
+"tts",
+"喂，你在哪儿呢？"
+],
+"archivo": "6b527821dc1e.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"喂，你在哪儿呢？我在家呢。我晚上六点半下班。你去店里买菜吧。好，我十分钟后去。": {
+"texto": "喂，你在哪儿呢？我在家呢。我晚上六点半下班。你去店里买菜吧。好，我十分钟后去。",
+"src": [
+"tts",
+"喂，你在哪儿呢？我在家呢。我晚上六点半下班。你去店里买菜吧。好，我十分钟后去。"
+],
+"archivo": "31f55a14f050.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"喂一飞": {
+"texto": "喂一飞",
+"src": [
+"tts",
+"喂一飞"
+],
+"archivo": "e676aac8a31d.mp3",
+"tipos": [
+"oracion"
+]
+},
+"喂你在哪儿呢": {
+"texto": "喂你在哪儿呢",
+"src": [
+"tts",
+"喂你在哪儿呢"
+],
+"archivo": "ad6870656fad.mp3",
+"tipos": [
+"oracion"
+]
+},
+"喜欢": {
+"texto": "喜欢",
+"src": [
+"hsk",
+"喜欢"
+],
+"archivo": "28aa475a79f2.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"喝|hē": {
+"texto": "喝",
+"src": [
+"syl",
+"he1"
+],
+"archivo": "bd8fb8c5a6f5.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"四|sì": {
+"texto": "四",
+"src": [
+"syl",
+"si4"
+],
+"archivo": "986587d2f3f5.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"回|huí": {
+"texto": "回",
+"src": [
+"syl",
+"hui2"
+],
+"archivo": "148717b39cd9.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab"
+]
+},
+"回家": {
+"texto": "回家",
+"src": [
+"apunte",
+"56de-5bb6"
+],
+"archivo": "a56342e7f225.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"回家后再喝些热水。": {
+"texto": "回家后再喝些热水。",
+"src": [
+"tts",
+"回家后再喝些热水。"
+],
+"archivo": "a3a54df1ff94.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"国|guó": {
+"texto": "国",
+"src": [
+"syl",
+"guo2"
+],
+"archivo": "c3eac9213d9d.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"在|zài": {
+"texto": "在",
+"src": [
+"syl",
+"zai4"
+],
+"archivo": "583bb5429ff4.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"vocab",
+"popup"
+]
+},
+"在学校书店前见吧": {
+"texto": "在学校书店前见吧",
+"src": [
+"tts",
+"在学校书店前见吧"
+],
+"archivo": "dee2c2c02d10.mp3",
+"tipos": [
+"oracion"
+]
+},
+"在学校书店前见吧。": {
+"texto": "在学校书店前见吧。",
+"src": [
+"tts",
+"在学校书店前见吧。"
+],
+"archivo": "9d9e6a475072.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"在桌子下": {
+"texto": "在桌子下",
+"src": [
+"tts",
+"在桌子下"
+],
+"archivo": "1d8eda812d10.mp3",
+"tipos": [
+"oracion"
+]
+},
+"在桌子下。": {
+"texto": "在桌子下。",
+"src": [
+"tts",
+"在桌子下。"
+],
+"archivo": "1238a771941d.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"坐|zuò": {
+"texto": "坐",
+"src": [
+"syl",
+"zuo4"
+],
+"archivo": "f8f5d864c71a.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"块|kuài": {
+"texto": "块",
+"src": [
+"syl",
+"kuai4"
+],
+"archivo": "54262b3d97b7.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"外|wài": {
+"texto": "外",
+"src": [
+"syl",
+"wai4"
+],
+"archivo": "d292ff439cc9.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"外边": {
+"texto": "外边",
+"src": [
+"hsk",
+"外边"
+],
+"archivo": "10a6f633474f.mp3",
+"tipos": [
+"vocab",
+"popup",
+"opcion_multiple.audio",
+"ficha",
+"escuchar_elegir.audio",
+"unir"
+]
+},
+"多|duō": {
+"texto": "多",
+"src": [
+"syl",
+"duo1"
+],
+"archivo": "12d6c3d6073b.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"多大": {
+"texto": "多大",
+"src": [
+"tts",
+"多大"
+],
+"archivo": "df373d21bdf8.mp3",
+"tipos": [
+"vocab",
+"popup",
+"opcion_multiple.audio",
+"ficha"
+]
+},
+"多少": {
+"texto": "多少",
+"src": [
+"hsk",
+"多少"
+],
+"archivo": "6c999d484a3a.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"大|dà": {
+"texto": "大",
+"src": [
+"syl",
+"da4"
+],
+"archivo": "f2c54ce0506a.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"vocab",
+"popup"
+]
+},
+"大兴机场": {
+"texto": "大兴机场",
+"src": [
+"tts",
+"大兴机场"
+],
+"archivo": "f86a80c07548.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha"
+]
+},
+"大医院病人多": {
+"texto": "大医院病人多",
+"src": [
+"tts",
+"大医院病人多"
+],
+"archivo": "88c423946247.mp3",
+"tipos": [
+"oracion"
+]
+},
+"大医院病人多。": {
+"texto": "大医院病人多。",
+"src": [
+"tts",
+"大医院病人多。"
+],
+"archivo": "de49945be38d.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"大学": {
+"texto": "大学",
+"src": [
+"hsk",
+"大学"
+],
+"archivo": "858bb23650b9.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"大学生": {
+"texto": "大学生",
+"src": [
+"tts",
+"大学生"
+],
+"archivo": "72df49d791de.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"大家": {
+"texto": "大家",
+"src": [
+"hsk",
+"大家"
+],
+"archivo": "4cad53b6ae4e.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"unir"
+]
+},
+"大家不要说话": {
+"texto": "大家不要说话",
+"src": [
+"tts",
+"大家不要说话"
+],
+"archivo": "f6087e46c5a7.mp3",
+"tipos": [
+"oracion"
+]
+},
+"大家不要说话！": {
+"texto": "大家不要说话！",
+"src": [
+"tts",
+"大家不要说话！"
+],
+"archivo": "c9ad50169124.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"大家不要说话！听我的问题。": {
+"texto": "大家不要说话！听我的问题。",
+"src": [
+"tts",
+"大家不要说话！听我的问题。"
+],
+"archivo": "d4440ff18806.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"大家不要说话听我的问题": {
+"texto": "大家不要说话听我的问题",
+"src": [
+"tts",
+"大家不要说话听我的问题"
+],
+"archivo": "db3ab90b6e09.mp3",
+"tipos": [
+"oracion"
+]
+},
+"大家多吃点儿。": {
+"texto": "大家多吃点儿。",
+"src": [
+"tts",
+"大家多吃点儿。"
+],
+"archivo": "dbe576eba925.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"大家好": {
+"texto": "大家好",
+"src": [
+"tts",
+"大家好"
+],
+"archivo": "4c190f359b60.mp3",
+"tipos": [
+"oracion"
+]
+},
+"大家好！": {
+"texto": "大家好！",
+"src": [
+"tts",
+"大家好！"
+],
+"archivo": "4d72a33f17c9.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"大家好！老师，您好！同学们好！": {
+"texto": "大家好！老师，您好！同学们好！",
+"src": [
+"tts",
+"大家好！老师，您好！同学们好！"
+],
+"archivo": "6ac109231b2b.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"天|tiān": {
+"texto": "天",
+"src": [
+"syl",
+"tian1"
+],
+"archivo": "8560ad579eb7.mp3",
+"tipos": [
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"ficha",
+"vocab",
+"popup"
+]
+},
+"天气": {
+"texto": "天气",
+"src": [
+"hsk",
+"天气"
+],
+"archivo": "6055fe4b903c.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"太|tài": {
+"texto": "太",
+"src": [
+"syl",
+"tai4"
+],
+"archivo": "23250f450ef4.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"太多了，我要一半吧。": {
+"texto": "太多了，我要一半吧。",
+"src": [
+"tts",
+"太多了，我要一半吧。"
+],
+"archivo": "cc777006c3c3.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"太多了我要一半吧": {
+"texto": "太多了我要一半吧",
+"src": [
+"tts",
+"太多了我要一半吧"
+],
+"archivo": "b59b1c987371.mp3",
+"tipos": [
+"oracion"
+]
+},
+"太好了！那我们大兴机场见！": {
+"texto": "太好了！那我们大兴机场见！",
+"src": [
+"tts",
+"太好了！那我们大兴机场见！"
+],
+"archivo": "084ca0f8c7e1.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"太好了那我们大兴机场见": {
+"texto": "太好了那我们大兴机场见",
+"src": [
+"tts",
+"太好了那我们大兴机场见"
+],
+"archivo": "90ff752d74d3.mp3",
+"tipos": [
+"oracion"
+]
+},
+"太晚了，睡觉吧。": {
+"texto": "太晚了，睡觉吧。",
+"src": [
+"tts",
+"太晚了，睡觉吧。"
+],
+"archivo": "9b258d25b424.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"太晚了睡觉吧": {
+"texto": "太晚了睡觉吧",
+"src": [
+"tts",
+"太晚了睡觉吧"
+],
+"archivo": "9c79a8cae2dd.mp3",
+"tipos": [
+"oracion"
+]
+},
+"女|nǚ": {
+"texto": "女",
+"src": [
+"syl",
+"nv3"
+],
+"archivo": "eb5f1a4313a8.mp3",
+"tipos": [
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"ficha",
+"vocab",
+"popup"
+]
+},
+"女儿": {
+"texto": "女儿",
+"src": [
+"hsk",
+"女儿"
+],
+"archivo": "310c28d3183d.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"女朋友": {
+"texto": "女朋友",
+"src": [
+"tts",
+"女朋友"
+],
+"archivo": "c24c2c376dc9.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"她|tā": {
+"texto": "她",
+"src": [
+"syl",
+"ta1"
+],
+"archivo": "3c14293c2ac9.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup"
+]
+},
+"她也是泰国人": {
+"texto": "她也是泰国人",
+"src": [
+"tts",
+"她也是泰国人"
+],
+"archivo": "a8536cd7b014.mp3",
+"tipos": [
+"oracion"
+]
+},
+"她也是泰国人。": {
+"texto": "她也是泰国人。",
+"src": [
+"tts",
+"她也是泰国人。"
+],
+"archivo": "0b3e379fef84.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"她今年十二岁": {
+"texto": "她今年十二岁",
+"src": [
+"tts",
+"她今年十二岁"
+],
+"archivo": "6a2ae5bb8b0c.mp3",
+"tipos": [
+"oracion"
+]
+},
+"她今年十二岁。": {
+"texto": "她今年十二岁。",
+"src": [
+"tts",
+"她今年十二岁。"
+],
+"archivo": "5fa70d687459.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"她是你的老师吗": {
+"texto": "她是你的老师吗",
+"src": [
+"tts",
+"她是你的老师吗"
+],
+"archivo": "d057febfe026.mp3",
+"tipos": [
+"oracion"
+]
+},
+"她是你的老师吗？": {
+"texto": "她是你的老师吗？",
+"src": [
+"tts",
+"她是你的老师吗？"
+],
+"archivo": "59e1d2570bb6.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"她是法国人。": {
+"texto": "她是法国人。",
+"src": [
+"tts",
+"她是法国人。"
+],
+"archivo": "bb66a9e021b5.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"她有一个姐姐。": {
+"texto": "她有一个姐姐。",
+"src": [
+"tts",
+"她有一个姐姐。"
+],
+"archivo": "8f366dcf11ba.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"她有二十个学生": {
+"texto": "她有二十个学生",
+"src": [
+"tts",
+"她有二十个学生"
+],
+"archivo": "3d3b8de54443.mp3",
+"tipos": [
+"oracion"
+]
+},
+"她有二十个学生。": {
+"texto": "她有二十个学生。",
+"src": [
+"tts",
+"她有二十个学生。"
+],
+"archivo": "be5ed0ed3177.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"好|hǎo": {
+"texto": "好",
+"src": [
+"syl",
+"hao3"
+],
+"archivo": "cb7e15c675d4.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"好，我们七点在电影院外边见。": {
+"texto": "好，我们七点在电影院外边见。",
+"src": [
+"tts",
+"好，我们七点在电影院外边见。"
+],
+"archivo": "bd7b15d1f0e9.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"好，我们下午两点见吧。": {
+"texto": "好，我们下午两点见吧。",
+"src": [
+"tts",
+"好，我们下午两点见吧。"
+],
+"archivo": "92a8b260df5e.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"好，我十分钟后去。": {
+"texto": "好，我十分钟后去。",
+"src": [
+"tts",
+"好，我十分钟后去。"
+],
+"archivo": "5c741dbd36a3.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"好。下午两点你能到吗？": {
+"texto": "好。下午两点你能到吗？",
+"src": [
+"tts",
+"好。下午两点你能到吗？"
+],
+"archivo": "ae4ac13f523c.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"好。小明能穿吗？": {
+"texto": "好。小明能穿吗？",
+"src": [
+"tts",
+"好。小明能穿吗？"
+],
+"archivo": "79902a092370.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"好。我们怎么去？": {
+"texto": "好。我们怎么去？",
+"src": [
+"tts",
+"好。我们怎么去？"
+],
+"archivo": "88a10848fd9b.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"好下午两点你能到吗": {
+"texto": "好下午两点你能到吗",
+"src": [
+"tts",
+"好下午两点你能到吗"
+],
+"archivo": "9d9b3b584eaa.mp3",
+"tipos": [
+"oracion"
+]
+},
+"好吃": {
+"texto": "好吃",
+"src": [
+"hsk",
+"好吃"
+],
+"archivo": "0b566d5eaa78.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha"
+]
+},
+"好听": {
+"texto": "好听",
+"src": [
+"hsk",
+"好听"
+],
+"archivo": "e419bc0b2525.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"好小明能穿吗": {
+"texto": "好小明能穿吗",
+"src": [
+"tts",
+"好小明能穿吗"
+],
+"archivo": "41ce490afe26.mp3",
+"tipos": [
+"oracion"
+]
+},
+"好我们七点在电影院外边见": {
+"texto": "好我们七点在电影院外边见",
+"src": [
+"tts",
+"好我们七点在电影院外边见"
+],
+"archivo": "193cd84b02aa.mp3",
+"tipos": [
+"oracion"
+]
+},
+"好我们下午两点见吧": {
+"texto": "好我们下午两点见吧",
+"src": [
+"tts",
+"好我们下午两点见吧"
+],
+"archivo": "2aa142b4ab7f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"好我们怎么去": {
+"texto": "好我们怎么去",
+"src": [
+"tts",
+"好我们怎么去"
+],
+"archivo": "0ca56c0f5462.mp3",
+"tipos": [
+"oracion"
+]
+},
+"好我十分钟后去": {
+"texto": "好我十分钟后去",
+"src": [
+"tts",
+"好我十分钟后去"
+],
+"archivo": "e712f994d688.mp3",
+"tipos": [
+"oracion"
+]
+},
+"好玩儿": {
+"texto": "好玩儿",
+"src": [
+"hsk",
+"好玩儿"
+],
+"archivo": "472ea911197a.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"好的": {
+"texto": "好的",
+"src": [
+"tts",
+"好的"
+],
+"archivo": "e8b67408b3ae.mp3",
+"tipos": [
+"oracion"
+]
+},
+"好的。": {
+"texto": "好的。",
+"src": [
+"tts",
+"好的。"
+],
+"archivo": "8349f7e1945e.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"好的。您还要什么？": {
+"texto": "好的。您还要什么？",
+"src": [
+"tts",
+"好的。您还要什么？"
+],
+"archivo": "a77b812d86be.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"好的您还要什么": {
+"texto": "好的您还要什么",
+"src": [
+"tts",
+"好的您还要什么"
+],
+"archivo": "29a8b53c6cda.mp3",
+"tipos": [
+"oracion"
+]
+},
+"好看": {
+"texto": "好看",
+"src": [
+"hsk",
+"好看"
+],
+"archivo": "5c201766491c.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"妈妈": {
+"texto": "妈妈",
+"src": [
+"hsk",
+"妈妈"
+],
+"archivo": "7d3b2b0ebcdc.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"ficha"
+]
+},
+"妈妈，我不想吃包子，我想吃米饭。": {
+"texto": "妈妈，我不想吃包子，我想吃米饭。",
+"src": [
+"tts",
+"妈妈，我不想吃包子，我想吃米饭。"
+],
+"archivo": "4e4f3a8078b7.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"妈妈我不想吃包子我想吃米饭": {
+"texto": "妈妈我不想吃包子我想吃米饭",
+"src": [
+"tts",
+"妈妈我不想吃包子我想吃米饭"
+],
+"archivo": "16a1cb5f09ad.mp3",
+"tipos": [
+"oracion"
+]
+},
+"妈妈我想吃米饭": {
+"texto": "妈妈我想吃米饭",
+"src": [
+"tts",
+"妈妈我想吃米饭"
+],
+"archivo": "73a391be29b0.mp3",
+"tipos": [
+"oracion"
+]
+},
+"妹妹": {
+"texto": "妹妹",
+"src": [
+"hsk",
+"妹妹"
+],
+"archivo": "3d647cfdc349.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"姐姐": {
+"texto": "姐姐",
+"src": [
+"hsk",
+"姐姐"
+],
+"archivo": "2d4e3b70d0ee.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"姐姐！": {
+"texto": "姐姐！",
+"src": [
+"hsk",
+"姐姐"
+],
+"archivo": "2486fa8dc43f.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"姐姐工作还忙吗": {
+"texto": "姐姐工作还忙吗",
+"src": [
+"tts",
+"姐姐工作还忙吗"
+],
+"archivo": "cea73ecf93b7.mp3",
+"tipos": [
+"oracion"
+]
+},
+"字|zì": {
+"texto": "字",
+"src": [
+"syl",
+"zi4"
+],
+"archivo": "c9bd5e1b717f.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"unir",
+"popup"
+]
+},
+"学习": {
+"texto": "学习",
+"src": [
+"hsk",
+"学习"
+],
+"archivo": "aa89dd63b37a.mp3",
+"tipos": [
+"vocab",
+"popup",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"ficha",
+"unir"
+]
+},
+"学习忙吗": {
+"texto": "学习忙吗",
+"src": [
+"tts",
+"学习忙吗"
+],
+"archivo": "1b9e51fc01e2.mp3",
+"tipos": [
+"oracion"
+]
+},
+"学习忙吗？": {
+"texto": "学习忙吗？",
+"src": [
+"tts",
+"学习忙吗？"
+],
+"archivo": "f37208c2f405.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"学医": {
+"texto": "学医",
+"src": [
+"tts",
+"学医"
+],
+"archivo": "aa360cac7771.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio"
+]
+},
+"学校": {
+"texto": "学校",
+"src": [
+"hsk",
+"学校"
+],
+"archivo": "08610a85a1b5.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"学校前边有一家电影院": {
+"texto": "学校前边有一家电影院",
+"src": [
+"tts",
+"学校前边有一家电影院"
+],
+"archivo": "eb22aba9812f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"学校前边有一家电影院。": {
+"texto": "学校前边有一家电影院。",
+"src": [
+"tts",
+"学校前边有一家电影院。"
+],
+"archivo": "8149e6040267.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"学校前边有一家电影院。是吗？我们晚上去看电影吧。好，我们七点在电影院外边见。": {
+"texto": "学校前边有一家电影院。是吗？我们晚上去看电影吧。好，我们七点在电影院外边见。",
+"src": [
+"tts",
+"学校前边有一家电影院。是吗？我们晚上去看电影吧。好，我们七点在电影院外边见。"
+],
+"archivo": "19b6c6f2a0cf.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"学校前边有一家电影院。李文和白家月晚上去那个电影院看电影。他们七点在电影院外边见。": {
+"texto": "学校前边有一家电影院。李文和白家月晚上去那个电影院看电影。他们七点在电影院外边见。",
+"src": [
+"tts",
+"学校前边有一家电影院。李文和白家月晚上去那个电影院看电影。他们七点在电影院外边见。"
+],
+"archivo": "1c3e2d0f8d0f.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"学生": {
+"texto": "学生",
+"src": [
+"hsk",
+"学生"
+],
+"archivo": "b76783d38c00.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"unir"
+]
+},
+"学生们": {
+"texto": "学生们",
+"src": [
+"tts",
+"学生们"
+],
+"archivo": "011b6d95c30a.mp3",
+"tipos": [
+"ficha"
+]
+},
+"学生们：老师好！": {
+"texto": "学生们：老师好！",
+"src": [
+"tts",
+"学生们：老师好！"
+],
+"archivo": "ce40d9e717c1.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"学生们在上课呢": {
+"texto": "学生们在上课呢",
+"src": [
+"tts",
+"学生们在上课呢"
+],
+"archivo": "eb0ecc7be625.mp3",
+"tipos": [
+"oracion"
+]
+},
+"学生们在上课呢。": {
+"texto": "学生们在上课呢。",
+"src": [
+"tts",
+"学生们在上课呢。"
+],
+"archivo": "99a5c606ced1.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio"
+]
+},
+"学生们老师好": {
+"texto": "学生们老师好",
+"src": [
+"tts",
+"学生们老师好"
+],
+"archivo": "e41acf9f0e72.mp3",
+"tipos": [
+"oracion"
+]
+},
+"孩子": {
+"texto": "孩子",
+"src": [
+"hsk",
+"孩子"
+],
+"archivo": "cc9c0b8ca1e4.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"opcion_multiple.audio",
+"ficha"
+]
+},
+"它|tā": {
+"texto": "它",
+"src": [
+"syl",
+"ta1"
+],
+"archivo": "11dbfb364b11.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"它很好看": {
+"texto": "它很好看",
+"src": [
+"tts",
+"它很好看"
+],
+"archivo": "a3f800558629.mp3",
+"tipos": [
+"oracion"
+]
+},
+"它很好看！": {
+"texto": "它很好看！",
+"src": [
+"tts",
+"它很好看！"
+],
+"archivo": "a951fb9ac1be.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"它是不是在超市后边": {
+"texto": "它是不是在超市后边",
+"src": [
+"tts",
+"它是不是在超市后边"
+],
+"archivo": "b74ea7985924.mp3",
+"tipos": [
+"oracion"
+]
+},
+"它是不是在超市后边？": {
+"texto": "它是不是在超市后边？",
+"src": [
+"tts",
+"它是不是在超市后边？"
+],
+"archivo": "b215e93e488a.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"安妮": {
+"texto": "安妮",
+"src": [
+"tts",
+"安妮"
+],
+"archivo": "7c7c2488da61.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"安妮很爱中国。去年她在西安住了三个月，她觉得那里非常好玩儿，也很喜欢吃那里的面条儿。明年她想早一点儿去北京，在那儿学习汉语。": {
+"texto": "安妮很爱中国。去年她在西安住了三个月，她觉得那里非常好玩儿，也很喜欢吃那里的面条儿。明年她想早一点儿去北京，在那儿学习汉语。",
+"src": [
+"tts",
+"安妮很爱中国。去年她在西安住了三个月，她觉得那里非常好玩儿，也很喜欢吃那里的面条儿。明年她想早一点儿去北京，在那儿学习汉语。"
+],
+"archivo": "979219d19173.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"家|jiā": {
+"texto": "家",
+"src": [
+"syl",
+"jia1"
+],
+"archivo": "f9c73fdb78ef.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"家人": {
+"texto": "家人",
+"src": [
+"tts",
+"家人"
+],
+"archivo": "a12728f620d8.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"家月，你去哪儿？": {
+"texto": "家月，你去哪儿？",
+"src": [
+"tts",
+"家月，你去哪儿？"
+],
+"archivo": "bf397bdfbee1.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"家月，你去哪儿？我想去超市。你去超市买什么？我想买些牛奶。": {
+"texto": "家月，你去哪儿？我想去超市。你去超市买什么？我想买些牛奶。",
+"src": [
+"tts",
+"家月，你去哪儿？我想去超市。你去超市买什么？我想买些牛奶。"
+],
+"archivo": "30069040bc08.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"家月，你的手机号是多少？": {
+"texto": "家月，你的手机号是多少？",
+"src": [
+"tts",
+"家月，你的手机号是多少？"
+],
+"archivo": "ce1e05461fbc.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"家月，你的手机号是多少？我的手机号是一三九……我的手机号是一八六……好的。": {
+"texto": "家月，你的手机号是多少？我的手机号是一三九……我的手机号是一八六……好的。",
+"src": [
+"tts",
+"家月，你的手机号是多少？我的手机号是一三九……我的手机号是一八六……好的。"
+],
+"archivo": "46e6c8b146ec.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"家月你去哪儿": {
+"texto": "家月你去哪儿",
+"src": [
+"tts",
+"家月你去哪儿"
+],
+"archivo": "5f78f7684178.mp3",
+"tipos": [
+"oracion"
+]
+},
+"家月你的手机号是多少": {
+"texto": "家月你的手机号是多少",
+"src": [
+"tts",
+"家月你的手机号是多少"
+],
+"archivo": "1c7969b9c459.mp3",
+"tipos": [
+"oracion"
+]
+},
+"对|duì": {
+"texto": "对",
+"src": [
+"syl",
+"dui4"
+],
+"archivo": "081ff4115754.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"对，我还很忙。你也忙吗？": {
+"texto": "对，我还很忙。你也忙吗？",
+"src": [
+"tts",
+"对，我还很忙。你也忙吗？"
+],
+"archivo": "6c25f85c010b.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"对。儿子也上小学了。": {
+"texto": "对。儿子也上小学了。",
+"src": [
+"tts",
+"对。儿子也上小学了。"
+],
+"archivo": "244e170932e9.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"对不起": {
+"texto": "对不起",
+"src": [
+"hsk",
+"对不起"
+],
+"archivo": "0e5fd9ee90e8.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"ficha"
+]
+},
+"对不起！": {
+"texto": "对不起！",
+"src": [
+"hsk",
+"对不起"
+],
+"archivo": "d5b8706ce450.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"对不起。": {
+"texto": "对不起。",
+"src": [
+"hsk",
+"对不起"
+],
+"archivo": "58c1f4b8a689.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"对儿子也上小学了": {
+"texto": "对儿子也上小学了",
+"src": [
+"tts",
+"对儿子也上小学了"
+],
+"archivo": "85d4840dbb4c.mp3",
+"tipos": [
+"oracion"
+]
+},
+"对我还很忙你也忙吗": {
+"texto": "对我还很忙你也忙吗",
+"src": [
+"tts",
+"对我还很忙你也忙吗"
+],
+"archivo": "512561290f5f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"小|xiǎo": {
+"texto": "小",
+"src": [
+"syl",
+"xiao3"
+],
+"archivo": "921aff760b8f.mp3",
+"tipos": [
+"ficha",
+"popup"
+]
+},
+"小学": {
+"texto": "小学",
+"src": [
+"hsk",
+"小学"
+],
+"archivo": "7b96a10134b7.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"小学生": {
+"texto": "小学生",
+"src": [
+"hsk",
+"小学生"
+],
+"archivo": "7a559daaf670.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio"
+]
+},
+"小时": {
+"texto": "小时",
+"src": [
+"hsk",
+"小时"
+],
+"archivo": "99f6904ff388.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"小朋友": {
+"texto": "小朋友",
+"src": [
+"hsk",
+"小朋友"
+],
+"archivo": "2cc2746fba4a.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"小狗": {
+"texto": "小狗",
+"src": [
+"apunte",
+"5c0f-72d7"
+],
+"archivo": "e974ae496688.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"小猫": {
+"texto": "小猫",
+"src": [
+"apunte",
+"5c0f-732b"
+],
+"archivo": "3e5be3b89ae2.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"小猫在桌子下": {
+"texto": "小猫在桌子下",
+"src": [
+"tts",
+"小猫在桌子下"
+],
+"archivo": "18aa09da09b6.mp3",
+"tipos": [
+"oracion"
+]
+},
+"小猫在桌子下。": {
+"texto": "小猫在桌子下。",
+"src": [
+"tts",
+"小猫在桌子下。"
+],
+"archivo": "9a614eb52539.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"小胡，你还没吃午饭吗？": {
+"texto": "小胡，你还没吃午饭吗？",
+"src": [
+"tts",
+"小胡，你还没吃午饭吗？"
+],
+"archivo": "88c604b58352.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"小胡，你还没吃午饭吗？没有。今天病人很多。大医院病人多。是。我爸爸也在医院工作，他也是医生。": {
+"texto": "小胡，你还没吃午饭吗？没有。今天病人很多。大医院病人多。是。我爸爸也在医院工作，他也是医生。",
+"src": [
+"tts",
+"小胡，你还没吃午饭吗？没有。今天病人很多。大医院病人多。是。我爸爸也在医院工作，他也是医生。"
+],
+"archivo": "168f33de2049.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"小胡你还没吃午饭吗": {
+"texto": "小胡你还没吃午饭吗",
+"src": [
+"tts",
+"小胡你还没吃午饭吗"
+],
+"archivo": "14e98f44e422.mp3",
+"tipos": [
+"oracion"
+]
+},
+"小语": {
+"texto": "小语",
+"src": [
+"tts",
+"小语"
+],
+"archivo": "81d535285305.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"ficha"
+]
+},
+"小语，你好！": {
+"texto": "小语，你好！",
+"src": [
+"tts",
+"小语，你好！"
+],
+"archivo": "29c5b272e1c3.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"小语，你好！王老师，您好！": {
+"texto": "小语，你好！王老师，您好！",
+"src": [
+"tts",
+"小语，你好！王老师，您好！"
+],
+"archivo": "02fbeb031a1a.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"小语：“王老师，你好！”王老师：“小语，你好！谢谢！”小语：“不客气。老师，再见！”王老师：“再见！”": {
+"texto": "小语：“王老师，你好！”王老师：“小语，你好！谢谢！”小语：“不客气。老师，再见！”王老师：“再见！”",
+"src": [
+"tts",
+"小语：“王老师，你好！”王老师：“小语，你好！谢谢！”小语：“不客气。老师，再见！”王老师：“再见！”"
+],
+"archivo": "e344f917678e.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"小语你好": {
+"texto": "小语你好",
+"src": [
+"tts",
+"小语你好"
+],
+"archivo": "78bb5d360a80.mp3",
+"tipos": [
+"oracion"
+]
+},
+"小雪的手机在桌子上呢。": {
+"texto": "小雪的手机在桌子上呢。",
+"src": [
+"tts",
+"小雪的手机在桌子上呢。"
+],
+"archivo": "34f3547b7c6d.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"小雪能穿。我们买一件吧。": {
+"texto": "小雪能穿。我们买一件吧。",
+"src": [
+"tts",
+"小雪能穿。我们买一件吧。"
+],
+"archivo": "edfaa02dbc60.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"少|shao": {
+"texto": "少",
+"src": [
+"syl",
+"shao3"
+],
+"archivo": "771aaaa063fa.mp3",
+"tipos": [
+"popup"
+]
+},
+"岁|suì": {
+"texto": "岁",
+"src": [
+"syl",
+"sui4"
+],
+"archivo": "a66c70ff07c2.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"工作": {
+"texto": "工作",
+"src": [
+"hsk",
+"工作"
+],
+"archivo": "dd9fc2c0a1aa.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"年|nián": {
+"texto": "年",
+"src": [
+"syl",
+"nian2"
+],
+"archivo": "a820d0cd0ef0.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"unir",
+"popup"
+]
+},
+"店|diàn": {
+"texto": "店",
+"src": [
+"syl",
+"dian4"
+],
+"archivo": "4c234aa5dbcb.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"开|kāi": {
+"texto": "开",
+"src": [
+"syl",
+"kai1"
+],
+"archivo": "a1445acc5d60.mp3",
+"tipos": [
+"escuchar_elegir.audio",
+"vocab"
+]
+},
+"开车": {
+"texto": "开车",
+"src": [
+"apunte",
+"5f00-8f66"
+],
+"archivo": "cb4aa6e28575.mp3",
+"tipos": [
+"vocab",
+"popup",
+"opcion_multiple.audio",
+"ficha",
+"unir"
+]
+},
+"弟弟": {
+"texto": "弟弟",
+"src": [
+"hsk",
+"弟弟"
+],
+"archivo": "d61f999a2911.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"弟弟起床没起床": {
+"texto": "弟弟起床没起床",
+"src": [
+"tts",
+"弟弟起床没起床"
+],
+"archivo": "3fb0ba9e1477.mp3",
+"tipos": [
+"oracion"
+]
+},
+"弟弟起床没起床？": {
+"texto": "弟弟起床没起床？",
+"src": [
+"tts",
+"弟弟起床没起床？"
+],
+"archivo": "6762d6362720.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"弟弟起床没起床？没起床，他还在睡觉呢。今天他要去超市吗？我昨天问他，他说不去。他要和小朋友玩。": {
+"texto": "弟弟起床没起床？没起床，他还在睡觉呢。今天他要去超市吗？我昨天问他，他说不去。他要和小朋友玩。",
+"src": [
+"tts",
+"弟弟起床没起床？没起床，他还在睡觉呢。今天他要去超市吗？我昨天问他，他说不去。他要和小朋友玩。"
+],
+"archivo": "dfc32ceccbdc.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"弟弟还在睡觉呢。": {
+"texto": "弟弟还在睡觉呢。",
+"src": [
+"tts",
+"弟弟还在睡觉呢。"
+],
+"archivo": "d68075cc42ef.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"很|hěn": {
+"texto": "很",
+"src": [
+"syl",
+"hen3"
+],
+"archivo": "6b6d9f62ce16.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"很好看，也不贵。": {
+"texto": "很好看，也不贵。",
+"src": [
+"tts",
+"很好看，也不贵。"
+],
+"archivo": "f57a33d82795.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"很好看也不贵": {
+"texto": "很好看也不贵",
+"src": [
+"tts",
+"很好看也不贵"
+],
+"archivo": "fcf19348a9eb.mp3",
+"tipos": [
+"oracion"
+]
+},
+"很忙。我学医，我们的课很多。": {
+"texto": "很忙。我学医，我们的课很多。",
+"src": [
+"tts",
+"很忙。我学医，我们的课很多。"
+],
+"archivo": "5b764b98b9f8.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"很高兴认识你": {
+"texto": "很高兴认识你",
+"src": [
+"tts",
+"很高兴认识你"
+],
+"archivo": "75a511aafd67.mp3",
+"tipos": [
+"oracion"
+]
+},
+"很高兴认识你。": {
+"texto": "很高兴认识你。",
+"src": [
+"apunte",
+"5f88-9ad8-5174-8ba4-8bc6-4f60-3002"
+],
+"archivo": "47893e8520c2.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"忙|máng": {
+"texto": "忙",
+"src": [
+"syl",
+"mang2"
+],
+"archivo": "505271e99297.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"怎么": {
+"texto": "怎么",
+"src": [
+"hsk",
+"怎么"
+],
+"archivo": "6f409884bb8c.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"怎么样": {
+"texto": "怎么样",
+"src": [
+"hsk",
+"怎么样"
+],
+"archivo": "91e31a915f01.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"ficha"
+]
+},
+"您|nín": {
+"texto": "您",
+"src": [
+"syl",
+"nin2"
+],
+"archivo": "fc0d531eae75.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"您女儿多大？": {
+"texto": "您女儿多大？",
+"src": [
+"tts",
+"您女儿多大？"
+],
+"archivo": "e05053cd77ea.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"您好": {
+"texto": "您好",
+"src": [
+"apunte",
+"60a8-597d"
+],
+"archivo": "aa0462f1b02c.mp3",
+"tipos": [
+"unir"
+]
+},
+"想|xiǎng": {
+"texto": "想",
+"src": [
+"syl",
+"xiang3"
+],
+"archivo": "82812d410ab1.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"我|wǒ": {
+"texto": "我",
+"src": [
+"syl",
+"wo3"
+],
+"archivo": "6c1ebb58d089.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"我上午十点十分有课": {
+"texto": "我上午十点十分有课",
+"src": [
+"tts",
+"我上午十点十分有课"
+],
+"archivo": "12e7e7b34406.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我上午十点十分有课。": {
+"texto": "我上午十点十分有课。",
+"src": [
+"tts",
+"我上午十点十分有课。"
+],
+"archivo": "6cb6299acc42.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"我下午还有事": {
+"texto": "我下午还有事",
+"src": [
+"tts",
+"我下午还有事"
+],
+"archivo": "662f38eecc79.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我不会": {
+"texto": "我不会",
+"src": [
+"tts",
+"我不会"
+],
+"archivo": "7174bb475e88.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我不会。": {
+"texto": "我不会。",
+"src": [
+"tts",
+"我不会。"
+],
+"archivo": "5faf654510a2.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"我不会做菜。": {
+"texto": "我不会做菜。",
+"src": [
+"tts",
+"我不会做菜。"
+],
+"archivo": "97c7369c22e2.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"我不会做饺子": {
+"texto": "我不会做饺子",
+"src": [
+"tts",
+"我不会做饺子"
+],
+"archivo": "f52024e3a30b.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我不会做饺子。": {
+"texto": "我不会做饺子。",
+"src": [
+"tts",
+"我不会做饺子。"
+],
+"archivo": "36fcfe15ed70.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我不叫李文": {
+"texto": "我不叫李文",
+"src": [
+"tts",
+"我不叫李文"
+],
+"archivo": "18004e71346e.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我不叫李文。": {
+"texto": "我不叫李文。",
+"src": [
+"tts",
+"我不叫李文。"
+],
+"archivo": "32798511d3a8.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我不忙。我们很想你。": {
+"texto": "我不忙。我们很想你。",
+"src": [
+"tts",
+"我不忙。我们很想你。"
+],
+"archivo": "80e8dc8f130e.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"我不忙我们很想你": {
+"texto": "我不忙我们很想你",
+"src": [
+"tts",
+"我不忙我们很想你"
+],
+"archivo": "95bd96cf43fc.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我不想吃包子": {
+"texto": "我不想吃包子",
+"src": [
+"tts",
+"我不想吃包子"
+],
+"archivo": "cd59c0ee4297.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我不想吃包子。": {
+"texto": "我不想吃包子。",
+"src": [
+"tts",
+"我不想吃包子。"
+],
+"archivo": "1a451a0bff73.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"我不想看电影。下午我还有事。": {
+"texto": "我不想看电影。下午我还有事。",
+"src": [
+"tts",
+"我不想看电影。下午我还有事。"
+],
+"archivo": "ab4297153022.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"我不想看电影下午我还有事": {
+"texto": "我不想看电影下午我还有事",
+"src": [
+"tts",
+"我不想看电影下午我还有事"
+],
+"archivo": "38522b3702ec.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我不是安妮": {
+"texto": "我不是安妮",
+"src": [
+"tts",
+"我不是安妮"
+],
+"archivo": "846c3ef64c27.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我不是安妮。": {
+"texto": "我不是安妮。",
+"src": [
+"tts",
+"我不是安妮。"
+],
+"archivo": "678023f13cc4.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"我不是安妮我是白家月": {
+"texto": "我不是安妮我是白家月",
+"src": [
+"tts",
+"我不是安妮我是白家月"
+],
+"archivo": "d0c94e0e5a8c.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我不知道。你可以打电话问一下。": {
+"texto": "我不知道。你可以打电话问一下。",
+"src": [
+"tts",
+"我不知道。你可以打电话问一下。"
+],
+"archivo": "45eec5c9d2cf.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"我不知道你可以打电话问一下": {
+"texto": "我不知道你可以打电话问一下",
+"src": [
+"tts",
+"我不知道你可以打电话问一下"
+],
+"archivo": "81141b4c41a9.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我不能去。": {
+"texto": "我不能去。",
+"src": [
+"tts",
+"我不能去。"
+],
+"archivo": "1ceacfac8fe1.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我不能去学校吃午饭。": {
+"texto": "我不能去学校吃午饭。",
+"src": [
+"tts",
+"我不能去学校吃午饭。"
+],
+"archivo": "7fdb789658f6.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"我也很喜欢它。": {
+"texto": "我也很喜欢它。",
+"src": [
+"tts",
+"我也很喜欢它。"
+],
+"archivo": "851bfc1a40f0.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"我也想你们": {
+"texto": "我也想你们",
+"src": [
+"tts",
+"我也想你们"
+],
+"archivo": "a0e465f4a3c4.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我也想你们。": {
+"texto": "我也想你们。",
+"src": [
+"tts",
+"我也想你们。"
+],
+"archivo": "114c55a15a64.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"我买这个吧": {
+"texto": "我买这个吧",
+"src": [
+"tts",
+"我买这个吧"
+],
+"archivo": "8039586d2acc.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我买这个吧。": {
+"texto": "我买这个吧。",
+"src": [
+"tts",
+"我买这个吧。"
+],
+"archivo": "254d3efb2246.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"我今年二十岁，你呢？": {
+"texto": "我今年二十岁，你呢？",
+"src": [
+"tts",
+"我今年二十岁，你呢？"
+],
+"archivo": "08f5eb12598f.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio"
+]
+},
+"我今年二十岁你呢": {
+"texto": "我今年二十岁你呢",
+"src": [
+"tts",
+"我今年二十岁你呢"
+],
+"archivo": "4add4bb420be.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我们": {
+"texto": "我们",
+"src": [
+"hsk",
+"我们"
+],
+"archivo": "080594935974.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"unir"
+]
+},
+"我们七点在电影院外边见": {
+"texto": "我们七点在电影院外边见",
+"src": [
+"tts",
+"我们七点在电影院外边见"
+],
+"archivo": "f5c04cf81bb5.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我们七点在电影院外边见。": {
+"texto": "我们七点在电影院外边见。",
+"src": [
+"tts",
+"我们七点在电影院外边见。"
+],
+"archivo": "e3a09ab5012f.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"我们下午两点见吧": {
+"texto": "我们下午两点见吧",
+"src": [
+"tts",
+"我们下午两点见吧"
+],
+"archivo": "f4a69ae55f09.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我们下午两点见吧。": {
+"texto": "我们下午两点见吧。",
+"src": [
+"tts",
+"我们下午两点见吧。"
+],
+"archivo": "aad875d052c4.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"我们去看电影吧": {
+"texto": "我们去看电影吧",
+"src": [
+"tts",
+"我们去看电影吧"
+],
+"archivo": "079b6b44787c.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我们去看电影吧。": {
+"texto": "我们去看电影吧。",
+"src": [
+"apunte",
+"6211-4eec-53bb-770b-7535-5f71-5427-3002"
+],
+"archivo": "4945935ecf51.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"我们在哪儿见": {
+"texto": "我们在哪儿见",
+"src": [
+"tts",
+"我们在哪儿见"
+],
+"archivo": "d7e2d23558ee.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我们在哪儿见？": {
+"texto": "我们在哪儿见？",
+"src": [
+"tts",
+"我们在哪儿见？"
+],
+"archivo": "3f7f00cc917a.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"我们在哪儿见？在学校书店前见吧。好。下午两点你能到吗？能。我在学校吃午饭。": {
+"texto": "我们在哪儿见？在学校书店前见吧。好。下午两点你能到吗？能。我在学校吃午饭。",
+"src": [
+"tts",
+"我们在哪儿见？在学校书店前见吧。好。下午两点你能到吗？能。我在学校吃午饭。"
+],
+"archivo": "f4c387769a7b.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"我们在大兴机场见吧": {
+"texto": "我们在大兴机场见吧",
+"src": [
+"tts",
+"我们在大兴机场见吧"
+],
+"archivo": "5c55e5302ec1.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我们在学校书店前见吧": {
+"texto": "我们在学校书店前见吧",
+"src": [
+"tts",
+"我们在学校书店前见吧"
+],
+"archivo": "66dd999f20b2.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我们在学校书店前见吧。": {
+"texto": "我们在学校书店前见吧。",
+"src": [
+"tts",
+"我们在学校书店前见吧。"
+],
+"archivo": "7243ee769b20.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我们坐出租车去。": {
+"texto": "我们坐出租车去。",
+"src": [
+"tts",
+"我们坐出租车去。"
+],
+"archivo": "ffcf63fc90d2.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea"
+]
+},
+"我们坐出租车去西安饭店": {
+"texto": "我们坐出租车去西安饭店",
+"src": [
+"tts",
+"我们坐出租车去西安饭店"
+],
+"archivo": "56421b623434.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我们家有一个中学生和一个小学生了。": {
+"texto": "我们家有一个中学生和一个小学生了。",
+"src": [
+"tts",
+"我们家有一个中学生和一个小学生了。"
+],
+"archivo": "3d9c9e8a7058.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"我们怎么去": {
+"texto": "我们怎么去",
+"src": [
+"tts",
+"我们怎么去"
+],
+"archivo": "5d735cefb534.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我们怎么去？": {
+"texto": "我们怎么去？",
+"src": [
+"tts",
+"我们怎么去？"
+],
+"archivo": "e1ddd97d8ecf.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我们晚上去电影院看电影吧": {
+"texto": "我们晚上去电影院看电影吧",
+"src": [
+"tts",
+"我们晚上去电影院看电影吧"
+],
+"archivo": "12cb29a8b8e7.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我们晚上去电影院看电影吧。": {
+"texto": "我们晚上去电影院看电影吧。",
+"src": [
+"tts",
+"我们晚上去电影院看电影吧。"
+],
+"archivo": "80283d2ee7a8.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"我们晚上去电影院看电影吧。我不想看电影。下午我还有事。你几点下课？我四点半下课。": {
+"texto": "我们晚上去电影院看电影吧。我不想看电影。下午我还有事。你几点下课？我四点半下课。",
+"src": [
+"tts",
+"我们晚上去电影院看电影吧。我不想看电影。下午我还有事。你几点下课？我四点半下课。"
+],
+"archivo": "8e0d7ef96285.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"我们都会写了": {
+"texto": "我们都会写了",
+"src": [
+"tts",
+"我们都会写了"
+],
+"archivo": "1f50d32f93fa.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我们都会写了。": {
+"texto": "我们都会写了。",
+"src": [
+"tts",
+"我们都会写了。"
+],
+"archivo": "367cfcfac292.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"我们都会写汉字了。": {
+"texto": "我们都会写汉字了。",
+"src": [
+"tts",
+"我们都会写汉字了。"
+],
+"archivo": "68abb0a04453.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"我会做面条儿": {
+"texto": "我会做面条儿",
+"src": [
+"tts",
+"我会做面条儿"
+],
+"archivo": "0cef71484dfa.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我会做面条儿，也会做一些菜。": {
+"texto": "我会做面条儿，也会做一些菜。",
+"src": [
+"tts",
+"我会做面条儿，也会做一些菜。"
+],
+"archivo": "59225ffcb39e.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"我会做面条儿。": {
+"texto": "我会做面条儿。",
+"src": [
+"tts",
+"我会做面条儿。"
+],
+"archivo": "6de19d1e4eea.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我会做面条儿也会做一些菜": {
+"texto": "我会做面条儿也会做一些菜",
+"src": [
+"tts",
+"我会做面条儿也会做一些菜"
+],
+"archivo": "a947c7408943.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我去年去了西安，非常好玩儿！今年我也想去北京。": {
+"texto": "我去年去了西安，非常好玩儿！今年我也想去北京。",
+"src": [
+"tts",
+"我去年去了西安，非常好玩儿！今年我也想去北京。"
+],
+"archivo": "576e4fbd6f5a.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"我去超市买东西": {
+"texto": "我去超市买东西",
+"src": [
+"tts",
+"我去超市买东西"
+],
+"archivo": "a87ee1769d34.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我去超市买东西。": {
+"texto": "我去超市买东西。",
+"src": [
+"tts",
+"我去超市买东西。"
+],
+"archivo": "2eb8f8e21980.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"我叫李文": {
+"texto": "我叫李文",
+"src": [
+"tts",
+"我叫李文"
+],
+"archivo": "e525337c025a.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我叫李文，我是中国人。白家月是法国人。我们的中文老师是王老师，他也是中国人。": {
+"texto": "我叫李文，我是中国人。白家月是法国人。我们的中文老师是王老师，他也是中国人。",
+"src": [
+"tts",
+"我叫李文，我是中国人。白家月是法国人。我们的中文老师是王老师，他也是中国人。"
+],
+"archivo": "db125322a7eb.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"我叫李文。": {
+"texto": "我叫李文。",
+"src": [
+"tts",
+"我叫李文。"
+],
+"archivo": "d495ba39c343.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我叫李文。我是学生，我不是老师。我认识白家月，我很高兴。": {
+"texto": "我叫李文。我是学生，我不是老师。我认识白家月，我很高兴。",
+"src": [
+"tts",
+"我叫李文。我是学生，我不是老师。我认识白家月，我很高兴。"
+],
+"archivo": "2d971883eddd.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"我叫杨同乐。我家有四口人：爸爸、妈妈、妹妹和我。我没有哥哥。我妹妹今年十二岁。": {
+"texto": "我叫杨同乐。我家有四口人：爸爸、妈妈、妹妹和我。我没有哥哥。我妹妹今年十二岁。",
+"src": [
+"tts",
+"我叫杨同乐。我家有四口人：爸爸、妈妈、妹妹和我。我没有哥哥。我妹妹今年十二岁。"
+],
+"archivo": "aae7a365b868.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"我叫陈天中": {
+"texto": "我叫陈天中",
+"src": [
+"tts",
+"我叫陈天中"
+],
+"archivo": "8af095063c56.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我叫陈天中。": {
+"texto": "我叫陈天中。",
+"src": [
+"tts",
+"我叫陈天中。"
+],
+"archivo": "e3157ec20b01.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"我可以再问您一个问题吗": {
+"texto": "我可以再问您一个问题吗",
+"src": [
+"tts",
+"我可以再问您一个问题吗"
+],
+"archivo": "d90e046e5bca.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我可以再问您一个问题吗？": {
+"texto": "我可以再问您一个问题吗？",
+"src": [
+"tts",
+"我可以再问您一个问题吗？"
+],
+"archivo": "894199f07630.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我和王老师明年去北京": {
+"texto": "我和王老师明年去北京",
+"src": [
+"tts",
+"我和王老师明年去北京"
+],
+"archivo": "a3dd91ba4cbd.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我和王老师明年去北京。": {
+"texto": "我和王老师明年去北京。",
+"src": [
+"tts",
+"我和王老师明年去北京。"
+],
+"archivo": "1e507643b155.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"我和男朋友想去西安": {
+"texto": "我和男朋友想去西安",
+"src": [
+"tts",
+"我和男朋友想去西安"
+],
+"archivo": "472caf306b7f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我和男朋友想去西安。": {
+"texto": "我和男朋友想去西安。",
+"src": [
+"tts",
+"我和男朋友想去西安。"
+],
+"archivo": "6e62d67e9646.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"我喜欢这个，也喜欢那个。": {
+"texto": "我喜欢这个，也喜欢那个。",
+"src": [
+"tts",
+"我喜欢这个，也喜欢那个。"
+],
+"archivo": "f58e7a93d506.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"我喜欢这个也喜欢那个": {
+"texto": "我喜欢这个也喜欢那个",
+"src": [
+"tts",
+"我喜欢这个也喜欢那个"
+],
+"archivo": "bfad3a669de1.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我四点半下课": {
+"texto": "我四点半下课",
+"src": [
+"tts",
+"我四点半下课"
+],
+"archivo": "a22477ca20fb.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我四点半下课。": {
+"texto": "我四点半下课。",
+"src": [
+"tts",
+"我四点半下课。"
+],
+"archivo": "0d25910a779e.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"我在学校吃午饭": {
+"texto": "我在学校吃午饭",
+"src": [
+"tts",
+"我在学校吃午饭"
+],
+"archivo": "41a51e53d385.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我在学校吃午饭。": {
+"texto": "我在学校吃午饭。",
+"src": [
+"tts",
+"我在学校吃午饭。"
+],
+"archivo": "69dd6eb9250a.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我在家做饭、看电视，和小狗玩。": {
+"texto": "我在家做饭、看电视，和小狗玩。",
+"src": [
+"tts",
+"我在家做饭、看电视，和小狗玩。"
+],
+"archivo": "8cb0921a09f2.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"我在家做饭看电视和小狗玩": {
+"texto": "我在家做饭看电视和小狗玩",
+"src": [
+"tts",
+"我在家做饭看电视和小狗玩"
+],
+"archivo": "2df776257af5.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我在家呢": {
+"texto": "我在家呢",
+"src": [
+"tts",
+"我在家呢"
+],
+"archivo": "849bff7d2a55.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我在家呢。": {
+"texto": "我在家呢。",
+"src": [
+"tts",
+"我在家呢。"
+],
+"archivo": "cca268bd224e.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"我在家里做饭、看电视。": {
+"texto": "我在家里做饭、看电视。",
+"src": [
+"tts",
+"我在家里做饭、看电视。"
+],
+"archivo": "bc4858655961.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"我女儿今年十二岁": {
+"texto": "我女儿今年十二岁",
+"src": [
+"tts",
+"我女儿今年十二岁"
+],
+"archivo": "e8bde53ab6bc.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我女儿十二岁": {
+"texto": "我女儿十二岁",
+"src": [
+"tts",
+"我女儿十二岁"
+],
+"archivo": "42a59f2516aa.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我女儿十二岁。": {
+"texto": "我女儿十二岁。",
+"src": [
+"tts",
+"我女儿十二岁。"
+],
+"archivo": "1a3481db887e.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"我姐姐去机场接你们": {
+"texto": "我姐姐去机场接你们",
+"src": [
+"tts",
+"我姐姐去机场接你们"
+],
+"archivo": "e567da17839a.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我学医，我们的课很多。": {
+"texto": "我学医，我们的课很多。",
+"src": [
+"tts",
+"我学医，我们的课很多。"
+],
+"archivo": "8cda91468f29.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"我家人都在北京": {
+"texto": "我家人都在北京",
+"src": [
+"tts",
+"我家人都在北京"
+],
+"archivo": "af8cefde67c5.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我家人都在北京，我姐姐去机场接你们。": {
+"texto": "我家人都在北京，我姐姐去机场接你们。",
+"src": [
+"tts",
+"我家人都在北京，我姐姐去机场接你们。"
+],
+"archivo": "0e0252a7d810.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"我家有四口人": {
+"texto": "我家有四口人",
+"src": [
+"tts",
+"我家有四口人"
+],
+"archivo": "d762b3b4d559.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我家有四口人，爸爸、妈妈、妹妹和我。": {
+"texto": "我家有四口人，爸爸、妈妈、妹妹和我。",
+"src": [
+"tts",
+"我家有四口人，爸爸、妈妈、妹妹和我。"
+],
+"archivo": "ca8899933498.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"我家有四口人。": {
+"texto": "我家有四口人。",
+"src": [
+"apunte",
+"6211-5bb6-6709-56db-53e3-4eba-3002"
+],
+"archivo": "8c3499a388b3.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"我弟弟今年六岁，他很喜欢玩。星期天他九点起床，下午和小朋友去外边玩，晚上九点睡觉。我问他：“你什么时候学习？”他说：“明天！”": {
+"texto": "我弟弟今年六岁，他很喜欢玩。星期天他九点起床，下午和小朋友去外边玩，晚上九点睡觉。我问他：“你什么时候学习？”他说：“明天！”",
+"src": [
+"tts",
+"我弟弟今年六岁，他很喜欢玩。星期天他九点起床，下午和小朋友去外边玩，晚上九点睡觉。我问他：“你什么时候学习？”他说：“明天！”"
+],
+"archivo": "9c890c02b785.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"我想买些牛奶": {
+"texto": "我想买些牛奶",
+"src": [
+"tts",
+"我想买些牛奶"
+],
+"archivo": "53ba7d9f6bf6.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我想买些牛奶。": {
+"texto": "我想买些牛奶。",
+"src": [
+"tts",
+"我想买些牛奶。"
+],
+"archivo": "c9df0f2f8948.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"我想再去西安饭店。": {
+"texto": "我想再去西安饭店。",
+"src": [
+"tts",
+"我想再去西安饭店。"
+],
+"archivo": "55ea109a0943.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"我想去超市": {
+"texto": "我想去超市",
+"src": [
+"tts",
+"我想去超市"
+],
+"archivo": "193fc608fa4f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我想去超市。": {
+"texto": "我想去超市。",
+"src": [
+"tts",
+"我想去超市。"
+],
+"archivo": "5a44cd49f2ac.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"我想去超市买东西": {
+"texto": "我想去超市买东西",
+"src": [
+"tts",
+"我想去超市买东西"
+],
+"archivo": "c77775ef3b8b.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我想去饭店吃晚饭": {
+"texto": "我想去饭店吃晚饭",
+"src": [
+"tts",
+"我想去饭店吃晚饭"
+],
+"archivo": "f412fa5d2319.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我想去饭店吃晚饭。": {
+"texto": "我想去饭店吃晚饭。",
+"src": [
+"tts",
+"我想去饭店吃晚饭。"
+],
+"archivo": "05efb1394966.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"我明天上午在学校学习": {
+"texto": "我明天上午在学校学习",
+"src": [
+"tts",
+"我明天上午在学校学习"
+],
+"archivo": "1d4c5e2d0017.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我明天上午在学校学习。": {
+"texto": "我明天上午在学校学习。",
+"src": [
+"tts",
+"我明天上午在学校学习。"
+],
+"archivo": "951d6b432b14.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea"
+]
+},
+"我昨天去医院看病了": {
+"texto": "我昨天去医院看病了",
+"src": [
+"tts",
+"我昨天去医院看病了"
+],
+"archivo": "19825ea4351f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我昨天去医院看病了。": {
+"texto": "我昨天去医院看病了。",
+"src": [
+"tts",
+"我昨天去医院看病了。"
+],
+"archivo": "9d7ca3e25a8d.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我昨天没去商店": {
+"texto": "我昨天没去商店",
+"src": [
+"tts",
+"我昨天没去商店"
+],
+"archivo": "4dda0f4bbab8.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我昨天没去商店。": {
+"texto": "我昨天没去商店。",
+"src": [
+"tts",
+"我昨天没去商店。"
+],
+"archivo": "1dd2df7bb792.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我昨天问他，他说不去。他要和小朋友玩。": {
+"texto": "我昨天问他，他说不去。他要和小朋友玩。",
+"src": [
+"tts",
+"我昨天问他，他说不去。他要和小朋友玩。"
+],
+"archivo": "38244b3ac401.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"我是中国人": {
+"texto": "我是中国人",
+"src": [
+"tts",
+"我是中国人"
+],
+"archivo": "1b84185eb59f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我是中国人，我的中文老师也是中国人。": {
+"texto": "我是中国人，我的中文老师也是中国人。",
+"src": [
+"tts",
+"我是中国人，我的中文老师也是中国人。"
+],
+"archivo": "0ef57fe0eb5b.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"我是中国人。": {
+"texto": "我是中国人。",
+"src": [
+"tts",
+"我是中国人。"
+],
+"archivo": "6e38d936fa60.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我是中国人。你是哪国人？": {
+"texto": "我是中国人。你是哪国人？",
+"src": [
+"tts",
+"我是中国人。你是哪国人？"
+],
+"archivo": "31d01a9156e7.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"我是中国人。你是哪国人？我是法国人。我的中文老师也是中国人。": {
+"texto": "我是中国人。你是哪国人？我是法国人。我的中文老师也是中国人。",
+"src": [
+"tts",
+"我是中国人。你是哪国人？我是法国人。我的中文老师也是中国人。"
+],
+"archivo": "c9875de16e4a.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"我是中国人你是哪国人": {
+"texto": "我是中国人你是哪国人",
+"src": [
+"tts",
+"我是中国人你是哪国人"
+],
+"archivo": "df6408594f1e.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我是法国人。我的中文老师也是中国人。": {
+"texto": "我是法国人。我的中文老师也是中国人。",
+"src": [
+"tts",
+"我是法国人。我的中文老师也是中国人。"
+],
+"archivo": "fe2b5bdba41e.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"我是白家月": {
+"texto": "我是白家月",
+"src": [
+"tts",
+"我是白家月"
+],
+"archivo": "08b6e88e996a.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我是白家月。": {
+"texto": "我是白家月。",
+"src": [
+"tts",
+"我是白家月。"
+],
+"archivo": "10dcc050b95b.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"我晚上六点半下班": {
+"texto": "我晚上六点半下班",
+"src": [
+"tts",
+"我晚上六点半下班"
+],
+"archivo": "a85400362e3f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我晚上六点半下班。": {
+"texto": "我晚上六点半下班。",
+"src": [
+"tts",
+"我晚上六点半下班。"
+],
+"archivo": "69f10a7c026b.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我晚上六点半下班。你去店里买菜吧。": {
+"texto": "我晚上六点半下班。你去店里买菜吧。",
+"src": [
+"tts",
+"我晚上六点半下班。你去店里买菜吧。"
+],
+"archivo": "37e1143f7d80.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"我有两个哥哥，你呢？": {
+"texto": "我有两个哥哥，你呢？",
+"src": [
+"tts",
+"我有两个哥哥，你呢？"
+],
+"archivo": "5872c795c0e6.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"我有两个哥哥，你呢？我没有哥哥。你家有几口人？我家有四口人，爸爸、妈妈、妹妹和我。": {
+"texto": "我有两个哥哥，你呢？我没有哥哥。你家有几口人？我家有四口人，爸爸、妈妈、妹妹和我。",
+"src": [
+"tts",
+"我有两个哥哥，你呢？我没有哥哥。你家有几口人？我家有四口人，爸爸、妈妈、妹妹和我。"
+],
+"archivo": "83f3da862ed4.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"我有两个哥哥你呢": {
+"texto": "我有两个哥哥你呢",
+"src": [
+"tts",
+"我有两个哥哥你呢"
+],
+"archivo": "9fd3e1dfefa1.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我有两个孩子": {
+"texto": "我有两个孩子",
+"src": [
+"tts",
+"我有两个孩子"
+],
+"archivo": "ede1501e4b96.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我有两个孩子。": {
+"texto": "我有两个孩子。",
+"src": [
+"tts",
+"我有两个孩子。"
+],
+"archivo": "4ad97ce1185c.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我正在找呢": {
+"texto": "我正在找呢",
+"src": [
+"tts",
+"我正在找呢"
+],
+"archivo": "1bbf96893be0.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我正在找呢。": {
+"texto": "我正在找呢。",
+"src": [
+"tts",
+"我正在找呢。"
+],
+"archivo": "fc17f42c5e49.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"我没开车，坐车呢。": {
+"texto": "我没开车，坐车呢。",
+"src": [
+"tts",
+"我没开车，坐车呢。"
+],
+"archivo": "ec3862918fd7.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"我没开车坐车呢": {
+"texto": "我没开车坐车呢",
+"src": [
+"tts",
+"我没开车坐车呢"
+],
+"archivo": "f62d3f21b14d.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我没有哥哥": {
+"texto": "我没有哥哥",
+"src": [
+"tts",
+"我没有哥哥"
+],
+"archivo": "76134d7d0157.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我没有哥哥。": {
+"texto": "我没有哥哥。",
+"src": [
+"tts",
+"我没有哥哥。"
+],
+"archivo": "7d052e45c90b.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"我没有姐姐。": {
+"texto": "我没有姐姐。",
+"src": [
+"tts",
+"我没有姐姐。"
+],
+"archivo": "b02c60111128.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我没看见。": {
+"texto": "我没看见。",
+"src": [
+"tts",
+"我没看见。"
+],
+"archivo": "1e58293798e8.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"我没看见。它在哪儿？": {
+"texto": "我没看见。它在哪儿？",
+"src": [
+"tts",
+"我没看见。它在哪儿？"
+],
+"archivo": "1d3ef782ee85.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"我没看见它在哪儿": {
+"texto": "我没看见它在哪儿",
+"src": [
+"tts",
+"我没看见它在哪儿"
+],
+"archivo": "e5c8b4d15307.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我爱吃中国菜，也喜欢做。": {
+"texto": "我爱吃中国菜，也喜欢做。",
+"src": [
+"tts",
+"我爱吃中国菜，也喜欢做。"
+],
+"archivo": "b4211df13a19.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"我爱吃中国菜，也喜欢做。大家多吃点儿。": {
+"texto": "我爱吃中国菜，也喜欢做。大家多吃点儿。",
+"src": [
+"tts",
+"我爱吃中国菜，也喜欢做。大家多吃点儿。"
+],
+"archivo": "590a3d151739.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"我爱吃中国菜也喜欢做": {
+"texto": "我爱吃中国菜也喜欢做",
+"src": [
+"tts",
+"我爱吃中国菜也喜欢做"
+],
+"archivo": "36e4ab8a592f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我爸爸也在医院工作": {
+"texto": "我爸爸也在医院工作",
+"src": [
+"tts",
+"我爸爸也在医院工作"
+],
+"archivo": "4825f28b7922.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我爸爸也在医院工作。": {
+"texto": "我爸爸也在医院工作。",
+"src": [
+"tts",
+"我爸爸也在医院工作。"
+],
+"archivo": "7850576c6643.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio"
+]
+},
+"我病了": {
+"texto": "我病了",
+"src": [
+"tts",
+"我病了"
+],
+"archivo": "752b2c67d51d.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我病了。": {
+"texto": "我病了。",
+"src": [
+"tts",
+"我病了。"
+],
+"archivo": "7c4f2f20cefd.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"我的": {
+"texto": "我的",
+"src": [
+"tts",
+"我的"
+],
+"archivo": "a82c993d7388.mp3",
+"tipos": [
+"ficha"
+]
+},
+"我的中文老师也是中国人": {
+"texto": "我的中文老师也是中国人",
+"src": [
+"tts",
+"我的中文老师也是中国人"
+],
+"archivo": "9d77784705e7.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我的中文老师是中国人": {
+"texto": "我的中文老师是中国人",
+"src": [
+"tts",
+"我的中文老师是中国人"
+],
+"archivo": "10752e24dce6.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我的中文老师是中国人。": {
+"texto": "我的中文老师是中国人。",
+"src": [
+"tts",
+"我的中文老师是中国人。"
+],
+"archivo": "e0ca3c04ceac.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我的房间不大": {
+"texto": "我的房间不大",
+"src": [
+"tts",
+"我的房间不大"
+],
+"archivo": "aaed519f7777.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我的房间不大。": {
+"texto": "我的房间不大。",
+"src": [
+"tts",
+"我的房间不大。"
+],
+"archivo": "6d46c5351059.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我的手机号是一三九": {
+"texto": "我的手机号是一三九",
+"src": [
+"tts",
+"我的手机号是一三九"
+],
+"archivo": "f39d56adc5bc.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我的手机号是一三九……": {
+"texto": "我的手机号是一三九……",
+"src": [
+"tts",
+"我的手机号是一三九……"
+],
+"archivo": "787bf7992a7f.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"我的手机号是一八六": {
+"texto": "我的手机号是一八六",
+"src": [
+"tts",
+"我的手机号是一八六"
+],
+"archivo": "3c95682a92d5.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我的手机号是一八六……": {
+"texto": "我的手机号是一八六……",
+"src": [
+"tts",
+"我的手机号是一八六……"
+],
+"archivo": "ec1bf84c7577.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"我看一下": {
+"texto": "我看一下",
+"src": [
+"tts",
+"我看一下"
+],
+"archivo": "19170d217d06.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我看一下。": {
+"texto": "我看一下。",
+"src": [
+"tts",
+"我看一下。"
+],
+"archivo": "fb62d9d9276d.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"我看一下。请给我一杯牛奶。": {
+"texto": "我看一下。请给我一杯牛奶。",
+"src": [
+"tts",
+"我看一下。请给我一杯牛奶。"
+],
+"archivo": "070d663e3e0c.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"我看一下请给我一杯牛奶": {
+"texto": "我看一下请给我一杯牛奶",
+"src": [
+"tts",
+"我看一下请给我一杯牛奶"
+],
+"archivo": "a8cdc883edd0.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我看一看。你觉得怎么样？": {
+"texto": "我看一看。你觉得怎么样？",
+"src": [
+"tts",
+"我看一看。你觉得怎么样？"
+],
+"archivo": "e993ed2407ad.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"我看一看你觉得怎么样": {
+"texto": "我看一看你觉得怎么样",
+"src": [
+"tts",
+"我看一看你觉得怎么样"
+],
+"archivo": "897fcae6946e.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我看了一个电影": {
+"texto": "我看了一个电影",
+"src": [
+"tts",
+"我看了一个电影"
+],
+"archivo": "2fa7d1722c79.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我看了一个电影。": {
+"texto": "我看了一个电影。",
+"src": [
+"tts",
+"我看了一个电影。"
+],
+"archivo": "70315565287a.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"我能到": {
+"texto": "我能到",
+"src": [
+"tts",
+"我能到"
+],
+"archivo": "ff047e2fe942.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我能到。": {
+"texto": "我能到。",
+"src": [
+"tts",
+"我能到。"
+],
+"archivo": "1fc68cff1c24.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我要一斤饺子": {
+"texto": "我要一斤饺子",
+"src": [
+"tts",
+"我要一斤饺子"
+],
+"archivo": "28cb37b7db91.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我要一斤饺子。": {
+"texto": "我要一斤饺子。",
+"src": [
+"tts",
+"我要一斤饺子。"
+],
+"archivo": "5a58f569006e.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"我要去超市": {
+"texto": "我要去超市",
+"src": [
+"tts",
+"我要去超市"
+],
+"archivo": "6d3c949eb2ac.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我要去超市。": {
+"texto": "我要去超市。",
+"src": [
+"tts",
+"我要去超市。"
+],
+"archivo": "48be925eef6e.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"我觉得很冷": {
+"texto": "我觉得很冷",
+"src": [
+"tts",
+"我觉得很冷"
+],
+"archivo": "07f17dd0e889.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我觉得很冷。": {
+"texto": "我觉得很冷。",
+"src": [
+"tts",
+"我觉得很冷。"
+],
+"archivo": "3b3c2c2f3662.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"我觉得有点儿冷": {
+"texto": "我觉得有点儿冷",
+"src": [
+"tts",
+"我觉得有点儿冷"
+],
+"archivo": "71c3a19deea2.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我觉得有点儿冷。": {
+"texto": "我觉得有点儿冷。",
+"src": [
+"tts",
+"我觉得有点儿冷。"
+],
+"archivo": "03d005bf2e22.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio"
+]
+},
+"我读大学呢": {
+"texto": "我读大学呢",
+"src": [
+"tts",
+"我读大学呢"
+],
+"archivo": "4bc06e91734f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我读大学呢。": {
+"texto": "我读大学呢。",
+"src": [
+"tts",
+"我读大学呢。"
+],
+"archivo": "5589c4f0a085.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"我还没吃早饭，请给我面包和鸡蛋。": {
+"texto": "我还没吃早饭，请给我面包和鸡蛋。",
+"src": [
+"tts",
+"我还没吃早饭，请给我面包和鸡蛋。"
+],
+"archivo": "7251ee22a483.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"我还没吃早饭。": {
+"texto": "我还没吃早饭。",
+"src": [
+"tts",
+"我还没吃早饭。"
+],
+"archivo": "f8896318574c.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"我问老师一个问题": {
+"texto": "我问老师一个问题",
+"src": [
+"tts",
+"我问老师一个问题"
+],
+"archivo": "da404c023b38.mp3",
+"tipos": [
+"oracion"
+]
+},
+"我问老师一个问题。": {
+"texto": "我问老师一个问题。",
+"src": [
+"tts",
+"我问老师一个问题。"
+],
+"archivo": "78532b289c13.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"房间": {
+"texto": "房间",
+"src": [
+"hsk",
+"房间"
+],
+"archivo": "dab2ced9277b.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"房间外有一只小猫": {
+"texto": "房间外有一只小猫",
+"src": [
+"tts",
+"房间外有一只小猫"
+],
+"archivo": "ed8bb24ba0b9.mp3",
+"tipos": [
+"oracion"
+]
+},
+"房间外有一只小猫。": {
+"texto": "房间外有一只小猫。",
+"src": [
+"tts",
+"房间外有一只小猫。"
+],
+"archivo": "76a30d6422d2.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"房间外有一只小猫。我没看见。它在哪儿？在桌子下。这只小猫真漂亮！": {
+"texto": "房间外有一只小猫。我没看见。它在哪儿？在桌子下。这只小猫真漂亮！",
+"src": [
+"tts",
+"房间外有一只小猫。我没看见。它在哪儿？在桌子下。这只小猫真漂亮！"
+],
+"archivo": "e5c2fec92444.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"手机": {
+"texto": "手机",
+"src": [
+"apunte",
+"624b-673a"
+],
+"archivo": "9c01ad091190.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"unir"
+]
+},
+"手机在桌子上": {
+"texto": "手机在桌子上",
+"src": [
+"tts",
+"手机在桌子上"
+],
+"archivo": "2dd07cced346.mp3",
+"tipos": [
+"oracion"
+]
+},
+"手机在桌子上。": {
+"texto": "手机在桌子上。",
+"src": [
+"tts",
+"手机在桌子上。"
+],
+"archivo": "21f881c0318e.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"打|dǎ": {
+"texto": "打",
+"src": [
+"syl",
+"da3"
+],
+"archivo": "9aa435a760c8.mp3",
+"tipos": [
+"opcion_multiple.audio",
+"ficha",
+"vocab"
+]
+},
+"打电话": {
+"texto": "打电话",
+"src": [
+"apunte",
+"6253-7535-8bdd"
+],
+"archivo": "aab40b763414.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"找|zhǎo": {
+"texto": "找",
+"src": [
+"syl",
+"zhao3"
+],
+"archivo": "d82af9cba5ea.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"接|jiē": {
+"texto": "接",
+"src": [
+"syl",
+"jie1"
+],
+"archivo": "f52bce147753.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"斤|jīn": {
+"texto": "斤",
+"src": [
+"syl",
+"jin1"
+],
+"archivo": "4eb6f9219c0d.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"新|xīn": {
+"texto": "新",
+"src": [
+"syl",
+"xin1"
+],
+"archivo": "3d073324f732.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"日|rì": {
+"texto": "日",
+"src": [
+"syl",
+"ri4"
+],
+"archivo": "50a1058178de.mp3",
+"tipos": [
+"opcion_multiple.audio",
+"ficha",
+"vocab",
+"popup"
+]
+},
+"早|zǎo": {
+"texto": "早",
+"src": [
+"syl",
+"zao3"
+],
+"archivo": "8a056ed4365e.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"unir",
+"popup"
+]
+},
+"早饭": {
+"texto": "早饭",
+"src": [
+"hsk",
+"早饭"
+],
+"archivo": "dacc169f451b.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"时候": {
+"texto": "时候",
+"src": [
+"hsk",
+"时候"
+],
+"archivo": "dd26b2b687a3.mp3",
+"tipos": [
+"vocab",
+"ficha"
+]
+},
+"时间": {
+"texto": "时间",
+"src": [
+"hsk",
+"时间"
+],
+"archivo": "89b4aa6364ce.mp3",
+"tipos": [
+"vocab",
+"ficha",
+"unir",
+"popup"
+]
+},
+"明|míng": {
+"texto": "明",
+"src": [
+"syl",
+"ming2"
+],
+"archivo": "7a90fff6c20e.mp3",
+"tipos": [
+"ficha",
+"popup"
+]
+},
+"明天": {
+"texto": "明天",
+"src": [
+"hsk",
+"明天"
+],
+"archivo": "b76ce230d32c.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"明天不是星期一": {
+"texto": "明天不是星期一",
+"src": [
+"tts",
+"明天不是星期一"
+],
+"archivo": "3f623d435858.mp3",
+"tipos": [
+"oracion"
+]
+},
+"明天不是星期一。": {
+"texto": "明天不是星期一。",
+"src": [
+"tts",
+"明天不是星期一。"
+],
+"archivo": "290c76d71241.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"明天几号": {
+"texto": "明天几号",
+"src": [
+"tts",
+"明天几号"
+],
+"archivo": "d12e614ce71b.mp3",
+"tipos": [
+"oracion"
+]
+},
+"明天几号？": {
+"texto": "明天几号？",
+"src": [
+"tts",
+"明天几号？"
+],
+"archivo": "abbf954ad305.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"明天星期六，你做什么？": {
+"texto": "明天星期六，你做什么？",
+"src": [
+"tts",
+"明天星期六，你做什么？"
+],
+"archivo": "f60bc2ef0be7.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"明天星期六，你做什么？白天我在家读书，晚上和朋友们去外边唱歌。你唱歌很好听。谢谢！你做什么？我在家做饭、看电视，和小狗玩。": {
+"texto": "明天星期六，你做什么？白天我在家读书，晚上和朋友们去外边唱歌。你唱歌很好听。谢谢！你做什么？我在家做饭、看电视，和小狗玩。",
+"src": [
+"tts",
+"明天星期六，你做什么？白天我在家读书，晚上和朋友们去外边唱歌。你唱歌很好听。谢谢！你做什么？我在家做饭、看电视，和小狗玩。"
+],
+"archivo": "d873a3e5f8c2.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"明天星期六。杨同乐白天在家里读书，晚上和朋友们去外边唱歌。王一雪在家里做饭、看电视，和孩子们、小狗玩。": {
+"texto": "明天星期六。杨同乐白天在家里读书，晚上和朋友们去外边唱歌。王一雪在家里做饭、看电视，和孩子们、小狗玩。",
+"src": [
+"tts",
+"明天星期六。杨同乐白天在家里读书，晚上和朋友们去外边唱歌。王一雪在家里做饭、看电视，和孩子们、小狗玩。"
+],
+"archivo": "6900b6f60da9.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"明天星期六你做什么": {
+"texto": "明天星期六你做什么",
+"src": [
+"tts",
+"明天星期六你做什么"
+],
+"archivo": "527521024831.mp3",
+"tipos": [
+"oracion"
+]
+},
+"明天是星期天": {
+"texto": "明天是星期天",
+"src": [
+"tts",
+"明天是星期天"
+],
+"archivo": "ffa0adbbe72a.mp3",
+"tipos": [
+"oracion"
+]
+},
+"明天白家月想去超市买东西。她想买些牛奶。陈天中也想去超市，他想买面条儿。": {
+"texto": "明天白家月想去超市买东西。她想买些牛奶。陈天中也想去超市，他想买面条儿。",
+"src": [
+"tts",
+"明天白家月想去超市买东西。她想买些牛奶。陈天中也想去超市，他想买面条儿。"
+],
+"archivo": "419dee76ccb9.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"明年": {
+"texto": "明年",
+"src": [
+"hsk",
+"明年"
+],
+"archivo": "c78156bbcf41.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"明年刘明的女儿上中学，儿子上小学。他们家有了一个中学生，还有了一个小学生。上学后，孩子们都忙了。": {
+"texto": "明年刘明的女儿上中学，儿子上小学。他们家有了一个中学生，还有了一个小学生。上学后，孩子们都忙了。",
+"src": [
+"tts",
+"明年刘明的女儿上中学，儿子上小学。他们家有了一个中学生，还有了一个小学生。上学后，孩子们都忙了。"
+],
+"archivo": "53ffa3c2c617.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"明年女儿上中学": {
+"texto": "明年女儿上中学",
+"src": [
+"tts",
+"明年女儿上中学"
+],
+"archivo": "25deb3d4e52d.mp3",
+"tipos": [
+"oracion"
+]
+},
+"明年女儿上中学。": {
+"texto": "明年女儿上中学。",
+"src": [
+"tts",
+"明年女儿上中学。"
+],
+"archivo": "141170bfb902.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"明年女儿上中学。对。儿子也上小学了。我们家有一个中学生和一个小学生了。是。太晚了，睡觉吧。": {
+"texto": "明年女儿上中学。对。儿子也上小学了。我们家有一个中学生和一个小学生了。是。太晚了，睡觉吧。",
+"src": [
+"tts",
+"明年女儿上中学。对。儿子也上小学了。我们家有一个中学生和一个小学生了。是。太晚了，睡觉吧。"
+],
+"archivo": "49be466800cb.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"星期": {
+"texto": "星期",
+"src": [
+"hsk",
+"星期"
+],
+"archivo": "e35269378d9c.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"unir"
+]
+},
+"星期六上午，刘明要去医院。弟弟没起床，还在睡觉呢。弟弟今天不去超市，他要和小朋友玩。": {
+"texto": "星期六上午，刘明要去医院。弟弟没起床，还在睡觉呢。弟弟今天不去超市，他要和小朋友玩。",
+"src": [
+"tts",
+"星期六上午，刘明要去医院。弟弟没起床，还在睡觉呢。弟弟今天不去超市，他要和小朋友玩。"
+],
+"archivo": "689788c25f9c.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"星期天": {
+"texto": "星期天",
+"src": [
+"tts",
+"星期天"
+],
+"archivo": "c25143d15d8f.mp3",
+"tipos": [
+"ficha"
+]
+},
+"星期天刘明一家人去西安饭店吃晚饭。那边的包子非常好吃。刘小雪想吃包子，刘小明不想吃包子，他想吃米饭。他们坐出租车去。": {
+"texto": "星期天刘明一家人去西安饭店吃晚饭。那边的包子非常好吃。刘小雪想吃包子，刘小明不想吃包子，他想吃米饭。他们坐出租车去。",
+"src": [
+"tts",
+"星期天刘明一家人去西安饭店吃晚饭。那边的包子非常好吃。刘小雪想吃包子，刘小明不想吃包子，他想吃米饭。他们坐出租车去。"
+],
+"archivo": "0e1266501f06.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"星期天我们去哪儿吃晚饭": {
+"texto": "星期天我们去哪儿吃晚饭",
+"src": [
+"tts",
+"星期天我们去哪儿吃晚饭"
+],
+"archivo": "6838dbde59d4.mp3",
+"tipos": [
+"oracion"
+]
+},
+"星期天我们去哪儿吃晚饭？": {
+"texto": "星期天我们去哪儿吃晚饭？",
+"src": [
+"tts",
+"星期天我们去哪儿吃晚饭？"
+],
+"archivo": "0f5344ec14ec.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"星期天我们去哪儿吃晚饭？我想再去西安饭店。那边的包子非常好吃，我想吃。妈妈，我不想吃包子，我想吃米饭。好。我们怎么去？我们坐出租车去。": {
+"texto": "星期天我们去哪儿吃晚饭？我想再去西安饭店。那边的包子非常好吃，我想吃。妈妈，我不想吃包子，我想吃米饭。好。我们怎么去？我们坐出租车去。",
+"src": [
+"tts",
+"星期天我们去哪儿吃晚饭？我想再去西安饭店。那边的包子非常好吃，我想吃。妈妈，我不想吃包子，我想吃米饭。好。我们怎么去？我们坐出租车去。"
+],
+"archivo": "3b5f0a57fbfe.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"星期日。今天我休息。": {
+"texto": "星期日。今天我休息。",
+"src": [
+"tts",
+"星期日。今天我休息。"
+],
+"archivo": "731c66b01076.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"昨天": {
+"texto": "昨天",
+"src": [
+"hsk",
+"昨天"
+],
+"archivo": "59c4fcb09e27.mp3",
+"tipos": [
+"vocab",
+"popup",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"unir",
+"ficha"
+]
+},
+"昨天下雪了": {
+"texto": "昨天下雪了",
+"src": [
+"tts",
+"昨天下雪了"
+],
+"archivo": "11f25eaa6369.mp3",
+"tipos": [
+"oracion"
+]
+},
+"昨天下雪了。": {
+"texto": "昨天下雪了。",
+"src": [
+"tts",
+"昨天下雪了。"
+],
+"archivo": "aad41a62112c.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"昨天下雪了。是，太冷了。你昨天没来公司，生病了吗？是，我昨天去医院看病了。": {
+"texto": "昨天下雪了。是，太冷了。你昨天没来公司，生病了吗？是，我昨天去医院看病了。",
+"src": [
+"tts",
+"昨天下雪了。是，太冷了。你昨天没来公司，生病了吗？是，我昨天去医院看病了。"
+],
+"archivo": "182b3c552df5.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"昨天晚上，王一飞坐火车回家。火车上有的人在说话，有的人在睡觉。王一飞听见有人唱歌，他觉得很好听。火车晚上十一点到，太晚了！": {
+"texto": "昨天晚上，王一飞坐火车回家。火车上有的人在说话，有的人在睡觉。王一飞听见有人唱歌，他觉得很好听。火车晚上十一点到，太晚了！",
+"src": [
+"tts",
+"昨天晚上，王一飞坐火车回家。火车上有的人在说话，有的人在睡觉。王一飞听见有人唱歌，他觉得很好听。火车晚上十一点到，太晚了！"
+],
+"archivo": "02bc2984abe2.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"是|shì": {
+"texto": "是",
+"src": [
+"syl",
+"shi4"
+],
+"archivo": "5990753dc295.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"是，太冷了。": {
+"texto": "是，太冷了。",
+"src": [
+"tts",
+"是，太冷了。"
+],
+"archivo": "8cee069cb521.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"是，我很喜欢它。": {
+"texto": "是，我很喜欢它。",
+"src": [
+"tts",
+"是，我很喜欢它。"
+],
+"archivo": "89f4bbd622c6.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"是，我昨天去医院看病了。": {
+"texto": "是，我昨天去医院看病了。",
+"src": [
+"tts",
+"是，我昨天去医院看病了。"
+],
+"archivo": "a88731d07066.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"是，我是大学生。": {
+"texto": "是，我是大学生。",
+"src": [
+"tts",
+"是，我是大学生。"
+],
+"archivo": "c30fd78a30ae.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"是。你开车没开车？": {
+"texto": "是。你开车没开车？",
+"src": [
+"tts",
+"是。你开车没开车？"
+],
+"archivo": "387e595d79f2.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"是。太晚了，睡觉吧。": {
+"texto": "是。太晚了，睡觉吧。",
+"src": [
+"tts",
+"是。太晚了，睡觉吧。"
+],
+"archivo": "6d8665ac2de1.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"是。我爸爸也在医院工作，他也是医生。": {
+"texto": "是。我爸爸也在医院工作，他也是医生。",
+"src": [
+"tts",
+"是。我爸爸也在医院工作，他也是医生。"
+],
+"archivo": "653eca7f2ca7.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"是不是": {
+"texto": "是不是",
+"src": [
+"tts",
+"是不是"
+],
+"archivo": "2a34c9770c40.mp3",
+"tipos": [
+"ficha"
+]
+},
+"是你开车没开车": {
+"texto": "是你开车没开车",
+"src": [
+"tts",
+"是你开车没开车"
+],
+"archivo": "0b5d566d356f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"是吗？我们晚上去看电影吧。": {
+"texto": "是吗？我们晚上去看电影吧。",
+"src": [
+"tts",
+"是吗？我们晚上去看电影吧。"
+],
+"archivo": "8ee232fc5126.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"是吗我们晚上去看电影吧": {
+"texto": "是吗我们晚上去看电影吧",
+"src": [
+"tts",
+"是吗我们晚上去看电影吧"
+],
+"archivo": "285087c77584.mp3",
+"tipos": [
+"oracion"
+]
+},
+"是太冷了": {
+"texto": "是太冷了",
+"src": [
+"tts",
+"是太冷了"
+],
+"archivo": "9a6b0b844e37.mp3",
+"tipos": [
+"oracion"
+]
+},
+"是太晚了睡觉吧": {
+"texto": "是太晚了睡觉吧",
+"src": [
+"tts",
+"是太晚了睡觉吧"
+],
+"archivo": "89a9c4536bfd.mp3",
+"tipos": [
+"oracion"
+]
+},
+"是我很喜欢它": {
+"texto": "是我很喜欢它",
+"src": [
+"tts",
+"是我很喜欢它"
+],
+"archivo": "c957a66da4ee.mp3",
+"tipos": [
+"oracion"
+]
+},
+"是我昨天去医院看病了": {
+"texto": "是我昨天去医院看病了",
+"src": [
+"tts",
+"是我昨天去医院看病了"
+],
+"archivo": "7a0fa1620c12.mp3",
+"tipos": [
+"oracion"
+]
+},
+"是我是大学生": {
+"texto": "是我是大学生",
+"src": [
+"tts",
+"是我是大学生"
+],
+"archivo": "7d383bcfaf4a.mp3",
+"tipos": [
+"oracion"
+]
+},
+"是我的书，谢谢！这是我的第二本中文书。": {
+"texto": "是我的书，谢谢！这是我的第二本中文书。",
+"src": [
+"tts",
+"是我的书，谢谢！这是我的第二本中文书。"
+],
+"archivo": "5d1c208fb73a.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"是的": {
+"texto": "是的",
+"src": [
+"hsk",
+"是的"
+],
+"archivo": "43de9ee222b6.mp3",
+"tipos": [
+"oracion"
+]
+},
+"是的。": {
+"texto": "是的。",
+"src": [
+"hsk",
+"是的"
+],
+"archivo": "0b9b627a0e97.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"是的。我有两个孩子。": {
+"texto": "是的。我有两个孩子。",
+"src": [
+"tts",
+"是的。我有两个孩子。"
+],
+"archivo": "ce8e3860b5ec.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"是的我有两个孩子": {
+"texto": "是的我有两个孩子",
+"src": [
+"tts",
+"是的我有两个孩子"
+],
+"archivo": "10482cfae452.mp3",
+"tipos": [
+"oracion"
+]
+},
+"晚|wǎn": {
+"texto": "晚",
+"src": [
+"syl",
+"wan3"
+],
+"archivo": "6856115d6391.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"晚上": {
+"texto": "晚上",
+"src": [
+"hsk",
+"晚上"
+],
+"archivo": "76a41594927d.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"ficha"
+]
+},
+"晚上和朋友们去外边唱歌": {
+"texto": "晚上和朋友们去外边唱歌",
+"src": [
+"tts",
+"晚上和朋友们去外边唱歌"
+],
+"archivo": "cef885fb9818.mp3",
+"tipos": [
+"oracion"
+]
+},
+"晚饭": {
+"texto": "晚饭",
+"src": [
+"hsk",
+"晚饭"
+],
+"archivo": "ffb032919b26.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"月|yuè": {
+"texto": "月",
+"src": [
+"syl",
+"yue4"
+],
+"archivo": "1fe9ba89a55c.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"有|yǒu": {
+"texto": "有",
+"src": [
+"syl",
+"you3"
+],
+"archivo": "e770a32b03e6.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"有事": {
+"texto": "有事",
+"src": [
+"tts",
+"有事"
+],
+"archivo": "c902d8e20de6.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"有些": {
+"texto": "有些",
+"src": [
+"hsk",
+"有些"
+],
+"archivo": "b47151873e84.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"有些人睡觉了": {
+"texto": "有些人睡觉了",
+"src": [
+"tts",
+"有些人睡觉了"
+],
+"archivo": "664466e33595.mp3",
+"tipos": [
+"oracion"
+]
+},
+"有些人睡觉了。": {
+"texto": "有些人睡觉了。",
+"src": [
+"tts",
+"有些人睡觉了。"
+],
+"archivo": "52f883fc8c7a.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"有点儿": {
+"texto": "有点儿",
+"src": [
+"hsk",
+"有点儿"
+],
+"archivo": "326051ebb392.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"有点儿大，我觉得很冷。": {
+"texto": "有点儿大，我觉得很冷。",
+"src": [
+"tts",
+"有点儿大，我觉得很冷。"
+],
+"archivo": "a158fcc172dc.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"有点儿大我觉得很冷": {
+"texto": "有点儿大我觉得很冷",
+"src": [
+"tts",
+"有点儿大我觉得很冷"
+],
+"archivo": "ddc26c6cba46.mp3",
+"tipos": [
+"oracion"
+]
+},
+"有的": {
+"texto": "有的",
+"src": [
+"hsk",
+"有的"
+],
+"archivo": "eea4b56fab1f.mp3",
+"tipos": [
+"vocab",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"popup"
+]
+},
+"朋友": {
+"texto": "朋友",
+"src": [
+"hsk",
+"朋友"
+],
+"archivo": "d490b5fd608e.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"朋友们": {
+"texto": "朋友们",
+"src": [
+"tts",
+"朋友们"
+],
+"archivo": "9eb5a6399272.mp3",
+"tipos": [
+"ficha"
+]
+},
+"服务员": {
+"texto": "服务员",
+"src": [
+"hsk",
+"服务员"
+],
+"archivo": "c31abccbf3a5.mp3",
+"tipos": [
+"vocab",
+"ficha",
+"opcion_multiple.audio",
+"unir",
+"popup"
+]
+},
+"本|běn": {
+"texto": "本",
+"src": [
+"syl",
+"ben3"
+],
+"archivo": "ba4a6f8641c1.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"机场": {
+"texto": "机场",
+"src": [
+"hsk",
+"机场"
+],
+"archivo": "dde7f973f79b.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"ficha"
+]
+},
+"李文": {
+"texto": "李文",
+"src": [
+"tts",
+"李文"
+],
+"archivo": "38f38f6dc164.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"ficha"
+]
+},
+"李文下午想去电影院看电影。白家月下午有事，不想去。她明天下午两点还上课呢，四点半下课。": {
+"texto": "李文下午想去电影院看电影。白家月下午有事，不想去。她明天下午两点还上课呢，四点半下课。",
+"src": [
+"tts",
+"李文下午想去电影院看电影。白家月下午有事，不想去。她明天下午两点还上课呢，四点半下课。"
+],
+"archivo": "8f87c975cb31.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"李文正在找饭店。王一飞问他：“你什么时候能到？”李文说：“还不知道。”饭店在超市后边。李文没开车，他坐车呢。": {
+"texto": "李文正在找饭店。王一飞问他：“你什么时候能到？”李文说：“还不知道。”饭店在超市后边。李文没开车，他坐车呢。",
+"src": [
+"tts",
+"李文正在找饭店。王一飞问他：“你什么时候能到？”李文说：“还不知道。”饭店在超市后边。李文没开车，他坐车呢。"
+],
+"archivo": "8a37dc57da65.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"李文爱吃中国菜，也喜欢做。白家月喜欢这个菜，也喜欢那个菜。陈天中说这些菜都好吃，还很好看。": {
+"texto": "李文爱吃中国菜，也喜欢做。白家月喜欢这个菜，也喜欢那个菜。陈天中说这些菜都好吃，还很好看。",
+"src": [
+"tts",
+"李文爱吃中国菜，也喜欢做。白家月喜欢这个菜，也喜欢那个菜。陈天中说这些菜都好吃，还很好看。"
+],
+"archivo": "f5a29808544d.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"李文还在读大学，他是大学生。他学医，他们的课很多，学习非常忙。": {
+"texto": "李文还在读大学，他是大学生。他学医，他们的课很多，学习非常忙。",
+"src": [
+"tts",
+"李文还在读大学，他是大学生。他学医，他们的课很多，学习非常忙。"
+],
+"archivo": "5ec1507797b5.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"来|lái": {
+"texto": "来",
+"src": [
+"syl",
+"lai2"
+],
+"archivo": "9960664036ec.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"杨同乐": {
+"texto": "杨同乐",
+"src": [
+"tts",
+"杨同乐"
+],
+"archivo": "3fcac2eed1dc.mp3",
+"tipos": [
+"vocab",
+"popup"
+]
+},
+"杨同乐昨天没来公司。他生病了，去医院看病了。今天他来公司了。": {
+"texto": "杨同乐昨天没来公司。他生病了，去医院看病了。今天他来公司了。",
+"src": [
+"tts",
+"杨同乐昨天没来公司。他生病了，去医院看病了。今天他来公司了。"
+],
+"archivo": "b71f1fd55d1c.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"杨同乐有一个新电脑。他很喜欢它，它很好看。杨同乐会做饺子，也会做一些菜。星期天他也做饭。": {
+"texto": "杨同乐有一个新电脑。他很喜欢它，它很好看。杨同乐会做饺子，也会做一些菜。星期天他也做饭。",
+"src": [
+"tts",
+"杨同乐有一个新电脑。他很喜欢它，它很好看。杨同乐会做饺子，也会做一些菜。星期天他也做饭。"
+],
+"archivo": "a7c0aa41001b.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"杨同乐的儿子今年七岁，上小学了。他会写一些汉字了，还会唱汉语歌。杨同乐问他：“你会写哪些字？”儿子说：“我会写‘大’、‘小’、‘人’和‘口’！”": {
+"texto": "杨同乐的儿子今年七岁，上小学了。他会写一些汉字了，还会唱汉语歌。杨同乐问他：“你会写哪些字？”儿子说：“我会写‘大’、‘小’、‘人’和‘口’！”",
+"src": [
+"tts",
+"杨同乐的儿子今年七岁，上小学了。他会写一些汉字了，还会唱汉语歌。杨同乐问他：“你会写哪些字？”儿子说：“我会写‘大’、‘小’、‘人’和‘口’！”"
+],
+"archivo": "63446a572e45.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"杯|bēi": {
+"texto": "杯",
+"src": [
+"syl",
+"bei1"
+],
+"archivo": "63a5899475e4.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"杯子": {
+"texto": "杯子",
+"src": [
+"hsk",
+"杯子"
+],
+"archivo": "a49c409448ed.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"桌子": {
+"texto": "桌子",
+"src": [
+"hsk",
+"桌子"
+],
+"archivo": "22b263f45c45.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"椅子": {
+"texto": "椅子",
+"src": [
+"hsk",
+"椅子"
+],
+"archivo": "9d08e4010fcb.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir",
+"opcion_multiple.audio"
+]
+},
+"椅子上": {
+"texto": "椅子上",
+"src": [
+"tts",
+"椅子上"
+],
+"archivo": "4a6323b10153.mp3",
+"tipos": [
+"ficha"
+]
+},
+"椅子上有一本中文书": {
+"texto": "椅子上有一本中文书",
+"src": [
+"tts",
+"椅子上有一本中文书"
+],
+"archivo": "20cfbb0c10d6.mp3",
+"tipos": [
+"oracion"
+]
+},
+"椅子上有一本中文书，那是谁的书？": {
+"texto": "椅子上有一本中文书，那是谁的书？",
+"src": [
+"tts",
+"椅子上有一本中文书，那是谁的书？"
+],
+"archivo": "31da30d0e29e.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"椅子上有一本中文书，那是谁的书？是我的书，谢谢！这是我的第二本中文书。不客气。你明天上午在哪儿？我明天上午在学校学习。": {
+"texto": "椅子上有一本中文书，那是谁的书？是我的书，谢谢！这是我的第二本中文书。不客气。你明天上午在哪儿？我明天上午在学校学习。",
+"src": [
+"tts",
+"椅子上有一本中文书，那是谁的书？是我的书，谢谢！这是我的第二本中文书。不客气。你明天上午在哪儿？我明天上午在学校学习。"
+],
+"archivo": "3dab1468ce1d.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"椅子上有一本中文书。": {
+"texto": "椅子上有一本中文书。",
+"src": [
+"tts",
+"椅子上有一本中文书。"
+],
+"archivo": "529097730b8c.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio"
+]
+},
+"椅子上有一本中文书。那是陈天中的书，是他的第二本中文书。陈天中明天上午在学校学习。": {
+"texto": "椅子上有一本中文书。那是陈天中的书，是他的第二本中文书。陈天中明天上午在学校学习。",
+"src": [
+"tts",
+"椅子上有一本中文书。那是陈天中的书，是他的第二本中文书。陈天中明天上午在学校学习。"
+],
+"archivo": "ca948085cee1.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"椅子上的书是谁的？": {
+"texto": "椅子上的书是谁的？",
+"src": [
+"tts",
+"椅子上的书是谁的？"
+],
+"archivo": "53bea1884c60.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"歌|gē": {
+"texto": "歌",
+"src": [
+"syl",
+"ge1"
+],
+"archivo": "ba8fefc3dfad.mp3",
+"tipos": [
+"vocab",
+"popup"
+]
+},
+"正在": {
+"texto": "正在",
+"src": [
+"hsk",
+"正在"
+],
+"archivo": "eb1e6e551f08.mp3",
+"tipos": [
+"vocab",
+"popup",
+"opcion_multiple.audio",
+"ficha",
+"unir"
+]
+},
+"毛|máo": {
+"texto": "毛",
+"src": [
+"syl",
+"mao2"
+],
+"archivo": "58558ef47465.mp3",
+"tipos": [
+"ficha",
+"vocab"
+]
+},
+"水|shuǐ": {
+"texto": "水",
+"src": [
+"syl",
+"shui3"
+],
+"archivo": "97ed854bdef6.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"水果": {
+"texto": "水果",
+"src": [
+"hsk",
+"水果"
+],
+"archivo": "c4bed30f0248.mp3",
+"tipos": [
+"vocab",
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"unir",
+"popup"
+]
+},
+"汉字": {
+"texto": "汉字",
+"src": [
+"hsk",
+"汉字"
+],
+"archivo": "c06ce2d7fded.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir"
+]
+},
+"汉语": {
+"texto": "汉语",
+"src": [
+"hsk",
+"汉语"
+],
+"archivo": "ae341b1780ff.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir"
+]
+},
+"没|méi": {
+"texto": "没",
+"src": [
+"syl",
+"mei2"
+],
+"archivo": "7f333a19c567.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"没事": {
+"texto": "没事",
+"src": [
+"tts",
+"没事"
+],
+"archivo": "e474234e9053.mp3",
+"tipos": [
+"vocab",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"没关系": {
+"texto": "没关系",
+"src": [
+"hsk",
+"没关系"
+],
+"archivo": "df96e37ca4b9.mp3",
+"tipos": [
+"vocab",
+"popup",
+"opcion_multiple.audio",
+"unir",
+"ficha"
+]
+},
+"没关系！": {
+"texto": "没关系！",
+"src": [
+"hsk",
+"没关系"
+],
+"archivo": "ef436016b49a.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"没关系。": {
+"texto": "没关系。",
+"src": [
+"hsk",
+"没关系"
+],
+"archivo": "4b9b3cbbd963.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"没有": {
+"texto": "没有",
+"src": [
+"hsk",
+"没有"
+],
+"archivo": "8dcff1ebe333.mp3",
+"tipos": [
+"unir"
+]
+},
+"没有。今天病人很多。": {
+"texto": "没有。今天病人很多。",
+"src": [
+"tts",
+"没有。今天病人很多。"
+],
+"archivo": "342cf326739f.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"没有今天病人很多": {
+"texto": "没有今天病人很多",
+"src": [
+"tts",
+"没有今天病人很多"
+],
+"archivo": "4c4dca80a5b5.mp3",
+"tipos": [
+"oracion"
+]
+},
+"没起床，他还在睡觉呢。": {
+"texto": "没起床，他还在睡觉呢。",
+"src": [
+"tts",
+"没起床，他还在睡觉呢。"
+],
+"archivo": "a2039bfd8835.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"没起床他还在睡觉呢": {
+"texto": "没起床他还在睡觉呢",
+"src": [
+"tts",
+"没起床他还在睡觉呢"
+],
+"archivo": "2953421d857c.mp3",
+"tipos": [
+"oracion"
+]
+},
+"法国": {
+"texto": "法国",
+"src": [
+"tts",
+"法国"
+],
+"archivo": "d4ac60484d7e.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"泰国": {
+"texto": "泰国",
+"src": [
+"tts",
+"泰国"
+],
+"archivo": "ccc789066395.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"ficha"
+]
+},
+"漂亮": {
+"texto": "漂亮",
+"src": [
+"hsk",
+"漂亮"
+],
+"archivo": "9c7fd1442d09.mp3",
+"tipos": [
+"vocab",
+"popup",
+"escuchar_elegir.audio",
+"ficha",
+"unir"
+]
+},
+"火车": {
+"texto": "火车",
+"src": [
+"hsk",
+"火车"
+],
+"archivo": "e606d44ace2e.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"点|diǎn": {
+"texto": "点",
+"src": [
+"syl",
+"dian3"
+],
+"archivo": "cea40cfda438.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"热|rè": {
+"texto": "热",
+"src": [
+"syl",
+"re4"
+],
+"archivo": "14275574aa85.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"热水": {
+"texto": "热水",
+"src": [
+"tts",
+"热水"
+],
+"archivo": "a81cb8692b5f.mp3",
+"tipos": [
+"unir"
+]
+},
+"爱|ài": {
+"texto": "爱",
+"src": [
+"syl",
+"ai4"
+],
+"archivo": "0ebf88709fde.mp3",
+"tipos": [
+"opcion_multiple.audio",
+"ficha",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"爱吃": {
+"texto": "爱吃",
+"src": [
+"tts",
+"爱吃"
+],
+"archivo": "0a542644a9bb.mp3",
+"tipos": [
+"ficha"
+]
+},
+"爸爸": {
+"texto": "爸爸",
+"src": [
+"hsk",
+"爸爸"
+],
+"archivo": "c86d1645007f.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"ficha"
+]
+},
+"牛奶": {
+"texto": "牛奶",
+"src": [
+"hsk",
+"牛奶"
+],
+"archivo": "4b3efd1d6e11.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"狗|gǒu": {
+"texto": "狗",
+"src": [
+"syl",
+"gou3"
+],
+"archivo": "422b66534350.mp3",
+"tipos": [
+"ficha",
+"vocab"
+]
+},
+"猫|māo": {
+"texto": "猫",
+"src": [
+"syl",
+"mao1"
+],
+"archivo": "1f7f67259b50.mp3",
+"tipos": [
+"opcion_multiple.audio",
+"ficha",
+"vocab"
+]
+},
+"王|wáng": {
+"texto": "王",
+"src": [
+"syl",
+"wang2"
+],
+"archivo": "8482f160f5de.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"王一雪": {
+"texto": "王一雪",
+"src": [
+"tts",
+"王一雪"
+],
+"archivo": "41f580b37b58.mp3",
+"tipos": [
+"vocab",
+"popup"
+]
+},
+"王一雪想买杯子。售货员：“这些五块钱一个，那些十块钱一个。”王一雪：“我买这个吧。”": {
+"texto": "王一雪想买杯子。售货员：“这些五块钱一个，那些十块钱一个。”王一雪：“我买这个吧。”",
+"src": [
+"tts",
+"王一雪想买杯子。售货员：“这些五块钱一个，那些十块钱一个。”王一雪：“我买这个吧。”"
+],
+"archivo": "f371d069da9c.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"王一雪晚上六点半下班。刘明在家里。王一雪：“你去店里买些菜吧。”刘明：“好，我十分钟后去。”": {
+"texto": "王一雪晚上六点半下班。刘明在家里。王一雪：“你去店里买些菜吧。”刘明：“好，我十分钟后去。”",
+"src": [
+"tts",
+"王一雪晚上六点半下班。刘明在家里。王一雪：“你去店里买些菜吧。”刘明：“好，我十分钟后去。”"
+],
+"archivo": "6be094f6ef83.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"王一雪有两个孩子，一个儿子，一个女儿。她女儿今年十二岁，她儿子今年五岁。王一雪的姐姐是老师，她有二十个学生。": {
+"texto": "王一雪有两个孩子，一个儿子，一个女儿。她女儿今年十二岁，她儿子今年五岁。王一雪的姐姐是老师，她有二十个学生。",
+"src": [
+"tts",
+"王一雪有两个孩子，一个儿子，一个女儿。她女儿今年十二岁，她儿子今年五岁。王一雪的姐姐是老师，她有二十个学生。"
+],
+"archivo": "34d4ecc0e960.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"王一雪还没吃早饭。她对服务员说：“请给我一杯茶。”她还要一个面包和鸡蛋。": {
+"texto": "王一雪还没吃早饭。她对服务员说：“请给我一杯茶。”她还要一个面包和鸡蛋。",
+"src": [
+"tts",
+"王一雪还没吃早饭。她对服务员说：“请给我一杯茶。”她还要一个面包和鸡蛋。"
+],
+"archivo": "1a3fcd11cf7a.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"王一飞": {
+"texto": "王一飞",
+"src": [
+"tts",
+"王一飞"
+],
+"archivo": "ffd8d0a7a9e3.mp3",
+"tipos": [
+"vocab",
+"popup"
+]
+},
+"王一飞的家人都住在北京。今年他没有时间回家，他的爸爸妈妈想坐飞机来看他。王一飞说：“太好了！我去机场接你们。”": {
+"texto": "王一飞的家人都住在北京。今年他没有时间回家，他的爸爸妈妈想坐飞机来看他。王一飞说：“太好了！我去机场接你们。”",
+"src": [
+"tts",
+"王一飞的家人都住在北京。今年他没有时间回家，他的爸爸妈妈想坐飞机来看他。王一飞说：“太好了！我去机场接你们。”"
+],
+"archivo": "a97608d18c69.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"王一飞那儿昨天下雪了，今天下雨了。雨有点儿大，他觉得很冷。": {
+"texto": "王一飞那儿昨天下雪了，今天下雨了。雨有点儿大，他觉得很冷。",
+"src": [
+"tts",
+"王一飞那儿昨天下雪了，今天下雨了。雨有点儿大，他觉得很冷。"
+],
+"archivo": "e6fba24d2549.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"王先生去商店买水果。他问售货员：“苹果多少钱一斤？”售货员说：“六块。”王先生说：“请给我两斤。可以便宜一点儿吗？”售货员说：“可以，十块吧。”": {
+"texto": "王先生去商店买水果。他问售货员：“苹果多少钱一斤？”售货员说：“六块。”王先生说：“请给我两斤。可以便宜一点儿吗？”售货员说：“可以，十块吧。”",
+"src": [
+"tts",
+"王先生去商店买水果。他问售货员：“苹果多少钱一斤？”售货员说：“六块。”王先生说：“请给我两斤。可以便宜一点儿吗？”售货员说：“可以，十块吧。”"
+],
+"archivo": "7406ba162d18.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"王老师，您好！": {
+"texto": "王老师，您好！",
+"src": [
+"tts",
+"王老师，您好！"
+],
+"archivo": "dc8cfefbab65.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea"
+]
+},
+"王老师，我可以再问您一个问题吗？": {
+"texto": "王老师，我可以再问您一个问题吗？",
+"src": [
+"tts",
+"王老师，我可以再问您一个问题吗？"
+],
+"archivo": "b03ea3e52d84.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"王老师，我可以再问您一个问题吗？可以。什么问题？那个小店卖不卖中文书？我不知道。你可以打电话问一下。": {
+"texto": "王老师，我可以再问您一个问题吗？可以。什么问题？那个小店卖不卖中文书？我不知道。你可以打电话问一下。",
+"src": [
+"tts",
+"王老师，我可以再问您一个问题吗？可以。什么问题？那个小店卖不卖中文书？我不知道。你可以打电话问一下。"
+],
+"archivo": "d5abefc15f84.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"王老师：“大家好！”学生们：“老师，您好！”王老师：“同学们好！”": {
+"texto": "王老师：“大家好！”学生们：“老师，您好！”王老师：“同学们好！”",
+"src": [
+"tts",
+"王老师：“大家好！”学生们：“老师，您好！”王老师：“同学们好！”"
+],
+"archivo": "55061669519c.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"王老师你好": {
+"texto": "王老师你好",
+"src": [
+"tts",
+"王老师你好"
+],
+"archivo": "98fe90935ac4.mp3",
+"tipos": [
+"oracion"
+]
+},
+"王老师您好": {
+"texto": "王老师您好",
+"src": [
+"tts",
+"王老师您好"
+],
+"archivo": "2fb343b7e195.mp3",
+"tipos": [
+"oracion"
+]
+},
+"玩|wán": {
+"texto": "玩",
+"src": [
+"syl",
+"wan2"
+],
+"archivo": "1909b09a07de.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"现在": {
+"texto": "现在",
+"src": [
+"hsk",
+"现在"
+],
+"archivo": "a511e8442ff2.mp3",
+"tipos": [
+"vocab",
+"popup",
+"opcion_multiple.audio",
+"ficha",
+"unir"
+]
+},
+"现在上午九点。白家月十点十分有课。下午两点她和安妮见。": {
+"texto": "现在上午九点。白家月十点十分有课。下午两点她和安妮见。",
+"src": [
+"tts",
+"现在上午九点。白家月十点十分有课。下午两点她和安妮见。"
+],
+"archivo": "7154dea3b5fd.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"现在上午八点四十": {
+"texto": "现在上午八点四十",
+"src": [
+"tts",
+"现在上午八点四十"
+],
+"archivo": "7db71abfb343.mp3",
+"tipos": [
+"oracion"
+]
+},
+"现在上午八点四十。": {
+"texto": "现在上午八点四十。",
+"src": [
+"tts",
+"现在上午八点四十。"
+],
+"archivo": "45b9ea35d4a9.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio"
+]
+},
+"现在几点": {
+"texto": "现在几点",
+"src": [
+"tts",
+"现在几点"
+],
+"archivo": "13c21ec5fe41.mp3",
+"tipos": [
+"oracion"
+]
+},
+"现在几点？": {
+"texto": "现在几点？",
+"src": [
+"apunte",
+"73b0-5728-51e0-70b9-ff1f"
+],
+"archivo": "7af2e1a07bf1.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"现在几点？上午八点四十。我上午十点十分有课。好，我们下午两点见吧。": {
+"texto": "现在几点？上午八点四十。我上午十点十分有课。好，我们下午两点见吧。",
+"src": [
+"tts",
+"现在几点？上午八点四十。我上午十点十分有课。好，我们下午两点见吧。"
+],
+"archivo": "b423f889d018.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"生病": {
+"texto": "生病",
+"src": [
+"hsk",
+"生病"
+],
+"archivo": "7b2a34ff8001.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"电影": {
+"texto": "电影",
+"src": [
+"hsk",
+"电影"
+],
+"archivo": "ba723f5f1db5.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"unir"
+]
+},
+"电影院": {
+"texto": "电影院",
+"src": [
+"hsk",
+"电影院"
+],
+"archivo": "acf407f6ccca.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"电影院前边是一家超市": {
+"texto": "电影院前边是一家超市",
+"src": [
+"tts",
+"电影院前边是一家超市"
+],
+"archivo": "48fad7c282e3.mp3",
+"tipos": [
+"oracion"
+]
+},
+"电影院前边是一家超市。": {
+"texto": "电影院前边是一家超市。",
+"src": [
+"tts",
+"电影院前边是一家超市。"
+],
+"archivo": "4cc47e85e27d.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"电视": {
+"texto": "电视",
+"src": [
+"hsk",
+"电视"
+],
+"archivo": "3258138d98f5.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"电脑": {
+"texto": "电脑",
+"src": [
+"hsk",
+"电脑"
+],
+"archivo": "ec87a4b86709.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"电话": {
+"texto": "电话",
+"src": [
+"hsk",
+"电话"
+],
+"archivo": "f39c6b629f80.mp3",
+"tipos": [
+"vocab",
+"opcion_multiple.audio",
+"ficha",
+"unir"
+]
+},
+"男|nán": {
+"texto": "男",
+"src": [
+"syl",
+"nan2"
+],
+"archivo": "2567d54bbf41.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"男孩子的衣服在那儿。": {
+"texto": "男孩子的衣服在那儿。",
+"src": [
+"tts",
+"男孩子的衣服在那儿。"
+],
+"archivo": "d1b6f6a03c8a.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"男朋友": {
+"texto": "男朋友",
+"src": [
+"tts",
+"男朋友"
+],
+"archivo": "25849378cb5d.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"unir"
+]
+},
+"病|bìng": {
+"texto": "病",
+"src": [
+"syl",
+"bing4"
+],
+"archivo": "2ad02ee60cfb.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"病人": {
+"texto": "病人",
+"src": [
+"hsk",
+"病人"
+],
+"archivo": "d31231129e3d.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir",
+"opcion_multiple.audio"
+]
+},
+"白天": {
+"texto": "白天",
+"src": [
+"hsk",
+"白天"
+],
+"archivo": "9dd6c2d4dee4.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"白天我在家读书，晚上和朋友们去外边唱歌。": {
+"texto": "白天我在家读书，晚上和朋友们去外边唱歌。",
+"src": [
+"tts",
+"白天我在家读书，晚上和朋友们去外边唱歌。"
+],
+"archivo": "3c888bc894dc.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"白家月": {
+"texto": "白家月",
+"src": [
+"tts",
+"白家月"
+],
+"archivo": "cb8f47f9cc00.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"白家月和安妮坐飞机去北京，要九个小时。王老师的家人都在北京。星期天她姐姐有时间，可以去大兴机场接她们，她们也可以住王老师家。": {
+"texto": "白家月和安妮坐飞机去北京，要九个小时。王老师的家人都在北京。星期天她姐姐有时间，可以去大兴机场接她们，她们也可以住王老师家。",
+"src": [
+"tts",
+"白家月和安妮坐飞机去北京，要九个小时。王老师的家人都在北京。星期天她姐姐有时间，可以去大兴机场接她们，她们也可以住王老师家。"
+],
+"archivo": "3b3e97c13dbf.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"白家月和李文下午在学校书店前见。李文中午在学校吃午饭，下午两点能到。": {
+"texto": "白家月和李文下午在学校书店前见。李文中午在学校吃午饭，下午两点能到。",
+"src": [
+"tts",
+"白家月和李文下午在学校书店前见。李文中午在学校吃午饭，下午两点能到。"
+],
+"archivo": "9a3480ac9139.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"白家月和陈天中在王一飞家。房间外有一只小猫。小猫在桌子下。陈天中：“这只小猫真漂亮！”": {
+"texto": "白家月和陈天中在王一飞家。房间外有一只小猫。小猫在桌子下。陈天中：“这只小猫真漂亮！”",
+"src": [
+"tts",
+"白家月和陈天中在王一飞家。房间外有一只小猫。小猫在桌子下。陈天中：“这只小猫真漂亮！”"
+],
+"archivo": "e0f49bb2f030.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"白家月是法国人": {
+"texto": "白家月是法国人",
+"src": [
+"tts",
+"白家月是法国人"
+],
+"archivo": "0f55d24d3dde.mp3",
+"tipos": [
+"oracion"
+]
+},
+"白家月是法国人。": {
+"texto": "白家月是法国人。",
+"src": [
+"tts",
+"白家月是法国人。"
+],
+"archivo": "4b4a8301b4a7.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"白家月来中国三个月了。她觉得这里的天气有点儿冷，星期一下雪了，星期三下雨了。她没生病，她很喜欢这里。": {
+"texto": "白家月来中国三个月了。她觉得这里的天气有点儿冷，星期一下雪了，星期三下雨了。她没生病，她很喜欢这里。",
+"src": [
+"tts",
+"白家月来中国三个月了。她觉得这里的天气有点儿冷，星期一下雪了，星期三下雨了。她没生病，她很喜欢这里。"
+],
+"archivo": "9a75409d856e.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"白家月问王老师：“我可以再问您一个问题吗？那个小店卖不卖手机？”王老师说：“我不知道，你可以打电话问一下。”": {
+"texto": "白家月问王老师：“我可以再问您一个问题吗？那个小店卖不卖手机？”王老师说：“我不知道，你可以打电话问一下。”",
+"src": [
+"tts",
+"白家月问王老师：“我可以再问您一个问题吗？那个小店卖不卖手机？”王老师说：“我不知道，你可以打电话问一下。”"
+],
+"archivo": "c5d4c5978a67.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"百|bǎi": {
+"texto": "百",
+"src": [
+"syl",
+"bai3"
+],
+"archivo": "c0f1710bb38f.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"的|de": {
+"texto": "的",
+"src": [
+"syl",
+"di1"
+],
+"archivo": "0f17f250aeb1.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"看|kàn": {
+"texto": "看",
+"src": [
+"syl",
+"kan4"
+],
+"archivo": "aa0dc4bcdd4d.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup"
+]
+},
+"看了": {
+"texto": "看了",
+"src": [
+"tts",
+"看了"
+],
+"archivo": "44e99ce492fa.mp3",
+"tipos": [
+"ficha"
+]
+},
+"看病": {
+"texto": "看病",
+"src": [
+"hsk",
+"看病"
+],
+"archivo": "d89ae6fc0d55.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"ficha",
+"opcion_multiple.audio"
+]
+},
+"看见": {
+"texto": "看见",
+"src": [
+"hsk",
+"看见"
+],
+"archivo": "7fd3df7ebc78.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"看见了。有些人睡觉了，我看了一个电影。": {
+"texto": "看见了。有些人睡觉了，我看了一个电影。",
+"src": [
+"tts",
+"看见了。有些人睡觉了，我看了一个电影。"
+],
+"archivo": "cb1e0bf18385.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"真|zhēn": {
+"texto": "真",
+"src": [
+"syl",
+"zhen1"
+],
+"archivo": "c9e437faf4b3.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"睡|shuì": {
+"texto": "睡",
+"src": [
+"syl",
+"shui4"
+],
+"archivo": "bd1553342d27.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab"
+]
+},
+"睡觉": {
+"texto": "睡觉",
+"src": [
+"hsk",
+"睡觉"
+],
+"archivo": "6380260a652b.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"知道": {
+"texto": "知道",
+"src": [
+"hsk",
+"知道"
+],
+"archivo": "5892219e9e87.mp3",
+"tipos": [
+"vocab",
+"popup",
+"opcion_multiple.audio",
+"ficha",
+"unir"
+]
+},
+"穿|chuān": {
+"texto": "穿",
+"src": [
+"syl",
+"chuan1"
+],
+"archivo": "b37a96873578.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"第|dì": {
+"texto": "第",
+"src": [
+"syl",
+"di4"
+],
+"archivo": "21679ae6e758.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"第一个": {
+"texto": "第一个",
+"src": [
+"tts",
+"第一个"
+],
+"archivo": "fe4a5f07cc1e.mp3",
+"tipos": [
+"ejemplo",
+"oracion",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"米饭": {
+"texto": "米饭",
+"src": [
+"hsk",
+"米饭"
+],
+"archivo": "0b0e3a35bfb5.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"给|gěi": {
+"texto": "给",
+"src": [
+"syl",
+"gei3"
+],
+"archivo": "ee02385f8cd3.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"老师": {
+"texto": "老师",
+"src": [
+"hsk",
+"老师"
+],
+"archivo": "494f23d624bb.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"老师，再见！": {
+"texto": "老师，再见！",
+"src": [
+"tts",
+"老师，再见！"
+],
+"archivo": "48823b75d3ca.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"老师，您好！": {
+"texto": "老师，您好！",
+"src": [
+"tts",
+"老师，您好！"
+],
+"archivo": "75ac5363db65.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"老师，我听不见。": {
+"texto": "老师，我听不见。",
+"src": [
+"tts",
+"老师，我听不见。"
+],
+"archivo": "bfd5270e3c0e.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"老师再见": {
+"texto": "老师再见",
+"src": [
+"tts",
+"老师再见"
+],
+"archivo": "3133b3520db3.mp3",
+"tipos": [
+"oracion"
+]
+},
+"老师好": {
+"texto": "老师好",
+"src": [
+"apunte",
+"8001-5e08-597d"
+],
+"archivo": "7142050a8222.mp3",
+"tipos": [
+"oracion"
+]
+},
+"老师好！": {
+"texto": "老师好！",
+"src": [
+"apunte",
+"8001-5e08-597d"
+],
+"archivo": "2448ea003c34.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio"
+]
+},
+"老师您好": {
+"texto": "老师您好",
+"src": [
+"tts",
+"老师您好"
+],
+"archivo": "1f6dcf5aca43.mp3",
+"tipos": [
+"oracion"
+]
+},
+"老师我听不见": {
+"texto": "老师我听不见",
+"src": [
+"tts",
+"老师我听不见"
+],
+"archivo": "5157f0462a7a.mp3",
+"tipos": [
+"oracion"
+]
+},
+"胡|hú": {
+"texto": "胡",
+"src": [
+"syl",
+"hu2"
+],
+"archivo": "4d7cae705176.mp3",
+"tipos": [
+"ficha",
+"popup"
+]
+},
+"胡医生": {
+"texto": "胡医生",
+"src": [
+"tts",
+"胡医生"
+],
+"archivo": "b39a25587bdb.mp3",
+"tipos": [
+"vocab",
+"popup"
+]
+},
+"胡医生说：“吃一点儿药，今天休息半天吧。回家后再喝些热水。”杨同乐说：“好的，谢谢医生！”": {
+"texto": "胡医生说：“吃一点儿药，今天休息半天吧。回家后再喝些热水。”杨同乐说：“好的，谢谢医生！”",
+"src": [
+"tts",
+"胡医生说：“吃一点儿药，今天休息半天吧。回家后再喝些热水。”杨同乐说：“好的，谢谢医生！”"
+],
+"archivo": "ae51d0eddaf6.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"能|néng": {
+"texto": "能",
+"src": [
+"syl",
+"neng2"
+],
+"archivo": "589d1ddda71f.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"能。我在学校吃午饭。": {
+"texto": "能。我在学校吃午饭。",
+"src": [
+"tts",
+"能。我在学校吃午饭。"
+],
+"archivo": "56ddff87eb0d.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"能我在学校吃午饭": {
+"texto": "能我在学校吃午饭",
+"src": [
+"tts",
+"能我在学校吃午饭"
+],
+"archivo": "0d277335db51.mp3",
+"tipos": [
+"oracion"
+]
+},
+"苹果": {
+"texto": "苹果",
+"src": [
+"hsk",
+"苹果"
+],
+"archivo": "b38d961e7096.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"苹果三块五一斤": {
+"texto": "苹果三块五一斤",
+"src": [
+"tts",
+"苹果三块五一斤"
+],
+"archivo": "f5c31b2ba7c2.mp3",
+"tipos": [
+"oracion"
+]
+},
+"苹果三块五一斤。": {
+"texto": "苹果三块五一斤。",
+"src": [
+"tts",
+"苹果三块五一斤。"
+],
+"archivo": "0178606fe098.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"苹果多少钱一斤": {
+"texto": "苹果多少钱一斤",
+"src": [
+"tts",
+"苹果多少钱一斤"
+],
+"archivo": "7a8f1c1d44e0.mp3",
+"tipos": [
+"oracion"
+]
+},
+"苹果多少钱一斤？": {
+"texto": "苹果多少钱一斤？",
+"src": [
+"tts",
+"苹果多少钱一斤？"
+],
+"archivo": "fb78d43ace36.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"苹果多少钱一斤？苹果三块五一斤。这儿的苹果真便宜！": {
+"texto": "苹果多少钱一斤？苹果三块五一斤。这儿的苹果真便宜！",
+"src": [
+"tts",
+"苹果多少钱一斤？苹果三块五一斤。这儿的苹果真便宜！"
+],
+"archivo": "c4d28e67df24.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"茶|chá": {
+"texto": "茶",
+"src": [
+"syl",
+"cha2"
+],
+"archivo": "40bce8c22e8e.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"药|yào": {
+"texto": "药",
+"src": [
+"syl",
+"yao4"
+],
+"archivo": "8500332fde94.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"菜|cài": {
+"texto": "菜",
+"src": [
+"syl",
+"cai4"
+],
+"archivo": "1545ab07353f.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"衣服": {
+"texto": "衣服",
+"src": [
+"hsk",
+"衣服"
+],
+"archivo": "2e34963bf893.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"西安": {
+"texto": "西安",
+"src": [
+"tts",
+"西安"
+],
+"archivo": "f782fce2e411.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"西安饭店": {
+"texto": "西安饭店",
+"src": [
+"tts",
+"西安饭店"
+],
+"archivo": "7c150e04dd24.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha"
+]
+},
+"要|yào": {
+"texto": "要",
+"src": [
+"syl",
+"yao4"
+],
+"archivo": "7901d8a74f9e.mp3",
+"tipos": [
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"要三个小时": {
+"texto": "要三个小时",
+"src": [
+"tts",
+"要三个小时"
+],
+"archivo": "3d5484ac2bed.mp3",
+"tipos": [
+"oracion"
+]
+},
+"要三个小时。": {
+"texto": "要三个小时。",
+"src": [
+"tts",
+"要三个小时。"
+],
+"archivo": "7169f1b31224.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"见|jiàn": {
+"texto": "见",
+"src": [
+"syl",
+"jian4"
+],
+"archivo": "ac8e13a5ce0a.mp3",
+"tipos": [
+"ficha",
+"popup",
+"unir"
+]
+},
+"觉得": {
+"texto": "觉得",
+"src": [
+"hsk",
+"觉得"
+],
+"archivo": "dad0d29a5e15.mp3",
+"tipos": [
+"vocab",
+"popup",
+"opcion_multiple.audio",
+"ficha",
+"unir"
+]
+},
+"认识": {
+"texto": "认识",
+"src": [
+"hsk",
+"认识"
+],
+"archivo": "b79cb26e1cea.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"认识你我也很高兴": {
+"texto": "认识你我也很高兴",
+"src": [
+"tts",
+"认识你我也很高兴"
+],
+"archivo": "2e517dd38776.mp3",
+"tipos": [
+"oracion"
+]
+},
+"认识你我也很高兴。": {
+"texto": "认识你我也很高兴。",
+"src": [
+"tts",
+"认识你我也很高兴。"
+],
+"archivo": "472d974b582f.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"话|huà": {
+"texto": "话",
+"src": [
+"syl",
+"hua4"
+],
+"archivo": "e562905f7a85.mp3",
+"tipos": [
+"vocab"
+]
+},
+"说|shuō": {
+"texto": "说",
+"src": [
+"syl",
+"shuo1"
+],
+"archivo": "fb833884d68d.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"说话": {
+"texto": "说话",
+"src": [
+"tts",
+"说话"
+],
+"archivo": "7a25e2662147.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"请|qǐng": {
+"texto": "请",
+"src": [
+"syl",
+"qing3"
+],
+"archivo": "eed52167e792.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"请坐，您喝什么？": {
+"texto": "请坐，您喝什么？",
+"src": [
+"tts",
+"请坐，您喝什么？"
+],
+"archivo": "6a048bb4aecd.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"请坐！您喝什么？": {
+"texto": "请坐！您喝什么？",
+"src": [
+"tts",
+"请坐！您喝什么？"
+],
+"archivo": "b5791b0368ce.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"请坐！您喝什么？我看一下。请给我一杯牛奶。好的。您还要什么？我还没吃早饭，请给我面包和鸡蛋。": {
+"texto": "请坐！您喝什么？我看一下。请给我一杯牛奶。好的。您还要什么？我还没吃早饭，请给我面包和鸡蛋。",
+"src": [
+"tts",
+"请坐！您喝什么？我看一下。请给我一杯牛奶。好的。您还要什么？我还没吃早饭，请给我面包和鸡蛋。"
+],
+"archivo": "ec46e55263c8.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"请坐您喝什么": {
+"texto": "请坐您喝什么",
+"src": [
+"tts",
+"请坐您喝什么"
+],
+"archivo": "017e60872959.mp3",
+"tipos": [
+"oracion"
+]
+},
+"请给我一杯牛奶": {
+"texto": "请给我一杯牛奶",
+"src": [
+"tts",
+"请给我一杯牛奶"
+],
+"archivo": "c8e288f40908.mp3",
+"tipos": [
+"oracion"
+]
+},
+"请给我一杯牛奶。": {
+"texto": "请给我一杯牛奶。",
+"src": [
+"tts",
+"请给我一杯牛奶。"
+],
+"archivo": "693a563bbcfe.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"请给我一杯茶": {
+"texto": "请给我一杯茶",
+"src": [
+"tts",
+"请给我一杯茶"
+],
+"archivo": "6857935eb3be.mp3",
+"tipos": [
+"oracion"
+]
+},
+"请给我一杯茶。": {
+"texto": "请给我一杯茶。",
+"src": [
+"tts",
+"请给我一杯茶。"
+],
+"archivo": "dd0d4dd09f23.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"请问": {
+"texto": "请问",
+"src": [
+"hsk",
+"请问"
+],
+"archivo": "c0aaf7235e69.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"unir"
+]
+},
+"请问，你叫什么名字？": {
+"texto": "请问，你叫什么名字？",
+"src": [
+"tts",
+"请问，你叫什么名字？"
+],
+"archivo": "e42f70d61d3c.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"请问，你叫什么名字？我叫陈天中。": {
+"texto": "请问，你叫什么名字？我叫陈天中。",
+"src": [
+"tts",
+"请问，你叫什么名字？我叫陈天中。"
+],
+"archivo": "6d0f1bdff828.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"请问你叫什么名字": {
+"texto": "请问你叫什么名字",
+"src": [
+"tts",
+"请问你叫什么名字"
+],
+"archivo": "4a68a52d6baa.mp3",
+"tipos": [
+"oracion"
+]
+},
+"读|dú": {
+"texto": "读",
+"src": [
+"syl",
+"du2"
+],
+"archivo": "ef51f8bde41c.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"读书": {
+"texto": "读书",
+"src": [
+"hsk",
+"读书"
+],
+"archivo": "e1bd09c4bbee.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"unir"
+]
+},
+"课|kè": {
+"texto": "课",
+"src": [
+"syl",
+"ke4"
+],
+"archivo": "9e0f211e8833.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"谁|shéi": {
+"texto": "谁",
+"src": [
+"syl",
+"shei2"
+],
+"archivo": "ff3aa53fd9c3.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"谢谢": {
+"texto": "谢谢",
+"src": [
+"hsk",
+"谢谢"
+],
+"archivo": "3d43bc74a646.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"谢谢！": {
+"texto": "谢谢！",
+"src": [
+"hsk",
+"谢谢"
+],
+"archivo": "a940fdbe080b.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"谢谢！不客气！": {
+"texto": "谢谢！不客气！",
+"src": [
+"tts",
+"谢谢！不客气！"
+],
+"archivo": "73a8aade22f8.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"谢谢！你做什么？": {
+"texto": "谢谢！你做什么？",
+"src": [
+"tts",
+"谢谢！你做什么？"
+],
+"archivo": "d6580031bb92.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio"
+]
+},
+"谢谢不客气": {
+"texto": "谢谢不客气",
+"src": [
+"tts",
+"谢谢不客气"
+],
+"archivo": "7014a991c1c6.mp3",
+"tipos": [
+"oracion"
+]
+},
+"谢谢你做什么": {
+"texto": "谢谢你做什么",
+"src": [
+"tts",
+"谢谢你做什么"
+],
+"archivo": "c6a89a42a955.mp3",
+"tipos": [
+"oracion"
+]
+},
+"谢谢小语": {
+"texto": "谢谢小语",
+"src": [
+"tts",
+"谢谢小语"
+],
+"archivo": "2e4ab80b52b0.mp3",
+"tipos": [
+"oracion"
+]
+},
+"谢谢小语！": {
+"texto": "谢谢小语！",
+"src": [
+"tts",
+"谢谢小语！"
+],
+"archivo": "78a6679673e7.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"谢谢小语！不客气！同学们，再见！老师，再见！": {
+"texto": "谢谢小语！不客气！同学们，再见！老师，再见！",
+"src": [
+"tts",
+"谢谢小语！不客气！同学们，再见！老师，再见！"
+],
+"archivo": "d73c35e5ff96.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"谢谢老师": {
+"texto": "谢谢老师",
+"src": [
+"tts",
+"谢谢老师"
+],
+"archivo": "873a5369d269.mp3",
+"tipos": [
+"oracion"
+]
+},
+"谢谢老师！": {
+"texto": "谢谢老师！",
+"src": [
+"apunte",
+"8c22-8c22-8001-5e08-ff01"
+],
+"archivo": "f32ea51d283f.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"贵|guì": {
+"texto": "贵",
+"src": [
+"syl",
+"gui4"
+],
+"archivo": "6d639ec86a4f.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"起床": {
+"texto": "起床",
+"src": [
+"hsk",
+"起床"
+],
+"archivo": "6e998cef3866.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"超市": {
+"texto": "超市",
+"src": [
+"tts",
+"超市"
+],
+"archivo": "2aba41d89bf0.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"ficha"
+]
+},
+"车|chē": {
+"texto": "车",
+"src": [
+"syl",
+"che1"
+],
+"archivo": "e6bd86840016.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup"
+]
+},
+"边|biān": {
+"texto": "边",
+"src": [
+"syl",
+"bian1"
+],
+"archivo": "9b75f57c35c3.mp3",
+"tipos": [
+"popup"
+]
+},
+"还|hái": {
+"texto": "还",
+"src": [
+"syl",
+"hai2"
+],
+"archivo": "ac890560ea43.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"还不知道，我正在找呢。它是不是在超市后边？": {
+"texto": "还不知道，我正在找呢。它是不是在超市后边？",
+"src": [
+"tts",
+"还不知道，我正在找呢。它是不是在超市后边？"
+],
+"archivo": "b1c59cc0d793.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"还不知道正在找呢": {
+"texto": "还不知道正在找呢",
+"src": [
+"tts",
+"还不知道正在找呢"
+],
+"archivo": "63d06cee7381.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这|zhè": {
+"texto": "这",
+"src": [
+"syl",
+"zhe4"
+],
+"archivo": "1b7eb18f03ea.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"这个": {
+"texto": "这个",
+"src": [
+"hsk",
+"这个"
+],
+"archivo": "24e2acc5f512.mp3",
+"tipos": [
+"ficha"
+]
+},
+"这个商店的衣服真多！这件衣服怎么样？": {
+"texto": "这个商店的衣服真多！这件衣服怎么样？",
+"src": [
+"tts",
+"这个商店的衣服真多！这件衣服怎么样？"
+],
+"archivo": "62858306c831.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"这个商店的衣服真多！这件衣服怎么样？很好看，也不贵。小雪能穿。我们买一件吧。好。小明能穿吗？不能，这些是女孩子穿的衣服。": {
+"texto": "这个商店的衣服真多！这件衣服怎么样？很好看，也不贵。小雪能穿。我们买一件吧。好。小明能穿吗？不能，这些是女孩子穿的衣服。",
+"src": [
+"tts",
+"这个商店的衣服真多！这件衣服怎么样？很好看，也不贵。小雪能穿。我们买一件吧。好。小明能穿吗？不能，这些是女孩子穿的衣服。"
+],
+"archivo": "4ab9fe85949c.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"这个杯子多少钱": {
+"texto": "这个杯子多少钱",
+"src": [
+"tts",
+"这个杯子多少钱"
+],
+"archivo": "444ba1e3a993.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这个杯子多少钱？": {
+"texto": "这个杯子多少钱？",
+"src": [
+"tts",
+"这个杯子多少钱？"
+],
+"archivo": "65def33ce5ea.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"这个杯子多少钱？这边的杯子五块钱一个。我买这个吧。": {
+"texto": "这个杯子多少钱？这边的杯子五块钱一个。我买这个吧。",
+"src": [
+"tts",
+"这个杯子多少钱？这边的杯子五块钱一个。我买这个吧。"
+],
+"archivo": "27820aa77be0.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"这个杯子太小了": {
+"texto": "这个杯子太小了",
+"src": [
+"tts",
+"这个杯子太小了"
+],
+"archivo": "ecf48bd9e55f.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这个杯子怎么样": {
+"texto": "这个杯子怎么样",
+"src": [
+"tts",
+"这个杯子怎么样"
+],
+"archivo": "b0fc050f9b20.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这个杯子怎么样？": {
+"texto": "这个杯子怎么样？",
+"src": [
+"tts",
+"这个杯子怎么样？"
+],
+"archivo": "2ab48de3bec3.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio"
+]
+},
+"这个菜怎么做？": {
+"texto": "这个菜怎么做？",
+"src": [
+"tts",
+"这个菜怎么做？"
+],
+"archivo": "a96a0957c7fc.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"这些": {
+"texto": "这些",
+"src": [
+"hsk",
+"这些"
+],
+"archivo": "0b6a254af804.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha"
+]
+},
+"这些五块钱一个": {
+"texto": "这些五块钱一个",
+"src": [
+"tts",
+"这些五块钱一个"
+],
+"archivo": "28efca19188c.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这些五块钱一个。": {
+"texto": "这些五块钱一个。",
+"src": [
+"tts",
+"这些五块钱一个。"
+],
+"archivo": "bd7283b1a2a7.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio"
+]
+},
+"这些菜都好吃": {
+"texto": "这些菜都好吃",
+"src": [
+"tts",
+"这些菜都好吃"
+],
+"archivo": "c735af33aa68.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这些菜都好吃，还很好看。": {
+"texto": "这些菜都好吃，还很好看。",
+"src": [
+"tts",
+"这些菜都好吃，还很好看。"
+],
+"archivo": "ba237fb5d4a6.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"这些菜都好吃。": {
+"texto": "这些菜都好吃。",
+"src": [
+"tts",
+"这些菜都好吃。"
+],
+"archivo": "b02aaa425ace.mp3",
+"tipos": [
+"ejemplo",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"这些菜都好吃还很好看": {
+"texto": "这些菜都好吃还很好看",
+"src": [
+"tts",
+"这些菜都好吃还很好看"
+],
+"archivo": "c461204292c9.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这件": {
+"texto": "这件",
+"src": [
+"tts",
+"这件"
+],
+"archivo": "bf222bb269a3.mp3",
+"tipos": [
+"ficha"
+]
+},
+"这件一百。": {
+"texto": "这件一百。",
+"src": [
+"tts",
+"这件一百。"
+],
+"archivo": "996410af6ab2.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"这件衣服不贵": {
+"texto": "这件衣服不贵",
+"src": [
+"tts",
+"这件衣服不贵"
+],
+"archivo": "9953fc059b51.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这件衣服不贵。": {
+"texto": "这件衣服不贵。",
+"src": [
+"tts",
+"这件衣服不贵。"
+],
+"archivo": "053ae95d4cc9.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"这件衣服很好看也不贵": {
+"texto": "这件衣服很好看也不贵",
+"src": [
+"tts",
+"这件衣服很好看也不贵"
+],
+"archivo": "945855e80397.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这件衣服怎么样": {
+"texto": "这件衣服怎么样",
+"src": [
+"tts",
+"这件衣服怎么样"
+],
+"archivo": "d0c27060ad29.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这件衣服怎么样？": {
+"texto": "这件衣服怎么样？",
+"src": [
+"tts",
+"这件衣服怎么样？"
+],
+"archivo": "d41e554225ed.mp3",
+"tipos": [
+"ejemplo",
+"opcion_multiple.audio"
+]
+},
+"这儿": {
+"texto": "这儿",
+"src": [
+"tts",
+"这儿"
+],
+"archivo": "5b2f2ac0a706.mp3",
+"tipos": [
+"vocab",
+"popup",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"这儿的": {
+"texto": "这儿的",
+"src": [
+"tts",
+"这儿的"
+],
+"archivo": "2e397a9fcc71.mp3",
+"tipos": [
+"ficha"
+]
+},
+"这儿的水果真不少。苹果三块五一斤，真便宜！王一雪想买一些苹果。": {
+"texto": "这儿的水果真不少。苹果三块五一斤，真便宜！王一雪想买一些苹果。",
+"src": [
+"tts",
+"这儿的水果真不少。苹果三块五一斤，真便宜！王一雪想买一些苹果。"
+],
+"archivo": "acd8c0043742.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"这儿的苹果真便宜": {
+"texto": "这儿的苹果真便宜",
+"src": [
+"tts",
+"这儿的苹果真便宜"
+],
+"archivo": "ca2240cf4fb5.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这儿的苹果真便宜！": {
+"texto": "这儿的苹果真便宜！",
+"src": [
+"tts",
+"这儿的苹果真便宜！"
+],
+"archivo": "43293e5b1b54.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"这只": {
+"texto": "这只",
+"src": [
+"tts",
+"这只"
+],
+"archivo": "52eefe6e9d72.mp3",
+"tipos": [
+"ficha"
+]
+},
+"这只小猫真漂亮": {
+"texto": "这只小猫真漂亮",
+"src": [
+"tts",
+"这只小猫真漂亮"
+],
+"archivo": "38e412dcc2fb.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这只小猫真漂亮！": {
+"texto": "这只小猫真漂亮！",
+"src": [
+"tts",
+"这只小猫真漂亮！"
+],
+"archivo": "9af0b0385314.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"这是你儿子吗": {
+"texto": "这是你儿子吗",
+"src": [
+"tts",
+"这是你儿子吗"
+],
+"archivo": "1b8ceea65e1a.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这是你儿子吗？": {
+"texto": "这是你儿子吗？",
+"src": [
+"tts",
+"这是你儿子吗？"
+],
+"archivo": "ff7a8a57ea69.mp3",
+"tipos": [
+"dialogo-linea"
+]
+},
+"这是你儿子吗？是的。我有两个孩子。你儿子几岁？他五岁。你女儿多大？她今年十二岁。": {
+"texto": "这是你儿子吗？是的。我有两个孩子。你儿子几岁？他五岁。你女儿多大？她今年十二岁。",
+"src": [
+"tts",
+"这是你儿子吗？是的。我有两个孩子。你儿子几岁？他五岁。你女儿多大？她今年十二岁。"
+],
+"archivo": "405797633bdd.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"这是你的新电脑吗": {
+"texto": "这是你的新电脑吗",
+"src": [
+"tts",
+"这是你的新电脑吗"
+],
+"archivo": "c7e2491ce63b.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这是你的新电脑吗？": {
+"texto": "这是你的新电脑吗？",
+"src": [
+"tts",
+"这是你的新电脑吗？"
+],
+"archivo": "ee6bb5c8f96d.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio",
+"opcion_multiple.audio"
+]
+},
+"这是我的女朋友": {
+"texto": "这是我的女朋友",
+"src": [
+"tts",
+"这是我的女朋友"
+],
+"archivo": "56acbd1ceecb.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这是我的女朋友。": {
+"texto": "这是我的女朋友。",
+"src": [
+"tts",
+"这是我的女朋友。"
+],
+"archivo": "7e47a3aa715e.mp3",
+"tipos": [
+"ejemplo",
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"这是我的第二本中文书": {
+"texto": "这是我的第二本中文书",
+"src": [
+"tts",
+"这是我的第二本中文书"
+],
+"archivo": "33e3e11a4a31.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这是我的第二本中文书。": {
+"texto": "这是我的第二本中文书。",
+"src": [
+"tts",
+"这是我的第二本中文书。"
+],
+"archivo": "bf8f5518967d.mp3",
+"tipos": [
+"ejemplo"
+]
+},
+"这是谁": {
+"texto": "这是谁",
+"src": [
+"tts",
+"这是谁"
+],
+"archivo": "31a40a98c658.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这是谁？": {
+"texto": "这是谁？",
+"src": [
+"tts",
+"这是谁？"
+],
+"archivo": "eb1a5bd221dd.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"这是谁？这是我的女朋友。你女朋友是哪国人？她也是泰国人。": {
+"texto": "这是谁？这是我的女朋友。你女朋友是哪国人？她也是泰国人。",
+"src": [
+"tts",
+"这是谁？这是我的女朋友。你女朋友是哪国人？她也是泰国人。"
+],
+"archivo": "9eafdc7ed03f.mp3",
+"tipos": [
+"dialogo-completo"
+]
+},
+"这是陈天中的女朋友。她不是中国人，她是泰国人。陈天中也是泰国人。他们是学生。": {
+"texto": "这是陈天中的女朋友。她不是中国人，她是泰国人。陈天中也是泰国人。他们是学生。",
+"src": [
+"tts",
+"这是陈天中的女朋友。她不是中国人，她是泰国人。陈天中也是泰国人。他们是学生。"
+],
+"archivo": "b9a75b99b677.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"这边": {
+"texto": "这边",
+"src": [
+"hsk",
+"这边"
+],
+"archivo": "25aa4a9576f6.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha"
+]
+},
+"这边的杯子五块钱一个": {
+"texto": "这边的杯子五块钱一个",
+"src": [
+"tts",
+"这边的杯子五块钱一个"
+],
+"archivo": "789b74d41676.mp3",
+"tipos": [
+"oracion"
+]
+},
+"这边的杯子五块钱一个。": {
+"texto": "这边的杯子五块钱一个。",
+"src": [
+"tts",
+"这边的杯子五块钱一个。"
+],
+"archivo": "ea336ab77874.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"这里": {
+"texto": "这里",
+"src": [
+"hsk",
+"这里"
+],
+"archivo": "668d8b1bb447.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio"
+]
+},
+"这里天气不好，下雨了。": {
+"texto": "这里天气不好，下雨了。",
+"src": [
+"tts",
+"这里天气不好，下雨了。"
+],
+"archivo": "d61c11867d89.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"这里天气不好下雨了": {
+"texto": "这里天气不好下雨了",
+"src": [
+"tts",
+"这里天气不好下雨了"
+],
+"archivo": "e94a77bd6ebd.mp3",
+"tipos": [
+"oracion"
+]
+},
+"那|nà": {
+"texto": "那",
+"src": [
+"syl",
+"na4"
+],
+"archivo": "a203b3a95359.mp3",
+"tipos": [
+"ficha",
+"popup",
+"vocab",
+"unir"
+]
+},
+"那个": {
+"texto": "那个",
+"src": [
+"hsk",
+"那个"
+],
+"archivo": "2161f1ab5a1f.mp3",
+"tipos": [
+"vocab",
+"popup",
+"unir",
+"ficha"
+]
+},
+"那个小店卖不卖中文书": {
+"texto": "那个小店卖不卖中文书",
+"src": [
+"tts",
+"那个小店卖不卖中文书"
+],
+"archivo": "2f37724f140c.mp3",
+"tipos": [
+"oracion"
+]
+},
+"那个小店卖不卖中文书？": {
+"texto": "那个小店卖不卖中文书？",
+"src": [
+"tts",
+"那个小店卖不卖中文书？"
+],
+"archivo": "e92b109deb34.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"那个小店卖不卖手机？": {
+"texto": "那个小店卖不卖手机？",
+"src": [
+"tts",
+"那个小店卖不卖手机？"
+],
+"archivo": "64f20f6a81e9.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"那些": {
+"texto": "那些",
+"src": [
+"hsk",
+"那些"
+],
+"archivo": "360048231512.mp3",
+"tipos": [
+"vocab",
+"opcion_multiple.audio",
+"ficha",
+"popup"
+]
+},
+"那边": {
+"texto": "那边",
+"src": [
+"hsk",
+"那边"
+],
+"archivo": "788e339010bc.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio"
+]
+},
+"那边的包子非常好吃，我想吃。": {
+"texto": "那边的包子非常好吃，我想吃。",
+"src": [
+"tts",
+"那边的包子非常好吃，我想吃。"
+],
+"archivo": "ad5cb46a66bf.mp3",
+"tipos": [
+"dialogo-linea",
+"opcion_multiple.audio",
+"escuchar_elegir.audio"
+]
+},
+"那边的包子非常好吃。": {
+"texto": "那边的包子非常好吃。",
+"src": [
+"tts",
+"那边的包子非常好吃。"
+],
+"archivo": "2134931bfa7e.mp3",
+"tipos": [
+"escuchar_elegir.audio"
+]
+},
+"那里": {
+"texto": "那里",
+"src": [
+"hsk",
+"那里"
+],
+"archivo": "fa0d2f12a5e6.mp3",
+"tipos": [
+"vocab",
+"popup",
+"opcion_multiple.audio"
+]
+},
+"都|dōu": {
+"texto": "都",
+"src": [
+"syl",
+"dou1"
+],
+"archivo": "19ed6ff79d13.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"escuchar_elegir.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"里|li": {
+"texto": "里",
+"src": [
+"syl",
+"li3"
+],
+"archivo": "0c73a904faad.mp3",
+"tipos": [
+"opcion_multiple.audio",
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"钱|qián": {
+"texto": "钱",
+"src": [
+"syl",
+"qian2"
+],
+"archivo": "6543b31b4ce3.mp3",
+"tipos": [
+"ficha",
+"opcion_multiple.audio",
+"vocab",
+"popup",
+"unir"
+]
+},
+"问|wèn": {
+"texto": "问",
+"src": [
+"syl",
+"wen4"
+],
+"archivo": "49284907a7df.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup",
+"unir"
+]
+},
+"问题": {
+"texto": "问题",
+"src": [
+"hsk",
+"问题"
+],
+"archivo": "2fb49eec39bc.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"unir"
+]
+},
+"陈天中": {
+"texto": "陈天中",
+"src": [
+"tts",
+"陈天中"
+],
+"archivo": "784179f5614f.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"陈天中：“你好，安妮！”白家月：“我不是安妮，我是白家月。”陈天中：“对不起！”白家月：“没关系。”": {
+"texto": "陈天中：“你好，安妮！”白家月：“我不是安妮，我是白家月。”陈天中：“对不起！”白家月：“没关系。”",
+"src": [
+"tts",
+"陈天中：“你好，安妮！”白家月：“我不是安妮，我是白家月。”陈天中：“对不起！”白家月：“没关系。”"
+],
+"archivo": "3ea5bb9c1134.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"陈天中正在找他的手机。他问妈妈：“我的手机在哪里？”妈妈说：“我不知道。是不是在你的房间里？”陈天中说：“不在那里。”妈妈说：“你看，在桌子下边呢！”": {
+"texto": "陈天中正在找他的手机。他问妈妈：“我的手机在哪里？”妈妈说：“我不知道。是不是在你的房间里？”陈天中说：“不在那里。”妈妈说：“你看，在桌子下边呢！”",
+"src": [
+"tts",
+"陈天中正在找他的手机。他问妈妈：“我的手机在哪里？”妈妈说：“我不知道。是不是在你的房间里？”陈天中说：“不在那里。”妈妈说：“你看，在桌子下边呢！”"
+],
+"archivo": "7add8686beee.mp3",
+"tipos": [
+"comprension_lectora.audio",
+"lectura"
+]
+},
+"雨|yǔ": {
+"texto": "雨",
+"src": [
+"syl",
+"yu3"
+],
+"archivo": "71fda2cd6b53.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"雨大吗": {
+"texto": "雨大吗",
+"src": [
+"tts",
+"雨大吗"
+],
+"archivo": "5ff52288cfe5.mp3",
+"tipos": [
+"oracion"
+]
+},
+"雨大吗？": {
+"texto": "雨大吗？",
+"src": [
+"tts",
+"雨大吗？"
+],
+"archivo": "47f8ba6ffadc.mp3",
+"tipos": [
+"dialogo-linea",
+"escuchar_elegir.audio"
+]
+},
+"雪|xuě": {
+"texto": "雪",
+"src": [
+"syl",
+"xue3"
+],
+"archivo": "e37a255c5f76.mp3",
+"tipos": [
+"escuchar_elegir.audio",
+"ficha",
+"popup",
+"vocab"
+]
+},
+"零|líng": {
+"texto": "零",
+"src": [
+"syl",
+"ling2"
+],
+"archivo": "0e74644fd91f.mp3",
+"tipos": [
+"ficha",
+"vocab"
+]
+},
+"非常": {
+"texto": "非常",
+"src": [
+"hsk",
+"非常"
+],
+"archivo": "53ebfac67052.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"面包": {
+"texto": "面包",
+"src": [
+"hsk",
+"面包"
+],
+"archivo": "008ceac850ee.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir"
+]
+},
+"面条儿": {
+"texto": "面条儿",
+"src": [
+"hsk",
+"面条儿"
+],
+"archivo": "60f87a79fc48.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"飞|fēi": {
+"texto": "飞",
+"src": [
+"syl",
+"fei1"
+],
+"archivo": "573576be60f4.mp3",
+"tipos": [
+"ficha",
+"popup"
+]
+},
+"飞机": {
+"texto": "飞机",
+"src": [
+"hsk",
+"飞机"
+],
+"archivo": "0cb0206b4200.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"unir",
+"escuchar_elegir.audio"
+]
+},
+"饭|fàn": {
+"texto": "饭",
+"src": [
+"syl",
+"fan4"
+],
+"archivo": "a478fc545ff5.mp3",
+"tipos": [
+"ficha",
+"vocab",
+"popup"
+]
+},
+"饭店": {
+"texto": "饭店",
+"src": [
+"hsk",
+"饭店"
+],
+"archivo": "f8a8f08b22a4.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio"
+]
+},
+"饺子": {
+"texto": "饺子",
+"src": [
+"hsk",
+"饺子"
+],
+"archivo": "a313eb639766.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"unir",
+"opcion_multiple.audio"
+]
+},
+"高兴": {
+"texto": "高兴",
+"src": [
+"hsk",
+"高兴"
+],
+"archivo": "a9bd182d2e80.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"escuchar_elegir.audio",
+"opcion_multiple.audio",
+"unir"
+]
+},
+"鸡蛋": {
+"texto": "鸡蛋",
+"src": [
+"hsk",
+"鸡蛋"
+],
+"archivo": "5216482077f5.mp3",
+"tipos": [
+"vocab",
+"popup",
+"ficha",
+"opcion_multiple.audio",
+"unir"
+]
+}
+}

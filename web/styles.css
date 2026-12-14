@@ -1,0 +1,167 @@
+:root{
+  --rojo:#b3261e; --rojo-osc:#8c1d18; --oro:#d4a017; --oro-claro:#f6e7b8;
+  --tinta:#1f1a17; --gris:#6b625c; --papel:#fbf8f3; --tarjeta:#ffffff; --borde:#e8e0d5;
+  --ok:#2e7d32; --ok-claro:#e3f2e4; --mal:#c62828; --mal-claro:#fdecea;
+  --radio:16px; --sombra:0 2px 10px rgba(31,26,23,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--papel);color:var(--tinta);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC","PingFang SC",sans-serif;
+  -webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+.topbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top));background:var(--rojo);color:#fff;box-shadow:var(--sombra)}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;font-weight:700;font-size:1.1rem}
+.brand small{color:var(--oro-claro);font-weight:600}
+.sello{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--oro);color:var(--rojo-osc);font-size:1.3rem}
+.nav-btn{background:transparent;border:0;color:#fff;padding:8px 10px;border-radius:10px;opacity:.85}
+.nav-btn.activo{background:rgba(255,255,255,.18);opacity:1}
+main{max-width:640px;margin:0 auto;padding:16px 16px 96px}
+h1,h2,h3{margin:.2em 0 .5em}
+.card{background:var(--tarjeta);border:1px solid var(--borde);border-radius:var(--radio);padding:16px;margin-bottom:14px;box-shadow:var(--sombra)}
+.realizado{background:var(--oro-claro);border-radius:12px;padding:10px 12px}
+.realizado b{font-size:1.3rem;color:var(--rojo-osc)}
+.realizado .barra{background:#fff}
+label.campo{display:block;font-weight:600;margin:10px 0 6px}
+select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--borde);background:#fff;font:inherit;min-height:48px}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--rojo);color:#fff;font-weight:700;font-size:1.05rem;margin-top:14px}
+.btn:active{background:var(--rojo-osc)}
+.btn:disabled{opacity:.5}
+.btn.sec{background:#fff;color:var(--rojo);border:2px solid var(--rojo)}
+.btn.chico{display:inline-block;width:auto;min-height:40px;padding:0 14px;font-size:.95rem;margin:0}
+.fila{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.chip{display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:99px;background:var(--oro-claro);color:var(--rojo-osc);font-weight:600}
+.consigna{font-size:1.15rem;font-weight:600;line-height:1.4}
+.hanzi{font-size:2.4rem;letter-spacing:.05em}
+.opciones{display:grid;gap:10px;margin-top:12px}
+.op{min-height:56px;padding:12px 14px;text-align:left;background:#fff;border:2px solid var(--borde);border-radius:14px;font-size:1.1rem}
+.op:active{border-color:var(--oro)}
+.op.sel{border-color:var(--oro);background:#fffaf0}
+.op.ok{border-color:var(--ok);background:var(--ok-claro)}
+.op.mal{border-color:var(--mal);background:var(--mal-claro)}
+.op:disabled{cursor:default}
+.unir{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.unir .col{display:grid;gap:10px;align-content:start}
+.unir .op{text-align:center}
+.unir .op.hz{font-size:1.6rem}
+.zona{position:relative;min-height:60px;display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:2px dashed var(--borde);border-radius:14px;margin-top:12px;background:#fffdf8}
+.banco{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.token{min-height:48px;min-width:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--borde);background:#fff;font-size:1.3rem}
+.token.usado{visibility:hidden}
+.audio-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:72px;border-radius:16px;border:0;background:var(--oro);color:var(--rojo-osc);font-size:1.2rem;font-weight:700;margin-top:12px}
+.feedback{border-radius:14px;padding:12px 14px;margin-top:14px;font-weight:600}
+.feedback.ok{background:var(--ok-claro);color:var(--ok)}
+.feedback.mal{background:var(--mal-claro);color:var(--mal)}
+.feedback p{font-weight:400;color:var(--tinta);margin:.4em 0 0}
+.barra{height:12px;border-radius:99px;background:var(--borde);overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--oro),var(--rojo))}
+.progreso-sup{height:6px;border-radius:99px;background:var(--borde);overflow:hidden;margin-bottom:12px}
+.progreso-sup i{display:block;height:100%;background:var(--rojo);transition:width .3s}
+.muted{color:var(--gris);font-size:.9rem}
+.vacio{text-align:center;padding:30px 10px;color:var(--gris)}
+.offline{position:fixed;bottom:0;left:0;right:0;background:var(--tinta);color:#fff;text-align:center;padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom));font-size:.9rem}
+.final{text-align:center}
+.final .grande{font-size:3rem;margin:.2em 0}
+
+/* Recorrido por unidades y exámenes */
+.recorrido{display:flex;flex-direction:column;gap:10px}
+.paso{display:block;width:100%;text-align:left;border:1px solid #e5e0d8;background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit}
+.paso b{display:block}
+.paso.examen{background:#fff6e5;border-color:#f0c36d}
+.paso.examen.aprobado{background:#eaf7ee;border-color:#7cc595}
+.badge{display:inline-block;font-size:.75em;padding:2px 8px;border-radius:999px;background:#eaf7ee;color:#1e7a3c;margin-left:6px}
+.badge.ex{background:#fde8c4;color:#8a5a00}
+.fila-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.lectura{background:#faf7f2;border-radius:12px;padding:12px 14px;margin-top:10px}
+.lectura-hz{font-size:1.6em;line-height:1.7;margin:0}
+.lectura-py{color:#666;margin:.5em 0 0}
+.pregunta{margin-top:14px}
+.consigna-chica{font-weight:600;margin:.2em 0 .5em}
+.desglose{width:100%;border-collapse:collapse;margin:10px 0}
+.desglose td{padding:4px 6px;border-bottom:1px solid #eee}
+
+/* ---- Vista de Unidad (lecciones + teoría) ---- */
+.unidad-cab .volver{background:none;border:0;color:var(--muted,#666);padding:0;font:inherit;cursor:pointer}
+.hanzi-tit{font-size:1.6rem;margin:.1em 0}
+.chico{font-size:.85rem}
+.tabs{display:flex;gap:6px;margin-top:12px}
+.tab{flex:1;padding:10px 6px;border-radius:12px;border:1px solid #ddd;background:#fff;font:inherit;font-weight:600;cursor:pointer}
+.tab.activo{background:#b3261e;color:#fff;border-color:#b3261e}
+.lecciones{display:grid;gap:10px;margin:12px 0}
+.leccion{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px;border-radius:14px;border:1px solid #e6e0d8;background:#fff;font:inherit;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.leccion:disabled{opacity:.5}
+.fila-der{display:flex;align-items:center;gap:8px}
+.btn-teoria{border:1px solid #b3261e;color:#b3261e;background:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:.85rem;cursor:pointer}
+.teoria h3{margin-top:0}
+.objetivos{padding-left:1.2em;margin:0}
+.objetivos li{margin:.3em 0}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.palabra{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px;border-radius:12px;border:1px solid #eee;background:#fffaf5;font:inherit;text-align:left;cursor:pointer}
+.palabra .hz{font-size:1.4rem}
+.palabra .parlante{position:absolute;top:8px;right:8px;font-size:.9rem}
+.py{color:#b3261e;font-size:.9rem}
+.sig{font-size:.85rem;color:#555}
+.regla{border-top:1px solid #eee;padding-top:10px;margin-top:10px}
+.regla:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.regla h4{margin:.2em 0}
+.formula{display:inline-block;background:#fdf1e7;border:1px dashed #e3b28f;border-radius:8px;padding:4px 10px;font-weight:600;margin:.3em 0}
+.ejemplos{list-style:none;padding:0;margin:.4em 0}
+.ejemplos li,.linea{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.hz{font-size:1.15rem}
+.audio{flex:none;border:0;background:#f3ece4;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:1rem}
+.dialogo{border-top:1px solid #eee;padding-top:10px;margin-top:10px}
+.dialogo h4{margin:.2em 0}
+.hablante{font-weight:700;margin-right:4px}
+.sin-pinyin .py{display:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.drawer{background:#faf7f2;width:100%;max-width:720px;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:12px 12px 24px}
+.drawer-cab{position:sticky;top:-12px;background:#faf7f2;padding:8px 0;z-index:1}
+
+/* ---- Bloqueo progresivo + examen de unidad ---- */
+.paso.bloqueada{background:#f3f0ea;color:var(--gris);border-style:dashed;opacity:.8;cursor:not-allowed}
+.paso.bloqueada .muted{display:block}
+.badge.lock{background:#e9e4da;color:#6b625c}
+.paso .sub-examen{display:block;font-size:.8rem;color:#8a5a00;margin-top:2px}
+.examen-unidad{display:block;width:100%;text-align:left;border:1px solid #f0c36d;background:#fff6e5;border-radius:14px;padding:12px 14px;margin-top:12px;font:inherit;color:inherit;cursor:pointer}
+.examen-unidad.aprobado{background:#eaf7ee;border-color:#7cc595}
+.examen-unidad b{display:block}
+.toast{position:fixed;left:50%;bottom:max(70px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:90%;background:var(--tinta);color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;text-align:center;z-index:50;box-shadow:var(--sombra)}
+
+/* v5: ordenar con arrastre + vidas */
+.token.colocada{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative;transition:box-shadow .15s}
+.token.colocada.arrastrando{z-index:5;cursor:grabbing;box-shadow:0 6px 16px rgba(0,0,0,.25);border-color:var(--ok);background:#f3fff6;transition:none}
+.zona.ordenando{background:#f7fbff}
+.zona.cerrada .token{cursor:default}
+.hint-ordenar{margin:.35em 0 0;font-size:.85rem}
+.ordenar-final{margin-top:12px;padding:10px 12px;border-radius:12px;background:#fffdf3;border:1px solid var(--borde);text-align:center}
+.ordenar-hz{font-size:1.6rem;margin:.1em 0}
+.ordenar-pinyin{font-size:1.05rem;color:#555;margin:.1em 0 .5em;font-style:italic}
+.fila-vidas{margin:.5em 0 0;align-items:center}
+.vidas{font-size:1.35rem;letter-spacing:2px}
+.vidas.pierde{animation:latido .45s ease 2}
+@keyframes latido{50%{transform:scale(1.25)}}
+.aviso-vida{background:#fff2f0;border:1px solid #f3b4ab;color:#9b2c1f;border-radius:10px;padding:6px 10px;font-weight:600;margin:.5em 0}
+
+/* ---- Lectura por hablante (un turno por línea, un color por personaje) ---- */
+.linea-lectura{margin:.45em 0;padding:2px 0 2px 10px;border-left:4px solid transparent}
+.linea-lectura.habla{border-left-color:var(--hab);color:var(--hab)}
+.linea-hz{display:block;font-size:1.6em;line-height:1.7}
+.linea-py,.linea-es{display:block;font-size:.95rem;line-height:1.4}
+.linea-py[hidden],.linea-es[hidden]{display:none}
+.linea-py{color:#5c5650}.linea-es{color:var(--tinta);margin-top:2px}
+.linea-lectura.habla .linea-py,.linea-lectura.habla .linea-es{color:var(--hab)}
+.dialogo .linea.habla{border-left:4px solid var(--hab);padding-left:8px}
+.dialogo .linea.habla .hablante{color:var(--hab)}
+.dialogo .linea.habla .hz{color:var(--hab)}
+/* ---- Palabras tocables y globito ---- */
+.pal{cursor:pointer;border-bottom:1px dotted currentColor;border-radius:3px;-webkit-tap-highlight-color:rgba(0,0,0,.12)}
+.pal:hover,.pal-activa{background:rgba(0,0,0,.09)}
+.pal:focus-visible{outline:2px solid var(--tinta);outline-offset:1px}
+.popup-palabra{position:absolute;z-index:1000;width:max-content;max-width:min(280px,92vw);box-sizing:border-box;padding:10px 14px;background:#fff;color:var(--tinta);border:1px solid var(--borde);border-radius:14px;box-shadow:0 4px 18px rgba(31,26,23,.28);text-align:center;font-size:1rem}
+.pop-hz{font-size:1.9rem;line-height:1.2}
+.pop-py{color:var(--rojo-osc);font-weight:600;margin-top:2px}
+.pop-sig{margin-top:2px}
+.pop-parte{color:var(--gris);font-size:.9rem}
+.pop-audio{margin-top:8px;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--rojo);background:#fff;color:var(--rojo);font-weight:700}
+.pie{text-align:center;padding:8px 0 calc(16px + env(safe-area-inset-bottom));font-size:.8rem}
+.pie a{color:var(--gris)}

@@ -1,0 +1,7 @@
+.api_token
+node_modules/
+.wrangler/
+.dev.vars
+audio_gen/out/
+audio_gen/src/
+audio_gen/dl/
