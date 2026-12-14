@@ -1,0 +1,12 @@
+# Exclusiones dentro de web/ (el directorio de assets). No publica secretos ni basura local.
+# audio_gen/, seed/, scripts/, worker/ y schema/ no están en este directorio, así que no se suben.
+.DS_Store
+**/.DS_Store
+*.map
+.env
+.env.*
+*.log
+*.pem
+*.key
+.api_token
+.dev.vars

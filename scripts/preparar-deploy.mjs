@@ -1,3 +1,4 @@
+// Respaldo manual: no lo usa Workers Builds. El deploy normal es `npx wrangler deploy` en la raíz del repo (ver README, Despliegue).
 // Prepara el deploy por API de Cloudflare (Workers Static Assets): manifiesto {ruta:{hash,size,type}} y lotes de ~1,5 MB
 // con el contenido en base64 (/workspace/chino-ejercicios-tools/deploy/chunk_N.json = { hash: b64 }).
 // Cada parte se sube con su Content-Type real (lección del deploy v5: octet-stream rompió la app).

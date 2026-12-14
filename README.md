@@ -23,13 +23,15 @@ Android / navegador ──► Cloudflare Worker "chino-ejercicios"
 ## Estructura
 
 ```
-web/                 PWA (index.html, styles.css, config.js, sw.js, manifest, js/, icons/)
-worker/src/index.js  API + entrega de estáticos
-worker/migrations/   Esquema de D1
-worker/wrangler.toml Config para deploy por CLI
-schema/              JSON Schema de los ejercicios
-seed/                Ejercicios iniciales
-scripts/publicar.sh  Publica un JSON de ejercicios con curl
+web/                         PWA (index.html, styles.css, config.js, sw.js, manifest, js/, icons/, audio/)
+web/.assetsignore            Qué no publicar como asset
+wrangler.jsonc               Config de `npx wrangler deploy` (raíz del repo)
+worker/src/index.js          API + entrega de estáticos
+worker/migrations/           Esquema de D1 (no se aplica en el deploy)
+schema/                      JSON Schema de los ejercicios
+seed/                        Ejercicios iniciales
+scripts/publicar.sh          Publica un JSON de ejercicios con curl
+scripts/preparar-deploy.mjs  Respaldo manual de assets por API
 ```
 
 ## Formato de un ejercicio
@@ -67,14 +69,20 @@ Publicar un archivo:
 API_TOKEN=xxxx ./scripts/publicar.sh seed/ejercicios-iniciales.json
 ```
 
-## Deploy por CLI (opcional)
+## Despliegue
 
-```bash
-cd worker
-npx wrangler d1 migrations apply chino-ejercicios-db --remote
-npx wrangler secret put API_TOKEN
-npx wrangler deploy
-```
+Cada push a `main` se publica con [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/). No hay build del frontend: lo que está en `web/` es lo que se sirve. En el Worker `chino-ejercicios`, **Settings → Build**:
+
+| Ajuste | Valor |
+|---|---|
+| Rama de producción | `main` |
+| Directorio raíz | `/` |
+| Comando de build | *(vacío)* |
+| Comando de deploy | `npx wrangler deploy` |
+
+Workers Builds instala la dependencia `wrangler` de `package.json` y corre ese comando en la raíz. `wrangler.jsonc` reproduce el Worker actual: estáticos de `web/` (incluido `web/audio/`), la API (`/ejercicios`, `/temas`, `/unidades`) y el binding D1 `DB` a `chino-ejercicios-db`. No declara migraciones ni `vars`. Un deploy no toca los datos de D1. El secreto `API_TOKEN` no está en el repo; `wrangler deploy` no lo borra.
+
+`scripts/preparar-deploy.mjs` queda solo como respaldo manual (manifiesto y lotes para subir assets por la API). No lo usa Workers Builds. Las migraciones de `worker/migrations/` tampoco forman parte del deploy.
 
 ## Unidades del libro y exámenes (dic 2026)
 

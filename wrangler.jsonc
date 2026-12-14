@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "chino-ejercicios",
+  "account_id": "d24c3fc10fd43073bdd4887d8aa1150a",
+  "main": "worker/src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // API_TOKEN ya está como secreto del Worker. No declararlo en vars:
+  // wrangler deploy conserva los secretos y no los borra.
+  "assets": {
+    "directory": "./web",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/ejercicios", "/ejercicios/*", "/temas", "/unidades", "/unidades/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chino-ejercicios-db",
+      "database_id": "89b023b3-d623-437e-b9ab-b3628fe9a32d"
+    }
+  ]
+}
