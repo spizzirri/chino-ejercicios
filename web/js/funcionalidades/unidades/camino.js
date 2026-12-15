@@ -1,15 +1,17 @@
 // Estados del mapa. No toca localStorage: la vista le pasa el progreso que ya existe.
 //
-// Desbloqueo (la regla del libro, no una nueva):
+// Desbloqueo:
 // - Una unidad está abierta si `abierta(unidad)` lo dice. Hoy eso es `unidadDesbloqueada`:
 //   la 1 siempre, y la N solo cuando 1..N-1 están aprobadas (examen de unidad o integrador).
-// - Una lección completada sigue la regla de siempre: partida terminada (o dominio retrocompatible)
-//   en las lecciones 1–3, y dominio total en la lectura (lección 4 o más).
-// - Dentro de una unidad abierta se puede jugar cualquier lección, como hasta ahora.
-//   El nodo "actual" es solo la primera que falta: ahí se para el panda. No se cierra contenido.
-// - Bloqueada: lección no hecha de una unidad cerrada.
-// Así no puede quedar una bloqueada antes de la actual, mientras `abierta` sea prefijo
-// (si la N está abierta, las anteriores también).
+// - Dentro de una unidad abierta las lecciones se abren de a una. La primera está disponible;
+//   la siguiente se abre al completar la anterior. Si la unidad ya tenía un hueco, solo ese
+//   hueco (el primero sin completar) queda jugable: las de más adelante siguen cerradas.
+// - Una lección ya completada sigue jugable, aunque esté después de un hueco o en una unidad
+//   que hoy figure cerrada. Completar no se pierde.
+// - El nodo "actual" es la primera pendiente jugable del camino: ahí se para el panda.
+//   Otra primera pendiente de una unidad abierta más adelante queda "disponible".
+// - Bloqueada por "unidad": la unidad está cerrada. Por "leccion": falta la anterior.
+// Así no queda una bloqueada antes de la actual.
 //
 // Estrellas, solo en lecciones completadas. No se guardan: salen de aciertos/intentos.
 // 3 si el porcentaje es >= 90, 2 si es >= 70, 1 si es menor o si no hay intentos registrados.
@@ -36,18 +38,23 @@ export function armarNodos(unidades, consultar) {
   for (const u of lista) {
     const lecciones = [...(u.lecciones || [])].sort((a, b) => a.numero - b.numero);
     const abierta = !!consultar.abierta(u.unidad);
+    // Se cierra al encontrar la primera lección sin completar: las de después esperan.
+    let sigueCerrada = false;
     for (const lec of lecciones) {
       const completa = !!consultar.completada(u.unidad, lec);
       let estado;
+      let motivo = "";
       if (completa) estado = "completado";
-      else if (!abierta) estado = "bloqueado";
-      else if (!hayActual) { estado = "actual"; hayActual = true; }
-      else estado = "disponible";
+      else if (!abierta) { estado = "bloqueado"; motivo = "unidad"; }
+      else if (sigueCerrada) { estado = "bloqueado"; motivo = "leccion"; }
+      else if (!hayActual) { estado = "actual"; hayActual = true; sigueCerrada = true; }
+      else { estado = "disponible"; sigueCerrada = true; }
       nodos.push({
         unidad: u.unidad,
         numero: lec.numero,
         titulo: lec.titulo || ("Lección " + lec.numero),
         estado,
+        motivo,
         estrellas: estado === "completado" ? clampEstrellas(consultar.estrellas(u.unidad, lec)) : 0,
       });
     }

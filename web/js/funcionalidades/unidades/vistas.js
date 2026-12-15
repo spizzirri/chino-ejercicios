@@ -117,6 +117,18 @@ function aciertosDeLeccion(u, numero) {
   }
   return estrellasPorAciertos(aciertos, intentos);
 }
+function nodosDelCamino() {
+  return armarNodos(temasDe(unidadesParaMapa()), {
+    abierta: (u) => unidadDesbloqueada(u),
+    completada: (u, lec) => leccionHecha(u, lec),
+    estrellas: (u, lec) => aciertosDeLeccion(u, lec.numero),
+  });
+}
+function avisoSiBloqueada(nodo) {
+  if (!nodo || nodo.estado !== "bloqueado") return false;
+  avisar(nodo.motivo === "leccion" ? "Terminá la lección anterior para abrir esta." : notaBloqueo(nodo.unidad));
+  return true;
+}
 function leccionHecha(u, lec) {
   const ejercicios = deLeccion(u, lec.numero);
   if (lec.numero >= 4) {
@@ -135,11 +147,7 @@ function vistaInicio(scrollA) {
     return;
   }
   const temas = temasDe(lista);
-  const nodos = armarNodos(temas, {
-    abierta: (u) => unidadDesbloqueada(u),
-    completada: (u, lec) => leccionHecha(u, lec),
-    estrellas: (u, lec) => aciertosDeLeccion(u, lec.numero),
-  });
+  const nodos = nodosDelCamino();
   const ex = examenes(), exu = examenesUnidad();
   const paradas = temas.map((t) => {
     const exa = EXAMENES.find((x) => x.k === t.unidad);
@@ -154,7 +162,7 @@ function vistaInicio(scrollA) {
   });
   const r = porcentajeRealizado(estado.todos, POR_LECCION);
   dibujarMapa(app, { resumen: r, paradas, nodos, panda: dondeVaElPanda(nodos) }, {
-    alNodo(nodo) { nodo.estado === "bloqueado" ? avisar(notaBloqueo(nodo.unidad)) : aLeccion(nodo.unidad, nodo.numero); },
+    alNodo(nodo) { if (!avisoSiBloqueada(nodo)) aLeccion(nodo.unidad, nodo.numero); },
     alUnidad(u) { unidadDesbloqueada(u) ? aUnidad(u) : avisar(notaBloqueo(u)); },
     alExamenUnidad: aExamenUnidad,
     alIntegrador: aExamen,
@@ -327,9 +335,17 @@ function tarjetaExamenUnidad(u) {
 function panelLecciones(u, t) {
   const lecciones = t?.lecciones || [1, 2, 3, 4].map((n) => ({ numero: n, titulo: n === 4 ? "Lectura y comprensión" : "Lección " + n, descripcion: "" }));
   const todo = deUnidad(u);
+  const nodos = nodosDelCamino();
   const tarjetas = lecciones.map((l) => {
     const lista = deLeccion(u, l.numero), d = dominio(lista);
-    return h("button", { class: "leccion", disabled: lista.length === 0, onclick: () => aLeccion(u, l.numero) },
+    const nodo = nodos.find((n) => n.unidad === u && n.numero === l.numero);
+    const cerrada = nodo?.estado === "bloqueado";
+    return h("button", {
+      class: "leccion" + (cerrada ? " bloqueada" : ""),
+      "aria-disabled": cerrada ? "true" : null,
+      disabled: !cerrada && lista.length === 0,
+      onclick: () => { if (!avisoSiBloqueada(nodo)) aLeccion(u, l.numero); },
+    },
       h("div", { class: "fila" }, h("b", {}, (l.numero === 4 ? "📚 " : "🎯 ") + "Lección " + l.numero + " · " + l.titulo), (l.numero <= 3 ? leccionCompletada(u, l.numero, lista, POR_LECCION) : d.pct === 100) ? h("span", { class: "badge" }, "✔") : null),
       l.descripcion ? h("span", { class: "muted" }, l.descripcion) : null,
       h("span", { class: "muted chico" }, (l.numero === 4 ? lista.length + " lecturas, en orden al azar" : POR_LECCION + " ejercicios al azar de " + lista.length) + " · " + d.ok + " dominados · ❤️❤️❤️"),
@@ -342,6 +358,8 @@ function panelLecciones(u, t) {
 }
 async function practicarLeccion(u, l) {
   if (!unidadDesbloqueada(u)) return vistaBloqueada(u);
+  const nodo = nodosDelCamino().find((n) => n.unidad === u && n.numero === l);
+  if (avisoSiBloqueada(nodo)) return aInicio("unidad-" + u);
   const g = generacion;
   let lista;
   try { lista = await traerEjercicios({ unidad: u, leccion: l }); } catch { lista = null; }

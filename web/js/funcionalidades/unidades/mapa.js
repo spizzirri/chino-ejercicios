@@ -119,7 +119,7 @@ export function dibujarMapa(contenedor, modelo, acciones) {
     h("div", { class: "mapa-cielo", html: escenaChina() }),
     h("div", { class: "mapa-resumen" },
       h("h2", {}, "Mapa del camino"),
-      h("p", { class: "muted chico" }, "Cada lección es una parada. La unidad de adelante se abre cuando aprobás la anterior."),
+      h("p", { class: "muted chico" }, "La próxima lección se abre cuando terminás la anterior. La unidad de adelante, cuando aprobás el examen."),
       h("div", { class: "realizado", "aria-label": resumen.pct + " % realizado: " + resumen.hechas + " de " + resumen.total + " lecciones" },
         h("div", { class: "fila" }, h("b", {}, resumen.pct + " % realizado"), h("span", { class: "muted" }, resumen.hechas + " de " + resumen.total + " lecciones")),
         h("div", { class: "barra" }, h("i", { style: "width:" + resumen.pct + "%" }))),

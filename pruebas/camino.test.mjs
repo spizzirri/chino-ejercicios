@@ -38,27 +38,38 @@ test("la primera lección pendiente de una unidad abierta es la actual, y no hay
   assert.deepEqual(dondeVaElPanda(nodos), { tipo: "nodo", unidad: 1, leccion: 2, mensaje: "¡Dale, esta es la tuya!" });
 });
 
-test("dentro de la unidad abierta el resto sigue disponible: no se cierra una lección ya jugable", () => {
+test("en una unidad abierta las lecciones se abren de a una", () => {
   const nodos = armarNodos(unidades(3, 2), {
     abierta: abiertaHasta(1),
     completada: nadaHecho,
     estrellas: estrellasFijas,
   });
-  assert.equal(nodos[0].estado, "actual");
-  assert.equal(nodos[1].estado, "disponible");
-  assert.equal(nodos[2].estado, "disponible");
-  assert.ok(nodos.slice(3).every((n) => n.estado === "bloqueado"));
+  assert.deepEqual(nodos.map((n) => n.estado), ["actual", "bloqueado", "bloqueado", "bloqueado", "bloqueado"]);
+  assert.equal(nodos[1].motivo, "leccion");
+  assert.equal(nodos[3].motivo, "unidad");
   assert.equal(esCoherente(nodos), true);
 });
 
-test("una lección hecha después de la actual conserva las estrellas", () => {
-  const nodos = armarNodos(unidades(3), {
-    abierta: abiertaHasta(1),
-    completada: (_u, lec) => lec.numero === 3,
-    estrellas: (_u, lec) => (lec.numero === 3 ? 2 : 1),
+test("completar una lección abre solo la siguiente, y una hecha más adelante sigue jugable", () => {
+  const nodos = armarNodos(unidades(4), {
+    abierta: () => true,
+    completada: (_u, lec) => lec.numero === 1 || lec.numero === 3,
+    estrellas: () => 2,
   });
-  assert.deepEqual(nodos.map((n) => n.estado), ["actual", "disponible", "completado"]);
+  assert.deepEqual(nodos.map((n) => n.estado), ["completado", "actual", "completado", "bloqueado"]);
+  assert.equal(nodos[0].estrellas, 2);
   assert.equal(nodos[2].estrellas, 2);
+  assert.equal(nodos[3].motivo, "leccion");
+  assert.equal(esCoherente(nodos), true);
+});
+
+test("la primera lección de otra unidad abierta queda disponible, sin una bloqueada antes de la actual", () => {
+  const nodos = armarNodos(unidades(2, 2), {
+    abierta: () => true,
+    completada: (u, lec) => u === 1 && lec.numero === 1,
+    estrellas: estrellasFijas,
+  });
+  assert.deepEqual(nodos.map((n) => n.estado), ["completado", "actual", "disponible", "bloqueado"]);
   assert.equal(esCoherente(nodos), true);
 });
 
