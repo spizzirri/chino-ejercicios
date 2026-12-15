@@ -30,6 +30,9 @@ export const SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true
   <symbol id="icono-ciudad" viewBox="${CAJA}"><rect x="8" y="28" width="12" height="26" fill="#5C6B73"/><rect x="22" y="16" width="14" height="38" fill="#3E4C54"/><rect x="38" y="24" width="16" height="30" fill="#5C6B73"/><circle cx="29" cy="14" r="5" fill="#D7263D"/><path fill="#7EC8E3" d="M0 52h64v6H0Z"/></symbol>
   <symbol id="icono-aeropuerto" viewBox="${CAJA}"><path fill="#D7263D" d="M8 36 58 28 36 34 28 52l-6-4 6-12Z"/><path fill="#5C6B73" d="M6 46h52v8H6Z"/><rect x="28" y="46" width="4" height="8" fill="#E6B325"/></symbol>
   <symbol id="icono-casa" viewBox="${CAJA}"><rect x="8" y="26" width="48" height="28" fill="#F4EFE6" stroke="#C4843C" stroke-width="3"/><path fill="#5C3A1E" d="M6 28 32 10l26 18Z"/><rect x="18" y="34" width="10" height="10" fill="#7EC8E3"/><rect x="36" y="34" width="10" height="10" fill="#7EC8E3"/><rect x="28" y="40" width="8" height="14" fill="#D7263D"/></symbol>
+  <symbol id="icono-temas" viewBox="${CAJA}"><rect x="8" y="8" width="20" height="20" rx="6" fill="currentColor"/><rect x="36" y="8" width="20" height="20" rx="6" fill="currentColor" opacity=".55"/><rect x="8" y="36" width="20" height="20" rx="6" fill="currentColor" opacity=".55"/><rect x="36" y="36" width="20" height="20" rx="6" fill="currentColor"/></symbol>
+  <symbol id="icono-apunte" viewBox="${CAJA}"><path fill="currentColor" fill-rule="evenodd" d="M8 14c7-4 13-1 16 1 3 2 5 2 8 2s5 0 8-2c3-2 9-5 16-1v36c-7-4-13-1-16 1-3 2-5 2-8 2s-5 0-8-2c-3-2-9-5-16-1V14zm22 6h4v30h-4V20z"/></symbol>
+  <symbol id="icono-aprender" viewBox="${CAJA}"><path fill="currentColor" d="M40 6 58 24l-6 4-16-16z"/><path fill="currentColor" d="m34 16-18 22c-5 6-8 14-5 18 5 2 12-1 18-6l20-18z"/><path fill="currentColor" d="M10 54c3 5 10 6 14 3-3-5-8-7-14-3z"/></symbol>
 </svg>`;
 
 const CATEGORIAS = {

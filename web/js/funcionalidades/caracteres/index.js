@@ -7,6 +7,7 @@ import { crearProgreso } from "/js/funcionalidades/caracteres/progreso.js";
 import { montarApunte } from "/js/funcionalidades/caracteres/apunte.js";
 import { montarAprendizaje } from "/js/funcionalidades/caracteres/aprendizaje.js";
 import { montarCategorias } from "/js/funcionalidades/caracteres/categorias.js";
+import { htmlModos } from "/js/funcionalidades/caracteres/modos.js";
 import { crearMascota, escucharRespuestas } from "/js/nucleo/mascota.js";
 
 const repo = crearRepositorio();
@@ -71,11 +72,7 @@ export function coincidir(path) {
 function esqueleto(vista) {
   const aprender = vista === "aprender";
   return `<div class="caracteres" data-vista="${aprender ? "aprender" : "apunte"}">
-    <div class="seg" role="tablist" aria-label="Modo">
-      <a class="seg-btn" href="#/caracteres" role="tab">Temas</a>
-      <a class="seg-btn${aprender ? "" : " on"}" href="#/caracteres/apunte" role="tab">Apunte</a>
-      <a class="seg-btn${aprender ? " on" : ""}" href="#/caracteres/aprender" role="tab">Aprender</a>
-    </div>
+    ${htmlModos(aprender ? "aprender" : "apunte")}
     <div class="tools apunte-only">
       <input id="q" type="search" placeholder="Buscar: 好, hao, hǎo, bueno…" autocomplete="off" aria-label="Buscar carácter">
       <label class="toggle"><input type="checkbox" id="repaso"><span>Modo repaso (ocultar pinyin)</span></label>

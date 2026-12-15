@@ -13,7 +13,7 @@ const SHELL = [
   "/js/nucleo/iconos.js", "/js/nucleo/mascota.js", "/js/nucleo/barra.js",
   "/js/funcionalidades/menu/inicio.js", "/js/funcionalidades/unidades/index.js", "/js/funcionalidades/unidades/rutas.js", "/js/funcionalidades/unidades/vistas.js",
   "/js/funcionalidades/unidades/camino.js", "/js/funcionalidades/unidades/paradas.js", "/js/funcionalidades/unidades/escena.js", "/js/funcionalidades/unidades/mapa.js",
-  "/js/funcionalidades/caracteres/index.js", "/js/funcionalidades/caracteres/apunte.js", "/js/funcionalidades/caracteres/aprendizaje.js", "/js/funcionalidades/caracteres/categorias.js",
+  "/js/funcionalidades/caracteres/index.js", "/js/funcionalidades/caracteres/apunte.js", "/js/funcionalidades/caracteres/aprendizaje.js", "/js/funcionalidades/caracteres/categorias.js", "/js/funcionalidades/caracteres/modos.js",
   "/js/funcionalidades/caracteres/repositorio.js", "/js/funcionalidades/caracteres/progreso.js", "/js/funcionalidades/caracteres/niveles.js", "/js/funcionalidades/caracteres/texto.js",
   "/js/funcionalidades/caracteres/preguntas/registro.js", "/js/funcionalidades/caracteres/preguntas/dibujo.js", "/js/funcionalidades/caracteres/preguntas/caracter.js", "/js/funcionalidades/caracteres/preguntas/audio.js",
   "/js/tipos/opcion_multiple.js", "/js/tipos/unir_hanzi_pinyin.js", "/js/tipos/ordenar_oracion.js", "/js/tipos/escuchar_elegir.js", "/js/tipos/comprension_lectora.js",

@@ -65,7 +65,11 @@ test("la reacción dura 0,25 s y se apaga si piden menos movimiento", () => {
   assert.match(css, /\.mascota\.reaccion\[data-animo="consuela"\]\{[^}]*\.25s/);
   assert.match(css, /prefers-reduced-motion:\s*reduce[\s\S]*\.mascota\.reaccion\{[^}]*animation:\s*none/);
   const caracteres = fs.readFileSync(path.join(raiz, "web/estilos/caracteres.css"), "utf8");
-  assert.match(caracteres, /\.caracteres \.seg-btn\.on,\.caracteres \.seg-btn2\.on\{box-shadow:none\}/);
+  assert.match(caracteres, /\.seg\.modos \.seg-btn[\s\S]{0,220}min-height:44px/);
+  assert.match(caracteres, /\.seg\.modos \.seg-btn\.on[\s\S]{0,180}box-shadow:none/);
+  assert.match(SPRITE, /id="icono-temas"/);
+  assert.match(SPRITE, /id="icono-apunte"/);
+  assert.match(SPRITE, /id="icono-aprender"/);
   assert.match(MENSAJES.quieto[0], /Seguí así/);
 });
 

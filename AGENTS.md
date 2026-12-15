@@ -33,6 +33,16 @@
 6. Fuentes del sistema. No cargar Google Fonts.
 7. Un carácter nuevo sin mp3 cae a Web Speech `zh-CN`, por la fachada de audio.
 
+## Estilo visual gamificado
+Todo cambio de interfaz respeta esto:
+- Paleta: rojo chino `#D7263D`, jade `#1F8A70`, dorado `#E6B325`, crema `#FBF6EC`.
+- Formas redondeadas y estilo plano. Sin sombras difusas grandes.
+- Ilustraciones e iconos: SVG propios en el sprite (`symbol` / `use`). Sin librerías ni CDN.
+- Navegación y acciones llevan un icono representativo. Un control no es un link subrayado. El nombre va en `aria-label` y `title`; la etiqueta visible, si entra, queda chica debajo del icono.
+- La mascota panda guía. El mapa del camino muestra los nodos y las estrellas.
+- El área táctil mide al menos 44 px. Nada se desborda en 320 px de ancho.
+- Respetar `prefers-reduced-motion`.
+
 ## Pruebas y entrega
 - `npm test` debe pasar antes de mergear. En Workers Builds el comando de build es `npm test` y el de deploy sigue siendo `npx wrangler deploy`.
 - Cambios simples: sin pruebas visuales innecesarias.

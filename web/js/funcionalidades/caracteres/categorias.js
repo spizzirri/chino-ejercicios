@@ -2,6 +2,7 @@
 // si D1 suma una categoría, cae al icono genérico sin romper la pantalla.
 import { icono, iconoDeCategoria, estiloDeCategoria, montarSprite } from "/js/nucleo/iconos.js";
 import { crearMascota } from "/js/nucleo/mascota.js";
+import { htmlModos } from "/js/funcionalidades/caracteres/modos.js";
 
 export function montarCategorias(contenedor, { datos }) {
   montarSprite(contenedor.ownerDocument || document);
@@ -9,7 +10,7 @@ export function montarCategorias(contenedor, { datos }) {
   raiz.className = "practicar";
   const categorias = datos?.categorias || [];
   const caracteres = datos?.caracteres || [];
-  raiz.innerHTML = `<header class="practicar-cab">
+  raiz.innerHTML = htmlModos("temas") + `<header class="practicar-cab">
       <h2>Practicar caracteres</h2>
       <p class="muted">Elegí un tema. El carácter grande es el que representa a la categoría.</p>
     </header>`;
