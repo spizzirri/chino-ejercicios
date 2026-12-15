@@ -33,6 +33,10 @@ export const SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true
   <symbol id="icono-temas" viewBox="${CAJA}"><rect x="8" y="8" width="20" height="20" rx="6" fill="currentColor"/><rect x="36" y="8" width="20" height="20" rx="6" fill="currentColor" opacity=".55"/><rect x="8" y="36" width="20" height="20" rx="6" fill="currentColor" opacity=".55"/><rect x="36" y="36" width="20" height="20" rx="6" fill="currentColor"/></symbol>
   <symbol id="icono-apunte" viewBox="${CAJA}"><path fill="currentColor" fill-rule="evenodd" d="M8 14c7-4 13-1 16 1 3 2 5 2 8 2s5 0 8-2c3-2 9-5 16-1v36c-7-4-13-1-16 1-3 2-5 2-8 2s-5 0-8-2c-3-2-9-5-16-1V14zm22 6h4v30h-4V20z"/></symbol>
   <symbol id="icono-aprender" viewBox="${CAJA}"><path fill="currentColor" d="M40 6 58 24l-6 4-16-16z"/><path fill="currentColor" d="m34 16-18 22c-5 6-8 14-5 18 5 2 12-1 18-6l20-18z"/><path fill="currentColor" d="M10 54c3 5 10 6 14 3-3-5-8-7-14-3z"/></symbol>
+  <symbol id="icono-engranaje" viewBox="${CAJA}"><path fill="currentColor" fill-rule="evenodd" d="M26 8h12l2 6 6 2 5-4 8 8-4 5 2 6 6 2v12l-6 2-2 6 4 5-8 8-5-4-6 2-2 6H26l-2-6-6-2-5 4-8-8 4-5-2-6-6-2V26l6-2 2-6-4-5 8-8 5 4 6-2zm6 16a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/></symbol>
+  <symbol id="icono-racha" viewBox="${CAJA}"><path fill="currentColor" d="M32 6c4 12-8 16-8 26a12 12 0 0 0 24 0c0-8-6-12-4-22-6 8-8 10-12-4z"/></symbol>
+  <symbol id="icono-record" viewBox="${CAJA}"><path fill="currentColor" d="M18 8h28v10a14 14 0 0 1-28 0zm6 26h16v6H24zm-6 8h28v6H18zM8 10h8v8A12 12 0 0 1 8 10zm40 0h8a12 12 0 0 1-8 8z"/></symbol>
+  <symbol id="icono-listo" viewBox="${CAJA}"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M12 34 26 48 52 18"/></symbol>
 </svg>`;
 
 const CATEGORIAS = {

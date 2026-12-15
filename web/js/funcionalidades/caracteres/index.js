@@ -90,7 +90,7 @@ function esqueleto(vista) {
     </div>
     <div id="view-apunte"><p id="count" class="count"></p><div id="groups"></div></div>
     <section id="view-juego" class="juego" aria-label="Modo aprendizaje">
-      <details class="g-opts" id="g-opts"><summary id="g-sum">⚙ Opciones</summary>
+      <details class="g-opts" id="g-opts"><summary id="g-sum"><svg class="icono" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#icono-engranaje"></use></svg><span id="g-sum-txt">Opciones</span></summary>
         <div class="g-controls">
           <div class="seg small" id="g-modes">
             <button class="seg-btn2 on" data-mode="mc" type="button">✅ Múltiple opción</button>

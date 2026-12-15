@@ -58,21 +58,24 @@ export function montarAprendizaje(raiz, deps) {
     return `<span class="o-x">${hz}${py}</span>`;
   }
 
+  const CORTO = { dibujo: "Dibujo", caracter: "Carácter", audio: "Audio", mixto: "Mixto" };
+  const ico = (nombre) => `<svg class="icono" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#icono-${nombre}"></use></svg>`;
   function resumen() {
     const cn = juego.cat === "todas" ? "Todas" : porId(juego.cat).nombre;
-    const modo = juego.modo === "mc" ? "Múltiple opción · " + (NOMBRE[juego.tipo] || juego.tipo) : "Flashcards";
-    $("#g-sum").textContent = "⚙ " + modo + " · " + cn;
+    const modo = juego.modo === "mc" ? (CORTO[juego.tipo] || juego.tipo) : "Tarjetas";
+    const txt = $("#g-sum-txt");
+    if (txt) txt.textContent = modo + " · " + cn;
   }
   function stats() {
     const festejo = juego.festejo;
     juego.festejo = false;
     const r = progreso.racha();
-    let html = `<span class="s-streak">🔥 Racha<span class="lg"> actual</span> <b>${r.actual}</b></span><span class="s-rec${festejo ? " pulse" : ""}">🏆 Récord <b>${r.record}</b></span>`;
-    if (festejo) html += `<span class="s-new">🎉 ¡Nuevo récord!</span>`;
-    if (juego.modo === "mc") html += `<span>✅ <span class="lg">Puntaje </span><b>${juego.puntaje}/${juego.total}</b></span>`;
+    let html = `<span class="s-streak">${ico("racha")} Racha <b>${r.actual}</b></span><span class="s-rec${festejo ? " pulse" : ""}">${ico("record")} Récord <b>${r.record}</b></span>`;
+    if (festejo) html += `<span class="s-new">¡Nuevo récord!</span>`;
+    if (juego.modo === "mc") html += `<span class="s-score">${ico("listo")} <b>${juego.puntaje}/${juego.total}</b></span>`;
     else {
       const m = caracteres.filter((d) => progreso.dominados()[d.hanzi]).length;
-      html += `<span>🃏 Mazo <b>${juego.hechas}/${juego.mazoTotal}</b></span><span>⭐ Dominados <b>${m}</b></span>`;
+      html += `<span class="s-score">${ico("aprender")} <b>${juego.hechas}/${juego.mazoTotal}</b></span><span class="s-score">${ico("estrella")} <b>${m}</b></span>`;
     }
     $("#g-stats").innerHTML = html;
   }
