@@ -1,16 +1,19 @@
 // Service worker: app shell precacheada + network-first para TODO (API y estáticos), con caché solo como respaldo offline.
 // Network-first en estáticos evita mezclar módulos viejos y nuevos tras un deploy (el Worker responde con ETag, así que es barato).
-const VERSION = "chinito-v11-api-caracteres";
+const VERSION = "chinito-v12-caracteres";
 // Audios MP3: cache-first a demanda (no se precachean). Caché aparte que sobrevive a los cambios de versión:
 // el nombre del archivo es un hash del texto, así que si el audio cambia, cambia la URL.
 const AUDIO_CACHE = "chinito-audio-v1";
 const API_CACHE = "chinito-api-v6";
 // Solo URLs que responden 200 directo (nada de /index.html: el Worker lo redirige con 307 a "/").
 const SHELL = [
-  "/", "/styles.css", "/config.js", "/manifest.webmanifest",
+  "/", "/styles.css", "/estilos/caracteres.css", "/config.js", "/manifest.webmanifest",
   "/js/arranque.js", "/js/examen.js", "/js/api.js", "/js/storage.js", "/js/tts.js", "/js/ui.js", "/js/lineas.js", "/js/palabras.js", "/js/diccionario.js", "/js/popup.js", "/js/audio-clave.js", "/audio/manifest.json",
-  "/js/nucleo/router.js", "/js/nucleo/registro.js",
+  "/js/nucleo/router.js", "/js/nucleo/registro.js", "/js/nucleo/eventos.js", "/js/nucleo/almacenamiento.js", "/js/nucleo/audio.js", "/js/nucleo/pinyin.js", "/js/nucleo/sonidos.js", "/js/nucleo/ajuste-pantalla.js",
   "/js/funcionalidades/menu/inicio.js", "/js/funcionalidades/unidades/index.js", "/js/funcionalidades/unidades/rutas.js", "/js/funcionalidades/unidades/vistas.js",
+  "/js/funcionalidades/caracteres/index.js", "/js/funcionalidades/caracteres/apunte.js", "/js/funcionalidades/caracteres/aprendizaje.js",
+  "/js/funcionalidades/caracteres/repositorio.js", "/js/funcionalidades/caracteres/progreso.js", "/js/funcionalidades/caracteres/niveles.js", "/js/funcionalidades/caracteres/texto.js",
+  "/js/funcionalidades/caracteres/preguntas/registro.js", "/js/funcionalidades/caracteres/preguntas/dibujo.js", "/js/funcionalidades/caracteres/preguntas/caracter.js", "/js/funcionalidades/caracteres/preguntas/audio.js",
   "/js/tipos/opcion_multiple.js", "/js/tipos/unir_hanzi_pinyin.js", "/js/tipos/ordenar_oracion.js", "/js/tipos/escuchar_elegir.js", "/js/tipos/comprension_lectora.js",
   "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png",
 ];

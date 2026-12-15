@@ -1,7 +1,7 @@
 // Verifica seed/ejercicios-libro.json y seed/teoria-unidades.json: esquema, leccion, vocabulario sin adelantar y sin spoilers.
 const fs = require("fs");
 const { U, EXTRA } = require("./generar-ejercicios-libro.js");
-const src = fs.readFileSync(__dirname + "/../worker/src/index.js", "utf8");
+const src = fs.readFileSync(__dirname + "/../worker/src/index.js", "utf8").replace(/^import .*\n/gm, "");
 const cut = src.slice(0, src.indexOf("function fila"));
 const { validar, validarTeoria } = new Function(cut.replace(/^export /gm, "") + "; return { validar, validarTeoria };")();
 const ej = JSON.parse(fs.readFileSync(__dirname + "/../seed/ejercicios-libro.json", "utf8"));

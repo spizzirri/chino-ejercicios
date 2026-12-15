@@ -36,7 +36,7 @@ const { h } = await import(path.join(tmp, "ui.js"));
 const ordenar = await import(path.join(tmp, "ordenar.js"));
 
 // ---- (1) Teoría: panelTeoria real de app.js con las 15 unidades del seed
-const app = fs.readFileSync(path.join(web, "app.js"), "utf8");
+const app = fs.readFileSync(path.join(web, "funcionalidades/unidades/vistas.js"), "utf8");
 const fnTeoria = app.slice(app.indexOf("function panelTeoria"), app.indexOf("async function abrirTeoriaRapida"));
 const lineaAudio = app.split("\n").find((l) => l.startsWith("const audio = "));
 const { colorear } = await import(path.join(web, "lineas.js"));

@@ -132,7 +132,7 @@ const lectora = await import(path.join(tmp, "lectora.js")), ordenar = await impo
 }
 // ---- 6. Validación del Worker (opciones.lineas opcional y retrocompatible)
 {
-  const srcW = fs.readFileSync(path.join(raiz, "worker/src/index.js"), "utf8");
+  const srcW = fs.readFileSync(path.join(raiz, "worker/src/index.js"), "utf8").replace(/^import .*\n/gm, "");
   const { validar } = new Function(srcW.slice(0, srcW.indexOf("function fila")).replace(/^export /gm, "") + "; return { validar };")();
   const base = structuredClone(lecturas.find((x) => x.opciones.lineas));
   eq(validar(base), [], "lectura con lineas válida");
