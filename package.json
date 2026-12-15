@@ -1,7 +1,11 @@
 {
   "name": "chino-ejercicios",
   "private": true,
+  "scripts": {
+    "test": "node --test pruebas && node scripts/test-bloqueo.mjs && node scripts/test-lineas.mjs && node scripts/test-ordenar-teoria.mjs && node scripts/test-audio.mjs"
+  },
   "devDependencies": {
+    "jsdom": "^25.0.1",
     "wrangler": "4.173.1"
   }
 }
