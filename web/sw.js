@@ -1,6 +1,6 @@
 // Service worker: app shell precacheada + network-first para TODO (API y estáticos), con caché solo como respaldo offline.
 // Network-first en estáticos evita mezclar módulos viejos y nuevos tras un deploy (el Worker responde con ETag, así que es barato).
-const VERSION = "chinito-v10-router";
+const VERSION = "chinito-v11-api-caracteres";
 // Audios MP3: cache-first a demanda (no se precachean). Caché aparte que sobrevive a los cambios de versión:
 // el nombre del archivo es un hash del texto, así que si el audio cambia, cambia la URL.
 const AUDIO_CACHE = "chinito-audio-v1";
@@ -23,7 +23,7 @@ self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION && k !== API_CACHE && k !== AUDIO_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
-const esAPI = (p) => p.startsWith("/ejercicios") || p === "/temas" || p === "/unidades" || p.startsWith("/unidades/");
+const esAPI = (p) => p.startsWith("/ejercicios") || p === "/temas" || p === "/unidades" || p.startsWith("/unidades/") || p === "/caracteres" || p.startsWith("/caracteres/");
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
@@ -35,7 +35,7 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(fetch(req).then((res) => {
       if (res.ok) { const copia = res.clone(); caches.open(API_CACHE).then((c) => c.put(req, copia)); }
       return res;
-    }).catch(() => caches.match(req).then((r) => r || new Response(JSON.stringify({ ejercicios: [], temas: [], unidades: [], total: 0, offline: true }), { headers: { "Content-Type": "application/json" } }))));
+    }).catch(() => caches.match(req).then((r) => r || new Response(JSON.stringify({ ejercicios: [], temas: [], unidades: [], caracteres: [], categorias: [], total: 0, offline: true }), { headers: { "Content-Type": "application/json" } }))));
     return;
   }
   if (url.pathname.startsWith("/audio/") && url.pathname.endsWith(".mp3")) {

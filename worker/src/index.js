@@ -1,4 +1,6 @@
-// Worker de Chinito HSK 1: API de ejercicios (D1) + estáticos de la PWA.
+// Worker de Chinito HSK 1: API de ejercicios y caracteres (D1) + estáticos de la PWA.
+import { autorizado } from "./auth.mjs";
+import { responderCaracteres } from "./caracteres.mjs";
 const TIPOS = ["opcion_multiple", "unir_hanzi_pinyin", "ordenar_oracion", "escuchar_elegir", "comprension_lectora"];
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -123,17 +125,6 @@ function fila(row) {
   return out;
 }
 
-function autorizado(request, env) {
-  const h = request.headers.get("Authorization") || "";
-  const m = h.match(/^Bearer\s+(.+)$/i);
-  if (!m || !env.API_TOKEN) return false;
-  const a = new TextEncoder().encode(m[1].trim()), b = new TextEncoder().encode(env.API_TOKEN);
-  if (a.length !== b.length) return false;
-  let d = 0;
-  for (let i = 0; i < a.length; i++) d |= a[i] ^ b[i];
-  return d === 0;
-}
-
 async function listar(url, env) {
   const p = url.searchParams, where = [], args = [];
   if (p.get("tipo")) { where.push("tipo = ?"); args.push(p.get("tipo")); }
@@ -239,9 +230,10 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
-    const esApi = path === "/ejercicios" || path.startsWith("/ejercicios/") || path === "/temas" || path === "/unidades" || path.startsWith("/unidades/");
+    const esApi = path === "/ejercicios" || path.startsWith("/ejercicios/") || path === "/temas" || path === "/unidades" || path.startsWith("/unidades/") || path === "/caracteres" || path.startsWith("/caracteres/");
     if (esApi && request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     try {
+      if (path === "/caracteres" || path.startsWith("/caracteres/")) return await responderCaracteres(request, env, path);
       if (path === "/ejercicios") {
         if (request.method === "GET") return await listar(url, env);
         if (request.method === "POST") return await guardar(request, env);

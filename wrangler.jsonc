@@ -12,7 +12,7 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/ejercicios", "/ejercicios/*", "/temas", "/unidades", "/unidades/*"]
+    "run_worker_first": ["/ejercicios", "/ejercicios/*", "/temas", "/unidades", "/unidades/*", "/caracteres", "/caracteres/*"]
   },
   "d1_databases": [
     {
