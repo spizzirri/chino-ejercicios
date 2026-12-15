@@ -3,9 +3,11 @@ import { registrar } from "/js/nucleo/registro.js";
 import { iniciar } from "/js/nucleo/router.js";
 import { menu } from "/js/funcionalidades/menu/inicio.js";
 import { unidades } from "/js/funcionalidades/unidades/index.js";
+import { caracteres } from "/js/funcionalidades/caracteres/index.js";
 
 registrar(menu);
 registrar(unidades);
+registrar(caracteres);
 
 const app = document.getElementById("app");
 iniciar(app);
