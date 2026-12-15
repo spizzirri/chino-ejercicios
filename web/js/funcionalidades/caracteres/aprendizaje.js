@@ -16,7 +16,7 @@ export function montarAprendizaje(raiz, deps) {
   const $ = (s) => raiz.querySelector(s);
   const porId = (id) => categorias.find((c) => c.id === id) || { nombre: id, icono: "" };
   const juego = {
-    modo: "mc", cat: "todas", tipo: "mixto",
+    modo: "mc", cat: deps.categoriaInicial && categorias.some((c) => c.id === deps.categoriaInicial) ? deps.categoriaInicial : "todas", tipo: "mixto",
     puntaje: 0, total: 0, actual: null, respondido: false, festejo: false,
     mazo: [], hechas: 0, mazoTotal: 0, tarjeta: null, token: 0, preguntar: "hanzi",
   };
@@ -340,6 +340,7 @@ export function montarAprendizaje(raiz, deps) {
     const n = caracteres.filter((d) => d.categoria === c.id).length;
     return `<option value="${escapar(c.id)}">${escapar(c.icono + " " + c.nombre)} (${n})</option>`;
   }).join("");
+  cat.value = juego.cat;
   cat.addEventListener("change", () => { juego.cat = cat.value; $("#g-opts").open = false; empezar(); });
   $("#g-modes").addEventListener("click", (e) => {
     const b = e.target.closest("[data-mode]");
