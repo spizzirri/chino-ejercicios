@@ -45,6 +45,13 @@ Todo cambio de interfaz respeta esto:
 
 ## Pruebas y entrega
 - `npm test` debe pasar antes de mergear. En Workers Builds el comando de build es `npm test` y el de deploy sigue siendo `npx wrangler deploy`.
+- Cada prueba unitaria de `pruebas/` sigue Dado / Cuando / Entonces:
+  - `describe("Dado …")` arma el contexto.
+  - `test("cuando …, entonces …")` cubre un solo comportamiento.
+  - Adentro van las secciones `// Dado`, `// Cuando` y `// Entonces`.
+  - Aserciones de `node:assert/strict`. Si el resultado es un objeto o una lista, `deepEqual` del valor completo.
+  - Los umbrales van en una tabla: un `test` por fila. Sin `if` que decida qué afirmar.
+  - Helpers y builders con nombres en español. No leer una hoja CSS con una regex: o se mide el estilo calculado sobre el elemento, o se prueba el comportamiento. Si no hay nada observable, ese caso no se testea.
 - Cambios simples: sin pruebas visuales innecesarias.
 - Explicar brevemente a Damian las decisiones de arquitectura (quiere aprender).
 - Mensajes a Damian: español rioplatense, cortos y claros.

@@ -1,129 +1,454 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import { describe, test } from "node:test";
 import { armarNodos, dondeVaElPanda, esCoherente, estrellasPorAciertos } from "../web/js/funcionalidades/unidades/camino.js";
 import { temaDe, temasDe } from "../web/js/funcionalidades/unidades/paradas.js";
 
-const abiertaHasta = (max) => (u) => u <= max;
-const nadaHecho = () => false;
-const estrellasFijas = () => 3;
-
-function unidades(...cuentas) {
-  return cuentas.map((n, i) => ({
-    unidad: i + 1,
-    lecciones: Array.from({ length: n }, (_, k) => ({ numero: k + 1, titulo: "L" + (k + 1) })),
-  }));
+function lecciones(cantidad, tituloDe = (n) => "L" + n) {
+  return Array.from({ length: cantidad }, (_, i) => ({ numero: i + 1, titulo: tituloDe(i + 1) }));
 }
 
-test("las estrellas salen del porcentaje de aciertos", () => {
-  assert.equal(estrellasPorAciertos(9, 10), 3);
-  assert.equal(estrellasPorAciertos(90, 100), 3);
-  assert.equal(estrellasPorAciertos(89, 100), 2);
-  assert.equal(estrellasPorAciertos(70, 100), 2);
-  assert.equal(estrellasPorAciertos(69, 100), 1);
-  assert.equal(estrellasPorAciertos(0, 5), 1);
-  assert.equal(estrellasPorAciertos(0, 0), 1);
+function unidades(...cuentas) {
+  return cuentas.map((n, i) => ({ unidad: i + 1, lecciones: lecciones(n) }));
+}
+
+function consultar({ abierta = () => true, completada = () => false, estrellas = () => 3 } = {}) {
+  const estaAbierta = typeof abierta === "number" ? (u) => u <= abierta : abierta;
+  return { abierta: estaAbierta, completada, estrellas };
+}
+
+function nodo({ unidad, numero, titulo, estado, motivo = "", estrellas = 0 }) {
+  return { unidad, numero, titulo: titulo || "L" + numero, estado, motivo, estrellas };
+}
+
+const UMBRALES_ESTRELLAS = [
+  { aciertos: 9, intentos: 10, estrellas: 3, detalle: "90 % justo" },
+  { aciertos: 90, intentos: 100, estrellas: 3, detalle: "el mismo 90 % con otro total" },
+  { aciertos: 89, intentos: 100, estrellas: 2, detalle: "justo debajo de 90 %" },
+  { aciertos: 70, intentos: 100, estrellas: 2, detalle: "70 % justo" },
+  { aciertos: 69, intentos: 100, estrellas: 1, detalle: "justo debajo de 70 %" },
+  { aciertos: 0, intentos: 5, estrellas: 1, detalle: "sin aciertos, con intentos" },
+  { aciertos: 0, intentos: 0, estrellas: 1, detalle: "sin intentos" },
+];
+
+describe("Dado el porcentaje de aciertos de una lección", () => {
+  for (const caso of UMBRALES_ESTRELLAS) {
+    test(`cuando hay ${caso.aciertos} de ${caso.intentos} (${caso.detalle}), entonces son ${caso.estrellas} estrellas`, () => {
+      // Dado
+      const { aciertos, intentos } = caso;
+
+      // Cuando
+      const estrellas = estrellasPorAciertos(aciertos, intentos);
+
+      // Entonces
+      assert.equal(estrellas, caso.estrellas);
+    });
+  }
 });
 
-test("la primera lección pendiente de una unidad abierta es la actual, y no hay una bloqueada antes", () => {
-  const nodos = armarNodos(unidades(2, 1), {
-    abierta: abiertaHasta(1),
-    completada: (u, lec) => u === 1 && lec.numero === 1,
-    estrellas: estrellasFijas,
+describe("Dado la unidad 1 abierta, con la primera lección hecha, y la unidad 2 cerrada", () => {
+  function camino() {
+    return armarNodos(unidades(2, 1), consultar({
+      abierta: 1,
+      completada: (u, lec) => u === 1 && lec.numero === 1,
+      estrellas: () => 3,
+    }));
+  }
+
+  test("cuando se arman los nodos, entonces la pendiente es la actual y la unidad cerrada queda bloqueada", () => {
+    // Dado
+    // Cuando
+    const nodos = camino();
+
+    // Entonces
+    assert.deepEqual(nodos, [
+      nodo({ unidad: 1, numero: 1, estado: "completado", estrellas: 3 }),
+      nodo({ unidad: 1, numero: 2, estado: "actual" }),
+      nodo({ unidad: 2, numero: 1, estado: "bloqueado", motivo: "unidad" }),
+    ]);
   });
-  assert.deepEqual(nodos.map((n) => n.estado), ["completado", "actual", "bloqueado"]);
-  assert.equal(nodos[0].estrellas, 3);
-  assert.equal(nodos[1].estrellas, 0);
-  assert.equal(nodos.filter((n) => n.estado === "actual").length, 1);
-  assert.equal(esCoherente(nodos), true);
-  assert.deepEqual(dondeVaElPanda(nodos), { tipo: "nodo", unidad: 1, leccion: 2, mensaje: "¡Dale, esta es la tuya!" });
-});
 
-test("en una unidad abierta las lecciones se abren de a una", () => {
-  const nodos = armarNodos(unidades(3, 2), {
-    abierta: abiertaHasta(1),
-    completada: nadaHecho,
-    estrellas: estrellasFijas,
+  test("cuando se revisa el orden, entonces no hay una bloqueada antes de la actual", () => {
+    // Dado
+    const nodos = camino();
+
+    // Cuando
+    const coherente = esCoherente(nodos);
+
+    // Entonces
+    assert.equal(coherente, true);
   });
-  assert.deepEqual(nodos.map((n) => n.estado), ["actual", "bloqueado", "bloqueado", "bloqueado", "bloqueado"]);
-  assert.equal(nodos[1].motivo, "leccion");
-  assert.equal(nodos[3].motivo, "unidad");
-  assert.equal(esCoherente(nodos), true);
-});
 
-test("completar una lección abre solo la siguiente, y una hecha más adelante sigue jugable", () => {
-  const nodos = armarNodos(unidades(4), {
-    abierta: () => true,
-    completada: (_u, lec) => lec.numero === 1 || lec.numero === 3,
-    estrellas: () => 2,
+  test("cuando se ubica el panda, entonces se sienta en la lección actual", () => {
+    // Dado
+    const nodos = camino();
+
+    // Cuando
+    const panda = dondeVaElPanda(nodos);
+
+    // Entonces
+    assert.deepEqual(panda, { tipo: "nodo", unidad: 1, leccion: 2, mensaje: "¡Dale, esta es la tuya!" });
   });
-  assert.deepEqual(nodos.map((n) => n.estado), ["completado", "actual", "completado", "bloqueado"]);
-  assert.equal(nodos[0].estrellas, 2);
-  assert.equal(nodos[2].estrellas, 2);
-  assert.equal(nodos[3].motivo, "leccion");
-  assert.equal(esCoherente(nodos), true);
 });
 
-test("la primera lección de otra unidad abierta queda disponible, sin una bloqueada antes de la actual", () => {
-  const nodos = armarNodos(unidades(2, 2), {
-    abierta: () => true,
-    completada: (u, lec) => u === 1 && lec.numero === 1,
-    estrellas: estrellasFijas,
+describe("Dado una unidad abierta en la que no se hizo ninguna lección", () => {
+  function camino() {
+    return armarNodos(unidades(3, 2), consultar({ abierta: 1, completada: () => false }));
+  }
+
+  test("cuando se arman los nodos, entonces solo la primera está jugable y el resto espera", () => {
+    // Dado
+    // Cuando
+    const nodos = camino();
+
+    // Entonces
+    assert.deepEqual(nodos, [
+      nodo({ unidad: 1, numero: 1, estado: "actual" }),
+      nodo({ unidad: 1, numero: 2, estado: "bloqueado", motivo: "leccion" }),
+      nodo({ unidad: 1, numero: 3, estado: "bloqueado", motivo: "leccion" }),
+      nodo({ unidad: 2, numero: 1, estado: "bloqueado", motivo: "unidad" }),
+      nodo({ unidad: 2, numero: 2, estado: "bloqueado", motivo: "unidad" }),
+    ]);
   });
-  assert.deepEqual(nodos.map((n) => n.estado), ["completado", "actual", "disponible", "bloqueado"]);
-  assert.equal(esCoherente(nodos), true);
-});
 
-test("si la unidad está hecha y la siguiente cerrada, el panda señala el examen", () => {
-  const nodos = armarNodos(unidades(2, 2), {
-    abierta: abiertaHasta(1),
-    completada: (u) => u === 1,
-    estrellas: () => 1,
+  test("cuando se revisa el orden, entonces es coherente", () => {
+    // Dado
+    const nodos = camino();
+
+    // Cuando
+    const coherente = esCoherente(nodos);
+
+    // Entonces
+    assert.equal(coherente, true);
   });
-  assert.ok(nodos.filter((n) => n.unidad === 1).every((n) => n.estado === "completado" && n.estrellas === 1));
-  assert.ok(nodos.filter((n) => n.unidad === 2).every((n) => n.estado === "bloqueado"));
-  assert.equal(esCoherente(nodos), true);
-  assert.equal(dondeVaElPanda(nodos).tipo, "examen");
-  assert.equal(dondeVaElPanda(nodos).unidad, 1);
 });
 
-test("el camino termina sin un actual cuando no queda nada bloqueado", () => {
-  const nodos = armarNodos(unidades(1, 1), {
-    abierta: abiertaHasta(2),
-    completada: () => true,
-    estrellas: estrellasFijas,
+describe("Dado una unidad abierta con la lección 1 y la 3 hechas, y la 2 sin hacer", () => {
+  function camino() {
+    return armarNodos(unidades(4), consultar({
+      abierta: () => true,
+      completada: (_u, lec) => lec.numero === 1 || lec.numero === 3,
+      estrellas: () => 2,
+    }));
+  }
+
+  test("cuando se arman los nodos, entonces se abre solo el hueco y la hecha de más adelante sigue jugable", () => {
+    // Dado
+    // Cuando
+    const nodos = camino();
+
+    // Entonces
+    assert.deepEqual(nodos, [
+      nodo({ unidad: 1, numero: 1, estado: "completado", estrellas: 2 }),
+      nodo({ unidad: 1, numero: 2, estado: "actual" }),
+      nodo({ unidad: 1, numero: 3, estado: "completado", estrellas: 2 }),
+      nodo({ unidad: 1, numero: 4, estado: "bloqueado", motivo: "leccion" }),
+    ]);
   });
-  assert.equal(nodos.some((n) => n.estado === "actual"), false);
-  assert.equal(dondeVaElPanda(nodos).tipo, "fin");
-  assert.equal(esCoherente(nodos), true);
+
+  test("cuando se revisa el orden, entonces es coherente", () => {
+    // Dado
+    const nodos = camino();
+
+    // Cuando
+    const coherente = esCoherente(nodos);
+
+    // Entonces
+    assert.equal(coherente, true);
+  });
 });
 
-test("un bloqueo delante de la lección en curso no es coherente", () => {
-  assert.equal(esCoherente([{ estado: "bloqueado" }, { estado: "actual" }]), false);
-  assert.equal(esCoherente([{ estado: "bloqueado" }, { estado: "disponible" }]), false);
-  assert.equal(esCoherente([{ estado: "completado" }, { estado: "bloqueado" }]), true);
+describe("Dado dos unidades abiertas y solo la primera lección de la primera hecha", () => {
+  function camino() {
+    return armarNodos(unidades(2, 2), consultar({
+      abierta: () => true,
+      completada: (u, lec) => u === 1 && lec.numero === 1,
+    }));
+  }
+
+  test("cuando se arman los nodos, entonces la primera de la otra unidad queda disponible", () => {
+    // Dado
+    // Cuando
+    const nodos = camino();
+
+    // Entonces
+    assert.deepEqual(nodos, [
+      nodo({ unidad: 1, numero: 1, estado: "completado", estrellas: 3 }),
+      nodo({ unidad: 1, numero: 2, estado: "actual" }),
+      nodo({ unidad: 2, numero: 1, estado: "disponible" }),
+      nodo({ unidad: 2, numero: 2, estado: "bloqueado", motivo: "leccion" }),
+    ]);
+  });
+
+  test("cuando se revisa el orden, entonces no hay una bloqueada antes de la actual", () => {
+    // Dado
+    const nodos = camino();
+
+    // Cuando
+    const coherente = esCoherente(nodos);
+
+    // Entonces
+    assert.equal(coherente, true);
+  });
 });
 
-test("la cantidad de nodos es la de las lecciones que llegaron, no un número fijo", () => {
-  assert.equal(armarNodos(unidades(1), { abierta: abiertaHasta(1), completada: nadaHecho, estrellas: estrellasFijas }).length, 1);
-  const raras = [{ unidad: 4, lecciones: [{ numero: 2, titulo: "B" }, { numero: 1, titulo: "A" }] }];
-  const nodos = armarNodos(raras, { abierta: () => true, completada: nadaHecho, estrellas: estrellasFijas });
-  assert.deepEqual(nodos.map((n) => n.numero), [1, 2]);
-  assert.equal(nodos[0].titulo, "A");
+describe("Dado la unidad 1 completa y la unidad 2 todavía cerrada", () => {
+  function camino() {
+    return armarNodos(unidades(2, 2), consultar({
+      abierta: 1,
+      completada: (u) => u === 1,
+      estrellas: () => 1,
+    }));
+  }
+
+  test("cuando se arman los nodos, entonces la unidad hecha no tiene pendiente y la siguiente está bloqueada", () => {
+    // Dado
+    // Cuando
+    const nodos = camino();
+
+    // Entonces
+    assert.deepEqual(nodos, [
+      nodo({ unidad: 1, numero: 1, estado: "completado", estrellas: 1 }),
+      nodo({ unidad: 1, numero: 2, estado: "completado", estrellas: 1 }),
+      nodo({ unidad: 2, numero: 1, estado: "bloqueado", motivo: "unidad" }),
+      nodo({ unidad: 2, numero: 2, estado: "bloqueado", motivo: "unidad" }),
+    ]);
+  });
+
+  test("cuando se revisa el orden, entonces es coherente", () => {
+    // Dado
+    const nodos = camino();
+
+    // Cuando
+    const coherente = esCoherente(nodos);
+
+    // Entonces
+    assert.equal(coherente, true);
+  });
+
+  test("cuando se ubica el panda, entonces señala el examen de la unidad recorrida", () => {
+    // Dado
+    const nodos = camino();
+
+    // Cuando
+    const panda = dondeVaElPanda(nodos);
+
+    // Entonces
+    assert.deepEqual(panda, { tipo: "examen", unidad: 1, mensaje: "Aprobá el examen y seguimos." });
+  });
 });
 
-test("los lugares cubren las unidades conocidas y una unidad nueva usa el título de la API", () => {
-  assert.equal(temaDe({ unidad: 1, titulo_es: "¡Hola!" }).lugar, "Beijing");
-  assert.equal(temaDe({ unidad: 2, titulo_es: "Nombres" }).hito, "muralla");
-  assert.equal(temaDe({ unidad: 14, titulo_es: "Cine" }).lugar, "Shanghái");
-  assert.equal(temaDe({ unidad: 15, titulo_es: "Daxing" }).lugar, "Aeropuerto Daxing");
-  const nueva = temaDe({ unidad: 16, titulo_es: "Unidad 16 · El mercado", lecciones: [{ numero: 1 }] });
-  assert.equal(nueva.lugar, "El mercado");
-  assert.equal(nueva.hito, "pagoda");
-  assert.equal(nueva.lecciones.length, 1);
-  const temas = temasDe([
-    { unidad: 3, titulo_es: "C", lecciones: [] },
-    { unidad: 1, titulo_es: "A", lecciones: [{ numero: 2 }, { numero: 1 }] },
-  ]);
-  assert.deepEqual(temas.map((t) => t.unidad), [1, 3]);
-  assert.deepEqual(temas[0].lecciones.map((l) => l.numero), [1, 2]);
+describe("Dado un camino en el que todas las lecciones están hechas", () => {
+  function camino() {
+    return armarNodos(unidades(1, 1), consultar({
+      abierta: 2,
+      completada: () => true,
+    }));
+  }
+
+  test("cuando se arman los nodos, entonces no queda una lección actual", () => {
+    // Dado
+    // Cuando
+    const nodos = camino();
+
+    // Entonces
+    assert.deepEqual(nodos, [
+      nodo({ unidad: 1, numero: 1, estado: "completado", estrellas: 3 }),
+      nodo({ unidad: 2, numero: 1, estado: "completado", estrellas: 3 }),
+    ]);
+  });
+
+  test("cuando se ubica el panda, entonces marca el final del camino", () => {
+    // Dado
+    const nodos = camino();
+
+    // Cuando
+    const panda = dondeVaElPanda(nodos);
+
+    // Entonces
+    assert.deepEqual(panda, { tipo: "fin", mensaje: "¡Llegaste al final del camino!" });
+  });
+
+  test("cuando se revisa el orden, entonces es coherente", () => {
+    // Dado
+    const nodos = camino();
+
+    // Cuando
+    const coherente = esCoherente(nodos);
+
+    // Entonces
+    assert.equal(coherente, true);
+  });
+});
+
+const CAMINOS_INCOHERENTES = [
+  {
+    detalle: "hay una bloqueada antes de la actual",
+    nodos: [{ estado: "bloqueado" }, { estado: "actual" }],
+    coherente: false,
+  },
+  {
+    detalle: "hay una bloqueada antes de una disponible",
+    nodos: [{ estado: "bloqueado" }, { estado: "disponible" }],
+    coherente: false,
+  },
+  {
+    detalle: "hay dos lecciones actuales",
+    nodos: [{ estado: "actual" }, { estado: "actual" }],
+    coherente: false,
+  },
+  {
+    detalle: "la bloqueada queda después de una completada y no hay nada jugable",
+    nodos: [{ estado: "completado" }, { estado: "bloqueado" }],
+    coherente: true,
+  },
+];
+
+describe("Dado una lista de estados armada a mano", () => {
+  for (const caso of CAMINOS_INCOHERENTES) {
+    test(`cuando ${caso.detalle}, entonces coherente es ${caso.coherente}`, () => {
+      // Dado
+      const { nodos } = caso;
+
+      // Cuando
+      const coherente = esCoherente(nodos);
+
+      // Entonces
+      assert.equal(coherente, caso.coherente);
+    });
+  }
+});
+
+const CAMINOS_SIN_JUGABLE = [
+  {
+    detalle: "no hay nodos",
+    nodos: [],
+    panda: { tipo: "fin", mensaje: "Cuando se abra el camino, arrancamos por acá." },
+  },
+  {
+    detalle: "todos los nodos están bloqueados",
+    nodos: [{ estado: "bloqueado", unidad: 2, numero: 1 }],
+    panda: { tipo: "fin", mensaje: "Cuando se abra el camino, arrancamos por acá." },
+  },
+];
+
+describe("Dado un camino donde el panda no tiene lección ni examen para señalar", () => {
+  for (const caso of CAMINOS_SIN_JUGABLE) {
+    test(`cuando ${caso.detalle}, entonces espera a que el camino se abra`, () => {
+      // Dado
+      const { nodos } = caso;
+
+      // Cuando
+      const panda = dondeVaElPanda(nodos);
+
+      // Entonces
+      assert.deepEqual(panda, caso.panda);
+    });
+  }
+});
+
+const CANTIDADES = [
+  { cuentas: [1], lecciones: 1 },
+  { cuentas: [2, 3], lecciones: 5 },
+];
+
+describe("Dado las lecciones que llegaron de la API", () => {
+  for (const caso of CANTIDADES) {
+    test(`cuando hay ${caso.cuentas.join(" y ")} lecciones por unidad, entonces hay ${caso.lecciones} nodos`, () => {
+      // Dado
+      const lista = unidades(...caso.cuentas);
+
+      // Cuando
+      const nodos = armarNodos(lista, consultar({ abierta: 1 }));
+
+      // Entonces
+      assert.equal(nodos.length, caso.lecciones);
+    });
+  }
+
+  test("cuando las lecciones llegan desordenadas, entonces salen por número con su título", () => {
+    // Dado
+    const lista = [{ unidad: 4, lecciones: [{ numero: 2, titulo: "B" }, { numero: 1, titulo: "A" }] }];
+
+    // Cuando
+    const nodos = armarNodos(lista, consultar({ abierta: () => true, completada: () => false }));
+
+    // Entonces
+    assert.deepEqual(nodos, [
+      nodo({ unidad: 4, numero: 1, titulo: "A", estado: "actual" }),
+      nodo({ unidad: 4, numero: 2, titulo: "B", estado: "bloqueado", motivo: "leccion" }),
+    ]);
+  });
+});
+
+const TEMAS_CONOCIDOS = [
+  {
+    unidad: { unidad: 1, titulo_es: "¡Hola!" },
+    tema: { unidad: 1, lugar: "Beijing", hito: "pagoda", zh: "北京", tituloLibro: "¡Hola!", lecciones: [] },
+  },
+  {
+    unidad: { unidad: 2, titulo_es: "Nombres" },
+    tema: { unidad: 2, lugar: "La Gran Muralla", hito: "muralla", zh: "长城", tituloLibro: "Nombres", lecciones: [] },
+  },
+  {
+    unidad: { unidad: 14, titulo_es: "Cine" },
+    tema: { unidad: 14, lugar: "Shanghái", hito: "ciudad", zh: "上海", tituloLibro: "Cine", lecciones: [] },
+  },
+  {
+    unidad: { unidad: 15, titulo_es: "Daxing" },
+    tema: { unidad: 15, lugar: "Aeropuerto Daxing", hito: "aeropuerto", zh: "大兴", tituloLibro: "Daxing", lecciones: [] },
+  },
+];
+
+describe("Dado una unidad con lugar conocido", () => {
+  for (const caso of TEMAS_CONOCIDOS) {
+    test(`cuando la unidad es ${caso.unidad.unidad}, entonces el lugar y el hito son los del viaje`, () => {
+      // Dado
+      const unidad = caso.unidad;
+
+      // Cuando
+      const tema = temaDe(unidad);
+
+      // Entonces
+      assert.deepEqual(tema, caso.tema);
+    });
+  }
+});
+
+describe("Dado una unidad que la API todavía no tiene en el mapa", () => {
+  test("cuando se arma el tema, entonces usa el título del libro y un hito genérico", () => {
+    // Dado
+    const unidad = { unidad: 16, titulo_es: "Unidad 16 · El mercado", lecciones: [{ numero: 1 }] };
+
+    // Cuando
+    const tema = temaDe(unidad);
+
+    // Entonces
+    assert.deepEqual(tema, {
+      unidad: 16,
+      lugar: "El mercado",
+      hito: "pagoda",
+      zh: "",
+      tituloLibro: "El mercado",
+      lecciones: [{ numero: 1 }],
+    });
+  });
+});
+
+describe("Dado varias unidades en cualquier orden", () => {
+  test("cuando se arman los temas, entonces quedan por número de unidad y las lecciones por número", () => {
+    // Dado
+    const lista = [
+      { unidad: 3, titulo_es: "C", lecciones: [] },
+      { unidad: 1, titulo_es: "A", lecciones: [{ numero: 2 }, { numero: 1 }] },
+    ];
+
+    // Cuando
+    const temas = temasDe(lista);
+
+    // Entonces
+    assert.deepEqual(temas, [
+      { unidad: 1, lugar: "Beijing", hito: "pagoda", zh: "北京", tituloLibro: "A", lecciones: [{ numero: 1 }, { numero: 2 }] },
+      { unidad: 3, lugar: "Ciudad Prohibida", hito: "templo", zh: "故宫", tituloLibro: "C", lecciones: [] },
+    ]);
+  });
 });
