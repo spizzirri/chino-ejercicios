@@ -6,7 +6,7 @@ export { coincidir };
 
 export const unidades = {
   id: "unidades",
-  titulo: "Unidades y lecciones",
+  titulo: "Mapa del camino",
   descripcion: "El libro, lección por lección",
   enMenu: true,
   coincidir,

@@ -27,6 +27,6 @@ test("el service worker precachea el shell, incluida Caracteres", () => {
   vistos.add("/styles.css");
   const sw = fs.readFileSync(path.join(web, "sw.js"), "utf8");
   for (const url of vistos) assert.ok(sw.includes('"' + url + '"'), "falta en el SW: " + url);
-  assert.match(sw, /chinito-v12-caracteres/);
+  assert.match(sw, /chinito-v13-juego/);
   assert.match(sw, /\/caracteres/);
 });

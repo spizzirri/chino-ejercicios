@@ -6,7 +6,12 @@ import { diccionarioHasta, usarProveedor } from "/js/diccionario.js";
 import { hacerTocable } from "/js/popup.js";
 import { hablar } from "/js/tts.js";
 import { irA } from "/js/nucleo/router.js";
+import { crearBus, emitir } from "/js/nucleo/eventos.js";
+import { crearMascota, escucharRespuestas } from "/js/nucleo/mascota.js";
 import { h, mezclar, NOMBRES_TIPO } from "/js/ui.js";
+import { armarNodos, dondeVaElPanda, estrellasPorAciertos } from "/js/funcionalidades/unidades/camino.js";
+import { temasDe } from "/js/funcionalidades/unidades/paradas.js";
+import { dibujarMapa } from "/js/funcionalidades/unidades/mapa.js";
 import * as opcionMultiple from "/js/tipos/opcion_multiple.js";
 import * as unir from "/js/tipos/unir_hanzi_pinyin.js";
 import * as ordenar from "/js/tipos/ordenar_oracion.js";
@@ -89,46 +94,83 @@ function tocable(el, texto, unidad) {
 function precargarTeoria() { for (let u = 1; u <= TOTAL_UNIDADES; u++) teoriaDe(u); }
 const audio = (texto, etiqueta = "🔊") => h("button", { class: "audio", "aria-label": "Escuchar " + texto, onclick: (ev) => { ev.stopPropagation(); hablar(texto); } }, etiqueta);
 
-// ---------- Inicio: el recorrido ----------
+// Si /unidades no respondió, el mapa igual sale de los ejercicios ya cargados (sin fijar cuántas hay).
+function unidadesParaMapa() {
+  if (estado.unidades.length) return estado.unidades;
+  const map = new Map();
+  for (const e of estado.todos) {
+    if (!e.unidad || !e.leccion) continue;
+    if (!map.has(e.unidad)) map.set(e.unidad, { unidad: e.unidad, titulo_es: "", titulo: e.tema || "", lecciones: new Map() });
+    const u = map.get(e.unidad);
+    if (!u.lecciones.has(e.leccion)) u.lecciones.set(e.leccion, { numero: e.leccion, titulo: "Lección " + e.leccion });
+  }
+  return [...map.values()].sort((a, b) => a.unidad - b.unidad).map((u) => ({ ...u, lecciones: [...u.lecciones.values()] }));
+}
+function aciertosDeLeccion(u, numero) {
+  const p = cargar();
+  let aciertos = 0, intentos = 0;
+  for (const e of deLeccion(u, numero)) {
+    const r = p.ejercicios[e.id];
+    if (!r) continue;
+    aciertos += r.aciertos || 0;
+    intentos += r.intentos || 0;
+  }
+  return estrellasPorAciertos(aciertos, intentos);
+}
+function nodosDelCamino() {
+  return armarNodos(temasDe(unidadesParaMapa()), {
+    abierta: (u) => unidadDesbloqueada(u),
+    completada: (u, lec) => leccionHecha(u, lec),
+    estrellas: (u, lec) => aciertosDeLeccion(u, lec.numero),
+  });
+}
+function avisoSiBloqueada(nodo) {
+  if (!nodo || nodo.estado !== "bloqueado") return false;
+  avisar(nodo.motivo === "leccion" ? "Terminá la lección anterior para abrir esta." : notaBloqueo(nodo.unidad));
+  return true;
+}
+function leccionHecha(u, lec) {
+  const ejercicios = deLeccion(u, lec.numero);
+  if (lec.numero >= 4) {
+    const d = dominio(ejercicios);
+    return d.total > 0 && d.ok === d.total;
+  }
+  return leccionCompletada(u, lec.numero, ejercicios, POR_LECCION);
+}
+
+// ---------- Inicio: el mapa del camino ----------
 function vistaInicio(scrollA) {
   marcarNav("inicio");
-  const p = cargar(), ex = examenes(), exu = examenesUnidad();
-  const r = porcentajeRealizado(estado.todos, POR_LECCION);
-  const pasos = [];
-  for (let u = 1; u <= TOTAL_UNIDADES; u++) {
-    const lista = deUnidad(u);
-    const dominados = lista.filter((e) => p.ejercicios[e.id]?.ultimo === "ok").length;
-    const pct = lista.length ? Math.round((dominados / lista.length) * 100) : 0;
-    const abierta = unidadDesbloqueada(u), aprobada = unidadAprobada(u), eu = exu[u];
-    if (!abierta) {
-      pasos.push(h("button", { class: "paso bloqueada", id: "unidad-" + u, "aria-disabled": "true", onclick: () => avisar(notaBloqueo(u)) },
-        h("b", {}, "🔒 Unidad " + u + " · " + tituloUnidad(u)),
-        h("span", { class: "muted chico" }, notaBloqueo(u))));
-    } else {
-      pasos.push(h("button", { class: "paso", id: "unidad-" + u, disabled: lista.length === 0, onclick: () => aUnidad(u) },
-        h("b", {}, "Unidad " + u + " · " + tituloUnidad(u), aprobada ? h("span", { class: "badge" }, "✔ Aprobada") : null),
-        h("span", { class: "muted" }, dominados + "/" + lista.length + " dominados"),
-        h("span", { class: "sub-examen" }, "📝 Examen de la Unidad " + u + ": " + (eu ? (eu.aprobado ? "aprobado" : "sin aprobar") + " · mejor " + eu.mejor + "/" + eu.total + " (" + eu.mejorPct + "%)" : "abierto, podés rendirlo sin hacer las lecciones")),
-        h("div", { class: "barra" }, h("i", { style: "width:" + pct + "%" }))));
-    }
-    const exa = EXAMENES.find((x) => x.k === u);
-    if (exa) {
-      const res = ex[exa.k];
-      // Los exámenes están siempre abiertos: sirven para saltearse unidades que ya sabés.
-      pasos.push(h("button", { class: "paso examen" + (res?.aprobado ? " aprobado" : ""), id: "examen-" + exa.k, onclick: () => aExamen(exa.k) },
-        h("b", {}, "📝 " + tituloExamen(exa), res?.aprobado ? h("span", { class: "badge" }, "Aprobado") : h("span", { class: "badge ex" }, "Abierto")),
-        h("span", { class: "muted" }, exa.preguntas + " preguntas de todas las unidades 1–" + exa.k + (res ? " · Mejor: " + res.mejor + "/" + res.total + " (" + res.mejorPct + "%)" : " · Hacelo cuando quieras para saltearte unidades"))));
-    }
+  const lista = unidadesParaMapa();
+  if (!lista.length) {
+    app.replaceChildren(h("p", { class: "vacio" }, navigator.onLine ? "Todavía no hay ejercicios cargados." : "Sin conexión y sin ejercicios guardados todavía."));
+    return;
   }
-  app.replaceChildren(
-    h("section", { class: "card" },
-      h("h2", {}, "你好, Damian 👋"),
-      h("p", { class: "muted" }, "Libro 《新HSK教程 1》: 15 unidades. Aprobás cada una con su examen (o con un examen integrador) para abrir la siguiente."),
-      h("div", { class: "realizado", "aria-label": r.pct + " % realizado: " + r.hechas + " de " + r.total + " lecciones" },
-        h("div", { class: "fila" }, h("b", {}, r.pct + " % realizado"), h("span", { class: "muted" }, r.hechas + " de " + r.total + " lecciones")),
-        h("div", { class: "barra" }, h("i", { style: "width:" + r.pct + "%" })))),
-    estado.todos.length ? h("section", { class: "recorrido" }, pasos) : h("p", { class: "vacio" }, navigator.onLine ? "Todavía no hay ejercicios cargados." : "Sin conexión y sin ejercicios guardados todavía."));
-  if (scrollA) document.getElementById(scrollA)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  const temas = temasDe(lista);
+  const nodos = nodosDelCamino();
+  const ex = examenes(), exu = examenesUnidad();
+  const paradas = temas.map((t) => {
+    const exa = EXAMENES.find((x) => x.k === t.unidad);
+    return {
+      ...t,
+      abierta: unidadDesbloqueada(t.unidad),
+      aprobada: unidadAprobada(t.unidad),
+      examenAprobado: !!exu[t.unidad]?.aprobado,
+      // El integrador sigue siempre abierto: sirve para saltearse unidades que ya sabés.
+      integrador: exa ? { k: exa.k, aprobado: !!ex[exa.k]?.aprobado } : null,
+    };
+  });
+  const r = porcentajeRealizado(estado.todos, POR_LECCION);
+  dibujarMapa(app, { resumen: r, paradas, nodos, panda: dondeVaElPanda(nodos) }, {
+    alNodo(nodo) { if (!avisoSiBloqueada(nodo)) aLeccion(nodo.unidad, nodo.numero); },
+    alUnidad(u) { unidadDesbloqueada(u) ? aUnidad(u) : avisar(notaBloqueo(u)); },
+    alExamenUnidad: aExamenUnidad,
+    alIntegrador: aExamen,
+  });
+  if (scrollA) {
+    const reducido = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(scrollA)?.scrollIntoView({ behavior: reducido ? "auto" : "smooth", block: "center" });
+  }
 }
 
 // ---------- Juego (unidad o examen) ----------
@@ -138,6 +180,9 @@ function vistaJuego(ronda, ctx = {}) {
   const resultados = [];
   const esExamen = !!(ctx.examen || ctx.examenUnidad);
   const vidas = crearVidas(esExamen ? "examen" : "leccion");
+  const busJuego = crearBus();
+  const mascota = crearMascota({ animo: "quieto", compacta: true });
+  escucharRespuestas(busJuego, mascota);
   mostrar();
   function mostrar() {
     if (ctx.unidad && !ctx.examenUnidad && !ctx.examen && !unidadDesbloqueada(ctx.unidad)) return vistaBloqueada(ctx.unidad);
@@ -170,10 +215,12 @@ function vistaJuego(ronda, ctx = {}) {
       if (ok) buenos++;
       else { vidas.fallar(); vidasEl.textContent = corazones(vidas); vidasEl.setAttribute("aria-label", vidas.vidas + " de " + vidas.max + " vidas"); vidasEl.classList.add("pierde"); }
       resultados.push({ ej, ok });
+      emitir(busJuego, "respuesta-registrada", { acierto: ok });
       const aviso = !ok ? (vidas.sinVidas ? (esExamen ? "💔 Segundo fallo: se terminó el examen." : "💔 Te quedaste sin vidas.") : esExamen ? "⚠️ Te queda 1 vida (un fallo más y se termina el examen)" : "Perdiste una vida: te quedan " + vidas.vidas + ".") : null;
       pie.append(
         h("div", { class: "feedback " + (ok ? "ok" : "mal") }, ok ? "¡Bien! 很好!" : "Casi…",
           detalle ? h("p", {}, detalle) : null, ej.explicacion ? h("p", {}, ej.explicacion) : null, aviso ? h("p", { class: "aviso-vida" }, aviso) : null),
+        mascota.elemento,
         h("button", { class: "btn", onclick: () => { i++; mostrar(); } }, vidas.sinVidas ? (esExamen ? "Ver resultado" : "Continuar") : i + 1 < ronda.length ? "Siguiente" : "Ver resultado"));
     }, { glosas: !esExamen, tocable });
   }
@@ -288,9 +335,17 @@ function tarjetaExamenUnidad(u) {
 function panelLecciones(u, t) {
   const lecciones = t?.lecciones || [1, 2, 3, 4].map((n) => ({ numero: n, titulo: n === 4 ? "Lectura y comprensión" : "Lección " + n, descripcion: "" }));
   const todo = deUnidad(u);
+  const nodos = nodosDelCamino();
   const tarjetas = lecciones.map((l) => {
     const lista = deLeccion(u, l.numero), d = dominio(lista);
-    return h("button", { class: "leccion", disabled: lista.length === 0, onclick: () => aLeccion(u, l.numero) },
+    const nodo = nodos.find((n) => n.unidad === u && n.numero === l.numero);
+    const cerrada = nodo?.estado === "bloqueado";
+    return h("button", {
+      class: "leccion" + (cerrada ? " bloqueada" : ""),
+      "aria-disabled": cerrada ? "true" : null,
+      disabled: !cerrada && lista.length === 0,
+      onclick: () => { if (!avisoSiBloqueada(nodo)) aLeccion(u, l.numero); },
+    },
       h("div", { class: "fila" }, h("b", {}, (l.numero === 4 ? "📚 " : "🎯 ") + "Lección " + l.numero + " · " + l.titulo), (l.numero <= 3 ? leccionCompletada(u, l.numero, lista, POR_LECCION) : d.pct === 100) ? h("span", { class: "badge" }, "✔") : null),
       l.descripcion ? h("span", { class: "muted" }, l.descripcion) : null,
       h("span", { class: "muted chico" }, (l.numero === 4 ? lista.length + " lecturas, en orden al azar" : POR_LECCION + " ejercicios al azar de " + lista.length) + " · " + d.ok + " dominados · ❤️❤️❤️"),
@@ -303,6 +358,8 @@ function panelLecciones(u, t) {
 }
 async function practicarLeccion(u, l) {
   if (!unidadDesbloqueada(u)) return vistaBloqueada(u);
+  const nodo = nodosDelCamino().find((n) => n.unidad === u && n.numero === l);
+  if (avisoSiBloqueada(nodo)) return aInicio("unidad-" + u);
   const g = generacion;
   let lista;
   try { lista = await traerEjercicios({ unidad: u, leccion: l }); } catch { lista = null; }
