@@ -10,3 +10,8 @@
 *.key
 .api_token
 .dev.vars
+# Si estas carpetas se copian alguna vez adentro de web/, no publicarlas.
+herramientas/
+pruebas/
+migrations/
+docs/

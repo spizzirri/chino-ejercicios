@@ -1,0 +1,2 @@
+const L=require('../lib.js');
+for(const ch of process.argv[2]){const m=L.G[ch].medians;console.log(ch+': '+m.map((s,i)=>i+'['+s.map(([x,y])=>Math.round(48+x*304/1024)+','+Math.round(48+(900-y)*304/1024)).join(' ')+']').join(' '));}

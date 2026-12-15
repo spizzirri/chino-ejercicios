@@ -3,15 +3,17 @@
 PWA para jugar ejercicios de chino HSK 1 (versión 3.0), instalable en Android.
 
 - **App:** https://chino-ejercicios.spizzirri.workers.dev
-- **API:** misma URL, rutas `/ejercicios` y `/temas`.
+- **API:** misma URL, rutas `/ejercicios`, `/temas`, `/unidades` y `/caracteres`.
 
 ## Arquitectura (y por qué)
 
 ```
 Android / navegador ──► Cloudflare Worker "chino-ejercicios"
-                          ├─ /ejercicios, /temas  → código del Worker → D1 (chino-ejercicios-db)
+                          ├─ /ejercicios, /temas, /unidades, /caracteres → Worker → D1
                           └─ todo lo demás        → Static Assets (carpeta web/)
 ```
+
+El frontend es una PWA con menú (`#/`), **Unidades y lecciones** (`#/unidades/...`) y **Practicar caracteres** (`#/caracteres` y `#/caracteres/aprender`). El router es por hash para que el Atrás de Android recorra las pantallas. El núcleo (`web/js/nucleo`) no importa funcionalidades; `web/js/arranque.js` es el que las registra. Cada funcionalidad expone `{ id, titulo, montar, desmontar }`.
 
 - **Un solo Worker con Static Assets en vez de Pages + Worker:** mismo origen para app y API (sin líos de CORS), un solo deploy y sigue siendo gratis. Es lo que Cloudflare recomienda hoy para proyectos nuevos.
 - **Los ejercicios viven en D1, no en el repo:** separar *datos* de *código*. Publicar un ejercicio es un `POST`, no un commit: no hay merge ni redeploy.
@@ -63,6 +65,38 @@ El esquema completo está en `schema/ejercicio.schema.json`.
 - `GET /temas` → `{ temas: [{ tema, cantidad }] }`.
 - `POST /ejercicios` con `Authorization: Bearer <API_TOKEN>`. Acepta un objeto, un array o `{ ejercicios: [...] }`. Valida todo; si algo falla devuelve 400 con `detalles` y no guarda nada. Si sale bien: 201 `{ guardados, ids }` (upsert por `id`, en una sola transacción).
 
+### Caracteres
+
+Los caracteres (texto, ejemplos e ilustración SVG) viven en D1, no en un JSON estático, para que se puedan publicar personajes nuevos sin redeploy.
+
+- `GET /caracteres` → `{ categorias, caracteres, total }`. Cada carácter trae hanzi, pinyin, significado, categoría, nivel (HSK, hoy 1), orden, radicales, mnemotecnia, ejemplo y ejemplos. **No** incluye el SVG.
+- `GET /caracteres/:hanzi/ilustracion` → el SVG (`image/svg+xml`), con `Cache-Control` y `ETag`. 404 si no hay dibujo.
+- `POST /caracteres` con `Authorization: Bearer <API_TOKEN>`. Acepta un objeto, un array o `{ caracteres: [...] }` (máximo 100). Upsert por `hanzi`. Obligatorios: `hanzi`, `pinyin`, `significado`, `categoria` (id en minúsculas). Opcionales: `nivel` (1–9), `orden`, `uso`, `radicales` (`[[símbolo, nombre]]`), `mnemotecnia`, `ejemplo` (`[hanzi, pinyin, español]`), `ejemplos` (hasta 12 de esos tríos; si viene la clave, reemplaza las oraciones), `ilustracion` (SVG `viewBox="0 0 400 400"`, sin script; si trae `g.trazos`, el trazo sigue en `#171717`). Si no mandás ilustración o ejemplo en una actualización, se conservan los anteriores. 201 `{ guardados, hanzi }`. 400 con `detalles` si algo no valida. 401 sin token.
+
+Ejemplo:
+
+```json
+{ "hanzi": "你", "pinyin": "nǐ", "significado": "vos", "categoria": "pronombres", "nivel": 1 }
+```
+
+El service worker guarda esas respuestas (red primero, caché si no hay red) y los mp3 de `web/audio/caracteres/` (nombre = codepoints en hex unidos por `-`). Un carácter sin mp3 cae a Web Speech `zh-CN`.
+
+Aplicar a producción **a mano**, en este orden, sobre `chino-ejercicios-db` (no forma parte del deploy):
+
+1. `worker/migrations/0006_caracteres.sql`
+2. `seed/caracteres/00-categorias.sql`
+3. `seed/caracteres/01-caracteres.sql` … `06-caracteres.sql`
+
+```bash
+npx wrangler d1 execute chino-ejercicios-db --remote --file=worker/migrations/0006_caracteres.sql
+npx wrangler d1 execute chino-ejercicios-db --remote --file=seed/caracteres/00-categorias.sql
+# y así con 01 … 06
+```
+
+Regenerar la semilla (determinista) después de editar `herramientas/fuentes/`: `node herramientas/semilla-caracteres.mjs`. Los trazos de los SVG tienen que seguir iguales a `illustrations.js`; lo vigila `pruebas/trazos.test.mjs`.
+
+Los mp3 del apunte están en `web/audio/caracteres/` y no se deduplicaron contra `web/audio/`: 231 son byte a byte iguales a grabaciones que ya están en el manifiesto de unidades, pero el nombre y la forma de buscarlos son distintos. Queda para más adelante. Para regenerar dibujos hace falta MakeMeAHanzi (`graphics.txt` de https://github.com/skishore/makemeahanzi) en `herramientas/ilustraciones/mmah/`; no se commitea.
+
 Publicar un archivo:
 
 ```bash
@@ -77,10 +111,10 @@ Cada push a `main` se publica con [Workers Builds](https://developers.cloudflare
 |---|---|
 | Rama de producción | `main` |
 | Directorio raíz | `/` |
-| Comando de build | *(vacío)* |
+| Comando de build | `npm test` |
 | Comando de deploy | `npx wrangler deploy` |
 
-Workers Builds instala la dependencia `wrangler` de `package.json` y corre ese comando en la raíz. `wrangler.jsonc` reproduce el Worker actual: estáticos de `web/` (incluido `web/audio/`), la API (`/ejercicios`, `/temas`, `/unidades`) y el binding D1 `DB` a `chino-ejercicios-db`. No declara migraciones ni `vars`. Un deploy no toca los datos de D1. El secreto `API_TOKEN` no está en el repo; `wrangler deploy` no lo borra.
+Workers Builds instala las dependencias de `package.json` y corre `npm test` en la raíz. Si las pruebas fallan, no despliega. El deploy sigue siendo `npx wrangler deploy`. `wrangler.jsonc` reproduce el Worker: estáticos de `web/` (incluido `web/audio/`), la API (`/ejercicios`, `/temas`, `/unidades`, `/caracteres`) y el binding D1 `DB` a `chino-ejercicios-db`. No declara migraciones ni `vars`. Un deploy no toca los datos de D1 ni corre semillas. El secreto `API_TOKEN` no está en el repo; `wrangler deploy` no lo borra.
 
 `scripts/preparar-deploy.mjs` queda solo como respaldo manual (manifiesto y lotes para subir assets por la API). No lo usa Workers Builds. Las migraciones de `worker/migrations/` tampoco forman parte del deploy.
 

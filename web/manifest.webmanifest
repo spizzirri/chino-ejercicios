@@ -1,9 +1,13 @@
 {
   "name": "Chinito HSK 1",
   "short_name": "Chinito",
-  "description": "Ejercicios de chino HSK 1 (3.0) para jugar.",
+  "description": "Unidades del libro y práctica de caracteres de chino HSK 1 (3.0).",
   "lang": "es-AR",
-  "start_url": "/",
+  "start_url": "/#/",
+  "shortcuts": [
+    { "name": "Unidades y lecciones", "short_name": "Unidades", "url": "/#/unidades" },
+    { "name": "Practicar caracteres", "short_name": "Caracteres", "url": "/#/caracteres" }
+  ],
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

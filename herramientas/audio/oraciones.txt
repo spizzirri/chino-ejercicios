@@ -1,0 +1,243 @@
+人|他是中国人。/Él es chino.|我家有四口人。/En mi familia somos cuatro.|那个人是谁？/¿Quién es esa persona?
+爸|我爸爸是医生。/Mi papá es médico.|爸爸在家。/Papá está en casa.|你爸爸忙吗？/¿Tu papá está ocupado?
+妈|我妈妈很漂亮。/Mi mamá es muy linda.|妈妈在做饭。/Mamá está cocinando.|这是我妈妈。/Esta es mi mamá.
+哥|我有一个哥哥。/Tengo un hermano mayor.|哥哥在学校。/Mi hermano mayor está en la escuela.|你哥哥多大？/¿Cuántos años tiene tu hermano mayor?
+姐|我姐姐是老师。/Mi hermana mayor es maestra.|姐姐喜欢喝茶。/A mi hermana mayor le gusta el té.|你有姐姐吗？/¿Tenés hermana mayor?
+弟|我弟弟六岁。/Mi hermano menor tiene seis años.|弟弟在看电视。/Mi hermano menor está mirando la tele.|他是我弟弟。/Él es mi hermano menor.
+妹|我妹妹很小。/Mi hermana menor es muy chica.|妹妹喜欢小猫。/A mi hermana menor le gustan los gatitos.|你妹妹叫什么？/¿Cómo se llama tu hermana menor?
+儿|我有一个儿子。/Tengo un hijo.|你去哪儿？/¿Adónde vas?|她的女儿很漂亮。/Su hija es muy linda.
+子|这是我儿子。/Este es mi hijo.|桌子上有书。/Hay libros sobre la mesa.|孩子们在玩儿。/Los chicos están jugando.
+女|她有一个女儿。/Ella tiene una hija.|那个女孩子是我同学。/Esa chica es mi compañera.|我女儿五岁。/Mi hija tiene cinco años.
+男|他是我的男朋友。/Él es mi novio.|那个男人是医生。/Ese hombre es médico.|那个男孩子很高。/Ese chico es muy alto.
+孩|孩子在睡觉。/El chico está durmiendo.|你有孩子吗？/¿Tenés hijos?|这个孩子很好。/Este chico es muy bueno.
+朋|他是我的朋友。/Él es mi amigo.|我有很多朋友。/Tengo muchos amigos.|我和朋友去吃饭。/Voy a comer con un amigo.
+友|她是我的好朋友。/Ella es mi buena amiga.|我朋友是中国人。/Mi amigo es chino.|你朋友叫什么名字？/¿Cómo se llama tu amigo?
+老|王老师好！/¡Hola, profesor Wang!|我爸爸老了。/Mi papá está viejo.|他是我的老朋友。/Es un viejo amigo mío.
+师|我妈妈是老师。/Mi mamá es maestra.|老师说汉语。/El maestro habla chino.|你们的老师是谁？/¿Quién es su maestro?
+生|我是学生。/Soy estudiante.|今天是我的生日。/Hoy es mi cumpleaños.|他生病了。/Él se enfermó.
+同|他是我同学。/Él es mi compañero de clase.|我们是同学。/Somos compañeros.|我和同学去学校。/Voy a la escuela con mis compañeros.
+家|我家很大。/Mi casa es muy grande.|我在家看书。/Leo en casa.|你家在哪儿？/¿Dónde está tu casa?
+医|他是医生。/Él es médico.|我去医院。/Voy al hospital.|医生说我没有病。/El médico dice que no estoy enfermo.
+先|王先生是老师。/El señor Wang es maestro.|你先吃吧。/Comé vos primero.|先生，您好！/¡Buen día, señor!
+名|你叫什么名字？/¿Cómo te llamás?|她的名字很好听。/Su nombre suena lindo.|请写你的名字。/Escribí tu nombre, por favor.
+字|这个字怎么读？/¿Cómo se lee este carácter?|我会写汉字。/Sé escribir caracteres chinos.|你的名字有几个字？/¿Cuántos caracteres tiene tu nombre?
+们|我们是朋友。/Somos amigos.|你们好！/¡Hola a todos!|他们在学校。/Ellos están en la escuela.
+客|今天家里有客人。/Hoy hay invitados en casa.|请客人喝茶。/Ofrecele té a los invitados.|客人来了。/Llegaron los invitados.
+工|我爸爸在医院工作。/Mi papá trabaja en un hospital.|你做什么工作？/¿En qué trabajás?|我今天不工作。/Hoy no trabajo.
+作|他工作很忙。/Está muy ocupado con el trabajo.|我在北京工作。/Trabajo en Pekín.|你喜欢你的工作吗？/¿Te gusta tu trabajo?
+我|我是阿根廷人。/Soy argentino.|我喜欢喝茶。/Me gusta el té.|我爱我家。/Amo a mi familia.
+你|你好吗？/¿Cómo estás?|你是老师吗？/¿Sos maestro?|我认识你。/Te conozco.
+您|您好！/¡Hola! (formal)|您叫什么名字？/¿Cómo se llama usted?|谢谢您！/¡Gracias a usted!
+他|他是我哥哥。/Él es mi hermano mayor.|他在看书。/Él está leyendo.|他很高。/Él es muy alto.
+她|她是我姐姐。/Ella es mi hermana mayor.|她很漂亮。/Ella es muy linda.|她在医院工作。/Ella trabaja en un hospital.
+它|它是我的小狗。/Es mi perrito.|它很小。/Es muy chiquito.|它在睡觉。/Está durmiendo.
+这|这是我的书。/Este es mi libro.|这个多少钱？/¿Cuánto cuesta esto?|这是我朋友。/Este es mi amigo.
+那|那是什么？/¿Qué es eso?|那个人是我老师。/Esa persona es mi maestro.|那是我的家。/Esa es mi casa.
+哪|你是哪国人？/¿De qué país sos?|你去哪儿？/¿Adónde vas?|你住在哪儿？/¿Dónde vivís?
+谁|他是谁？/¿Quién es él?|这是谁的书？/¿De quién es este libro?|谁是你的老师？/¿Quién es tu maestro?
+什|这是什么？/¿Qué es esto?|你想吃什么？/¿Qué querés comer?|你什么时候来？/¿Cuándo venís?
+么|你叫什么名字？/¿Cómo te llamás?|这个字怎么写？/¿Cómo se escribe este carácter?|你要什么？/¿Qué querés?
+怎|你怎么去学校？/¿Cómo vas a la escuela?|这个怎么读？/¿Cómo se lee esto?|今天天气怎么样？/¿Cómo está el clima hoy?
+样|你妈妈怎么样？/¿Cómo está tu mamá?|这个怎么样？/¿Qué tal este?|我们一样高。/Somos igual de altos.
+几|你几岁？/¿Cuántos años tenés?|现在几点？/¿Qué hora es?|你家有几口人？/¿Cuántos son en tu familia?
+多|多少钱？/¿Cuánto cuesta?|我有很多书。/Tengo muchos libros.|你多大？/¿Cuántos años tenés?
+少|这个多少钱？/¿Cuánto cuesta esto?|我的钱很少。/Tengo poca plata.|今天人很少。/Hoy hay poca gente.
+大|我家很大。/Mi casa es grande.|他在大学学习。/Él estudia en la universidad.|你多大了？/¿Cuántos años tenés?
+小|这个杯子很小。/Esta taza es muy chica.|小王是我同学。/Xiao Wang es mi compañero.|我家很小。/Mi casa es chica.
+好|你好！/¡Hola!|这个菜很好吃。/Esta comida está rica.|好的，我们走吧。/Bueno, vamos.
+高|他很高。/Él es muy alto.|我很高兴。/Estoy muy contento.|那个山很高。/Esa montaña es muy alta.
+兴|认识你很高兴。/Encantado de conocerte.|今天我很高兴。/Hoy estoy muy contento.|她不高兴。/Ella no está contenta.
+热|今天很热。/Hoy hace mucho calor.|我想喝热茶。/Quiero tomar té caliente.|这个水太热了。/Esta agua está demasiado caliente.
+冷|今天很冷。/Hoy hace mucho frío.|北京冷吗？/¿Hace frío en Pekín?|我不冷。/No tengo frío.
+漂|她很漂亮。/Ella es muy linda.|这件衣服很漂亮。/Esta prenda es muy linda.|你的家真漂亮。/Tu casa es realmente linda.
+亮|这个杯子很漂亮。/Esta taza es muy linda.|天亮了。/Ya amaneció.|她的衣服很漂亮。/Su ropa es muy linda.
+忙|我今天很忙。/Hoy estoy muy ocupado.|你忙吗？/¿Estás ocupado?|爸爸工作很忙。/Papá está muy ocupado con el trabajo.
+累|我很累。/Estoy muy cansado.|你累吗？/¿Estás cansado?|工作很累。/El trabajo cansa mucho.
+快|快来！/¡Vení rápido!|他跑得很快。/Él corre muy rápido.|快点儿，我们走吧。/Rápido, vamos.
+慢|请慢点儿说。/Hablá más despacio, por favor.|他走得很慢。/Él camina muy lento.|慢慢吃。/Comé despacio.
+新|这是我的新书。/Este es mi libro nuevo.|我买了新衣服。/Compré ropa nueva.|他是新同学。/Es un compañero nuevo.
+对|对不起！/¡Perdón!|你说得对。/Tenés razón.|对，我是学生。/Sí, soy estudiante.
+错|对不起，我错了。/Perdón, me equivoqué.|这个字写错了。/Este carácter está mal escrito.|你的汉语不错。/Tu chino no está mal.
+真|你真好！/¡Qué bueno sos!|今天真热。/Hoy hace realmente calor.|这个菜真好吃。/Esta comida está realmente rica.
+贵|这个太贵了。/Esto es demasiado caro.|苹果贵吗？/¿Las manzanas son caras?|那本书不贵。/Ese libro no es caro.
+远|学校很远。/La escuela queda lejos.|你家远吗？/¿Tu casa queda lejos?|医院不远。/El hospital no queda lejos.
+近|我家很近。/Mi casa queda cerca.|商店很近。/La tienda queda cerca.|学校近吗？/¿La escuela queda cerca?
+长|这个电影很长。/Esta película es muy larga.|他的名字很长。/Su nombre es muy largo.|时间很长。/Es mucho tiempo.
+白|我喜欢白色。/Me gusta el blanco.|这是白米饭。/Esto es arroz blanco.|她的衣服是白的。/Su ropa es blanca.
+红|我有一个红杯子。/Tengo una taza roja.|她喜欢红色。/A ella le gusta el rojo.|这个苹果很红。/Esta manzana es muy roja.
+病|我生病了。/Me enfermé.|他病了，没去学校。/Está enfermo y no fue a la escuela.|医生说我没有病。/El médico dice que no tengo nada.
+是|我是学生。/Soy estudiante.|这是我的书。/Este es mi libro.|他是中国人吗？/¿Él es chino?
+有|我有一个妹妹。/Tengo una hermana menor.|你有钱吗？/¿Tenés plata?|桌子上有一本书。/Hay un libro sobre la mesa.
+没|我没有钱。/No tengo plata.|他没来。/Él no vino.|没关系。/No pasa nada.
+在|我在家。/Estoy en casa.|他在学校学习。/Él estudia en la escuela.|妈妈在做饭。/Mamá está cocinando.
+叫|我叫王明。/Me llamo Wang Ming.|你叫什么名字？/¿Cómo te llamás?|他叫我去吃饭。/Me llama a comer.
+来|你来吧！/¡Vení!|他明天来我家。/Mañana viene a mi casa.|我朋友来了。/Llegó mi amigo.
+去|我去学校。/Voy a la escuela.|你去哪儿？/¿Adónde vas?|我想去中国。/Quiero ir a China.
+回|我回家了。/Volví a casa.|他什么时候回来？/¿Cuándo vuelve?|我们回学校吧。/Volvamos a la escuela.
+看|我在看书。/Estoy leyendo.|我们去看电影吧。/Vamos a ver una película.|你看，下雨了！/¡Mirá, está lloviendo!
+见|再见！/¡Chau!|明天见！/¡Hasta mañana!|我昨天见了老师。/Ayer vi al maestro.
+听|我喜欢听音乐。/Me gusta escuchar música.|请听我说。/Escuchame, por favor.|你听得懂吗？/¿Entendés lo que escuchás?
+说|你会说汉语吗？/¿Sabés hablar chino?|请再说一次。/Repetí, por favor.|他说他很忙。/Dice que está muy ocupado.
+话|我给妈妈打电话。/Llamo a mamá por teléfono.|他不说话。/Él no habla.|你的电话是多少？/¿Cuál es tu número de teléfono?
+读|请读这个字。/Leé este carácter, por favor.|我在读书。/Estoy leyendo.|这个字怎么读？/¿Cómo se lee este carácter?
+写|我会写汉字。/Sé escribir caracteres.|请写你的名字。/Escribí tu nombre.|这个字怎么写？/¿Cómo se escribe este carácter?
+学|我在学汉语。/Estoy estudiando chino.|他是我的同学。/Él es mi compañero.|我们去学校吧。/Vamos a la escuela.
+习|我在学习汉语。/Estoy estudiando chino.|他学习很好。/Le va muy bien en los estudios.|我们一起学习吧。/Estudiemos juntos.
+吃|我们去吃饭吧。/Vamos a comer.|你想吃什么？/¿Qué querés comer?|我喜欢吃苹果。/Me gusta comer manzanas.
+喝|我想喝水。/Quiero tomar agua.|你喝茶吗？/¿Tomás té?|他喝了一杯牛奶。/Él tomó un vaso de leche.
+做|妈妈在做饭。/Mamá está cocinando.|你做什么工作？/¿En qué trabajás?|你今天做什么？/¿Qué hacés hoy?
+买|我想买一本书。/Quiero comprar un libro.|我们去买东西吧。/Vamos de compras.|你买了什么？/¿Qué compraste?
+卖|这个商店卖水果。/Esta tienda vende fruta.|他在卖苹果。/Está vendiendo manzanas.|这儿卖茶吗？/¿Acá venden té?
+开|请开门。/Abrí la puerta, por favor.|他会开车。/Sabe manejar.|商店几点开门？/¿A qué hora abre la tienda?
+坐|请坐！/¡Sentate, por favor!|我坐出租车去。/Voy en taxi.|他坐飞机去北京。/Va a Pekín en avión.
+住|你住在哪儿？/¿Dónde vivís?|我住在北京。/Vivo en Pekín.|他住在我家。/Él se queda en mi casa.
+睡|我想睡觉。/Quiero dormir.|孩子在睡觉。/El chico está durmiendo.|你几点睡觉？/¿A qué hora te dormís?
+觉|我要睡觉了。/Me voy a dormir.|他在睡觉。/Él está durmiendo.|你昨天几点睡觉？/¿A qué hora te dormiste ayer?
+想|我想去中国。/Quiero ir a China.|你想吃什么？/¿Qué querés comer?|我想你。/Te extraño.
+要|我要一杯茶。/Quiero un té.|你要什么？/¿Qué querés?|我要回家了。/Me tengo que ir a casa.
+会|我会说汉语。/Sé hablar chino.|你会开车吗？/¿Sabés manejar?|明天会下雨。/Mañana va a llover.
+能|你能来吗？/¿Podés venir?|我能坐这儿吗？/¿Me puedo sentar acá?|我今天不能去。/Hoy no puedo ir.
+爱|我爱你。/Te amo.|妈妈爱我。/Mamá me ama.|我爱我的家。/Amo a mi familia.
+喜|我喜欢你。/Me gustás.|你喜欢喝茶吗？/¿Te gusta el té?|她喜欢小狗。/Le gustan los perritos.
+欢|我喜欢看书。/Me gusta leer.|他喜欢中国菜。/Le gusta la comida china.|你喜欢什么？/¿Qué te gusta?
+认|我认识他。/Lo conozco.|认识你很高兴。/Encantado de conocerte.|你认识这个字吗？/¿Conocés este carácter?
+识|你认识我吗？/¿Me conocés?|我不认识她。/No la conozco.|很高兴认识你。/Mucho gusto en conocerte.
+谢|谢谢你！/¡Gracias!|谢谢老师！/¡Gracias, profe!|不用谢。/De nada.
+请|请进！/¡Pasá!|请喝茶。/Tomá té, por favor.|我请你吃饭。/Te invito a comer.
+问|请问，医院在哪儿？/Disculpá, ¿dónde está el hospital?|我想问你一个问题。/Quiero hacerte una pregunta.|你问老师吧。/Preguntale al maestro.
+打|我给你打电话。/Te llamo por teléfono.|他在打电话。/Está hablando por teléfono.|我们去打球吧。/Vamos a jugar a la pelota.
+给|给你！/¡Tomá!|我给妈妈打电话。/Llamo a mamá.|请给我一杯水。/Dame un vaso de agua, por favor.
+找|我在找我的手机。/Estoy buscando mi celular.|你找谁？/¿A quién buscás?|我去找朋友。/Voy a buscar a un amigo.
+等|请等一下。/Esperá un momento, por favor.|我在等你。/Te estoy esperando.|你等我吧。/Esperame.
+走|我们走吧！/¡Vamos!|他走了。/Se fue.|我走路去学校。/Voy caminando a la escuela.
+跑|他跑得很快。/Corre muy rápido.|小狗跑了。/El perrito se escapó.|我喜欢跑步。/Me gusta correr.
+到|我到家了。/Llegué a casa.|你什么时候到？/¿Cuándo llegás?|他到北京了。/Llegó a Pekín.
+进|请进！/¡Pasá!|他进来了。/Entró.|我们进去吧。/Entremos.
+出|我出去一下。/Salgo un momento.|他出门了。/Salió.|我们坐出租车吧。/Tomemos un taxi.
+上|我上午有课。/Tengo clase a la mañana.|书在桌子上。/El libro está sobre la mesa.|我们上课吧。/Empecemos la clase.
+下|我下午去商店。/A la tarde voy a la tienda.|外面下雨了。/Afuera está lloviendo.|你下车吧。/Bajate del auto.
+用|我用手机看电影。/Veo películas en el celular.|我能用你的电脑吗？/¿Puedo usar tu compu?|不用谢。/De nada.
+穿|今天很冷，多穿衣服。/Hoy hace frío, abrigate.|她穿了新衣服。/Se puso ropa nueva.|你穿这个吧。/Ponete esto.
+知|我知道。/Ya sé.|你知道他的名字吗？/¿Sabés su nombre?|我不知道。/No sé.
+道|我知道了。/Entendido.|你知道吗？/¿Sabías?|他不知道我在哪儿。/Él no sabe dónde estoy.
+帮|请帮我一下。/Ayudame un momento.|我帮你吧。/Te ayudo.|谢谢你帮我。/Gracias por ayudarme.
+玩|孩子们在玩儿。/Los chicos están jugando.|我们去玩儿吧！/¡Vamos a divertirnos!|你来我家玩儿吧。/Vení a mi casa a pasar el rato.
+起|我七点起床。/Me levanto a las siete.|我们一起去吧。/Vamos juntos.|对不起！/¡Perdón!
+床|我起床了。/Ya me levanté.|这是我的床。/Esta es mi cama.|小猫在床上。/El gatito está en la cama.
+的|这是我的书。/Este es mi libro.|她是我的老师。/Ella es mi maestra.|红色的杯子是我的。/La taza roja es mía.
+吗|你好吗？/¿Cómo estás?|你是学生吗？/¿Sos estudiante?|你喜欢喝茶吗？/¿Te gusta el té?
+呢|我很好，你呢？/Estoy bien, ¿y vos?|我的书呢？/¿Y mi libro?|他在睡觉呢。/Está durmiendo.
+了|我吃饭了。/Ya comí.|下雨了。/Empezó a llover.|太好了！/¡Genial!
+吧|我们走吧！/¡Vamos!|你来吧。/Vení.|你是学生吧？/Sos estudiante, ¿no?
+啊|好啊！/¡Dale!|你的家真大啊！/¡Qué grande tu casa!|是啊，我很忙。/Sí, estoy muy ocupado.
+不|我不是老师。/No soy maestro.|我不喜欢喝茶。/No me gusta el té.|对不起！/¡Perdón!
+很|我很好。/Estoy muy bien.|今天很冷。/Hoy hace mucho frío.|他很高。/Él es muy alto.
+也|我也是学生。/Yo también soy estudiante.|他也喜欢喝茶。/A él también le gusta el té.|我也不知道。/Yo tampoco sé.
+都|我们都是学生。/Todos somos estudiantes.|他们都来了。/Vinieron todos.|我都喜欢。/Me gustan todos.
+和|我和你。/Vos y yo.|我和妈妈去商店。/Voy a la tienda con mamá.|我有哥哥和姐姐。/Tengo un hermano y una hermana mayores.
+太|太好了！/¡Genial!|这个太贵了。/Esto es demasiado caro.|今天太热了。/Hoy hace demasiado calor.
+一|我有一个哥哥。/Tengo un hermano mayor.|请等一下。/Esperá un momento.|我们一起吃饭吧。/Comamos juntos.
+二|今天是二月二号。/Hoy es 2 de febrero.|我二十岁。/Tengo veinte años.|我有二十块钱。/Tengo veinte yuanes.
+三|我家有三口人。/En mi familia somos tres.|现在三点。/Son las tres.|我买了三本书。/Compré tres libros.
+四|我家有四口人。/En mi familia somos cuatro.|现在四点半。/Son las cuatro y media.|我有四个朋友。/Tengo cuatro amigos.
+五|现在五点。/Son las cinco.|我女儿五岁。/Mi hija tiene cinco años.|等我五分钟。/Esperame cinco minutos.
+六|我弟弟六岁。/Mi hermano menor tiene seis años.|现在六点。/Son las seis.|今天是六月六号。/Hoy es 6 de junio.
+七|我七点起床。/Me levanto a las siete.|一个星期有七天。/Una semana tiene siete días.|他七岁了。/Ya tiene siete años.
+八|现在八点。/Son las ocho.|我八月去中国。/En agosto voy a China.|这个八块钱。/Esto cuesta ocho yuanes.
+九|现在九点。/Son las nueve.|我九月回家。/En septiembre vuelvo a casa.|他九岁了。/Ya tiene nueve años.
+十|我有十块钱。/Tengo diez yuanes.|现在十点。/Son las diez.|他十岁了。/Ya tiene diez años.
+百|这个一百块钱。/Esto cuesta cien yuanes.|我有一百本书。/Tengo cien libros.|一百个人来了。/Vinieron cien personas.
+零|今年是二零二六年。/Este año es 2026.|现在两点零五分。/Son las dos y cinco.|这本书一百零八块。/Este libro cuesta ciento ocho yuanes.
+两|我有两个姐姐。/Tengo dos hermanas mayores.|现在两点。/Son las dos.|我要两杯茶。/Quiero dos tés.
+年|今年我二十岁。/Este año tengo veinte años.|明年我想去中国。/El año que viene quiero ir a China.|你哪年来北京的？/¿En qué año viniste a Pekín?
+月|今天是几月几号？/¿Qué fecha es hoy?|我一月去北京。/En enero voy a Pekín.|下个月我很忙。/El mes que viene estoy muy ocupado.
+日|今天是我的生日。/Hoy es mi cumpleaños.|你的生日是几月几号？/¿Cuándo es tu cumpleaños?|星期日我休息。/El domingo descanso.
+号|今天几号？/¿Qué día es hoy?|今天是五月一号。/Hoy es 1 de mayo.|我的生日是十号。/Mi cumpleaños es el 10.
+天|今天很热。/Hoy hace calor.|明天见！/¡Hasta mañana!|天气很好。/El clima está muy lindo.
+今|今天我很忙。/Hoy estoy muy ocupado.|今年我十八岁。/Este año tengo dieciocho.|今天星期几？/¿Qué día de la semana es hoy?
+明|明天见！/¡Hasta mañana!|明天我去北京。/Mañana voy a Pekín.|明年我想学汉语。/El año que viene quiero estudiar chino.
+昨|昨天很冷。/Ayer hizo frío.|我昨天去商店了。/Ayer fui a la tienda.|昨天是星期一。/Ayer fue lunes.
+星|今天星期几？/¿Qué día es hoy?|星期六我不工作。/El sábado no trabajo.|我星期天休息。/El domingo descanso.
+期|今天星期三。/Hoy es miércoles.|下个星期我去中国。/La semana que viene voy a China.|星期五见！/¡Nos vemos el viernes!
+点|现在几点？/¿Qué hora es?|我八点去学校。/Voy a la escuela a las ocho.|请慢点儿说。/Hablá más despacio.
+分|现在三点十分。/Son las tres y diez.|请等我五分钟。/Esperame cinco minutos.|我们八点二十分见。/Nos vemos a las ocho y veinte.
+钟|我等了十分钟。/Esperé diez minutos.|走路五分钟。/Son cinco minutos caminando.|现在三点钟。/Son las tres en punto.
+时|你什么时候来？/¿Cuándo venís?|我没有时间。/No tengo tiempo.|吃饭的时候不要说话。/No hables mientras comés.
+候|你什么时候回家？/¿Cuándo volvés a casa?|我小时候住在北京。/De chico vivía en Pekín.|他来的时候我在睡觉。/Cuando llegó yo estaba durmiendo.
+午|我上午工作。/Trabajo a la mañana.|下午见！/¡Hasta la tarde!|我们中午吃饭吧。/Comamos al mediodía.
+现|现在几点？/¿Qué hora es?|我现在很忙。/Ahora estoy muy ocupado.|他现在在家。/Ahora está en casa.
+岁|你几岁？/¿Cuántos años tenés?|我女儿三岁。/Mi hija tiene tres años.|我爸爸五十岁。/Mi papá tiene cincuenta años.
+半|现在三点半。/Son las tres y media.|我等了半个小时。/Esperé media hora.|我吃了半个苹果。/Comí media manzana.
+早|早上好！/¡Buen día!|我早上七点起床。/Me levanto a las siete de la mañana.|你来得很早。/Llegaste muy temprano.
+晚|晚上好！/¡Buenas noches!|晚安！/¡Que descanses!|对不起，我来晚了。/Perdón, llegué tarde.
+钱|多少钱？/¿Cuánto cuesta?|我没有钱。/No tengo plata.|这个要多少钱？/¿Cuánto sale esto?
+块|这个十块钱。/Esto cuesta diez yuanes.|一杯茶五块。/Un té cuesta cinco yuanes.|我有一百块。/Tengo cien yuanes.
+个|我有一个哥哥。/Tengo un hermano mayor.|这个多少钱？/¿Cuánto cuesta esto?|我要那个。/Quiero ese.
+本|我买了一本书。/Compré un libro.|这本书很好。/Este libro es muy bueno.|你有几本书？/¿Cuántos libros tenés?
+杯|我要一杯茶。/Quiero un té.|请给我一杯水。/Dame un vaso de agua.|这个杯子是我的。/Esta taza es mía.
+些|我买了一些水果。/Compré algo de fruta.|这些书是我的。/Estos libros son míos.|那些人是谁？/¿Quiénes son esas personas?
+口|我家有三口人。/En mi familia somos tres.|你家有几口人？/¿Cuántos son en tu familia?|他在门口等你。/Te espera en la puerta.
+校|我去学校。/Voy a la escuela.|学校很大。/La escuela es muy grande.|我在学校吃饭。/Como en la escuela.
+中|我想去中国。/Quiero ir a China.|我会说中文。/Sé hablar chino.|我们中午见。/Nos vemos al mediodía.
+国|你是哪国人？/¿De qué país sos?|我爱吃中国菜。/Me encanta la comida china.|他是外国人。/Es extranjero.
+京|我住在北京。/Vivo en Pekín.|北京很大。/Pekín es muy grande.|你去北京吗？/¿Vas a Pekín?
+北|我想去北京。/Quiero ir a Pekín.|北京很冷。/En Pekín hace frío.|学校在北边。/La escuela está al norte.
+商|我去商店买东西。/Voy a la tienda a comprar cosas.|这个商店很大。/Esta tienda es muy grande.|商店几点开门？/¿A qué hora abre la tienda?
+店|我们去饭店吃饭吧。/Vamos a comer a un restaurante.|这个商店卖水果。/Esta tienda vende fruta.|书店在哪儿？/¿Dónde está la librería?
+院|我去医院。/Voy al hospital.|医院在哪儿？/¿Dónde está el hospital?|我们去电影院吧。/Vamos al cine.
+里|我在家里。/Estoy en casa.|杯子里有水。/Hay agua en la taza.|学校里有很多人。/En la escuela hay mucha gente.
+前|商店在前面。/La tienda está adelante.|三天前我去了北京。/Hace tres días fui a Pekín.|请在学校前面等我。/Esperame frente a la escuela.
+后|医院在后面。/El hospital está atrás.|吃饭以后我们去看电影。/Después de comer vamos al cine.|以后再说吧。/Lo hablamos después.
+面|外面很冷。/Afuera hace frío.|我喜欢吃面条。/Me gustan los fideos.|他在前面。/Él está adelante.
+外|外面下雨了。/Afuera llueve.|他是外国人。/Es extranjero.|我们去外面吃饭吧。/Vamos a comer afuera.
+左|商店在左边。/La tienda está a la izquierda.|左边是我家。/A la izquierda está mi casa.|你左边的人是谁？/¿Quién es la persona a tu izquierda?
+右|医院在右边。/El hospital está a la derecha.|右边是我的学校。/A la derecha está mi escuela.|我坐在你右边。/Me siento a tu derecha.
+边|我坐在你旁边。/Me siento a tu lado.|商店在学校旁边。/La tienda está al lado de la escuela.|那边有很多人。/Allá hay mucha gente.
+房|这是我的房间。/Esta es mi habitación.|我的房间很小。/Mi habitación es chica.|这个房子很大。/Esta casa es muy grande.
+间|我的房间很大。/Mi habitación es grande.|我没有时间。/No tengo tiempo.|你的房间在哪儿？/¿Dónde está tu habitación?
+路|我走路去学校。/Voy caminando a la escuela.|路上有很多车。/Hay muchos autos en la calle.|你知道路吗？/¿Sabés el camino?
+车|我坐出租车去。/Voy en taxi.|他会开车。/Sabe manejar.|这是我的新车。/Este es mi auto nuevo.
+飞|我坐飞机去北京。/Voy a Pekín en avión.|飞机几点到？/¿A qué hora llega el avión?|飞机飞得很快。/El avión vuela muy rápido.
+机|这是我的新手机。/Este es mi celular nuevo.|我坐飞机去中国。/Voy a China en avión.|你的手机在哪儿？/¿Dónde está tu celular?
+电|我在看电视。/Estoy mirando la tele.|我给你打电话。/Te llamo por teléfono.|我用电脑工作。/Trabajo con la compu.
+视|我喜欢看电视。/Me gusta mirar la tele.|电视在哪儿？/¿Dónde está la tele?|晚上我看电视。/A la noche miro la tele.
+影|我们去看电影吧。/Vamos a ver una película.|这个电影很好看。/Esta película es muy buena.|你喜欢看电影吗？/¿Te gusta ver películas?
+脑|这是我的电脑。/Esta es mi compu.|我用电脑学习。/Estudio con la compu.|电脑在桌子上。/La compu está sobre la mesa.
+书|我在看书。/Estoy leyendo.|这是我的书。/Este es mi libro.|我买了一本新书。/Compré un libro nuevo.
+东|我去买东西。/Voy a comprar cosas.|这是什么东西？/¿Qué es esta cosa?|商店在东边。/La tienda está al este.
+西|你买了什么东西？/¿Qué compraste?|我们去西边吧。/Vamos al oeste.|这个东西很贵。/Esta cosa es muy cara.
+衣|我买了新衣服。/Compré ropa nueva.|这件衣服很漂亮。/Esta prenda es muy linda.|你的衣服在床上。/Tu ropa está en la cama.
+服|我的衣服很新。/Mi ropa es nueva.|他穿白衣服。/Él viste ropa blanca.|服务员，请给我一杯茶。/Mozo, un té por favor.
+桌|书在桌子上。/El libro está sobre la mesa.|这个桌子很大。/Esta mesa es grande.|桌子上有一杯水。/Hay un vaso de agua en la mesa.
+椅|请坐在椅子上。/Sentate en la silla.|这个椅子很新。/Esta silla es nueva.|小猫在椅子下面。/El gatito está debajo de la silla.
+票|我去买票。/Voy a comprar el boleto.|票多少钱？/¿Cuánto sale el boleto?|你有电影票吗？/¿Tenés entrada para la película?
+饭|我们去吃饭吧。/Vamos a comer.|妈妈在做饭。/Mamá está cocinando.|你吃饭了吗？/¿Ya comiste?
+米|我喜欢吃米饭。/Me gusta comer arroz.|米饭很好吃。/El arroz está rico.|他去商店买米。/Fue a la tienda a comprar arroz.
+茶|我喜欢喝茶。/Me gusta el té.|请喝茶。/Tomá té, por favor.|中国茶很好喝。/El té chino es muy rico.
+水|我想喝水。/Quiero tomar agua.|请给我一杯水。/Dame un vaso de agua.|水很热。/El agua está caliente.
+果|我喜欢吃水果。/Me gusta comer fruta.|这个苹果很大。/Esta manzana es grande.|他去买水果了。/Fue a comprar fruta.
+菜|我喜欢吃中国菜。/Me gusta la comida china.|这个菜很好吃。/Este plato está rico.|妈妈去买菜了。/Mamá fue a comprar verduras.
+苹|我想吃苹果。/Quiero comer una manzana.|苹果多少钱？/¿Cuánto cuestan las manzanas?|这个苹果很红。/Esta manzana es muy roja.
+奶|我喝牛奶。/Tomo leche.|牛奶在桌子上。/La leche está sobre la mesa.|我奶奶八十岁。/Mi abuela tiene ochenta años.
+牛|我喜欢喝牛奶。/Me gusta tomar leche.|我不吃牛肉。/No como carne vacuna.|山上有很多牛。/En la montaña hay muchas vacas.
+鸡|我喜欢吃鸡蛋。/Me gusta comer huevos.|我想吃鸡肉。/Quiero comer pollo.|鸡蛋多少钱？/¿Cuánto cuestan los huevos?
+蛋|我早上吃鸡蛋。/A la mañana como huevo.|鸡蛋很好吃。/Los huevos son ricos.|请给我两个鸡蛋。/Dame dos huevos.
+狗|我家有小狗。/En mi casa hay un perrito.|小狗在睡觉。/El perrito está durmiendo.|我喜欢狗。/Me gustan los perros.
+猫|我喜欢小猫。/Me gustan los gatitos.|猫在床上。/El gato está en la cama.|你家有猫吗？/¿En tu casa hay gato?
+雨|外面下雨了。/Afuera está lloviendo.|明天会下雨吗？/¿Va a llover mañana?|今天没下雨。/Hoy no llovió.
+气|今天天气很好。/Hoy hace lindo día.|明天天气怎么样？/¿Cómo va a estar el clima mañana?|他生气了。/Se enojó.
+手|这是我的手机。/Este es mi celular.|我的手很冷。/Tengo las manos frías.|你的手机多少钱？/¿Cuánto costó tu celular?
+山|那个山很高。/Esa montaña es muy alta.|我们去山上吧。/Vamos a la montaña.|山上很冷。/En la montaña hace frío.
+再|再见！/¡Chau!|请再说一次。/Repetí, por favor.|明天再来吧。/Volvé mañana.
+关|没关系。/No pasa nada.|请关门。/Cerrá la puerta, por favor.|请关电视。/Apagá la tele, por favor.
+系|没关系！/¡No hay problema!|对不起。没关系。/Perdón. No pasa nada.|这和你没关系。/Esto no tiene que ver con vos.
+汉|我在学汉语。/Estoy estudiando chino.|我会写汉字。/Sé escribir caracteres.|你的汉语很好。/Tu chino es muy bueno.
+语|我会说汉语。/Sé hablar chino.|他会说英语。/Él sabe hablar inglés.|你喜欢学汉语吗？/¿Te gusta estudiar chino?
+课|我们上课吧。/Empecemos la clase.|今天有汉语课。/Hoy hay clase de chino.|下课了！/¡Terminó la clase!
+文|我会说中文。/Sé hablar chino.|这是中文书。/Este es un libro en chino.|你的中文很好。/Tu chino es muy bueno.
+色|我喜欢红色。/Me gusta el rojo.|白色的杯子是我的。/La taza blanca es mía.|她穿红色的衣服。/Ella viste ropa roja.
+还|你还是学生吗？/¿Todavía sos estudiante?|他还在睡觉。/Todavía está durmiendo.|你喝茶还是喝水？/¿Tomás té o agua?
+安|晚安，妈妈！/Buenas noches, mamá.|北京有天安门。/En Pekín está Tiananmén.|你一个人在家安全吗？/¿Es seguro que estés solo en casa?
+雪|外面下雪了。/Afuera está nevando.|今天会下雪吗？/¿Va a nevar hoy?|雪很白。/La nieve es muy blanca.
+懂|我懂了。/Entendí.|你懂吗？/¿Entendés?|我听不懂。/No entiendo lo que escucho.
+休|我想休息一下。/Quiero descansar un rato.|星期天我休息。/El domingo descanso.|你休息吧。/Descansá.
