@@ -9,6 +9,7 @@ import {
   formatearDuracion,
   textoUnidades,
 } from "/js/funcionalidades/videos/subtitulos.js";
+import { esNuevo } from "/js/funcionalidades/videos/novedad.js";
 
 function estrellasEl(n) {
   const fila = h("span", {
@@ -39,7 +40,18 @@ function tarjeta(video, estado) {
     h(
       "div",
       { class: "video-datos" },
-      h("h3", {}, video.titulo),
+      h(
+        "div",
+        { class: "video-titulo" },
+        h("h3", {}, video.titulo),
+        esNuevo(video.fecha)
+          ? h(
+              "span",
+              { class: "chip nuevo", title: "Publicado hace menos de 7 días" },
+              "Nuevo",
+            )
+          : null,
+      ),
       meta ? h("p", { class: "muted" }, meta) : null,
       h(
         "p",

@@ -77,15 +77,65 @@ Todo cambio de interfaz respeta esto:
 
 ## Videos
 
-El bucket R2 `chinito-videos` es privado (r2.dev apagado). El Worker lo lee con el binding `VIDEOS`. Las claves reales son `videos/<archivo>` (`unidades-01-07` y `unidades-08-15`, cada uno con `.mp4`, `.json` y `.jpg`).
+El bucket R2 `chinito-videos` es privado (r2.dev apagado). El Worker lo lee con el binding `VIDEOS`. No hay `index.json`: `GET /videos` lista el prefijo `videos/` con `list()` y paginación por `cursor` hasta recorrerlo entero.
 
-- `GET /videos` devuelve `{ videos: [{ id, titulo, unidades, duracion_s, poster, video, ejercicios }] }`. Sale de los `.json` del prefijo `videos/`. `poster` y `video` son URLs del Worker (`/videos/<id>.jpg` y `.mp4`), no la clave cruda. `ejercicios` es la cantidad en D1; si la tabla todavía no existe, el catálogo igual responde y el número queda en 0.
+Un video entra al catálogo solo si existen las tres claves `videos/<id>.json`, `videos/<id>.mp4` y `videos/<id>.jpg`. El id sale del nombre del archivo y tiene que coincidir con el `id` del JSON. Sirven el slug histórico (`unidades-01-07`, `unidades-08-15`) y el semanal `AAAA-MM-DD_unidades-XX-YY` (minúsculas, guiones y un `_`). `videos/index.json` no se usa como índice ni como video.
+
+El JSON puede traer `fecha` (`AAAA-MM-DD`). El catálogo se ordena por esa fecha, de la más nueva a la más vieja. Los que no tienen `fecha` (o la traen inválida) quedan al final, en el orden en que aparecieron en el listado. La fecha del id semanal no se infiere: si no está el campo, el video va con los que no tienen fecha. La ficha pública es `{ id, titulo, unidades, duracion_s, poster, video, ejercicios, fecha? }`. `poster` y `video` son URLs del Worker (`/videos/<id>.jpg` y `.mp4`). `ejercicios` es la cantidad en D1; si la tabla todavía no existe, el catálogo igual responde y el número queda en 0.
+
+La respuesta de `GET /videos` se guarda ~5 minutos (`Cache-Control: public, max-age=300` y la Cache API del edge, `caches.default`) para no listar R2 en cada request. En la lista, un video con `fecha` de menos de 7 días muestra el badge **Nuevo** (el día se cuenta en el calendario local).
+
 - `GET /videos/<nombre>` y `HEAD` sirven el objeto `videos/<nombre>`. `<nombre>` es un solo segmento (`mp4`, `json`, `jpg`, `jpeg` o `webp`): sin barras, sin `..` y sin saltar el prefijo.
 - Rango de un solo tramo, el que manda el `<video>`: `bytes=inicio-fin`, `bytes=inicio-` y `bytes=-sufijo`. Respuesta 206 con `Content-Range`, `Content-Length` y `Accept-Ranges: bytes`. Si el rango no entra (o vienen varios separados por coma), 416 con `Content-Range: bytes */tamaño`. `ETag` del objeto e `If-None-Match` → 304. El `Content-Type` sale de `httpMetadata`; si falta, de la extensión. `Cache-Control` público: 1 hora el mp4, 1 día el json y la portada.
-- `GET /videos/<id>/ejercicios` lee `ejercicios_video` en D1, ordenados.
+- `GET /videos/<id>/ejercicios` lee `ejercicios_video` en D1, ordenados. Si no hay filas para ese `video` (o la tabla todavía no existe), lee `videos/<id>.json` y arma ejercicios determinísticos (vocabulario, quién lo dijo, ordenar la frase y comprensión). El mismo JSON siempre da los mismos ids y opciones. La respuesta trae `origen: "guion"`. Si tampoco hay guion usable, `{ video, ejercicios: [] }`.
 
-El JSON de cada video (clave R2 `videos/<id>.json`) tiene `id`, `titulo`, `unidades` (par desde–hasta), `duracion_s`, `video`, `poster`, `transcripcion` (`inicio_s`, `fin_s`, `personaje`, `hanzi`, `pinyin`, `es`) y `vocabulario` (`hanzi`, `pinyin`, `es`, `unidad`). Los subtítulos salen de esa transcripción (hanzi, pinyin y español).
+El JSON de cada video (clave R2 `videos/<id>.json`) tiene `id`, `titulo`, `unidades` (par desde–hasta), `duracion_s`, `fecha?`, `video`, `poster`, `transcripcion` (`inicio_s`, `fin_s`, `personaje`, `hanzi`, `pinyin`, `es`) y `vocabulario` (`hanzi`, `pinyin`, `es`, `unidad`). Los subtítulos salen de esa transcripción (hanzi, pinyin y español).
 
-Los ejercicios usan los tipos que ya renderiza la app. La tabla está en `worker/migrations/0007_videos.sql` y las filas en `seed/videos/ejercicios.sql` (generadas desde `seed/videos/banco.mjs`). No forman parte del deploy: se aplican a mano sobre `chino-ejercicios-db`, en ese orden. Algunos traen `marca_s` (segundos) para volver a ver ese fragmento.
+Los ejercicios usan los tipos que ya renderiza la app. La tabla está en `worker/migrations/0007_videos.sql` (no hace falta otra migración para publicar). Las filas de los dos videos históricos están en `seed/videos/ejercicios.sql` (generadas desde `seed/videos/banco.mjs`). No forman parte del deploy: se aplican a mano sobre `chino-ejercicios-db`. Algunos traen `marca_s` (segundos) para volver a ver ese fragmento.
 
-Pantallas: `#/videos`, `#/videos/<id>` y `#/videos/<id>/ejercicios`. El service worker no cachea los mp4 (siempre por red, incluidos los rangos). El JSON, las portadas, el catálogo y los ejercicios sí pueden quedar en caché.
+### POST /videos/<id>/ejercicios
+
+Reemplaza el conjunto de ejercicios de ese `video_id`. Mismo Bearer que `POST /ejercicios` (`API_TOKEN`). Es idempotente: un batch de D1 (transacción) borra las filas de ese video e inserta las nuevas. Mandarlo dos veces no duplica. No borra ejercicios de otros videos. Si un `id` ya pertenece a otro video, responde 409 y no toca nada.
+
+Sin token o con un token que no coincide: 401 `{ "error": "No autorizado" }`.
+
+Cuerpo canónico:
+
+```json
+{
+  "ejercicios": [
+    {
+      "id": "vid-0107-01",
+      "orden": 1,
+      "tipo": "opcion_multiple",
+      "consigna": "¿Quién dice que hoy es martes?",
+      "opciones": ["安妮", "小语", "李文", "王老师"],
+      "respuesta": "安妮",
+      "tema": "Video · Unidades 1–7",
+      "explicacion": "安妮 dice que es martes.",
+      "marca_s": 29.15
+    }
+  ]
+}
+```
+
+También acepta un array pelado o un solo ejercicio (el mismo criterio que `POST /ejercicios`). `id` y `orden` son opcionales: si falta el orden, usa la posición (desde 1); si falta el id, arma `<videoId>-001`. Tipos: `opcion_multiple`, `unir_hanzi_pinyin`, `ordenar_oracion`, `escuchar_elegir`, `comprension_lectora`, con las mismas reglas de opciones y respuesta que el banco de unidades. `marca_s` es opcional (segundos, 0 a 86400). Máximo 100 por request. `id` y `orden` no se pueden repetir en el lote.
+
+Respuesta 201 la primera vez que ese video no tenía filas, 200 si reemplaza:
+
+```json
+{ "video": "unidades-01-07", "guardados": 1, "ids": ["vid-0107-01"] }
+```
+
+400 si el JSON no parsea (`{ "error": "JSON inválido" }`), si el cuerpo no trae ejercicios, o si la validación falla:
+
+```json
+{
+  "error": "Validación fallida",
+  "detalles": [
+    { "index": 0, "errores": ["consigna es obligatoria (máx. 1000)"] }
+  ]
+}
+```
+
+Pantallas: `#/videos`, `#/videos/<id>` y `#/videos/<id>/ejercicios`. El id semanal entra en las tres. El service worker pide `GET /videos` network-first (si no hay red, sirve la copia de `chinito-api-v7`) y no cachea los mp4 (siempre por red, incluidos los rangos). El JSON, las portadas y los ejercicios sí pueden quedar en caché.
