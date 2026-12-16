@@ -88,7 +88,7 @@ Object.defineProperty(globalThis.navigator, "serviceWorker", {
 await import("../web/js/arranque.js");
 
 describe("Dado el arranque de la aplicación", () => {
-  test("cuando carga en la raíz, entonces la barra muestra Mapa, Practicar y Videos", async () => {
+  test("cuando carga en la raíz, entonces la barra muestra Mapa, Practicar, Videos y Curiosidades", async () => {
     // Dado
     await new Promise((r) => setTimeout(r, 0));
 
@@ -96,9 +96,22 @@ describe("Dado el arranque de la aplicación", () => {
     const etiquetas = [...document.querySelectorAll("#barra a")].map((a) =>
       a.getAttribute("aria-label"),
     );
+    const curiosidad = [...document.querySelectorAll("#menu-superior a")].find(
+      (a) => a.getAttribute("aria-label") === "Curiosidades",
+    );
 
     // Entonces
-    assert.deepEqual(etiquetas, ["Mapa", "Practicar", "Videos"]);
+    assert.deepEqual(etiquetas, [
+      "Mapa",
+      "Practicar",
+      "Videos",
+      "Curiosidades",
+    ]);
+    assert.equal(
+      curiosidad.querySelector("use").getAttribute("href"),
+      "#icono-curiosidades",
+    );
+    assert.equal(document.getElementById("icono-curiosidades") !== null, true);
     assert.equal(
       document.getElementById("app").textContent.includes("¿Qué querés hacer?"),
       true,

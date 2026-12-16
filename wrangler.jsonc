@@ -22,6 +22,8 @@
       "/caracteres/*",
       "/videos",
       "/videos/*",
+      "/curiosidades",
+      "/curiosidades/*",
       "/push",
       "/push/*",
     ],

@@ -1,6 +1,6 @@
 // Service worker: app shell precacheada + network-first para TODO (API y estáticos), con caché solo como respaldo offline.
 // Network-first en estáticos evita mezclar módulos viejos y nuevos tras un deploy (el Worker responde con ETag, así que es barato).
-const VERSION = "chinito-v16-push";
+const VERSION = "chinito-v17-curiosidades";
 // Audios MP3: cache-first a demanda (no se precachean). Caché aparte que sobrevive a los cambios de versión:
 // el nombre del archivo es un hash del texto, así que si el audio cambia, cambia la URL.
 const AUDIO_CACHE = "chinito-audio-v1";
@@ -73,6 +73,14 @@ const SHELL = [
   "/js/funcionalidades/videos/progreso.js",
   "/js/funcionalidades/videos/sesion.js",
   "/js/funcionalidades/videos/subtitulos.js",
+  "/js/funcionalidades/curiosidades/index.js",
+  "/js/funcionalidades/curiosidades/rutas.js",
+  "/js/funcionalidades/curiosidades/lista.js",
+  "/js/funcionalidades/curiosidades/detalle.js",
+  "/js/funcionalidades/curiosidades/repositorio.js",
+  "/js/funcionalidades/curiosidades/filtros.js",
+  "/js/funcionalidades/curiosidades/texto.js",
+  "/estilos/curiosidades.css",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/icon-maskable-512.png",
@@ -118,13 +126,30 @@ const esAPI = (p) =>
   p === "/videos" ||
   /^\/videos\/[^/]+\/ejercicios$/.test(p) ||
   p === "/push" ||
-  p.startsWith("/push/");
+  p.startsWith("/push/") ||
+  p === "/curiosidades" ||
+  p === "/curiosidades/";
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  // Las imágenes de curiosidades se guardan un día: network-first y, si no hay red, la copia.
+  if (url.pathname.startsWith("/curiosidades/imagenes/")) {
+    e.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res.ok && res.status === 200) {
+            const copia = res.clone();
+            caches.open(VERSION).then((c) => c.put(req, copia));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((r) => r || Response.error())),
+    );
+    return;
+  }
   if (esAPI(url.pathname)) {
     // Network-first: siempre lo último de D1; si no hay red, lo último guardado.
     e.respondWith(
@@ -148,6 +173,7 @@ self.addEventListener("fetch", (e) => {
                   caracteres: [],
                   categorias: [],
                   videos: [],
+                  curiosidades: [],
                   total: 0,
                   offline: true,
                 }),
