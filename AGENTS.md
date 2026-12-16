@@ -1,4 +1,4 @@
-# AGENTS.md — Chinito (Unidades y Caracteres)
+# AGENTS.md — Chinito (Unidades, Caracteres y Videos)
 
 ## Cómo trabajar
 1. **Pensar antes de actuar**: leé el código afectado y explicá el plan en pocas líneas antes de editar.
@@ -15,11 +15,11 @@
 - Contrato de cada funcionalidad: `{ id, titulo, montar(contenedor, contexto), desmontar() }`. El menú lee el registro.
 
 ## Infraestructura
-- 100 % gratis en Cloudflare: un Worker con Static Assets y D1. Los ejercicios de unidades y los caracteres (texto, ejemplos e ilustración SVG) viven en D1.
+- 100 % gratis en Cloudflare: un Worker con Static Assets, D1 y el bucket R2 privado `chinito-videos` (binding `VIDEOS`). Los ejercicios de unidades y los caracteres (texto, ejemplos e ilustración SVG) viven en D1. Los mp4, las portadas y el JSON de cada video viven en R2.
 - Las migraciones y las semillas **no** forman parte del build ni del deploy. Se aplican a mano sobre `chino-ejercicios-db`.
-- El progreso del jugador vive en localStorage. Unidades sigue en las claves `chinito.progreso.v1`, `chinito.lecciones.v1`, `chinito.examenes.v1`, `chinito.validadas.v1` y `chinito.examenes_unidad.v1` (no cambiarlas: hay progreso real). Caracteres usa `chinito.caracteres.<cosa>.v1`. Un reset de una funcionalidad no toca la otra. No se migra el progreso viejo del Apunte (`hsk1_*`).
+- El progreso del jugador vive en localStorage. Unidades sigue en las claves `chinito.progreso.v1`, `chinito.lecciones.v1`, `chinito.examenes.v1`, `chinito.validadas.v1` y `chinito.examenes_unidad.v1` (no cambiarlas: hay progreso real). Caracteres usa `chinito.caracteres.<cosa>.v1`. Videos usa `chinito.videos.progreso.v1`. Un reset de una funcionalidad no toca la otra. No se migra el progreso viejo del Apunte (`hsk1_*`).
 - Funciona offline (service worker) y es instalable en Android. Al cambiar archivos del shell, subir `VERSION` del SW.
-- Router por hash (`#/`, `#/unidades/...`, `#/caracteres/...`) para que el botón Atrás de Android recorra las pantallas.
+- Router por hash (`#/`, `#/unidades/...`, `#/caracteres/...`, `#/videos/...`) para que el botón Atrás de Android recorra las pantallas.
 - Cada push a main despliega solo. Tras desplegar: `curl -I` para verificar Content-Type (html, js, css, mp3, svg) y una prueba en vivo.
 - **Secretos**: nunca imprimir ni commitear `.api_token` ni API_TOKEN. No usar Cursor Origin.
 - El sitio viejo del Apunte sigue vivo: esta app no lo redirige.
@@ -48,3 +48,18 @@ Todo cambio de interfaz respeta esto:
 - Cambios simples: sin pruebas visuales innecesarias.
 - Explicar brevemente a Damian las decisiones de arquitectura (quiere aprender).
 - Mensajes a Damian: español rioplatense, cortos y claros.
+
+## Videos
+
+El bucket R2 `chinito-videos` es privado (r2.dev apagado). El Worker lo lee con el binding `VIDEOS`. Las claves reales son `videos/<archivo>` (`unidades-01-07` y `unidades-08-15`, cada uno con `.mp4`, `.json` y `.jpg`).
+
+- `GET /videos` devuelve `{ videos: [{ id, titulo, unidades, duracion_s, poster, video, ejercicios }] }`. Sale de los `.json` del prefijo `videos/`. `poster` y `video` son URLs del Worker (`/videos/<id>.jpg` y `.mp4`), no la clave cruda. `ejercicios` es la cantidad en D1; si la tabla todavía no existe, el catálogo igual responde y el número queda en 0.
+- `GET /videos/<nombre>` y `HEAD` sirven el objeto `videos/<nombre>`. `<nombre>` es un solo segmento (`mp4`, `json`, `jpg`, `jpeg` o `webp`): sin barras, sin `..` y sin saltar el prefijo.
+- Rango de un solo tramo, el que manda el `<video>`: `bytes=inicio-fin`, `bytes=inicio-` y `bytes=-sufijo`. Respuesta 206 con `Content-Range`, `Content-Length` y `Accept-Ranges: bytes`. Si el rango no entra (o vienen varios separados por coma), 416 con `Content-Range: bytes */tamaño`. `ETag` del objeto e `If-None-Match` → 304. El `Content-Type` sale de `httpMetadata`; si falta, de la extensión. `Cache-Control` público: 1 hora el mp4, 1 día el json y la portada.
+- `GET /videos/<id>/ejercicios` lee `ejercicios_video` en D1, ordenados.
+
+El JSON de cada video (clave R2 `videos/<id>.json`) tiene `id`, `titulo`, `unidades` (par desde–hasta), `duracion_s`, `video`, `poster`, `transcripcion` (`inicio_s`, `fin_s`, `personaje`, `hanzi`, `pinyin`, `es`) y `vocabulario` (`hanzi`, `pinyin`, `es`, `unidad`). Los subtítulos salen de esa transcripción (hanzi, pinyin y español).
+
+Los ejercicios usan los tipos que ya renderiza la app. La tabla está en `worker/migrations/0007_videos.sql` y las filas en `seed/videos/ejercicios.sql` (generadas desde `seed/videos/banco.mjs`). No forman parte del deploy: se aplican a mano sobre `chino-ejercicios-db`, en ese orden. Algunos traen `marca_s` (segundos) para volver a ver ese fragmento.
+
+Pantallas: `#/videos`, `#/videos/<id>` y `#/videos/<id>/ejercicios`. El service worker no cachea los mp4 (siempre por red, incluidos los rangos). El JSON, las portadas, el catálogo y los ejercicios sí pueden quedar en caché.

@@ -24,9 +24,11 @@ test("el service worker precachea el shell, incluida Caracteres", () => {
   const vistos = new Set();
   recorrer("/js/arranque.js", vistos);
   vistos.add("/estilos/caracteres.css");
+  vistos.add("/estilos/videos.css");
   vistos.add("/styles.css");
   const sw = fs.readFileSync(path.join(web, "sw.js"), "utf8");
   for (const url of vistos) assert.ok(sw.includes('"' + url + '"'), "falta en el SW: " + url);
-  assert.match(sw, /chinito-v13-juego/);
+  assert.match(sw, /chinito-v14-videos/);
   assert.match(sw, /\/caracteres/);
+  assert.match(sw, /pathname\.endsWith\("\.mp4"\)/);
 });
