@@ -131,6 +131,10 @@ globalThis.fetch = async (url) => {
 
 const { caracteres } =
   await import("../web/js/funcionalidades/caracteres/index.js");
+const { escapar } =
+  await import("../web/js/funcionalidades/caracteres/texto.js");
+const { ids } =
+  await import("../web/js/funcionalidades/caracteres/preguntas/registro.js");
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Azar fijo en 0: la primera opción del pool es el carácter, y el shuffle es estable.
@@ -373,5 +377,219 @@ describe("Dado las flashcards del mismo progreso", () => {
     // Entonces
     assert.deepEqual(racha, { actual: 1, record: 1 });
     assert.equal(cont.querySelector("#fc-card") !== null, true);
+  });
+});
+
+describe("Dado las rutas de Practicar", () => {
+  const RUTAS = [
+    { path: "/caracteres", vista: "categorias" },
+    { path: "/caracteres/apunte", vista: "apunte" },
+    { path: "/caracteres/aprender", vista: "aprender" },
+    { path: "/caracteres/otra", vista: null },
+  ];
+
+  for (const caso of RUTAS) {
+    test(`cuando el path es ${caso.path}, entonces la vista es ${caso.vista || "ninguna"}`, () => {
+      // Dado
+      const path = caso.path;
+
+      // Cuando
+      const hallado = caracteres.coincidir(path);
+
+      // Entonces
+      assert.deepEqual(hallado, caso.vista ? { vista: caso.vista } : null);
+    });
+  }
+
+  test("cuando el path es aprender, entonces es el modo sin scroll", () => {
+    // Dado
+    // Cuando
+    const es = caracteres.esAprendizaje("/caracteres/aprender");
+    const no = caracteres.esAprendizaje("/caracteres/apunte");
+
+    // Entonces
+    assert.equal(es, true);
+    assert.equal(no, false);
+  });
+});
+
+describe("Dado el apunte ya abierto", () => {
+  test("cuando se busca por significado y se filtra el nivel 5, entonces no queda nadie", async (t) => {
+    // Dado
+    const cont = await montarApunte(t);
+
+    // Cuando
+    cont.querySelector("#q").value = "fuego";
+    cont.querySelector("#q").dispatchEvent(new w.Event("input"));
+    await espera(150);
+    const conFuego = cont.querySelectorAll(".card").length;
+    const hanzi = cont.querySelector(".card .hz").textContent;
+    cont.querySelector("[data-lv=5]").click();
+    const frescos = cont.querySelectorAll(".card").length;
+
+    // Entonces
+    assert.equal(conFuego, 1);
+    assert.equal(hanzi, "火");
+    assert.equal(frescos, 0);
+    assert.equal(cont.textContent.includes("No encontré caracteres"), true);
+  });
+
+  test("cuando se abre una ficha y se pasa a la siguiente, entonces cambia el carácter", async (t) => {
+    // Dado
+    const cont = await montarApunte(t);
+    cont.querySelector(".card").click();
+    await espera(20);
+
+    // Cuando
+    cont.querySelector("#m-say").click();
+    cont.querySelector("#m-next").click();
+    await espera(20);
+    const hanzi = cont.querySelector("#m-h").textContent;
+    cont.querySelector("#m-prev").click();
+    await espera(20);
+
+    // Entonces
+    assert.equal(hanzi, "口");
+    assert.equal(cont.querySelector("#m-h").textContent, "人");
+    assert.equal(sonados.length >= 1, true);
+  });
+
+  test("cuando el modo repaso está activo, entonces el primer toque solo muestra la pista", async (t) => {
+    // Dado
+    const cont = await montarApunte(t);
+    cont.querySelector("#repaso").checked = true;
+    cont.querySelector("#repaso").dispatchEvent(new w.Event("change"));
+
+    // Cuando
+    cont.querySelector(".card").click();
+    const asomo = cont.querySelector(".card.peek") !== null;
+    cont.querySelector(".card").click();
+    await espera(20);
+
+    // Entonces
+    assert.equal(asomo, true);
+    assert.equal(cont.querySelector("#modal").open, true);
+  });
+
+  test("cuando se mueve el carrusel, entonces las flechas, la rueda y el teclado recorren las categorías", async (t) => {
+    // Dado
+    const cont = await montarApunte(t);
+    const chips = cont.querySelector("#chips");
+    let left = 40;
+    Object.defineProperty(chips, "scrollWidth", {
+      configurable: true,
+      get: () => 800,
+    });
+    Object.defineProperty(chips, "clientWidth", {
+      configurable: true,
+      get: () => 200,
+    });
+    Object.defineProperty(chips, "scrollLeft", {
+      configurable: true,
+      get: () => left,
+      set: (v) => {
+        left = v;
+      },
+    });
+    chips.scroll = ({ left: destino }) => {
+      left = destino;
+    };
+    const puntero = (tipo, x) => {
+      const ev = new w.MouseEvent(tipo, {
+        bubbles: true,
+        clientX: x,
+        button: 0,
+      });
+      Object.defineProperty(ev, "pointerId", { value: 1 });
+      Object.defineProperty(ev, "pointerType", { value: "mouse" });
+      return ev;
+    };
+
+    // Cuando
+    w.dispatchEvent(new w.Event("resize"));
+    cont.querySelector("#chips-next").click();
+    cont.querySelector("#chips-prev").click();
+    chips.dispatchEvent(
+      new w.WheelEvent("wheel", {
+        deltaY: 40,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+    chips.querySelector(".chip").focus();
+    chips.dispatchEvent(
+      new w.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
+    );
+    chips.dispatchEvent(
+      new w.KeyboardEvent("keydown", { key: "End", bubbles: true }),
+    );
+    chips.dispatchEvent(
+      new w.KeyboardEvent("keydown", { key: "Home", bubbles: true }),
+    );
+    chips.dispatchEvent(
+      new w.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }),
+    );
+    chips.dispatchEvent(puntero("pointerdown", 80));
+    chips.dispatchEvent(puntero("pointermove", 20));
+    chips.dispatchEvent(puntero("pointerup", 20));
+    chips.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+    chips
+      .querySelector(".chip")
+      .dispatchEvent(new w.FocusEvent("focusin", { bubbles: true }));
+    cont.querySelector(".card").classList.add("peek");
+    cont.querySelector("#repaso").checked = false;
+    cont.querySelector("#repaso").dispatchEvent(new w.Event("change"));
+    cont.querySelector(".card").click();
+    await espera(20);
+    document.dispatchEvent(
+      new w.KeyboardEvent("keydown", { key: "ArrowRight" }),
+    );
+
+    // Entonces
+    assert.equal(cont.querySelector("#modal").open, true);
+    assert.equal(cont.querySelector(".card.peek"), null);
+  });
+});
+
+describe("Dado las estrategias de pregunta", () => {
+  test("cuando el texto tiene HTML, entonces se escapa", () => {
+    // Dado
+    const crudo = 'a&b<c>"';
+
+    // Cuando
+    const seguro = escapar(crudo);
+
+    // Entonces
+    assert.equal(seguro, "a&amp;b&lt;c&gt;&quot;");
+  });
+
+  test("cuando se listan, entonces son dibujo, carácter y audio", () => {
+    // Dado
+    // Cuando
+    const lista = ids();
+
+    // Entonces
+    assert.deepEqual(lista, ["dibujo", "caracter", "audio"]);
+  });
+});
+
+describe("Dado el modo aprender con una categoría inicial", () => {
+  test("cuando se entra con ?cat=personas, entonces el filtro arranca en esa categoría", async (t) => {
+    // Dado
+    limpiarProgreso();
+    const cont = contenedorNuevo();
+    t.after(() => {
+      caracteres.desmontar();
+      cont.remove();
+    });
+
+    // Cuando
+    await caracteres.montar(cont, {
+      vista: "aprender",
+      consulta: new URLSearchParams("cat=personas"),
+    });
+
+    // Entonces
+    assert.equal(cont.querySelector("#g-cat").value, "personas");
   });
 });

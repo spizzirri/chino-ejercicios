@@ -125,8 +125,10 @@ async function cargarDatos() {
     ]);
     estado.todos = todos;
     estado.unidades = unidades;
+    return true;
   } catch (e) {
     console.warn("No pude cargar ejercicios", e);
+    return false;
   }
 }
 const deUnidad = (u) => estado.todos.filter((e) => e.unidad === u);
@@ -1421,7 +1423,17 @@ avisoOffline();
 
 let preparando = null;
 export function preparar() {
-  preparando ||= cargarDatos().then(() => precargarTeoria());
+  // Si la red falló, la próxima visita reintenta. Si no, un corte de un segundo
+  // dejaba el mapa vacío hasta el próximo evento "online".
+  if (!preparando) {
+    preparando = cargarDatos().then((ok) => {
+      if (!ok) {
+        preparando = null;
+        return;
+      }
+      precargarTeoria();
+    });
+  }
   return preparando;
 }
 

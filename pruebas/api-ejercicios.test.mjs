@@ -76,8 +76,27 @@ function crearBase(inicial = {}) {
       db.ejercicios = db.ejercicios.filter((e) => !ids.has(e.id));
       return [];
     }
-    if (sql.includes("COUNT(*) AS total"))
-      return [{ total: db.ejercicios.length }];
+    function aplicarFiltros(sqlFiltro, argsFiltro) {
+      let lista = [...db.ejercicios];
+      const params = [...argsFiltro];
+      const tomar = (marca, queda) => {
+        if (!sqlFiltro.includes(marca)) return;
+        const valor = params.shift();
+        lista = lista.filter((e) => queda(e, valor));
+      };
+      tomar("tipo = ?", (e, valor) => e.tipo === valor);
+      tomar("tema = ?", (e, valor) => e.tema === valor);
+      tomar("fecha >= ?", (e, valor) => e.fecha >= valor);
+      tomar("fecha <= ?", (e, valor) => e.fecha <= valor);
+      tomar("unidad = ?", (e, valor) => e.unidad === valor);
+      tomar("leccion = ?", (e, valor) => e.leccion === valor);
+      tomar("unidad <= ?", (e, valor) => e.unidad <= valor);
+      return { lista, params };
+    }
+    if (sql.includes("COUNT(*) AS total")) {
+      const { lista } = aplicarFiltros(sql, args);
+      return [{ total: lista.length }];
+    }
     if (sql.includes("GROUP BY tema")) {
       const map = new Map();
       for (const e of db.ejercicios)
@@ -116,13 +135,10 @@ function crearBase(inicial = {}) {
         .map((e) => ({ leccion: e.leccion, cantidad: 1 }));
     }
     if (sql.includes("FROM ejercicios") && sql.includes("ORDER BY")) {
-      let lista = [...db.ejercicios];
-      const params = [...args];
-      if (sql.includes("tipo = ?"))
-        lista = lista.filter((e) => e.tipo === params.shift());
-      if (sql.includes("tema = ?"))
-        lista = lista.filter((e) => e.tema === params.shift());
-      return lista;
+      const { lista, params } = aplicarFiltros(sql, args);
+      const limit = params.shift();
+      const offset = params.shift() || 0;
+      return lista.slice(offset, offset + limit);
     }
     throw new Error("SQL no simulada: " + sql.slice(0, 90));
   }
@@ -784,5 +800,602 @@ describe("Dado un error de la base", () => {
       error: "Error interno",
       mensaje: "disco lleno",
     });
+  });
+});
+
+function conEjercicio(cambios) {
+  return { ...EJERCICIO, opciones: [...EJERCICIO.opciones], ...cambios };
+}
+
+const RECHAZOS = [
+  {
+    detalle: "la explicación no es texto",
+    cuerpo: conEjercicio({ explicacion: 1 }),
+    errores: ["explicacion debe ser string"],
+  },
+  {
+    detalle: "el audio no es texto",
+    cuerpo: conEjercicio({ audio: 1 }),
+    errores: ["audio debe ser string"],
+  },
+  {
+    detalle: "el pinyin pasa de 1000 caracteres",
+    cuerpo: conEjercicio({ pinyin: "a".repeat(1001) }),
+    errores: ["pinyin debe ser string (máx. 1000)"],
+  },
+  {
+    detalle: "la unidad es 0",
+    cuerpo: conEjercicio({ unidad: 0 }),
+    errores: ["unidad debe ser un entero de 1 a 15"],
+  },
+  {
+    detalle: "la lección no es entera",
+    cuerpo: conEjercicio({ leccion: 1.5 }),
+    errores: ["leccion debe ser un entero de 1 a 10"],
+  },
+  {
+    detalle: "las opciones se repiten",
+    cuerpo: conEjercicio({ opciones: ["hola", "hola"], respuesta: "hola" }),
+    errores: ["opciones no puede tener repetidos"],
+  },
+  {
+    detalle: "la respuesta no está entre las opciones",
+    cuerpo: conEjercicio({ respuesta: "otro" }),
+    errores: ["respuesta debe ser una de las opciones"],
+  },
+  {
+    detalle: "la respuesta no es texto",
+    cuerpo: conEjercicio({ respuesta: 1 }),
+    errores: ["respuesta debe ser un string"],
+  },
+  {
+    detalle: "unir trae un solo par",
+    cuerpo: conEjercicio({
+      tipo: "unir_hanzi_pinyin",
+      opciones: [{ hanzi: "你", pinyin: "nǐ" }],
+      respuesta: { 你: "nǐ" },
+    }),
+    errores: ["opciones debe ser un array de 2 a 6 pares { hanzi, pinyin }"],
+  },
+  {
+    detalle: "unir manda la respuesta como texto",
+    cuerpo: conEjercicio({
+      tipo: "unir_hanzi_pinyin",
+      opciones: [
+        { hanzi: "你", pinyin: "nǐ" },
+        { hanzi: "好", pinyin: "hǎo" },
+      ],
+      respuesta: "nǐ",
+    }),
+    errores: ["respuesta debe ser un objeto { hanzi: pinyin }"],
+  },
+  {
+    detalle: "unir no mapea cada hanzi",
+    cuerpo: conEjercicio({
+      tipo: "unir_hanzi_pinyin",
+      opciones: [
+        { hanzi: "你", pinyin: "nǐ" },
+        { hanzi: "好", pinyin: "hǎo" },
+      ],
+      respuesta: { 你: "hǎo", 好: "nǐ" },
+    }),
+    errores: ["respuesta debe mapear cada hanzi de opciones a su pinyin"],
+  },
+  {
+    detalle: "la lectura no trae texto",
+    cuerpo: conEjercicio({
+      tipo: "comprension_lectora",
+      opciones: {},
+      respuesta: [],
+      audio: "你好",
+    }),
+    errores: ["opciones debe ser { texto, pinyin?, preguntas }"],
+  },
+  {
+    detalle: "el pinyin de la lectura no es texto",
+    cuerpo: conEjercicio({
+      tipo: "comprension_lectora",
+      audio: "你好。",
+      opciones: {
+        texto: "你好。",
+        pinyin: 1,
+        preguntas: [{ pregunta: "¿Saludo?", opciones: ["sí", "no"] }],
+      },
+      respuesta: ["sí"],
+    }),
+    errores: ["opciones.pinyin debe ser string"],
+  },
+  {
+    detalle: "una línea de la lectura no tiene hanzi",
+    cuerpo: conEjercicio({
+      tipo: "comprension_lectora",
+      audio: "你好。",
+      opciones: {
+        texto: "你好。",
+        lineas: [{ hanzi: "" }],
+        preguntas: [{ pregunta: "¿Saludo?", opciones: ["sí", "no"] }],
+      },
+      respuesta: ["sí"],
+    }),
+    errores: [
+      "opciones.lineas debe ser un array de 1 a 40 { hablante?, hanzi, pinyin?, es? } (hablante vacío = narración)",
+    ],
+  },
+  {
+    detalle: "la lectura no trae preguntas",
+    cuerpo: conEjercicio({
+      tipo: "comprension_lectora",
+      audio: "你好。",
+      opciones: { texto: "你好。", preguntas: [] },
+      respuesta: [],
+    }),
+    errores: ["opciones.preguntas debe tener de 1 a 5 preguntas"],
+  },
+  {
+    detalle: "una pregunta tiene una sola opción",
+    cuerpo: conEjercicio({
+      tipo: "comprension_lectora",
+      audio: "你好。",
+      opciones: {
+        texto: "你好。",
+        preguntas: [{ pregunta: "¿Saludo?", opciones: ["sí"] }],
+      },
+      respuesta: ["sí"],
+    }),
+    errores: ["pregunta 1: necesita pregunta y 2 a 6 opciones distintas"],
+  },
+  {
+    detalle: "la respuesta de la lectura no está en las opciones",
+    cuerpo: conEjercicio({
+      tipo: "comprension_lectora",
+      audio: "你好。",
+      opciones: {
+        texto: "你好。",
+        preguntas: [{ pregunta: "¿Saludo?", opciones: ["sí", "no"] }],
+      },
+      respuesta: ["capaz"],
+    }),
+    errores: [
+      "respuesta debe ser un array con la opción correcta de cada pregunta",
+    ],
+  },
+  {
+    detalle: "la lectura no trae audio",
+    cuerpo: conEjercicio({
+      tipo: "comprension_lectora",
+      opciones: {
+        texto: "你好。",
+        preguntas: [{ pregunta: "¿Saludo?", opciones: ["sí", "no"] }],
+      },
+      respuesta: ["sí"],
+    }),
+    errores: [
+      "audio es obligatorio en comprension_lectora (el párrafo para TTS)",
+    ],
+  },
+  {
+    detalle: "ordenar manda la respuesta como texto",
+    cuerpo: conEjercicio({
+      tipo: "ordenar_oracion",
+      opciones: ["我", "是"],
+      respuesta: "我是",
+    }),
+    errores: ["respuesta debe ser un array de 2 a 14 strings"],
+  },
+];
+
+describe("Dado un ejercicio que no cumple el contrato", () => {
+  for (const caso of RECHAZOS) {
+    test(`cuando ${caso.detalle}, entonces responde 400 con ese error y no guarda`, async () => {
+      // Dado
+      const db = crearBase();
+
+      // Cuando
+      const respuesta = await pedir(
+        "/ejercicios",
+        {
+          method: "POST",
+          headers: { Authorization: "Bearer " + TOKEN },
+          body: JSON.stringify(caso.cuerpo),
+        },
+        entorno(db),
+      );
+      const cuerpo = await respuesta.json();
+
+      // Entonces
+      assert.equal(respuesta.status, 400);
+      assert.deepEqual(cuerpo, {
+        error: "Validación fallida",
+        detalles: [{ index: 0, errores: caso.errores }],
+      });
+      assert.deepEqual(db.db.ejercicios, []);
+    });
+  }
+});
+
+describe("Dado un POST de ejercicios que no se puede guardar", () => {
+  test("cuando el cuerpo no es JSON, entonces responde 400", async () => {
+    // Dado
+    const db = crearBase();
+
+    // Cuando
+    const respuesta = await pedir(
+      "/ejercicios",
+      {
+        method: "POST",
+        headers: { Authorization: "Bearer " + TOKEN },
+        body: "no-json",
+      },
+      entorno(db),
+    );
+
+    // Entonces
+    assert.equal(respuesta.status, 400);
+    assert.deepEqual(await respuesta.json(), { error: "JSON inválido" });
+  });
+
+  test("cuando la lista viene vacía, entonces responde 400", async () => {
+    // Dado
+    const db = crearBase();
+
+    // Cuando
+    const respuesta = await pedir(
+      "/ejercicios",
+      {
+        method: "POST",
+        headers: { Authorization: "Bearer " + TOKEN },
+        body: "[]",
+      },
+      entorno(db),
+    );
+
+    // Entonces
+    assert.equal(respuesta.status, 400);
+    assert.deepEqual(await respuesta.json(), { error: "No hay ejercicios" });
+  });
+
+  test("cuando vienen más de 500, entonces responde 400 y no valida uno por uno", async () => {
+    // Dado
+    const db = crearBase();
+    const cuerpo = Array.from({ length: 501 }, () => ({}));
+
+    // Cuando
+    const respuesta = await pedir(
+      "/ejercicios",
+      {
+        method: "POST",
+        headers: { Authorization: "Bearer " + TOKEN },
+        body: JSON.stringify(cuerpo),
+      },
+      entorno(db),
+    );
+
+    // Entonces
+    assert.equal(respuesta.status, 400);
+    assert.deepEqual(await respuesta.json(), {
+      error: "Máximo 500 ejercicios por request",
+    });
+    assert.deepEqual(db.db.ejercicios, []);
+  });
+});
+
+describe("Dado tres ejercicios de dos unidades", () => {
+  const banco = [
+    {
+      id: "a",
+      tipo: "opcion_multiple",
+      consigna: "A",
+      opciones: "[]",
+      respuesta: '"a"',
+      tema: "saludos",
+      fecha: "2026-01-01",
+      unidad: 1,
+      leccion: 1,
+    },
+    {
+      id: "b",
+      tipo: "opcion_multiple",
+      consigna: "B",
+      opciones: "[]",
+      respuesta: '"b"',
+      tema: "despedidas",
+      fecha: "2026-02-01",
+      unidad: 2,
+      leccion: 2,
+    },
+    {
+      id: "c",
+      tipo: "ordenar_oracion",
+      consigna: "C",
+      opciones: "[]",
+      respuesta: "[]",
+      tema: "saludos",
+      fecha: "2026-03-01",
+      unidad: 1,
+      leccion: 2,
+    },
+  ];
+
+  test("cuando se filtra por tema, fechas, unidad y lección, entonces queda solo el que entra en todos", async () => {
+    // Dado
+    const db = crearBase({ ejercicios: banco });
+
+    // Cuando
+    const respuesta = await pedir(
+      "/ejercicios?tema=saludos&desde=2026-01-15&hasta=2026-06-01&unidad=1&leccion=2&unidad_hasta=2",
+      undefined,
+      entorno(db),
+    );
+    const cuerpo = await respuesta.json();
+
+    // Entonces
+    assert.equal(respuesta.status, 200);
+    assert.deepEqual(
+      cuerpo.ejercicios.map((e) => e.id),
+      ["c"],
+    );
+    assert.equal(cuerpo.total, 1);
+  });
+
+  test("cuando el límite es 0 y el offset es negativo, entonces la página usa 100 y arranca en 0", async () => {
+    // Dado
+    const db = crearBase({ ejercicios: banco });
+
+    // Cuando
+    const respuesta = await pedir(
+      "/ejercicios?limit=0&offset=-3",
+      undefined,
+      entorno(db),
+    );
+    const cuerpo = await respuesta.json();
+
+    // Entonces
+    assert.deepEqual(
+      cuerpo.ejercicios.map((e) => e.id),
+      ["a", "b", "c"],
+    );
+    assert.equal(cuerpo.total, 3);
+  });
+
+  test("cuando el límite es 1, entonces vuelve solo el primero", async () => {
+    // Dado
+    const db = crearBase({ ejercicios: banco });
+
+    // Cuando
+    const respuesta = await pedir(
+      "/ejercicios?limit=1",
+      undefined,
+      entorno(db),
+    );
+    const cuerpo = await respuesta.json();
+
+    // Entonces
+    assert.deepEqual(
+      cuerpo.ejercicios.map((e) => e.id),
+      ["a"],
+    );
+    assert.equal(cuerpo.total, 3);
+  });
+});
+
+describe("Dado la limpieza y las rutas que no son GET", () => {
+  test("cuando limpiar no trae JSON, entonces responde 400", async () => {
+    // Dado
+    const db = crearBase();
+
+    // Cuando
+    const respuesta = await pedir(
+      "/ejercicios/limpiar",
+      {
+        method: "POST",
+        headers: { Authorization: "Bearer " + TOKEN },
+        body: "{",
+      },
+      entorno(db),
+    );
+
+    // Entonces
+    assert.equal(respuesta.status, 400);
+    assert.deepEqual(await respuesta.json(), { error: "JSON inválido" });
+  });
+
+  test("cuando limpiar no trae conservar, entonces responde 400", async () => {
+    // Dado
+    const db = crearBase();
+
+    // Cuando
+    const respuesta = await pedir(
+      "/ejercicios/limpiar",
+      {
+        method: "POST",
+        headers: { Authorization: "Bearer " + TOKEN },
+        body: "{}",
+      },
+      entorno(db),
+    );
+
+    // Entonces
+    assert.equal(respuesta.status, 400);
+    assert.deepEqual(await respuesta.json(), {
+      error: "Falta conservar: [ids]",
+    });
+  });
+
+  test("cuando se pide un ejercicio con POST, entonces responde 405", async () => {
+    // Dado
+    // Cuando
+    const respuesta = await pedir("/ejercicios/e1", { method: "POST" });
+
+    // Entonces
+    assert.equal(respuesta.status, 405);
+    assert.deepEqual(await respuesta.json(), { error: "Método no permitido" });
+  });
+
+  test("cuando el preflight no es de la API, entonces responde 204", async () => {
+    // Dado
+    // Cuando
+    const respuesta = await pedir("/styles.css", { method: "OPTIONS" });
+
+    // Entonces
+    assert.equal(respuesta.status, 204);
+    assert.equal(respuesta.headers.get("access-control-allow-origin"), "*");
+  });
+
+  test("cuando se borra una unidad con DELETE, entonces responde 405", async () => {
+    // Dado
+    // Cuando
+    const respuesta = await pedir("/unidades/1", { method: "DELETE" });
+
+    // Entonces
+    assert.equal(respuesta.status, 405);
+    assert.deepEqual(await respuesta.json(), { error: "Método no permitido" });
+  });
+});
+
+describe("Dado una teoría que todavía no tiene ejercicios", () => {
+  test("cuando se lista el mapa, entonces la unidad aparece con cantidad 0", async () => {
+    // Dado
+    const db = crearBase();
+    const env = entorno(db);
+    await pedir(
+      "/unidades/teoria",
+      {
+        method: "POST",
+        headers: { Authorization: "Bearer " + TOKEN },
+        body: JSON.stringify({ ...TEORIA, unidad: 4 }),
+      },
+      env,
+    );
+
+    // Cuando
+    const respuesta = await pedir("/unidades", undefined, env);
+    const cuerpo = await respuesta.json();
+
+    // Entonces
+    assert.deepEqual(cuerpo.unidades, [
+      {
+        unidad: 4,
+        cantidad: 0,
+        tema: null,
+        titulo: "你好",
+        titulo_es: "Hola",
+        lecciones: [{ numero: 1, titulo: "Saludos", cantidad: 0 }],
+      },
+    ]);
+  });
+});
+
+const TEORIAS_ROTAS = [
+  {
+    detalle: "no trae objetivos",
+    cambios: { objetivos: [] },
+    error: "objetivos debe ser un array de strings",
+  },
+  {
+    detalle: "una lección no tiene descripción",
+    cambios: { lecciones: [{ numero: 1, titulo: "Saludos" }] },
+    error: "lecciones debe ser un array de { numero, titulo, descripcion }",
+  },
+  {
+    detalle: "el vocabulario no tiene pinyin",
+    cambios: { vocabulario: [{ hanzi: "你", significado: "vos" }] },
+    error: "vocabulario debe ser un array de { hanzi, pinyin, significado }",
+  },
+  {
+    detalle: "la gramática no trae ejemplos",
+    cambios: { gramatica: [{ titulo: "你好", explicacion: "saludo" }] },
+    error:
+      "gramatica debe ser un array de { titulo, explicacion, estructura?, ejemplos: [{ hanzi, pinyin, es }] }",
+  },
+  {
+    detalle: "un diálogo no tiene líneas",
+    cambios: { dialogos: [{ titulo: "Encuentro" }] },
+    error:
+      "dialogos debe ser un array de { titulo, contexto, lineas: [{ hablante, hanzi, pinyin, es }] }",
+  },
+];
+
+describe("Dado una teoría incompleta", () => {
+  for (const caso of TEORIAS_ROTAS) {
+    test(`cuando ${caso.detalle}, entonces no se guarda`, async () => {
+      // Dado
+      const db = crearBase();
+
+      // Cuando
+      const respuesta = await pedir(
+        "/unidades/teoria",
+        {
+          method: "POST",
+          headers: { Authorization: "Bearer " + TOKEN },
+          body: JSON.stringify({ ...TEORIA, ...caso.cambios }),
+        },
+        entorno(db),
+      );
+      const cuerpo = await respuesta.json();
+
+      // Entonces
+      assert.equal(respuesta.status, 400);
+      assert.deepEqual(cuerpo.detalles[0].errores, [caso.error]);
+      assert.deepEqual(db.db.teoria, []);
+    });
+  }
+
+  test("cuando el cuerpo no es JSON, entonces responde 400", async () => {
+    // Dado
+    const db = crearBase();
+
+    // Cuando
+    const respuesta = await pedir(
+      "/unidades/1",
+      {
+        method: "PUT",
+        headers: { Authorization: "Bearer " + TOKEN },
+        body: "{",
+      },
+      entorno(db),
+    );
+
+    // Entonces
+    assert.equal(respuesta.status, 400);
+    assert.deepEqual(await respuesta.json(), { error: "JSON inválido" });
+  });
+
+  test("cuando la lista de unidades viene vacía, entonces responde 400", async () => {
+    // Dado
+    const db = crearBase();
+
+    // Cuando
+    const respuesta = await pedir(
+      "/unidades/teoria",
+      {
+        method: "POST",
+        headers: { Authorization: "Bearer " + TOKEN },
+        body: "[]",
+      },
+      entorno(db),
+    );
+
+    // Entonces
+    assert.equal(respuesta.status, 400);
+    assert.deepEqual(await respuesta.json(), {
+      error: "Mandá de 1 a 50 unidades",
+    });
+  });
+
+  test("cuando no trae el token, entonces responde 401", async () => {
+    // Dado
+    const db = crearBase();
+
+    // Cuando
+    const respuesta = await pedir(
+      "/unidades/teoria",
+      { method: "POST", body: JSON.stringify(TEORIA) },
+      entorno(db),
+    );
+
+    // Entonces
+    assert.equal(respuesta.status, 401);
+    assert.deepEqual(await respuesta.json(), { error: "No autorizado" });
+    assert.deepEqual(db.db.teoria, []);
   });
 });

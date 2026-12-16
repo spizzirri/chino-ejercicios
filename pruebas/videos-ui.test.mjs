@@ -33,6 +33,7 @@ const { montarEjercicios } =
   await import("../web/js/funcionalidades/videos/ejercicios.js");
 const { traerVideos, traerGuion, traerEjercicios } =
   await import("../web/js/funcionalidades/videos/repositorio.js");
+const { videos } = await import("../web/js/funcionalidades/videos/index.js");
 
 function limpiar() {
   w.localStorage.clear();
@@ -413,5 +414,76 @@ describe("Dado el repositorio de videos", () => {
 
     // Entonces
     assert.equal(error, "HTTP 500");
+  });
+});
+
+describe("Dado la funcionalidad Videos", () => {
+  test("cuando el hash es la lista, entonces muestra el catálogo", async () => {
+    // Dado
+    responder("/videos", {
+      videos: [
+        {
+          id: "unidades-01-07",
+          titulo: "Unidades 1 a 7",
+          unidades: [1, 7],
+          duracion_s: 10,
+          poster: "/videos/unidades-01-07.jpg",
+          ejercicios: 0,
+        },
+      ],
+    });
+    const cont = document.createElement("div");
+    document.body.append(cont);
+
+    // Cuando
+    await videos.montar(cont, { vista: "lista" });
+
+    // Entonces
+    assert.equal(cont.textContent.includes("Unidades 1 a 7"), true);
+    videos.desmontar();
+    cont.remove();
+  });
+
+  test("cuando se desmonta antes de que llegue el guion, entonces no pinta el error", async () => {
+    // Dado
+    let soltar;
+    globalThis.fetch = () =>
+      new Promise((resolve) => {
+        soltar = resolve;
+      });
+    const cont = document.createElement("div");
+    document.body.append(cont);
+    const pendiente = videos.montar(cont, {
+      vista: "ver",
+      id: "unidades-01-07",
+    });
+
+    // Cuando
+    videos.desmontar();
+    soltar(new Response("no", { status: 404 }));
+    await pendiente;
+
+    // Entonces
+    assert.equal(cont.textContent.includes("Cargando el video"), true);
+    assert.equal(cont.textContent.includes("No encontré"), false);
+    cont.remove();
+  });
+
+  test("cuando el hash es ejercicios y la API falla, entonces avisa", async () => {
+    // Dado
+    globalThis.fetch = async () => new Response("no", { status: 500 });
+    const cont = document.createElement("div");
+    document.body.append(cont);
+
+    // Cuando
+    await videos.montar(cont, { vista: "ejercicios", id: "unidades-01-07" });
+
+    // Entonces
+    assert.equal(
+      cont.textContent.includes("No pude traer los ejercicios."),
+      true,
+    );
+    videos.desmontar();
+    cont.remove();
   });
 });

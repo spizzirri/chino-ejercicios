@@ -1,8 +1,9 @@
 {
   "name": "chino-ejercicios",
   "private": true,
+  "type": "module",
   "scripts": {
-    "test": "node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-include=web/js/**/*.js --test-coverage-include=worker/src/**/*.js --test-coverage-include=worker/src/**/*.mjs pruebas/*.test.mjs && node scripts/test-bloqueo.mjs && node scripts/test-lineas.mjs && node scripts/test-ordenar-teoria.mjs && node scripts/test-audio.mjs",
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=90 --test-coverage-functions=90 --test-coverage-branches=80 --test-coverage-include='web/js/**/*.js' --test-coverage-include='worker/src/**/*.js' --test-coverage-include='worker/src/**/*.mjs' --test-coverage-include='worker/src/index.js' pruebas/*.test.mjs && node scripts/test-bloqueo.mjs && node scripts/test-lineas.mjs && node scripts/test-ordenar-teoria.mjs && node scripts/test-audio.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

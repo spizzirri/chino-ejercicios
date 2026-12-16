@@ -523,3 +523,43 @@ describe("Dado el catálogo de videos", () => {
     });
   });
 });
+
+describe("Dado un nombre de archivo que no se puede decodificar", () => {
+  test("cuando el path trae un escape a medias, entonces responde 404", async () => {
+    // Dado
+    // Cuando
+    const respuesta = await pedir("/videos/%E0%A4");
+
+    // Entonces
+    assert.equal(respuesta.status, 404);
+    assert.deepEqual(await respuesta.json(), { error: "No encontrado" });
+  });
+});
+
+describe("Dado un JSON de video que no se puede leer", () => {
+  test("cuando el catálogo lo encuentra, entonces lo saltea y sigue con el resto", async () => {
+    // Dado
+    const env = baseDeVideos();
+    env.VIDEOS = bucketFalso({
+      "videos/roto.json": {
+        bytes: new TextEncoder().encode("{"),
+        httpEtag: '"malo"',
+      },
+      "videos/unidades-01-07.json": {
+        bytes: guion,
+        httpEtag: '"j1"',
+        httpMetadata: { contentType: "application/json" },
+      },
+    });
+
+    // Cuando
+    const respuesta = await pedir("/videos", undefined, env);
+    const cuerpo = await respuesta.json();
+
+    // Entonces
+    assert.deepEqual(
+      cuerpo.videos.map((v) => v.id),
+      ["unidades-01-07"],
+    );
+  });
+});

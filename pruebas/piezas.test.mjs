@@ -19,7 +19,8 @@ const { montarCategorias } =
   await import("../web/js/funcionalidades/caracteres/categorias.js");
 const { menu } = await import("../web/js/funcionalidades/menu/inicio.js");
 const { registrar } = await import("../web/js/nucleo/registro.js");
-const { traerEjercicios, traerUnidad } = await import("../web/js/api.js");
+const { traerEjercicios, traerTemas, traerUnidad } =
+  await import("../web/js/api.js");
 const { armarExamenUnidad } = await import("../web/js/examen.js");
 const { construirDic, segmentar, silabas } =
   await import("../web/js/palabras.js");
@@ -62,7 +63,10 @@ describe("Dado la grilla de categorías", () => {
     const cont = document.createElement("div");
 
     // Cuando
-    montarCategorias(cont, { datos: { categorias: [], caracteres: [] } });
+    const soltar = montarCategorias(cont, {
+      datos: { categorias: [], caracteres: [] },
+    });
+    soltar();
 
     // Entonces
     assert.equal(
@@ -105,6 +109,28 @@ describe("Dado la grilla de categorías", () => {
       tarjeta.querySelector(".cat-cuenta").textContent,
       "2 caracteres",
     );
+  });
+
+  test("cuando la categoría no tiene hanzi y tiene un solo carácter, entonces la cuenta es singular", () => {
+    // Dado
+    const cont = document.createElement("div");
+    const datos = {
+      categorias: [{ id: "nueva", nombre: "Nueva" }],
+      caracteres: [{ categoria: "nueva" }],
+    };
+
+    // Cuando
+    const soltar = montarCategorias(cont, { datos });
+    soltar();
+    const tarjeta = cont.querySelector(".cat-card");
+
+    // Entonces
+    assert.equal(tarjeta.getAttribute("aria-label"), "Nueva, 1 caracteres");
+    assert.equal(
+      tarjeta.querySelector(".cat-cuenta").textContent,
+      "1 carácter",
+    );
+    assert.equal(tarjeta.querySelector(".cat-zh").textContent, "");
   });
 });
 
@@ -155,6 +181,51 @@ describe("Dado la API del cliente", () => {
     assert.equal(pedidos[0].includes("leccion=2"), true);
   });
 
+  test("cuando el banco pasa de una página, entonces junta los lotes hasta el total", async () => {
+    // Dado
+    const pedidos = [];
+    globalThis.fetch = async (url) => {
+      pedidos.push(String(url));
+      const offset = Number(
+        new URL(url, "https://x").searchParams.get("offset"),
+      );
+      const ejercicios =
+        offset === 0
+          ? Array.from({ length: 500 }, (_, i) => ({ id: "e" + i }))
+          : [{ id: "ultimo" }];
+      return new Response(JSON.stringify({ ejercicios, total: 501 }), {
+        status: 200,
+      });
+    };
+
+    // Cuando
+    const lista = await traerEjercicios({
+      tema: "saludos",
+      tipo: "opcion_multiple",
+      unidad_hasta: 2,
+    });
+
+    // Entonces
+    assert.equal(lista.length, 501);
+    assert.equal(lista[500].id, "ultimo");
+    assert.equal(pedidos.length, 2);
+    assert.equal(pedidos[0].includes("tema=saludos"), true);
+    assert.equal(pedidos[0].includes("tipo=opcion_multiple"), true);
+    assert.equal(pedidos[0].includes("unidad_hasta=2"), true);
+  });
+
+  test("cuando la API no manda temas, entonces la lista queda vacía", async () => {
+    // Dado
+    globalThis.fetch = async () =>
+      new Response(JSON.stringify({}), { status: 200 });
+
+    // Cuando
+    const temas = await traerTemas();
+
+    // Entonces
+    assert.deepEqual(temas, []);
+  });
+
   test("cuando la unidad no trae teoría, entonces traerUnidad falla", async () => {
     // Dado
     globalThis.fetch = async () =>
@@ -168,6 +239,23 @@ describe("Dado la API del cliente", () => {
 
     // Entonces
     assert.equal(error, "sin teoría");
+  });
+
+  test("cuando se piden los temas, entonces devuelve la lista de la API", async () => {
+    // Dado
+    globalThis.fetch = async () =>
+      new Response(
+        JSON.stringify({ temas: [{ tema: "saludos", cantidad: 2 }] }),
+        {
+          status: 200,
+        },
+      );
+
+    // Cuando
+    const temas = await traerTemas();
+
+    // Entonces
+    assert.deepEqual(temas, [{ tema: "saludos", cantidad: 2 }]);
   });
 });
 
@@ -225,5 +313,49 @@ describe("Dado un vocabulario de dos palabras", () => {
     // Entonces
     assert.equal(primero, segundo);
     assert.equal(primero.palabras.has("你"), true);
+  });
+
+  test("cuando falta una unidad del rango, entonces no reutiliza el diccionario", async () => {
+    // Dado
+    usarProveedor(async (n) =>
+      n === 1
+        ? { vocabulario: [{ hanzi: "你", pinyin: "nǐ", significado: "vos" }] }
+        : null,
+    );
+
+    // Cuando
+    const primero = await diccionarioHasta(2);
+    const segundo = await diccionarioHasta(2);
+
+    // Entonces
+    assert.equal(primero === segundo, false);
+    assert.equal(primero.palabras.has("你"), true);
+    assert.equal(segundo.palabras.has("你"), true);
+  });
+});
+
+describe("Dado un texto con letras y un carácter suelto", () => {
+  test("cuando se segmenta, entonces las letras van aparte y el carácter sin ficha no tiene pinyin", () => {
+    // Dado
+    const dic = construirDic([
+      { hanzi: "你", pinyin: "nǐ", significado: "vos" },
+    ]);
+
+    // Cuando
+    const partes = segmentar("ab你水", dic);
+
+    // Entonces
+    assert.deepEqual(
+      partes.map((p) => ({
+        t: p.t,
+        han: p.han,
+        pinyin: p.entrada && p.entrada.pinyin,
+      })),
+      [
+        { t: "ab", han: false, pinyin: null },
+        { t: "你", han: true, pinyin: "nǐ" },
+        { t: "水", han: true, pinyin: null },
+      ],
+    );
   });
 });
