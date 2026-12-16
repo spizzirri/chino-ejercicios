@@ -171,6 +171,14 @@ const RUTAS = [
     ruta: "/videos/unidades-08-15/ejercicios",
     vista: { vista: "ejercicios", id: "unidades-08-15" },
   },
+  {
+    ruta: "/videos/2026-12-16_unidades-01-07",
+    vista: { vista: "ver", id: "2026-12-16_unidades-01-07" },
+  },
+  {
+    ruta: "/videos/2026-12-16_unidades-01-07/ejercicios",
+    vista: { vista: "ejercicios", id: "2026-12-16_unidades-01-07" },
+  },
   { ruta: "/videos/../secreto", vista: null },
   { ruta: "/unidades", vista: null },
 ];
