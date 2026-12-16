@@ -1,6 +1,7 @@
 // Worker de Chinito HSK 1: API de ejercicios y caracteres (D1) + estáticos de la PWA.
 import { autorizado } from "./auth.mjs";
 import { responderCaracteres } from "./caracteres.mjs";
+import { responderVideos } from "./videos.mjs";
 const TIPOS = ["opcion_multiple", "unir_hanzi_pinyin", "ordenar_oracion", "escuchar_elegir", "comprension_lectora"];
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -230,10 +231,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
-    const esApi = path === "/ejercicios" || path.startsWith("/ejercicios/") || path === "/temas" || path === "/unidades" || path.startsWith("/unidades/") || path === "/caracteres" || path.startsWith("/caracteres/");
+    const esApi = path === "/ejercicios" || path.startsWith("/ejercicios/") || path === "/temas" || path === "/unidades" || path.startsWith("/unidades/") || path === "/caracteres" || path.startsWith("/caracteres/") || path === "/videos" || path.startsWith("/videos/");
     if (esApi && request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     try {
       if (path === "/caracteres" || path.startsWith("/caracteres/")) return await responderCaracteres(request, env, path);
+      if (path === "/videos" || path.startsWith("/videos/")) return await responderVideos(request, env, path);
       if (path === "/ejercicios") {
         if (request.method === "GET") return await listar(url, env);
         if (request.method === "POST") return await guardar(request, env);

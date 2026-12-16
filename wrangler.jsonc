@@ -12,8 +12,14 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "single-page-application",
-    "run_worker_first": ["/ejercicios", "/ejercicios/*", "/temas", "/unidades", "/unidades/*", "/caracteres", "/caracteres/*"]
+    "run_worker_first": ["/ejercicios", "/ejercicios/*", "/temas", "/unidades", "/unidades/*", "/caracteres", "/caracteres/*", "/videos", "/videos/*"]
   },
+  "r2_buckets": [
+    {
+      "binding": "VIDEOS",
+      "bucket_name": "chinito-videos"
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",
