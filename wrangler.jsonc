@@ -46,7 +46,7 @@
   // VAPID_PRIVATE_KEY es un secret (npx wrangler secret put). No va acá.
   // La pública sale de `node scripts/generar-vapid.mjs`. Pegala en VAPID_PUBLIC_KEY.
   "vars": {
-    "VAPID_PUBLIC_KEY": "",
+    "VAPID_PUBLIC_KEY": "BBGh-60AhavpW8_MH0n7L6nIwEgaiQsB_M6ZHZquz6c4LwAVIG5ePfAWUi8vnyj2SaeB59Y-aL81DWiYFthJEKg",
     "VAPID_SUBJECT": "https://chino-ejercicios.spizzirri.workers.dev",
   },
 }
