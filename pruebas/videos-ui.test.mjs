@@ -130,6 +130,59 @@ describe("Dado la lista de videos", () => {
     );
     assert.equal(cont.querySelectorAll(".estrella").length, 3);
     assert.equal(cont.querySelectorAll(".estrella.llena").length, 0);
+    assert.equal(cont.querySelector(".chip.nuevo"), null);
+  });
+
+  test("cuando un video tiene menos de 7 días, entonces muestra el badge Nuevo", async () => {
+    // Dado
+    limpiar();
+    const hoy = new Date();
+    const dia = (desplazamiento) => {
+      const fecha = new Date(
+        hoy.getFullYear(),
+        hoy.getMonth(),
+        hoy.getDate() + desplazamiento,
+      );
+      const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+      const numero = String(fecha.getDate()).padStart(2, "0");
+      return fecha.getFullYear() + "-" + mes + "-" + numero;
+    };
+    const ficha = (id, titulo, fecha) => ({
+      id,
+      titulo,
+      unidades: [1, 2],
+      duracion_s: 60,
+      poster: "/videos/" + id + ".jpg",
+      video: "/videos/" + id + ".mp4",
+      ejercicios: 1,
+      fecha,
+    });
+    responder("/videos", {
+      videos: [
+        ficha("recien", "Recién", dia(0)),
+        ficha("viejo", "Viejo", dia(-7)),
+        ficha("sin-fecha", "Sin fecha"),
+      ],
+    });
+    const cont = document.createElement("div");
+
+    // Cuando
+    await montarLista(cont, { vigente: () => true });
+    const tarjetas = [...cont.querySelectorAll(".video-card")].map(
+      (tarjeta) => ({
+        titulo: tarjeta.querySelector("h3").textContent,
+        nuevo: tarjeta.querySelector(".chip.nuevo")
+          ? tarjeta.querySelector(".chip.nuevo").textContent
+          : null,
+      }),
+    );
+
+    // Entonces
+    assert.deepEqual(tarjetas, [
+      { titulo: "Recién", nuevo: "Nuevo" },
+      { titulo: "Viejo", nuevo: null },
+      { titulo: "Sin fecha", nuevo: null },
+    ]);
   });
 
   test("cuando la API falla, entonces se avisa y no se inventa un video", async () => {

@@ -78,7 +78,7 @@ describe("Dado el service worker y los módulos que carga el arranque", () => {
     const version = shell.version;
 
     // Entonces
-    assert.equal(version, "chinito-v14-videos");
+    assert.equal(version, "chinito-v15-videos");
   });
 
   test("cuando se mira el precache, entonces ningún mp4 queda adentro y el fetch los pide siempre a la red", () => {

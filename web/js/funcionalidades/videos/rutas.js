@@ -1,5 +1,6 @@
 // Rutas de Videos. Sin imports para poder probarla sola.
-const ID = "([a-z0-9]+(?:-[a-z0-9]+)*)";
+// Mismo patrón que PATRON_ID del Worker: slug o AAAA-MM-DD_unidades-XX-YY.
+const ID = "([a-z0-9]+(?:[-_][a-z0-9]+)*)";
 
 export function coincidir(path) {
   if (path === "/videos") return { vista: "lista" };
