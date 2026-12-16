@@ -51,13 +51,14 @@ Todo cambio de interfaz respeta esto:
 
 ## Pruebas y entrega
 
+- **Regla obligatoria.** Todo cambio de la aplicación, sea un desarrollo nuevo o una modificación, incluye pruebas unitarias (convención Dado / Cuando / Entonces) que validen el funcionamiento. Hay que revisar que esas pruebas existan y que `npm run ci` pase en verde antes de pedir el merge.
 - `npm test` debe pasar antes de mergear. En Workers Builds el comando de build es `npm test` y el de deploy sigue siendo `npx wrangler deploy`.
 - Todo PR a main tiene que pasar `npm run ci` (lo corre GitHub Actions en `.github/workflows/ci.yml`, y se puede correr igual en la máquina). El pipeline, en este orden:
   - `npm run lint`: ESLint flat config, `eslint:recommended`, con globals de browser, service worker o node según la carpeta.
   - `npm run format:check`: Prettier. El CSS no entra: lo mira Stylelint.
   - `npm run stylelint`: `stylelint-config-standard`, con las reglas de formato apagadas para no pelearse con el CSS que ya está.
   - `npm run html`: html-validate sobre los HTML.
-  - `npm test`: pruebas de `node:test` con cobertura de líneas. El umbral es 80 % sobre los módulos de `web/js` y `worker/src` que la suite carga. Si baja, el comando falla. Después corren los chequeos de corpus de `scripts/test-*.mjs`.
+  - `npm test`: pruebas de `node:test` con cobertura. Los globs van entre comillas para que el shell no los expanda: así entran todos los fuentes de `web/js` y de `worker/src`, incluido `worker/src/index.js`. Umbrales: 90 % de líneas, 90 % de funciones y 80 % de ramas. Si bajan, el comando falla. Después corren los chequeos de corpus de `scripts/test-*.mjs`.
   - `npm run validate`: JSON de `seed/` y `schema/`, manifiesto PWA (íconos en disco, `standalone`) y que cada URL de `SHELL` exista. Las migraciones y los SQL de `seed/` se aplican a un D1 local nuevo (`wrangler d1 execute --local`).
   - `npm run secrets`: gitleaks. El token de la API no va en el repo.
   - `npm run audit:high`: `npm audit` desde high, solo devDependencies.

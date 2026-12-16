@@ -387,3 +387,199 @@ describe("Dado un POST a /caracteres", () => {
     assert.deepEqual(db.db.caracteres, []);
   });
 });
+
+function postCaracter(db, cuerpo, path = "/caracteres") {
+  return responderCaracteres(
+    new Request("https://x" + path, {
+      method: "POST",
+      headers: { Authorization: "Bearer secreto-de-prueba" },
+      body: typeof cuerpo === "string" ? cuerpo : JSON.stringify(cuerpo),
+    }),
+    entornoCon(db),
+    path,
+  );
+}
+
+const CARACTERES_ROTOS = [
+  {
+    detalle: "el cuerpo no es un objeto",
+    cuerpo: null,
+    errores: ["el carácter debe ser un objeto"],
+  },
+  {
+    detalle: "el nivel está fuera de rango",
+    cuerpo: { ...CARACTER_VALIDO, nivel: 0 },
+    errores: ["nivel debe ser un entero de 1 a 9"],
+  },
+  {
+    detalle: "el orden es negativo",
+    cuerpo: { ...CARACTER_VALIDO, orden: -1 },
+    errores: ["orden debe ser un entero >= 0"],
+  },
+  {
+    detalle: "el uso no es texto",
+    cuerpo: { ...CARACTER_VALIDO, uso: 1 },
+    errores: ["uso debe ser string (máx. 2000)"],
+  },
+  {
+    detalle: "la mnemotecnia no es texto",
+    cuerpo: { ...CARACTER_VALIDO, mnemotecnia: 1 },
+    errores: ["mnemotecnia debe ser string (máx. 2000)"],
+  },
+  {
+    detalle: "los radicales no son pares",
+    cuerpo: { ...CARACTER_VALIDO, radicales: [["solo"]] },
+    errores: ["radicales debe ser una lista de pares [símbolo, nombre]"],
+  },
+  {
+    detalle: "el ejemplo no es una terna",
+    cuerpo: { ...CARACTER_VALIDO, ejemplo: ["solo"] },
+    errores: ["ejemplo debe ser [hanzi, pinyin, español]"],
+  },
+  {
+    detalle: "hay más de 12 ejemplos",
+    cuerpo: {
+      ...CARACTER_VALIDO,
+      ejemplos: Array.from({ length: 13 }, () => ["你。", "nǐ", "vos"]),
+    },
+    errores: [
+      "ejemplos debe ser una lista de hasta 12 [hanzi, pinyin, español]",
+    ],
+  },
+  {
+    detalle: "el SVG no tiene el viewBox de los trazos",
+    cuerpo: { ...CARACTER_VALIDO, ilustracion: "<svg></svg>" },
+    errores: ['ilustracion tiene que usar viewBox="0 0 400 400"'],
+  },
+  {
+    detalle: "los trazos no están en #171717",
+    cuerpo: {
+      ...CARACTER_VALIDO,
+      ilustracion:
+        '<svg viewBox="0 0 400 400"><g class="trazos" stroke="#000"></g></svg>',
+    },
+    errores: ["los trazos tienen que seguir en #171717"],
+  },
+];
+
+describe("Dado un carácter que no cumple el contrato", () => {
+  for (const caso of CARACTERES_ROTOS) {
+    test(`cuando ${caso.detalle}, entonces responde 400 y no guarda`, async () => {
+      // Dado
+      const db = baseDePrueba();
+
+      // Cuando
+      const respuesta = await postCaracter(db, caso.cuerpo);
+      const cuerpo = await respuesta.json();
+
+      // Entonces
+      assert.equal(respuesta.status, 400);
+      assert.deepEqual(cuerpo, {
+        error: "Validación fallida",
+        detalles: [{ index: 0, errores: caso.errores }],
+      });
+      assert.deepEqual(db.db.caracteres, []);
+    });
+  }
+});
+
+describe("Dado un alta de caracteres", () => {
+  test("cuando el JSON está roto, entonces responde 400", async () => {
+    // Dado
+    const db = baseDePrueba();
+
+    // Cuando
+    const respuesta = await postCaracter(db, "{");
+
+    // Entonces
+    assert.equal(respuesta.status, 400);
+    assert.deepEqual(await respuesta.json(), { error: "JSON inválido" });
+  });
+
+  test("cuando la lista viene vacía, entonces responde 400", async () => {
+    // Dado
+    const db = baseDePrueba();
+
+    // Cuando
+    const respuesta = await postCaracter(db, []);
+
+    // Entonces
+    assert.equal(respuesta.status, 400);
+    assert.deepEqual(await respuesta.json(), { error: "No hay caracteres" });
+  });
+
+  test("cuando no se manda el orden, entonces usa el siguiente de la base", async () => {
+    // Dado
+    const db = baseDePrueba({
+      caracteres: [
+        {
+          hanzi: "我",
+          pinyin: "wǒ",
+          significado: "yo",
+          categoria: "pronombres",
+          nivel: 2,
+          orden: 4,
+          uso: null,
+          radicales: "[]",
+          mnemotecnia: "",
+        },
+      ],
+    });
+    const { orden: _orden, ...sinOrden } = CARACTER_VALIDO;
+
+    // Cuando
+    const respuesta = await postCaracter(db, sinOrden);
+
+    // Entonces
+    assert.equal(respuesta.status, 201);
+    assert.equal(db.db.caracteres.find((c) => c.hanzi === "你").orden, 5);
+  });
+
+  test("cuando el método no es GET ni POST, entonces responde 405", async () => {
+    // Dado
+    const db = baseDePrueba();
+
+    // Cuando
+    const respuesta = await responderCaracteres(
+      new Request("https://x/caracteres", { method: "PUT" }),
+      entornoCon(db),
+      "/caracteres",
+    );
+
+    // Entonces
+    assert.equal(respuesta.status, 405);
+    assert.deepEqual(await respuesta.json(), { error: "Método no permitido" });
+  });
+
+  test("cuando el hanzi de la ilustración está mal escapado, entonces responde 400", async () => {
+    // Dado
+    const db = baseDePrueba();
+
+    // Cuando
+    const respuesta = await responderCaracteres(
+      new Request("https://x/caracteres/%/ilustracion"),
+      entornoCon(db),
+      "/caracteres/%/ilustracion",
+    );
+
+    // Entonces
+    assert.equal(respuesta.status, 400);
+    assert.deepEqual(await respuesta.json(), { error: "hanzi inválido" });
+  });
+
+  test("cuando la ruta no es la lista ni la ilustración, entonces responde 404", async () => {
+    // Dado
+    const db = baseDePrueba();
+
+    // Cuando
+    const respuesta = await responderCaracteres(
+      new Request("https://x/caracteres/nada"),
+      entornoCon(db),
+      "/caracteres/nada",
+    );
+
+    // Entonces
+    assert.equal(respuesta.status, 404);
+    assert.deepEqual(await respuesta.json(), { error: "No encontrado" });
+  });
+});

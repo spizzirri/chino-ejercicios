@@ -231,3 +231,65 @@ describe("Dado las vidas de una partida", () => {
     assert.equal(storage.examenAprobado(13, 14, 0), false);
   });
 });
+
+describe("Dado un progreso guardado con JSON roto", () => {
+  test("cuando se lee, entonces vuelve el progreso vacío", () => {
+    // Dado
+    mem.set("chinito.progreso.v1", "{");
+
+    // Cuando
+    const progreso = storage.cargar();
+
+    // Entonces
+    assert.deepEqual(progreso, {
+      ejercicios: {},
+      racha: 0,
+      mejorRacha: 0,
+      temas: {},
+    });
+  });
+});
+
+describe("Dado ejercicios ya respondidos y otros nuevos", () => {
+  test("cuando se prioriza, entonces van primero los nuevos, después los fallados y al final los bien", () => {
+    // Dado
+    mem.clear();
+    storage.registrar({ id: "bien", tema: "t" }, true);
+    storage.registrar({ id: "mal", tema: "t" }, false);
+    const lista = [{ id: "bien" }, { id: "nuevo" }, { id: "mal" }];
+
+    // Cuando
+    const orden = storage.priorizar(lista).map((e) => e.id);
+
+    // Entonces
+    assert.deepEqual(orden, ["nuevo", "mal", "bien"]);
+  });
+
+  test("cuando se muestrean 2 con azar 0, entonces salen el fallado y el nuevo", () => {
+    // Dado
+    mem.clear();
+    storage.registrar({ id: "bien", tema: "t" }, true);
+    storage.registrar({ id: "mal", tema: "t" }, false);
+    const lista = [{ id: "bien" }, { id: "nuevo" }, { id: "mal" }];
+
+    // Cuando
+    const muestra = storage.muestrear(lista, 2, () => 0.99).map((e) => e.id);
+
+    // Entonces
+    assert.deepEqual(muestra, ["mal", "nuevo"]);
+  });
+
+  test("cuando el JSON de un examen está roto, entonces se lee como si no hubiera", () => {
+    // Dado
+    mem.set("chinito.examenes.v1", "{");
+
+    // Cuando
+    const ex = storage.examenes();
+    storage.resetearExamenes();
+
+    // Entonces
+    assert.deepEqual(ex, {});
+    assert.equal(mem.has("chinito.examenes.v1"), false);
+    assert.equal(storage.primeraPendiente(1), null);
+  });
+});
