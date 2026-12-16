@@ -110,6 +110,10 @@ describe("Dado el nombre de un objeto sin httpMetadata", () => {
 
 const CLAVES = [
   { path: "/videos/unidades-01-07.mp4", clave: "videos/unidades-01-07.mp4" },
+  {
+    path: "/videos/2026-12-16_unidades-01-07.mp4",
+    clave: "videos/2026-12-16_unidades-01-07.mp4",
+  },
   { path: "/videos/../secreto.mp4", clave: null },
   { path: "/videos/%2e%2e%2fsecreto.mp4", clave: null },
   { path: "/videos/otros/archivo.mp4", clave: null },
@@ -165,6 +169,55 @@ describe("Dado un JSON de video", () => {
 
     // Entonces
     assert.equal(ficha, null);
+  });
+
+  test("cuando trae fecha y el id semanal, entonces la ficha publica ese día y las URLs de ese id", () => {
+    // Dado
+    const doc = {
+      id: "2026-12-16_unidades-01-07",
+      titulo: "Semana",
+      unidades: [1, 7],
+      duracion_s: 10,
+      fecha: "2026-12-16",
+    };
+
+    // Cuando
+    const ficha = fichaPublica(doc);
+
+    // Entonces
+    assert.deepEqual(ficha, {
+      id: "2026-12-16_unidades-01-07",
+      titulo: "Semana",
+      unidades: [1, 7],
+      duracion_s: 10,
+      poster: "/videos/2026-12-16_unidades-01-07.jpg",
+      video: "/videos/2026-12-16_unidades-01-07.mp4",
+      fecha: "2026-12-16",
+    });
+  });
+
+  test("cuando la fecha no es un día real, entonces la ficha no la publica", () => {
+    // Dado
+    const doc = {
+      id: "unidades-01-07",
+      titulo: "Unidades 1–7",
+      unidades: [1, 7],
+      duracion_s: 10,
+      fecha: "2026-02-31",
+    };
+
+    // Cuando
+    const ficha = fichaPublica(doc);
+
+    // Entonces
+    assert.deepEqual(ficha, {
+      id: "unidades-01-07",
+      titulo: "Unidades 1–7",
+      unidades: [1, 7],
+      duracion_s: 10,
+      poster: "/videos/unidades-01-07.jpg",
+      video: "/videos/unidades-01-07.mp4",
+    });
   });
 });
 
@@ -250,6 +303,11 @@ function baseDeVideos({ conTabla = true } = {}) {
         bytes: guion,
         httpEtag: '"j1"',
         httpMetadata: { contentType: "application/json" },
+      },
+      "videos/unidades-01-07.jpg": {
+        bytes: new Uint8Array([1, 2, 3]),
+        httpEtag: '"p1"',
+        httpMetadata: { contentType: "image/jpeg" },
       },
       "videos/otro.txt": { bytes: new Uint8Array([1]), httpEtag: '"x"' },
     }),
@@ -434,7 +492,7 @@ describe("Dado el catálogo de videos", () => {
 
     // Entonces
     assert.equal(respuesta.status, 200);
-    assert.equal(respuesta.headers.get("cache-control"), "public, max-age=60");
+    assert.equal(respuesta.headers.get("cache-control"), "public, max-age=300");
     assert.deepEqual(cuerpo.videos, [
       {
         id: "unidades-01-07",
@@ -521,5 +579,50 @@ describe("Dado el catálogo de videos", () => {
     assert.deepEqual(await respuesta.json(), {
       error: "Falta el binding VIDEOS",
     });
+  });
+});
+
+describe("Dado un nombre de archivo que no se puede decodificar", () => {
+  test("cuando el path trae un escape a medias, entonces responde 404", async () => {
+    // Dado
+    // Cuando
+    const respuesta = await pedir("/videos/%E0%A4");
+
+    // Entonces
+    assert.equal(respuesta.status, 404);
+    assert.deepEqual(await respuesta.json(), { error: "No encontrado" });
+  });
+});
+
+describe("Dado un JSON de video que no se puede leer", () => {
+  test("cuando el catálogo lo encuentra, entonces lo saltea y sigue con el resto", async () => {
+    // Dado
+    const env = baseDeVideos();
+    const pieza = (bytes, etag) => ({
+      bytes,
+      httpEtag: etag,
+    });
+    env.VIDEOS = bucketFalso({
+      "videos/roto.json": pieza(new TextEncoder().encode("{"), '"malo"'),
+      "videos/roto.mp4": pieza(new Uint8Array([0]), '"rm"'),
+      "videos/roto.jpg": pieza(new Uint8Array([0]), '"rj"'),
+      "videos/unidades-01-07.json": {
+        bytes: guion,
+        httpEtag: '"j1"',
+        httpMetadata: { contentType: "application/json" },
+      },
+      "videos/unidades-01-07.mp4": pieza(mp4, '"v1"'),
+      "videos/unidades-01-07.jpg": pieza(new Uint8Array([0]), '"p1"'),
+    });
+
+    // Cuando
+    const respuesta = await pedir("/videos", undefined, env);
+    const cuerpo = await respuesta.json();
+
+    // Entonces
+    assert.deepEqual(
+      cuerpo.videos.map((v) => v.id),
+      ["unidades-01-07"],
+    );
   });
 });

@@ -14,7 +14,7 @@ import {
   firmarJwt,
 } from "../worker/src/push-cripto.mjs";
 import { validarBaja, validarSuscripcion } from "../worker/src/push.mjs";
-import { listarVideosCompletos } from "../worker/src/videos.mjs";
+import { listarVideosCompletos } from "../worker/src/novedades.mjs";
 
 const PUBLICA =
   "BP4z9KsN6nGRTbVYI_c7VJSPQTBtkgcy27mlmlMoZIIgDll6e3vCYLocInmYWAmS6TlzAC8wEqKK6PBru3jl7A8";
@@ -25,9 +25,9 @@ const AUTH = "BTBZMqHH6r4Tts7J_aSIgg";
 const SAL = "DGv6ra1nlYgDCS1FRnbzlw";
 const SUBJECT = "https://chino-ejercicios.spizzirri.workers.dev";
 const ENDPOINT = "https://push.example.net/push/abc";
-const ENERO = "2026-01-01T00:00:00.000Z";
-const FEBRERO = "2026-02-01T00:00:00.000Z";
-const MARZO = "2026-03-01T00:00:00.000Z";
+const ENERO = "2026-01-01";
+const FEBRERO = "2026-02-01";
+const MARZO = "2026-03-01";
 const CUERPO_RFC =
   "DGv6ra1nlYgDCS1FRnbzlwAAEABBBP4z9KsN6nGRTbVYI_c7VJSPQTBtkgcy27mlmlMoZIIgDll6e3vCYLocInmYWAmS6TlzAC8wEqKK6PBru3jl7A_yl95bQpu6cVPTpK4Mqgkf1CXztLVBSt2Ks3oZwbuwXPXLWyouBWLVWGNWQexSgSxsj_Qulcy4a-fN";
 
@@ -530,9 +530,11 @@ describe("Dado el bucket de videos", () => {
     assert.deepEqual(videos, []);
   });
 
-  test("cuando un archivo no tiene fecha de subida, entonces se ignora", async () => {
+  test("cuando no hay fecha en el JSON ni en la subida, entonces se ignora", async () => {
     // Dado
     const objetos = trio("unidades-01-07", "Viejas", ENERO);
+    objetos["videos/unidades-01-07.json"].uploaded = undefined;
+    objetos["videos/unidades-01-07.mp4"].uploaded = undefined;
     objetos["videos/unidades-01-07.jpg"].uploaded = undefined;
 
     // Cuando
@@ -540,6 +542,54 @@ describe("Dado el bucket de videos", () => {
 
     // Entonces
     assert.deepEqual(videos, []);
+  });
+
+  test("cuando el JSON trae fecha, entonces esa fecha gana a la de la subida", async () => {
+    // Dado
+    const objetos = trio("unidades-01-07", "Viejas", ENERO);
+    objetos["videos/unidades-01-07.json"].bytes = new TextEncoder().encode(
+      JSON.stringify({
+        id: "unidades-01-07",
+        titulo: "Viejas",
+        unidades: [1, 7],
+        duracion_s: 10,
+        fecha: MARZO,
+      }),
+    );
+
+    // Cuando
+    const videos = await listarVideosCompletos(bucketDe(objetos));
+
+    // Entonces
+    assert.deepEqual(videos, [ficha("unidades-01-07", "Viejas", MARZO)]);
+  });
+
+  test("cuando el id es semanal, entonces entra si el trío está completo", async () => {
+    // Dado
+    const id = "2026-12-16_unidades-01-07";
+    const objetos = trio(id, "Semana", FEBRERO);
+
+    // Cuando
+    const videos = await listarVideosCompletos(bucketDe(objetos));
+
+    // Entonces
+    assert.deepEqual(videos, [ficha(id, "Semana", FEBRERO)]);
+  });
+
+  test("cuando la subida viene como número o texto, entonces el día es UTC", async () => {
+    // Dado
+    const objetos = trio("unidades-01-07", "Viejas", ENERO);
+    objetos["videos/unidades-01-07.json"].uploaded = Date.parse(
+      ENERO + "T00:00:00.000Z",
+    );
+    objetos["videos/unidades-01-07.mp4"].uploaded = FEBRERO + "T12:00:00.000Z";
+    objetos["videos/unidades-01-07.jpg"].uploaded = null;
+
+    // Cuando
+    const videos = await listarVideosCompletos(bucketDe(objetos));
+
+    // Entonces
+    assert.deepEqual(videos, [ficha("unidades-01-07", "Viejas", FEBRERO)]);
   });
 });
 

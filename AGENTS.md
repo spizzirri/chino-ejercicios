@@ -51,13 +51,14 @@ Todo cambio de interfaz respeta esto:
 
 ## Pruebas y entrega
 
+- **Regla obligatoria.** Todo cambio de la aplicación, sea un desarrollo nuevo o una modificación, incluye pruebas unitarias (convención Dado / Cuando / Entonces) que validen el funcionamiento. Hay que revisar que esas pruebas existan y que `npm run ci` pase en verde antes de pedir el merge.
 - `npm test` debe pasar antes de mergear. En Workers Builds el comando de build es `npm test` y el de deploy sigue siendo `npx wrangler deploy`.
 - Todo PR a main tiene que pasar `npm run ci` (lo corre GitHub Actions en `.github/workflows/ci.yml`, y se puede correr igual en la máquina). El pipeline, en este orden:
   - `npm run lint`: ESLint flat config, `eslint:recommended`, con globals de browser, service worker o node según la carpeta.
   - `npm run format:check`: Prettier. El CSS no entra: lo mira Stylelint.
   - `npm run stylelint`: `stylelint-config-standard`, con las reglas de formato apagadas para no pelearse con el CSS que ya está.
   - `npm run html`: html-validate sobre los HTML.
-  - `npm test`: pruebas de `node:test` con cobertura de líneas. El umbral es 80 % sobre los módulos de `web/js` y `worker/src` que la suite carga. Si baja, el comando falla. Después corren los chequeos de corpus de `scripts/test-*.mjs`.
+  - `npm test`: pruebas de `node:test` con cobertura. Los globs van entre comillas para que el shell no los expanda: así entran todos los fuentes de `web/js` y de `worker/src`, incluido `worker/src/index.js`. Umbrales: 90 % de líneas, 90 % de funciones y 80 % de ramas. Si bajan, el comando falla. Después corren los chequeos de corpus de `scripts/test-*.mjs`.
   - `npm run validate`: JSON de `seed/` y `schema/`, manifiesto PWA (íconos en disco, `standalone`) y que cada URL de `SHELL` exista. Las migraciones y los SQL de `seed/` se aplican a un D1 local nuevo (`wrangler d1 execute --local`).
   - `npm run secrets`: gitleaks. El token de la API no va en el repo.
   - `npm run audit:high`: `npm audit` desde high, solo devDependencies.
@@ -76,18 +77,68 @@ Todo cambio de interfaz respeta esto:
 
 ## Videos
 
-El bucket R2 `chinito-videos` es privado (r2.dev apagado). El Worker lo lee con el binding `VIDEOS`. Las claves reales son `videos/<archivo>` (`unidades-01-07` y `unidades-08-15`, cada uno con `.mp4`, `.json` y `.jpg`).
+El bucket R2 `chinito-videos` es privado (r2.dev apagado). El Worker lo lee con el binding `VIDEOS`. No hay `index.json`: `GET /videos` lista el prefijo `videos/` con `list()` y paginación por `cursor` hasta recorrerlo entero.
 
-- `GET /videos` devuelve `{ videos: [{ id, titulo, unidades, duracion_s, poster, video, ejercicios }] }`. Sale de los `.json` del prefijo `videos/`. `poster` y `video` son URLs del Worker (`/videos/<id>.jpg` y `.mp4`), no la clave cruda. `ejercicios` es la cantidad en D1; si la tabla todavía no existe, el catálogo igual responde y el número queda en 0.
+Un video entra al catálogo solo si existen las tres claves `videos/<id>.json`, `videos/<id>.mp4` y `videos/<id>.jpg`. El id sale del nombre del archivo y tiene que coincidir con el `id` del JSON. Sirven el slug histórico (`unidades-01-07`, `unidades-08-15`) y el semanal `AAAA-MM-DD_unidades-XX-YY` (minúsculas, guiones y un `_`). `videos/index.json` no se usa como índice ni como video.
+
+El JSON puede traer `fecha` (`AAAA-MM-DD`). El catálogo se ordena por esa fecha, de la más nueva a la más vieja. Los que no tienen `fecha` (o la traen inválida) quedan al final, en el orden en que aparecieron en el listado. La fecha del id semanal no se infiere: si no está el campo, el video va con los que no tienen fecha. La ficha pública es `{ id, titulo, unidades, duracion_s, poster, video, ejercicios, fecha? }`. `poster` y `video` son URLs del Worker (`/videos/<id>.jpg` y `.mp4`). `ejercicios` es la cantidad en D1; si la tabla todavía no existe, el catálogo igual responde y el número queda en 0.
+
+La respuesta de `GET /videos` se guarda ~5 minutos (`Cache-Control: public, max-age=300` y la Cache API del edge, `caches.default`) para no listar R2 en cada request. En la lista, un video con `fecha` de menos de 7 días muestra el badge **Nuevo** (el día se cuenta en el calendario local).
+
 - `GET /videos/<nombre>` y `HEAD` sirven el objeto `videos/<nombre>`. `<nombre>` es un solo segmento (`mp4`, `json`, `jpg`, `jpeg` o `webp`): sin barras, sin `..` y sin saltar el prefijo.
 - Rango de un solo tramo, el que manda el `<video>`: `bytes=inicio-fin`, `bytes=inicio-` y `bytes=-sufijo`. Respuesta 206 con `Content-Range`, `Content-Length` y `Accept-Ranges: bytes`. Si el rango no entra (o vienen varios separados por coma), 416 con `Content-Range: bytes */tamaño`. `ETag` del objeto e `If-None-Match` → 304. El `Content-Type` sale de `httpMetadata`; si falta, de la extensión. `Cache-Control` público: 1 hora el mp4, 1 día el json y la portada.
-- `GET /videos/<id>/ejercicios` lee `ejercicios_video` en D1, ordenados.
+- `GET /videos/<id>/ejercicios` lee `ejercicios_video` en D1, ordenados. Si no hay filas para ese `video` (o la tabla todavía no existe), lee `videos/<id>.json` y arma ejercicios determinísticos (vocabulario, quién lo dijo, ordenar la frase y comprensión). El mismo JSON siempre da los mismos ids y opciones. La respuesta trae `origen: "guion"`. Si tampoco hay guion usable, `{ video, ejercicios: [] }`.
 
-El JSON de cada video (clave R2 `videos/<id>.json`) tiene `id`, `titulo`, `unidades` (par desde–hasta), `duracion_s`, `video`, `poster`, `transcripcion` (`inicio_s`, `fin_s`, `personaje`, `hanzi`, `pinyin`, `es`) y `vocabulario` (`hanzi`, `pinyin`, `es`, `unidad`). Los subtítulos salen de esa transcripción (hanzi, pinyin y español).
+El JSON de cada video (clave R2 `videos/<id>.json`) tiene `id`, `titulo`, `unidades` (par desde–hasta), `duracion_s`, `fecha?`, `video`, `poster`, `transcripcion` (`inicio_s`, `fin_s`, `personaje`, `hanzi`, `pinyin`, `es`) y `vocabulario` (`hanzi`, `pinyin`, `es`, `unidad`). Los subtítulos salen de esa transcripción (hanzi, pinyin y español).
 
-Los ejercicios usan los tipos que ya renderiza la app. La tabla está en `worker/migrations/0007_videos.sql` y las filas en `seed/videos/ejercicios.sql` (generadas desde `seed/videos/banco.mjs`). No forman parte del deploy: se aplican a mano sobre `chino-ejercicios-db`, en ese orden. Algunos traen `marca_s` (segundos) para volver a ver ese fragmento.
+Los ejercicios usan los tipos que ya renderiza la app. La tabla está en `worker/migrations/0007_videos.sql` (no hace falta otra migración para publicar). Las filas de los dos videos históricos están en `seed/videos/ejercicios.sql` (generadas desde `seed/videos/banco.mjs`). No forman parte del deploy: se aplican a mano sobre `chino-ejercicios-db`. Algunos traen `marca_s` (segundos) para volver a ver ese fragmento.
 
-Pantallas: `#/videos`, `#/videos/<id>` y `#/videos/<id>/ejercicios`. El service worker no cachea los mp4 (siempre por red, incluidos los rangos). El JSON, las portadas, el catálogo y los ejercicios sí pueden quedar en caché.
+### POST /videos/<id>/ejercicios
+
+Reemplaza el conjunto de ejercicios de ese `video_id`. Mismo Bearer que `POST /ejercicios` (`API_TOKEN`). Es idempotente: un batch de D1 (transacción) borra las filas de ese video e inserta las nuevas. Mandarlo dos veces no duplica. No borra ejercicios de otros videos. Si un `id` ya pertenece a otro video, responde 409 y no toca nada.
+
+Sin token o con un token que no coincide: 401 `{ "error": "No autorizado" }`.
+
+Cuerpo canónico:
+
+```json
+{
+  "ejercicios": [
+    {
+      "id": "vid-0107-01",
+      "orden": 1,
+      "tipo": "opcion_multiple",
+      "consigna": "¿Quién dice que hoy es martes?",
+      "opciones": ["安妮", "小语", "李文", "王老师"],
+      "respuesta": "安妮",
+      "tema": "Video · Unidades 1–7",
+      "explicacion": "安妮 dice que es martes.",
+      "marca_s": 29.15
+    }
+  ]
+}
+```
+
+También acepta un array pelado o un solo ejercicio (el mismo criterio que `POST /ejercicios`). `id` y `orden` son opcionales: si falta el orden, usa la posición (desde 1); si falta el id, arma `<videoId>-001`. Tipos: `opcion_multiple`, `unir_hanzi_pinyin`, `ordenar_oracion`, `escuchar_elegir`, `comprension_lectora`, con las mismas reglas de opciones y respuesta que el banco de unidades. `marca_s` es opcional (segundos, 0 a 86400). Máximo 100 por request. `id` y `orden` no se pueden repetir en el lote.
+
+Respuesta 201 la primera vez que ese video no tenía filas, 200 si reemplaza:
+
+```json
+{ "video": "unidades-01-07", "guardados": 1, "ids": ["vid-0107-01"] }
+```
+
+400 si el JSON no parsea (`{ "error": "JSON inválido" }`), si el cuerpo no trae ejercicios, o si la validación falla:
+
+```json
+{
+  "error": "Validación fallida",
+  "detalles": [
+    { "index": 0, "errores": ["consigna es obligatoria (máx. 1000)"] }
+  ]
+}
+```
+
+Pantallas: `#/videos`, `#/videos/<id>` y `#/videos/<id>/ejercicios`. El id semanal entra en las tres. El service worker pide `GET /videos` network-first (si no hay red, sirve la copia de `chinito-api-v7`) y no cachea los mp4 (siempre por red, incluidos los rangos). El JSON, las portadas y los ejercicios sí pueden quedar en caché.
 
 ## Avisos push
 
@@ -115,6 +166,6 @@ Endpoints (también hay que listarlos en `run_worker_first`):
 - `POST /push/desuscribir` público. Cuerpo `{ endpoint }`.
 - `POST /push/probar` con `Authorization: Bearer <API_TOKEN>`. Manda `{ titulo, id, url }` de prueba a cada suscripción. Sin suscripciones responde `{ enviados: 0, fallidas: 0, borradas: 0 }`.
 
-El cron `0 * * * *` (handler `scheduled`) recorre el bucket con la misma paginación que `GET /videos` y se queda con los videos completos: `.json`, `.mp4` y `.jpg` del mismo id. La fecha es la subida más nueva de esos tres archivos. Si `push_estado` está vacío, guarda el más nuevo y no avisa (así no suenan los videos viejos). Si hay completos más nuevos, manda un push por cada uno —del más viejo al más nuevo— a todas las suscripciones, borra las que responden 404 o 410, y actualiza `push_estado`. Si faltan las claves y hay alguien suscrito, no marca el video: el cron lo reintenta.
+El cron `0 * * * *` (handler `scheduled`) usa el mismo `list()` paginado y el mismo trío `.json` + `.mp4` + `.jpg` que `GET /videos`, incluidos los ids semanales. La fecha es la del JSON (`AAAA-MM-DD`); si no hay, el día UTC de la subida más nueva. Si `push_estado` está vacío, guarda el más nuevo y no avisa (así no suenan los videos viejos). Si hay completos más nuevos, manda un push por cada uno —del más viejo al más nuevo— a todas las suscripciones, borra las que responden 404 o 410, y actualiza `push_estado`. Si faltan las claves y hay alguien suscrito, no marca el video: el cron lo reintenta.
 
 En `#/videos` la campana pide permiso solo con el toque, y se puede apagar. Si el navegador no tiene Push o el permiso está denegado, el botón lo dice y no insiste. El service worker muestra la notificación con el título del video, el ícono de la app y `tag` = id. Al tocarla, enfoca una ventana de la app (o abre una) en `#/videos/<id>`.

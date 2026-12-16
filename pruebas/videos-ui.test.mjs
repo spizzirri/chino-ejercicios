@@ -33,6 +33,7 @@ const { montarEjercicios } =
   await import("../web/js/funcionalidades/videos/ejercicios.js");
 const { traerVideos, traerGuion, traerEjercicios } =
   await import("../web/js/funcionalidades/videos/repositorio.js");
+const { videos } = await import("../web/js/funcionalidades/videos/index.js");
 
 function limpiar() {
   w.localStorage.clear();
@@ -130,6 +131,59 @@ describe("Dado la lista de videos", () => {
     );
     assert.equal(cont.querySelectorAll(".estrella").length, 3);
     assert.equal(cont.querySelectorAll(".estrella.llena").length, 0);
+    assert.equal(cont.querySelector(".chip.nuevo"), null);
+  });
+
+  test("cuando un video tiene menos de 7 días, entonces muestra el badge Nuevo", async () => {
+    // Dado
+    limpiar();
+    const hoy = new Date();
+    const dia = (desplazamiento) => {
+      const fecha = new Date(
+        hoy.getFullYear(),
+        hoy.getMonth(),
+        hoy.getDate() + desplazamiento,
+      );
+      const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+      const numero = String(fecha.getDate()).padStart(2, "0");
+      return fecha.getFullYear() + "-" + mes + "-" + numero;
+    };
+    const ficha = (id, titulo, fecha) => ({
+      id,
+      titulo,
+      unidades: [1, 2],
+      duracion_s: 60,
+      poster: "/videos/" + id + ".jpg",
+      video: "/videos/" + id + ".mp4",
+      ejercicios: 1,
+      fecha,
+    });
+    responder("/videos", {
+      videos: [
+        ficha("recien", "Recién", dia(0)),
+        ficha("viejo", "Viejo", dia(-7)),
+        ficha("sin-fecha", "Sin fecha"),
+      ],
+    });
+    const cont = document.createElement("div");
+
+    // Cuando
+    await montarLista(cont, { vigente: () => true });
+    const tarjetas = [...cont.querySelectorAll(".video-card")].map(
+      (tarjeta) => ({
+        titulo: tarjeta.querySelector("h3").textContent,
+        nuevo: tarjeta.querySelector(".chip.nuevo")
+          ? tarjeta.querySelector(".chip.nuevo").textContent
+          : null,
+      }),
+    );
+
+    // Entonces
+    assert.deepEqual(tarjetas, [
+      { titulo: "Recién", nuevo: "Nuevo" },
+      { titulo: "Viejo", nuevo: null },
+      { titulo: "Sin fecha", nuevo: null },
+    ]);
   });
 
   test("cuando la API falla, entonces se avisa y no se inventa un video", async () => {
@@ -413,5 +467,76 @@ describe("Dado el repositorio de videos", () => {
 
     // Entonces
     assert.equal(error, "HTTP 500");
+  });
+});
+
+describe("Dado la funcionalidad Videos", () => {
+  test("cuando el hash es la lista, entonces muestra el catálogo", async () => {
+    // Dado
+    responder("/videos", {
+      videos: [
+        {
+          id: "unidades-01-07",
+          titulo: "Unidades 1 a 7",
+          unidades: [1, 7],
+          duracion_s: 10,
+          poster: "/videos/unidades-01-07.jpg",
+          ejercicios: 0,
+        },
+      ],
+    });
+    const cont = document.createElement("div");
+    document.body.append(cont);
+
+    // Cuando
+    await videos.montar(cont, { vista: "lista" });
+
+    // Entonces
+    assert.equal(cont.textContent.includes("Unidades 1 a 7"), true);
+    videos.desmontar();
+    cont.remove();
+  });
+
+  test("cuando se desmonta antes de que llegue el guion, entonces no pinta el error", async () => {
+    // Dado
+    let soltar;
+    globalThis.fetch = () =>
+      new Promise((resolve) => {
+        soltar = resolve;
+      });
+    const cont = document.createElement("div");
+    document.body.append(cont);
+    const pendiente = videos.montar(cont, {
+      vista: "ver",
+      id: "unidades-01-07",
+    });
+
+    // Cuando
+    videos.desmontar();
+    soltar(new Response("no", { status: 404 }));
+    await pendiente;
+
+    // Entonces
+    assert.equal(cont.textContent.includes("Cargando el video"), true);
+    assert.equal(cont.textContent.includes("No encontré"), false);
+    cont.remove();
+  });
+
+  test("cuando el hash es ejercicios y la API falla, entonces avisa", async () => {
+    // Dado
+    globalThis.fetch = async () => new Response("no", { status: 500 });
+    const cont = document.createElement("div");
+    document.body.append(cont);
+
+    // Cuando
+    await videos.montar(cont, { vista: "ejercicios", id: "unidades-01-07" });
+
+    // Entonces
+    assert.equal(
+      cont.textContent.includes("No pude traer los ejercicios."),
+      true,
+    );
+    videos.desmontar();
+    cont.remove();
   });
 });

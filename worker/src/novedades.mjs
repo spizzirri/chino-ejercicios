@@ -1,7 +1,54 @@
 // Cron: avisa una vez por cada video completo que apareció después del último.
 // La primera corrida solo anota el más nuevo, para no empujar los que ya estaban.
+import { fichaPublica, idDeClave, listarObjetos } from "./catalogo-videos.mjs";
 import { enviarATodos } from "./push.mjs";
-import { listarVideosCompletos } from "./videos.mjs";
+
+// Día UTC de la subida en R2. Si el JSON no trae fecha, el cron usa este día.
+function diaDeSubida(valor) {
+  const fecha =
+    valor instanceof Date
+      ? valor
+      : typeof valor === "string" || typeof valor === "number"
+        ? new Date(valor)
+        : null;
+  if (!fecha || Number.isNaN(fecha.getTime())) return null;
+  return fecha.toISOString().slice(0, 10);
+}
+
+// Misma recorrida que GET /videos: list() paginado y trío json+mp4+jpg.
+// La fecha es la del JSON (AAAA-MM-DD). Si no hay, el día de la subida más nueva.
+export async function listarVideosCompletos(bucket) {
+  const grupos = new Map();
+  for (const obj of await listarObjetos(bucket)) {
+    const parte = idDeClave(obj.key);
+    if (!parte) continue;
+    const grupo = grupos.get(parte.id) || {};
+    grupo[parte.ext] = obj;
+    grupos.set(parte.id, grupo);
+  }
+  const videos = [];
+  for (const [id, grupo] of grupos) {
+    if (!grupo.json || !grupo.mp4 || !grupo.jpg) continue;
+    const obj = await bucket.get(grupo.json.key);
+    if (!obj) continue;
+    let doc;
+    try {
+      doc = await obj.json();
+    } catch {
+      continue;
+    }
+    const ficha = fichaPublica(doc);
+    if (!ficha || ficha.id !== id) continue;
+    const subidas = [grupo.json, grupo.mp4, grupo.jpg]
+      .map((item) => diaDeSubida(item.uploaded))
+      .filter(Boolean)
+      .sort();
+    const fecha = ficha.fecha || subidas[subidas.length - 1] || null;
+    if (!fecha) continue;
+    videos.push({ ...ficha, fecha });
+  }
+  return videos;
+}
 
 const SQL_LEER = "SELECT video_id, fecha FROM push_estado WHERE id = 1";
 const SQL_GUARDAR =

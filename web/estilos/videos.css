@@ -11,6 +11,9 @@
   text-decoration: none; color: inherit; min-height: 44px; }
 .video-card img { width: 96px; height: 72px; object-fit: cover; border-radius: 12px; background: var(--oro-claro); }
 .video-card h3 { margin: 0 0 4px; font-size: 1rem; line-height: 1.25; }
+.video-titulo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.video-titulo h3 { margin: 0; }
+.chip.nuevo { background: var(--oro); color: var(--rojo-osc); font-weight: 800; }
 .video-card .muted { margin: 0; }
 .video-progreso { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 0; }
 .video-datos { min-width: 0; }

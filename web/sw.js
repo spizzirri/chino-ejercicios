@@ -1,10 +1,10 @@
 // Service worker: app shell precacheada + network-first para TODO (API y estáticos), con caché solo como respaldo offline.
 // Network-first en estáticos evita mezclar módulos viejos y nuevos tras un deploy (el Worker responde con ETag, así que es barato).
-const VERSION = "chinito-v15-push";
+const VERSION = "chinito-v16-push";
 // Audios MP3: cache-first a demanda (no se precachean). Caché aparte que sobrevive a los cambios de versión:
 // el nombre del archivo es un hash del texto, así que si el audio cambia, cambia la URL.
 const AUDIO_CACHE = "chinito-audio-v1";
-const API_CACHE = "chinito-api-v6";
+const API_CACHE = "chinito-api-v7";
 // Solo URLs que responden 200 directo (nada de /index.html: el Worker lo redirige con 307 a "/").
 const SHELL = [
   "/",
@@ -66,6 +66,7 @@ const SHELL = [
   "/js/funcionalidades/videos/rutas.js",
   "/js/funcionalidades/videos/lista.js",
   "/js/funcionalidades/videos/avisos.js",
+  "/js/funcionalidades/videos/novedad.js",
   "/js/funcionalidades/videos/reproductor.js",
   "/js/funcionalidades/videos/ejercicios.js",
   "/js/funcionalidades/videos/repositorio.js",
@@ -105,6 +106,8 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+// GET /videos entra acá: network-first y, si no hay red, la copia guardada.
+// Los mp4 no están en esAPI: se piden siempre a la red y no se guardan.
 const esAPI = (p) =>
   p.startsWith("/ejercicios") ||
   p === "/temas" ||
