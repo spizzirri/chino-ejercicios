@@ -7,21 +7,25 @@ import { menu } from "/js/funcionalidades/menu/inicio.js";
 import { unidades } from "/js/funcionalidades/unidades/index.js";
 import { caracteres } from "/js/funcionalidades/caracteres/index.js";
 import { videos } from "/js/funcionalidades/videos/index.js";
+import { curiosidades } from "/js/funcionalidades/curiosidades/index.js";
 
 registrar(menu);
 registrar(unidades);
 registrar(caracteres);
 registrar(videos);
+registrar(curiosidades);
 
 const ICONOS_BARRA = {
   unidades: "mapa",
   caracteres: "practicar",
   videos: "videos",
+  curiosidades: "curiosidades",
 };
 const NOMBRES_BARRA = {
   unidades: "Mapa",
   caracteres: "Practicar",
   videos: "Videos",
+  curiosidades: "Curiosidades",
 };
 
 function secciones(ruta) {

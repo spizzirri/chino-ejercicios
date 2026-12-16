@@ -39,6 +39,7 @@ export const SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true
   <symbol id="icono-listo" viewBox="${CAJA}"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M12 34 26 48 52 18"/></symbol>
   <symbol id="icono-videos" viewBox="${CAJA}"><rect x="8" y="14" width="48" height="36" rx="8" fill="currentColor"/><path fill="#E6B325" d="M26 22 46 32 26 42Z"/></symbol>
   <symbol id="icono-campana" viewBox="${CAJA}"><path fill="currentColor" d="M32 6a4 4 0 0 1 4 4v2c8 2 14 10 14 18v6l6 8H8l6-8v-6c0-8 6-16 14-18v-2a4 4 0 0 1 4-4z"/><path fill="currentColor" d="M26 46h12a6 6 0 0 1-12 0z"/></symbol>
+  <symbol id="icono-curiosidades" viewBox="${CAJA}"><rect x="30" y="2" width="4" height="6" rx="1" fill="currentColor"/><rect x="22" y="8" width="20" height="6" rx="2" fill="currentColor"/><path fill="currentColor" d="M16 18h32c2 8 2 16 0 24H16c-2-8-2-16 0-24z"/><rect x="30" y="22" width="4" height="14" rx="1" fill="#E6B325"/><path fill="currentColor" d="M24 42h16l-3 6H27z"/><rect x="31" y="48" width="2" height="8" fill="currentColor"/><circle cx="32" cy="58" r="2.5" fill="#E6B325"/></symbol>
 </svg>`;
 
 const CATEGORIAS = {

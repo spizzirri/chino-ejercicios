@@ -19,7 +19,7 @@ export const menu = {
         h(
           "p",
           { class: "muted" },
-          "Unidades del libro, caracteres, o los videos.",
+          "Unidades del libro, caracteres, videos o curiosidades.",
         ),
         ...items.map((f, i) =>
           h(

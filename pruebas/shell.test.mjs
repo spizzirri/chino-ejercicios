@@ -52,6 +52,7 @@ describe("Dado el service worker y los módulos que carga el arranque", () => {
       ...vistos,
       "/estilos/caracteres.css",
       "/estilos/videos.css",
+      "/estilos/curiosidades.css",
       "/styles.css",
     ];
 
@@ -70,7 +71,7 @@ describe("Dado el service worker y los módulos que carga el arranque", () => {
     );
   });
 
-  test("cuando se lee la versión de la caché, entonces es la del shell con avisos", () => {
+  test("cuando se lee la versión de la caché, entonces es la del shell con curiosidades", () => {
     // Dado
     const shell = leerServiceWorker();
 
@@ -78,7 +79,7 @@ describe("Dado el service worker y los módulos que carga el arranque", () => {
     const version = shell.version;
 
     // Entonces
-    assert.equal(version, "chinito-v16-push");
+    assert.equal(version, "chinito-v17-curiosidades");
   });
 
   test("cuando se mira el precache, entonces ningún mp4 queda adentro y el fetch los pide siempre a la red", () => {

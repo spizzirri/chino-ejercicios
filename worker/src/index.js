@@ -3,6 +3,7 @@ import { autorizado } from "./auth.mjs";
 import { responderCaracteres } from "./caracteres.mjs";
 import { revisarVideosNuevos } from "./novedades.mjs";
 import { responderPush } from "./push.mjs";
+import { responderCuriosidades } from "./curiosidades.mjs";
 import { responderVideos } from "./videos.mjs";
 const TIPOS = [
   "opcion_multiple",
@@ -13,7 +14,7 @@ const TIPOS = [
 ];
 const CORS = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, PUT, OPTIONS",
+  "Access-Control-Allow-Methods": "GET, HEAD, POST, PUT, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
   "Access-Control-Max-Age": "86400",
 };
@@ -590,6 +591,8 @@ const worker = {
       path.startsWith("/caracteres/") ||
       path === "/videos" ||
       path.startsWith("/videos/") ||
+      path === "/curiosidades" ||
+      path.startsWith("/curiosidades/") ||
       path === "/push" ||
       path.startsWith("/push/");
     if (esApi && request.method === "OPTIONS")
@@ -599,6 +602,8 @@ const worker = {
         return await responderCaracteres(request, env, path);
       if (path === "/videos" || path.startsWith("/videos/"))
         return await responderVideos(request, env, path);
+      if (path === "/curiosidades" || path.startsWith("/curiosidades/"))
+        return await responderCuriosidades(request, env, path);
       if (path === "/push" || path.startsWith("/push/"))
         return await responderPush(request, env, path);
       if (path === "/ejercicios") {

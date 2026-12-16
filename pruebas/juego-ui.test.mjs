@@ -100,6 +100,7 @@ const ICONOS_DE_LA_APP = [
     "temas",
     "apunte",
     "aprender",
+    "curiosidades",
   ]),
 ];
 

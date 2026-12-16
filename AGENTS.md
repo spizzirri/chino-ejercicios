@@ -1,4 +1,4 @@
-# AGENTS.md — Chinito (Unidades, Caracteres y Videos)
+# AGENTS.md — Chinito (Unidades, Caracteres, Videos y Curiosidades)
 
 ## Cómo trabajar
 
@@ -18,11 +18,11 @@
 
 ## Infraestructura
 
-- 100 % gratis en Cloudflare: un Worker con Static Assets, D1 y el bucket R2 privado `chinito-videos` (binding `VIDEOS`). Los ejercicios de unidades y los caracteres (texto, ejemplos e ilustración SVG) viven en D1. Los mp4, las portadas y el JSON de cada video viven en R2.
+- 100 % gratis en Cloudflare: un Worker con Static Assets, D1 y el bucket R2 privado `chinito-videos` (binding `VIDEOS`). Los ejercicios de unidades y los caracteres (texto, ejemplos e ilustración SVG) viven en D1. Los mp4, las portadas y el JSON de cada video viven en R2. Las curiosidades viven en D1 y sus imágenes en el mismo bucket, bajo `curiosidades/`.
 - Las migraciones y las semillas **no** forman parte del build ni del deploy. Se aplican a mano sobre `chino-ejercicios-db`.
 - El progreso del jugador vive en localStorage. Unidades sigue en las claves `chinito.progreso.v1`, `chinito.lecciones.v1`, `chinito.examenes.v1`, `chinito.validadas.v1` y `chinito.examenes_unidad.v1` (no cambiarlas: hay progreso real). Caracteres usa `chinito.caracteres.<cosa>.v1`. Videos usa `chinito.videos.progreso.v1`. Un reset de una funcionalidad no toca la otra. No se migra el progreso viejo del Apunte (`hsk1_*`).
 - Funciona offline (service worker) y es instalable en Android. Al cambiar archivos del shell, subir `VERSION` del SW.
-- Router por hash (`#/`, `#/unidades/...`, `#/caracteres/...`, `#/videos/...`) para que el botón Atrás de Android recorra las pantallas.
+- Router por hash (`#/`, `#/unidades/...`, `#/caracteres/...`, `#/videos/...`, `#/curiosidades/...`) para que el botón Atrás de Android recorra las pantallas.
 - Cada push a main despliega solo. Tras desplegar: `curl -I` para verificar Content-Type (html, js, css, mp3, svg) y una prueba en vivo.
 - **Secretos**: nunca imprimir ni commitear `.api_token`, `API_TOKEN` ni `VAPID_PRIVATE_KEY`. No usar Cursor Origin.
 - El sitio viejo del Apunte sigue vivo: esta app no lo redirige.
@@ -139,6 +139,81 @@ Respuesta 201 la primera vez que ese video no tenía filas, 200 si reemplaza:
 ```
 
 Pantallas: `#/videos`, `#/videos/<id>` y `#/videos/<id>/ejercicios`. El id semanal entra en las tres. El service worker pide `GET /videos` network-first (si no hay red, sirve la copia de `chinito-api-v7`) y no cachea los mp4 (siempre por red, incluidos los rangos). El JSON, las portadas y los ejercicios sí pueden quedar en caché.
+
+## Curiosidades
+
+Píldoras de cultura china (las que arma Chinito_cultura). El texto está en D1 (`curiosidades`, migración `worker/migrations/0009_curiosidades.sql`, a mano y fuera del deploy). Las imágenes están en el bucket privado `chinito-videos` (binding `VIDEOS`), con la clave `curiosidades/<archivo>`, así no hace falta otro bucket. Hay que sumar `/curiosidades` y `/curiosidades/*` a `run_worker_first`.
+
+La migración no se aplica en el deploy. Después del merge, a mano:
+
+```
+npx wrangler d1 execute chino-ejercicios-db --remote --file=worker/migrations/0009_curiosidades.sql
+```
+
+Tabla `curiosidades`: `id` (TEXT, PK), `fecha` (`AAAA-MM-DD`), `categoria`, `titulo`, `emoji` (opcional), `cuerpo`, `imagen` (solo el archivo, por ejemplo `001.jpg`; null si no hay), `fuentes` (JSON, default `[]`) y `creado_en`.
+
+`GET /curiosidades` es público. Orden: `fecha DESC, id DESC`. Si la tabla todavía no existe, `{ curiosidades: [] }` y no rompe. Cada ítem trae `imagen_url` (`/curiosidades/imagenes/<imagen>` o `null`) y `fuentes` ya parseado (array). `Cache-Control: public, max-age=300`.
+
+`GET /curiosidades/imagenes/<archivo>` y `HEAD` sirven `curiosidades/<archivo>` desde R2. Un solo segmento, extensión `jpg`, `jpeg`, `png` o `webp`: sin `/` ni `..`. `ETag` e `If-None-Match` → 304. `Content-Type` desde `httpMetadata` o, si falta, desde la extensión. `Cache-Control: public, max-age=86400`.
+
+### POST /curiosidades
+
+Mismo Bearer que `POST /ejercicios` (`API_TOKEN`). Sin token o con uno que no coincide: 401 `{ "error": "No autorizado" }`.
+
+Acepta una píldora suelta, un array o `{ curiosidades: [...] }`. Es idempotente: `INSERT ... ON CONFLICT(id) DO UPDATE` (no toca `creado_en`). Mandarla dos veces actualiza y no duplica. Máximo 100 por request. `id` no se puede repetir en el lote.
+
+Cuerpo canónico:
+
+```json
+{
+  "curiosidades": [
+    {
+      "id": "2026-10-29-sai-weng",
+      "fecha": "2026-10-29",
+      "categoria": "proverbios/chengyu",
+      "titulo": "塞翁失马 — el viejo de la frontera pierde su caballo",
+      "emoji": "🐎",
+      "cuerpo": "Texto en párrafos.\n\n**Negrita** y *cursiva*.\n\n- un ítem",
+      "imagen": "sai-weng.jpg",
+      "fuentes": [
+        { "titulo": "Huainanzi", "url": "https://ejemplo.test/huainanzi" },
+        "Una fuente sin link"
+      ]
+    }
+  ]
+}
+```
+
+Reglas: `id` hasta 80, minúsculas, números y guiones. `fecha` un día real `AAAA-MM-DD`. `categoria` obligatoria (máx. 80; letras, números, espacio, `/` y `-`). `titulo` obligatorio (máx. 200). `cuerpo` obligatorio (máx. 8000). `emoji` opcional (hasta 16). `imagen` opcional: archivo `jpg`, `jpeg`, `png` o `webp`, sin carpetas. `fuentes` opcional (si falta, `[]`): hasta 20 textos (máx. 500) o `{ titulo, url? }`. Si `url` está, tiene que ser `http` o `https`.
+
+El JSON de `spizzirri/pildoras-chinas` usa otras claves. Al cargarlo: `date` → `fecha`, `category` → `categoria`, `title` → `titulo`, `body` → `cuerpo`, `image` → `imagen` (solo el nombre, sin `imagenes/`), `sources[].title` → `fuentes[].titulo`, `sources[].url` → `fuentes[].url`. `id` y `emoji` quedan igual.
+
+Respuesta 201 si ninguno de esos `id` existía, 200 si actualiza alguno:
+
+```json
+{ "guardadas": 1, "ids": ["2026-10-29-sai-weng"] }
+```
+
+400 si el JSON no parsea (`{ "error": "JSON inválido" }`), si no hay píldoras, o si la validación falla:
+
+```json
+{
+  "error": "Validación fallida",
+  "detalles": [{ "index": 0, "errores": ["titulo es obligatorio (máx. 200)"] }]
+}
+```
+
+### PUT /curiosidades/imagenes/<archivo>
+
+Mismo Bearer. 401 sin token o con uno inválido.
+
+Cuerpo binario. `Content-Type` `image/jpeg`, `image/png` o `image/webp` (puede traer parámetros, por ejemplo `charset`). La extensión del archivo tiene que coincidir con ese tipo. Nombre inválido, tipo inválido, extensión que no coincide, cuerpo vacío o más de 5 MB: 400. Se guarda en `curiosidades/<archivo>` con `httpMetadata.contentType`. 201 la primera vez, 200 si reemplaza:
+
+```json
+{ "imagen": "sai-weng.jpg", "clave": "curiosidades/sai-weng.jpg" }
+```
+
+Pantallas: `#/curiosidades` (grilla de tarjetas, y chips de categoría si hay más de una) y `#/curiosidades/<id>` (párrafos, lista y fuentes; link solo si la URL es http o https). El service worker pide `GET /curiosidades` network-first (si no hay red, la copia de `chinito-api-v7`, y si tampoco hay copia, `{ curiosidades: [], offline: true }`). `/curiosidades/imagenes/` va network-first y se guarda en la caché del shell para poder verlas offline.
 
 ## Avisos push
 

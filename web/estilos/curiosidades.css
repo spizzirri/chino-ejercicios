@@ -1,0 +1,175 @@
+/* Sección Curiosidades. Paleta plana, tarjetas verticales, nada se desborda a 320 px. */
+.curiosidades {
+  min-width: 0;
+}
+
+.curiosidades h2,
+.curiosidades h3 {
+  overflow-wrap: anywhere;
+}
+
+.curiosidades h2 {
+  margin-top: 0;
+}
+
+.curiosidades .volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 2px;
+  color: var(--rojo);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.curiosidades .volver .icono {
+  width: 22px;
+  height: 22px;
+}
+
+.curiosidades-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.curiosidad-filtro {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--borde);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 800;
+}
+
+.curiosidad-filtro[aria-pressed="true"] {
+  background: var(--jade);
+  border-color: var(--jade);
+  color: #fff;
+}
+
+.curiosidades-grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 136px), 1fr));
+  gap: 12px;
+}
+
+.curiosidad-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 44px;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+
+.curiosidad-card img,
+.curiosidad-card .curiosidad-emoji {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--oro-claro);
+}
+
+.curiosidad-cuerpo .chip {
+  max-width: 100%;
+  padding: 2px 6px;
+  font-size: 0.68rem;
+  line-height: 1.25;
+  overflow-wrap: normal;
+}
+
+.curiosidad-card img {
+  display: block;
+}
+
+.curiosidad-emoji {
+  display: grid;
+  place-items: center;
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.curiosidad-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 10px 12px;
+}
+
+.curiosidad-cuerpo h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.curiosidad-cuerpo time {
+  color: var(--gris);
+  font-size: 0.8rem;
+}
+
+.curiosidad-detalle .curiosidad-medio {
+  width: min(100%, 280px);
+  margin: 0 auto 12px;
+  aspect-ratio: 414 / 720;
+  object-fit: cover;
+  background: var(--oro-claro);
+  border-radius: 16px;
+}
+
+.curiosidad-detalle img.curiosidad-medio {
+  display: block;
+}
+
+.curiosidad-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.curiosidad-prosa {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.curiosidad-prosa p,
+.curiosidad-prosa ul {
+  margin: 0 0 0.8em;
+}
+
+.curiosidad-prosa ul,
+.curiosidad-fuentes ol {
+  padding-left: 1.2em;
+}
+
+.curiosidad-fuentes a {
+  color: var(--jade);
+}
+
+.curiosidad-ia {
+  color: var(--gris);
+  font-size: 0.85rem;
+}
+
+.curiosidad-card:focus-visible,
+.curiosidad-filtro:focus-visible,
+.curiosidades .volver:focus-visible {
+  outline: 3px solid var(--jade);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curiosidad-card,
+  .curiosidad-filtro {
+    transition: none;
+  }
+}
