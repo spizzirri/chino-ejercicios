@@ -105,23 +105,76 @@ function filaVideo(row) {
   return out;
 }
 
-async function listarClavesJson(bucket) {
-  const claves = [];
+const ARCHIVO = /^(?<id>[a-z0-9]+(?:-[a-z0-9]+)*)\.(?<ext>json|mp4|jpg)$/;
+
+function fechaIso(valor) {
+  if (valor instanceof Date && !Number.isNaN(valor.getTime()))
+    return valor.toISOString();
+  if (typeof valor === "number" && Number.isFinite(valor)) {
+    const fecha = new Date(valor);
+    if (!Number.isNaN(fecha.getTime())) return fecha.toISOString();
+  }
+  if (typeof valor === "string" && valor && !Number.isNaN(Date.parse(valor)))
+    return new Date(valor).toISOString();
+  return null;
+}
+
+// Misma recorrida que el catálogo: todas las claves bajo videos/, de a páginas.
+async function listarObjetos(bucket) {
+  const objetos = [];
   let cursor;
   do {
     const pagina = await bucket.list(
       cursor ? { prefix: "videos/", cursor } : { prefix: "videos/" },
     );
     for (const obj of pagina.objects || []) {
-      if (
-        String(obj.key).startsWith("videos/") &&
-        String(obj.key).endsWith(".json")
-      )
-        claves.push(obj.key);
+      if (String(obj.key).startsWith("videos/")) objetos.push(obj);
     }
     cursor = pagina.truncated ? pagina.cursor : undefined;
   } while (cursor);
-  return claves;
+  return objetos;
+}
+
+async function listarClavesJson(bucket) {
+  const objetos = await listarObjetos(bucket);
+  return objetos
+    .map((obj) => String(obj.key))
+    .filter((clave) => clave.endsWith(".json"));
+}
+
+// Un video está listo para avisar cuando tiene json, mp4 y jpg.
+// La fecha es la subida más nueva de los tres: el momento en que quedó completo.
+export async function listarVideosCompletos(bucket) {
+  const grupos = new Map();
+  for (const obj of await listarObjetos(bucket)) {
+    const nombre = String(obj.key).slice("videos/".length);
+    const partes = nombre.match(ARCHIVO);
+    if (!partes) continue;
+    const grupo = grupos.get(partes.groups.id) || {};
+    grupo[partes.groups.ext] = obj;
+    grupos.set(partes.groups.id, grupo);
+  }
+  const videos = [];
+  for (const [id, grupo] of grupos) {
+    if (!grupo.json || !grupo.mp4 || !grupo.jpg) continue;
+    const fechas = [grupo.json, grupo.mp4, grupo.jpg]
+      .map((obj) => fechaIso(obj.uploaded))
+      .filter(Boolean)
+      .sort();
+    if (fechas.length !== 3) continue;
+    const obj = await bucket.get(String(grupo.json.key));
+    if (!obj) continue;
+    let doc;
+    try {
+      doc = await obj.json();
+    } catch {
+      continue;
+    }
+    const ficha = fichaPublica(doc);
+    if (!ficha || ficha.id !== id) continue;
+    videos.push({ ...ficha, fecha: fechas[fechas.length - 1] });
+  }
+  return videos;
 }
 
 async function cuentasDeEjercicios(env) {

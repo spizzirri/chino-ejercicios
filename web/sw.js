@@ -1,6 +1,6 @@
 // Service worker: app shell precacheada + network-first para TODO (API y estáticos), con caché solo como respaldo offline.
 // Network-first en estáticos evita mezclar módulos viejos y nuevos tras un deploy (el Worker responde con ETag, así que es barato).
-const VERSION = "chinito-v14-videos";
+const VERSION = "chinito-v15-push";
 // Audios MP3: cache-first a demanda (no se precachean). Caché aparte que sobrevive a los cambios de versión:
 // el nombre del archivo es un hash del texto, así que si el audio cambia, cambia la URL.
 const AUDIO_CACHE = "chinito-audio-v1";
@@ -65,6 +65,7 @@ const SHELL = [
   "/js/funcionalidades/videos/index.js",
   "/js/funcionalidades/videos/rutas.js",
   "/js/funcionalidades/videos/lista.js",
+  "/js/funcionalidades/videos/avisos.js",
   "/js/funcionalidades/videos/reproductor.js",
   "/js/funcionalidades/videos/ejercicios.js",
   "/js/funcionalidades/videos/repositorio.js",
@@ -112,7 +113,9 @@ const esAPI = (p) =>
   p === "/caracteres" ||
   p.startsWith("/caracteres/") ||
   p === "/videos" ||
-  /^\/videos\/[^/]+\/ejercicios$/.test(p);
+  /^\/videos\/[^/]+\/ejercicios$/.test(p) ||
+  p === "/push" ||
+  p.startsWith("/push/");
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
@@ -200,4 +203,65 @@ self.addEventListener("fetch", (e) => {
       })
       .catch(() => caches.match(req).then((r) => r || Response.error())),
   );
+});
+
+function leerAviso(evento) {
+  const base = { titulo: "Video nuevo", id: "video", url: "/#/videos" };
+  if (!evento.data) return base;
+  try {
+    const leido = evento.data.json();
+    if (!leido || typeof leido !== "object") return base;
+    const titulo =
+      typeof leido.titulo === "string" && leido.titulo.trim()
+        ? leido.titulo.trim()
+        : base.titulo;
+    const id =
+      typeof leido.id === "string" && leido.id.trim()
+        ? leido.id.trim()
+        : base.id;
+    const url =
+      typeof leido.url === "string" && leido.url.startsWith("/")
+        ? leido.url
+        : "/#/videos/" + id;
+    return { titulo, id, url };
+  } catch {
+    return base;
+  }
+}
+
+self.addEventListener("push", (evento) => {
+  const aviso = leerAviso(evento);
+  evento.waitUntil(
+    self.registration.showNotification(aviso.titulo, {
+      body: "Hay un video nuevo para mirar.",
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-192.png",
+      tag: aviso.id,
+      data: { url: aviso.url },
+    }),
+  );
+});
+
+async function abrirAviso(destino) {
+  const ventanas = await self.clients.matchAll({
+    type: "window",
+    includeUncontrolled: true,
+  });
+  for (const ventana of ventanas) {
+    if (new URL(ventana.url).origin !== self.location.origin) continue;
+    if (typeof ventana.navigate === "function") await ventana.navigate(destino);
+    return ventana.focus();
+  }
+  return self.clients.openWindow(destino);
+}
+
+self.addEventListener("notificationclick", (evento) => {
+  evento.notification.close();
+  const datos = evento.notification.data;
+  const ruta =
+    datos && typeof datos.url === "string" && datos.url.startsWith("/")
+      ? datos.url
+      : "/#/videos";
+  const destino = new URL(ruta, self.location.origin).href;
+  evento.waitUntil(abrirAviso(destino));
 });

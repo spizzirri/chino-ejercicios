@@ -9,6 +9,7 @@ import {
   formatearDuracion,
   textoUnidades,
 } from "/js/funcionalidades/videos/subtitulos.js";
+import { montarAvisos } from "/js/funcionalidades/videos/avisos.js";
 
 function estrellasEl(n) {
   const fila = h("span", {
@@ -81,6 +82,7 @@ export async function montarLista(contenedor, { vigente }) {
             : "Todavía no hay videos.",
         ),
       ];
+  const avisos = montarAvisos({ vigente });
   contenedor.replaceChildren(
     h(
       "section",
@@ -92,6 +94,7 @@ export async function montarLista(contenedor, { vigente }) {
         { class: "muted" },
         "Las historias de las unidades, con subtítulos y ejercicios.",
       ),
+      avisos.elemento,
       ...cuerpo,
     ),
   );
