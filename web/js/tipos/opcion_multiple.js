@@ -4,7 +4,8 @@ import { h, mezclar } from "/js/ui.js";
 export function render(ej, cont, onResponder) {
   const lista = h("div", { class: "opciones" });
   const botones = mezclar(ej.opciones).map((op) =>
-    h("button", { class: "op", onclick: () => elegir(op) }, op));
+    h("button", { class: "op", onclick: () => elegir(op) }, op),
+  );
   lista.append(...botones);
   cont.append(lista);
   function elegir(op) {

@@ -9,5 +9,10 @@ export function claseTono(pinyin) {
 }
 
 export function sinTildes(s) {
-  return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ü/g, "v").toLowerCase();
+  // La ü con tono se descompone en u + diéresis. Si se sacan las marcas primero, «lǜ» queda «lu» y el reemplazo por v no corre.
+  return (s || "")
+    .normalize("NFD")
+    .replace(/u\u0308/gi, "v")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
 }

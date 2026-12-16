@@ -4,7 +4,11 @@ import { API_BASE } from "/config.js";
 function adaptar(data) {
   return {
     categorias: (data.categorias || []).map((c) => ({
-      id: c.id, zh: c.zh, nombre: c.nombre, icono: c.icono || "", desc: c.descripcion || c.nombre,
+      id: c.id,
+      zh: c.zh,
+      nombre: c.nombre,
+      icono: c.icono || "",
+      desc: c.descripcion || c.nombre,
     })),
     caracteres: (data.caracteres || []).map((c) => ({
       hanzi: c.hanzi,
@@ -26,16 +30,21 @@ export function crearRepositorio({ fetchImpl = fetch, base = API_BASE } = {}) {
   return {
     async listar() {
       if (memoria) return memoria;
-      const res = await fetchImpl(base + "/caracteres", { headers: { Accept: "application/json" } });
+      const res = await fetchImpl(base + "/caracteres", {
+        headers: { Accept: "application/json" },
+      });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
-      if (data.offline && !(data.caracteres || []).length) throw new Error("sin datos");
+      if (data.offline && !(data.caracteres || []).length)
+        throw new Error("sin datos");
       memoria = adaptar(data);
       return memoria;
     },
     async ilustracion(hanzi) {
       if (dibujos.has(hanzi)) return dibujos.get(hanzi);
-      const res = await fetchImpl(base + "/caracteres/" + encodeURIComponent(hanzi) + "/ilustracion");
+      const res = await fetchImpl(
+        base + "/caracteres/" + encodeURIComponent(hanzi) + "/ilustracion",
+      );
       const svg = res.ok ? await res.text() : "";
       dibujos.set(hanzi, svg);
       return svg;

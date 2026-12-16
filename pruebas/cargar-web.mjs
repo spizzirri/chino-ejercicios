@@ -2,7 +2,10 @@
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const web = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../web");
+const web = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../web",
+);
 
 export async function resolve(specifier, context, nextResolve) {
   if (specifier.startsWith("/js/") || specifier === "/config.js") {

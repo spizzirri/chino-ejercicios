@@ -16,9 +16,13 @@ export const videos = {
     const g = generacion;
     const vigente = () => generacion === g;
     const vista = ctx?.vista;
-    if (vista === "ver") return montarReproductor(contenedor, { ...ctx, vigente });
-    if (vista === "ejercicios") return montarEjercicios(contenedor, { ...ctx, vigente });
+    if (vista === "ver")
+      return montarReproductor(contenedor, { ...ctx, vigente });
+    if (vista === "ejercicios")
+      return montarEjercicios(contenedor, { ...ctx, vigente });
     return montarLista(contenedor, { ...ctx, vigente });
   },
-  desmontar() { generacion++; },
+  desmontar() {
+    generacion++;
+  },
 };

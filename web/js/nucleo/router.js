@@ -9,7 +9,8 @@ export function leerRuta() {
   let crudo = location.hash.replace(/^#/, "") || "/";
   if (!crudo.startsWith("/")) crudo = "/" + crudo;
   const q = crudo.indexOf("?");
-  const path = (q === -1 ? crudo : crudo.slice(0, q)).replace(/\/+$/, "") || "/";
+  const path =
+    (q === -1 ? crudo : crudo.slice(0, q)).replace(/\/+$/, "") || "/";
   const consulta = new URLSearchParams(q === -1 ? "" : crudo.slice(q + 1));
   return { path, consulta };
 }
@@ -26,19 +27,36 @@ export function irA(hash, { reemplazar = false } = {}) {
 }
 
 function marcarInicio(path) {
-  document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("activo", path === "/" && b.getAttribute("href") === "#/"));
+  document
+    .querySelectorAll(".nav-btn")
+    .forEach((b) =>
+      b.classList.toggle(
+        "activo",
+        path === "/" && b.getAttribute("href") === "#/",
+      ),
+    );
 }
 
 function pintar() {
   const ruta = leerRuta();
   const hallado = resolver(ruta.path);
   const funcionalidad = hallado ? hallado.funcionalidad : null;
-  if (!funcionalidad) { irA("#/"); return; }
+  if (!funcionalidad) {
+    irA("#/");
+    return;
+  }
   if (activa && activa.desmontar) activa.desmontar();
   activa = funcionalidad;
-  const aprendizaje = typeof funcionalidad.esAprendizaje === "function" && funcionalidad.esAprendizaje(ruta.path);
+  const aprendizaje =
+    typeof funcionalidad.esAprendizaje === "function" &&
+    funcionalidad.esAprendizaje(ruta.path);
   document.documentElement.classList.toggle("aprendizaje", !!aprendizaje);
-  funcionalidad.montar(contenedor, { ...hallado.params, path: ruta.path, consulta: ruta.consulta, irA });
+  funcionalidad.montar(contenedor, {
+    ...hallado.params,
+    path: ruta.path,
+    consulta: ruta.consulta,
+    irA,
+  });
   marcarInicio(ruta.path);
   if (alCambiar) alCambiar(ruta, funcionalidad);
 }

@@ -1,14 +1,22 @@
 import { API_BASE } from "/config.js";
 
 async function getJSON(path) {
-  const res = await fetch(API_BASE + path, { headers: { Accept: "application/json" } });
+  const res = await fetch(API_BASE + path, {
+    headers: { Accept: "application/json" },
+  });
   if (!res.ok) throw new Error("HTTP " + res.status);
   return res.json();
 }
 
 // Filtros: tema, tipo, unidad (exacta), leccion y unidad_hasta (todas las unidades <= K, para exámenes).
 // Pagina de a 500 hasta traer todo, así el banco puede crecer sin cortar.
-export async function traerEjercicios({ tema = "", tipo = "", unidad = null, leccion = null, unidad_hasta = null } = {}) {
+export async function traerEjercicios({
+  tema = "",
+  tipo = "",
+  unidad = null,
+  leccion = null,
+  unidad_hasta = null,
+} = {}) {
   const todos = [];
   for (let offset = 0; offset < 20000; offset += 500) {
     const p = new URLSearchParams({ limit: "500", offset: String(offset) });

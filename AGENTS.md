@@ -1,11 +1,13 @@
 # AGENTS.md — Chinito (Unidades, Caracteres y Videos)
 
 ## Cómo trabajar
+
 1. **Pensar antes de actuar**: leé el código afectado y explicá el plan en pocas líneas antes de editar.
 2. **Ante la duda, preguntar**. No inventar datos, rutas, permisos ni comportamientos; si falta información, se pregunta.
 3. Cambios chicos, un tema por PR, con pruebas.
 
 ## Código
+
 - Legible por humanos: nombres, comentarios y mensajes **en español** (identificadores sin tildes ni ñ).
 - Módulos chicos con una sola responsabilidad (SRP); un archivo por concepto; funciones cortas.
 - SOLID: extender con registros (OCP), el núcleo no depende de las funcionalidades (DIP), contratos chicos (ISP), cualquier funcionalidad reemplazable (LSP).
@@ -15,6 +17,7 @@
 - Contrato de cada funcionalidad: `{ id, titulo, montar(contenedor, contexto), desmontar() }`. El menú lee el registro.
 
 ## Infraestructura
+
 - 100 % gratis en Cloudflare: un Worker con Static Assets, D1 y el bucket R2 privado `chinito-videos` (binding `VIDEOS`). Los ejercicios de unidades y los caracteres (texto, ejemplos e ilustración SVG) viven en D1. Los mp4, las portadas y el JSON de cada video viven en R2.
 - Las migraciones y las semillas **no** forman parte del build ni del deploy. Se aplican a mano sobre `chino-ejercicios-db`.
 - El progreso del jugador vive en localStorage. Unidades sigue en las claves `chinito.progreso.v1`, `chinito.lecciones.v1`, `chinito.examenes.v1`, `chinito.validadas.v1` y `chinito.examenes_unidad.v1` (no cambiarlas: hay progreso real). Caracteres usa `chinito.caracteres.<cosa>.v1`. Videos usa `chinito.videos.progreso.v1`. Un reset de una funcionalidad no toca la otra. No se migra el progreso viejo del Apunte (`hsk1_*`).
@@ -25,6 +28,7 @@
 - El sitio viejo del Apunte sigue vivo: esta app no lo redirige.
 
 ## Reglas de la feature Caracteres (de Damian)
+
 1. El modo aprendizaje **no tiene scroll vertical ni horizontal** en ningún tamaño de pantalla, de 320×568 a 2560×1440, incluido el encabezado del shell (hay prueba).
 2. Feedback: animación de 0,25 s + pitido (`pitido()`: seno si acierta, cuadrada si erra); después suena el carácter.
 3. Los trazos de MakeMeAHanzi (#171717, `g.trazos`, viewBox 400×400) **no se modifican nunca**; la prueba golden lo vigila.
@@ -34,7 +38,9 @@
 7. Un carácter nuevo sin mp3 cae a Web Speech `zh-CN`, por la fachada de audio.
 
 ## Estilo visual gamificado
+
 Todo cambio de interfaz respeta esto:
+
 - Paleta: rojo chino `#D7263D`, jade `#1F8A70`, dorado `#E6B325`, crema `#FBF6EC`.
 - Formas redondeadas y estilo plano. Sin sombras difusas grandes.
 - Ilustraciones e iconos: SVG propios en el sprite (`symbol` / `use`). Sin librerías ni CDN.
@@ -44,7 +50,26 @@ Todo cambio de interfaz respeta esto:
 - Respetar `prefers-reduced-motion`.
 
 ## Pruebas y entrega
+
 - `npm test` debe pasar antes de mergear. En Workers Builds el comando de build es `npm test` y el de deploy sigue siendo `npx wrangler deploy`.
+- Todo PR a main tiene que pasar `npm run ci` (lo corre GitHub Actions en `.github/workflows/ci.yml`, y se puede correr igual en la máquina). El pipeline, en este orden:
+  - `npm run lint`: ESLint flat config, `eslint:recommended`, con globals de browser, service worker o node según la carpeta.
+  - `npm run format:check`: Prettier. El CSS no entra: lo mira Stylelint.
+  - `npm run stylelint`: `stylelint-config-standard`, con las reglas de formato apagadas para no pelearse con el CSS que ya está.
+  - `npm run html`: html-validate sobre los HTML.
+  - `npm test`: pruebas de `node:test` con cobertura de líneas. El umbral es 80 % sobre los módulos de `web/js` y `worker/src` que la suite carga. Si baja, el comando falla. Después corren los chequeos de corpus de `scripts/test-*.mjs`.
+  - `npm run validate`: JSON de `seed/` y `schema/`, manifiesto PWA (íconos en disco, `standalone`) y que cada URL de `SHELL` exista. Las migraciones y los SQL de `seed/` se aplican a un D1 local nuevo (`wrangler d1 execute --local`).
+  - `npm run secrets`: gitleaks. El token de la API no va en el repo.
+  - `npm run audit:high`: `npm audit` desde high, solo devDependencies.
+  - `npm run worker:check`: `wrangler deploy --dry-run`, sin credenciales.
+- `tsc --checkJs` no está en el pipeline. Con los imports absolutos (`/js/...`) y sin anotaciones de DOM tira más de cien errores que no dicen si la app anda. Meterlo en serio es otro trabajo, con JSDoc, no un flag permisivo.
+- Cada prueba unitaria de `pruebas/` sigue Dado / Cuando / Entonces:
+  - `describe("Dado …")` arma el contexto.
+  - `test("cuando …, entonces …")` cubre un solo comportamiento.
+  - Adentro van las secciones `// Dado`, `// Cuando` y `// Entonces`.
+  - Aserciones de `node:assert/strict`. Si el resultado es un objeto o una lista, `deepEqual` del valor completo.
+  - Los umbrales van en una tabla: un `test` por fila. Sin `if` que decida qué afirmar.
+  - Helpers y builders con nombres en español. No leer una hoja CSS con una regex: o se mide el estilo calculado sobre el elemento, o se prueba el comportamiento. Si no hay nada observable, ese caso no se testea.
 - Cambios simples: sin pruebas visuales innecesarias.
 - Explicar brevemente a Damian las decisiones de arquitectura (quiere aprender).
 - Mensajes a Damian: español rioplatense, cortos y claros.

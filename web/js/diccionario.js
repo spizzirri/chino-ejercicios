@@ -4,12 +4,19 @@ import { construirDic } from "/js/palabras.js";
 
 let proveedor = async () => null;
 const memo = new Map();
-export function usarProveedor(fn) { proveedor = fn; memo.clear(); }
+export function usarProveedor(fn) {
+  proveedor = fn;
+  memo.clear();
+}
 
 export function diccionarioHasta(n) {
   if (memo.has(n)) return memo.get(n);
   const p = (async () => {
-    const unidades = await Promise.all(Array.from({ length: n }, (_, i) => Promise.resolve(proveedor(i + 1)).catch(() => null)));
+    const unidades = await Promise.all(
+      Array.from({ length: n }, (_, i) =>
+        Promise.resolve(proveedor(i + 1)).catch(() => null),
+      ),
+    );
     const vocab = unidades.flatMap((t) => (t && t.vocabulario) || []);
     if (unidades.some((t) => !t)) memo.delete(n); // faltó alguna unidad (sin red y sin caché): se reintenta la próxima vez
     return construirDic(vocab);

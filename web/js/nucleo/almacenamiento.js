@@ -7,14 +7,24 @@ export function crearAlmacen(prefijo) {
         const crudo = localStorage.getItem(clave(nombre));
         if (crudo == null) return defecto;
         return JSON.parse(crudo);
-      } catch { return defecto; }
+      } catch {
+        return defecto;
+      }
     },
     guardar(nombre, valor) {
-      try { localStorage.setItem(clave(nombre), JSON.stringify(valor)); return true; }
-      catch { return false; }
+      try {
+        localStorage.setItem(clave(nombre), JSON.stringify(valor));
+        return true;
+      } catch {
+        return false;
+      }
     },
     borrar(nombre) {
-      try { localStorage.removeItem(clave(nombre)); } catch { /* modo privado */ }
+      try {
+        localStorage.removeItem(clave(nombre));
+      } catch {
+        /* modo privado */
+      }
     },
   };
 }

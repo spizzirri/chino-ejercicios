@@ -1,5 +1,9 @@
 // Funcionalidad Unidades. El recorrido, las lecciones y los exámenes viven en vistas.js (el comportamiento de antes).
-import { montar as montarVistas, desmontar as desmontarVistas, preparar } from "/js/funcionalidades/unidades/vistas.js";
+import {
+  montar as montarVistas,
+  desmontar as desmontarVistas,
+  preparar,
+} from "/js/funcionalidades/unidades/vistas.js";
 import { coincidir } from "/js/funcionalidades/unidades/rutas.js";
 
 export { coincidir };

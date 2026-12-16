@@ -3,5 +3,7 @@
 export function claveAudio(texto, pinyin) {
   const t = String(texto || "").replace(/\s+/g, "");
   const han = [...t].filter((c) => /\p{Script=Han}/u.test(c)).length;
-  return han === 1 && [...t].length === 1 && pinyin ? t + "|" + String(pinyin).trim().toLowerCase() : t;
+  return han === 1 && [...t].length === 1 && pinyin
+    ? t + "|" + String(pinyin).trim().toLowerCase()
+    : t;
 }

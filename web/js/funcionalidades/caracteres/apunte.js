@@ -10,7 +10,8 @@ export function montarApunte(raiz, deps) {
   const caracteres = datos.caracteres;
   const estado = { cat: "todas", q: "", lv: "todos", lista: [], idx: -1 };
   const $ = (s) => raiz.querySelector(s);
-  const porId = (id) => categorias.find((c) => c.id === id) || { nombre: id, icono: "", desc: "" };
+  const porId = (id) =>
+    categorias.find((c) => c.id === id) || { nombre: id, icono: "", desc: "" };
 
   function puntitos(n, clase) {
     let s = `<span class="${clase || "lv"} l${n}" role="img" aria-label="Nivel ${n} de 5" title="Nivel ${n}/5 · ${ETIQUETAS[n]}">`;
@@ -20,12 +21,18 @@ export function montarApunte(raiz, deps) {
   function hace(reg) {
     if (!reg) return "Todavía sin practicar";
     const n = Math.floor((ahora() - reg.cuando) / DIA);
-    return n <= 0 ? "Practicado hoy" : "Última práctica: hace " + n + (n === 1 ? " día" : " días");
+    return n <= 0
+      ? "Practicado hoy"
+      : "Última práctica: hace " + n + (n === 1 ? " día" : " días");
   }
   function coincide(d, q) {
     if (!q) return true;
     const sq = sinTildes(q).replace(/\s+/g, "");
-    return d.hanzi.includes(q) || sinTildes(d.pinyin).replace(/\s+/g, "").startsWith(sq) || sinTildes(d.significado).includes(sinTildes(q));
+    return (
+      d.hanzi.includes(q) ||
+      sinTildes(d.pinyin).replace(/\s+/g, "").startsWith(sq) ||
+      sinTildes(d.significado).includes(sinTildes(q))
+    );
   }
   function nivelOk(d) {
     if (estado.lv === "todos") return true;
@@ -36,9 +43,12 @@ export function montarApunte(raiz, deps) {
   }
   function oraciones(d) {
     if (!d.ejemplos.length) return "";
-    return `<ul class="ej3">${d.ejemplos.map((e) =>
-      `<li><button class="ej-say" type="button" data-say="${escapar(e[0])}" aria-label="Escuchar: ${escapar(e[0])}">🔊</button><span class="ej-txt"><span class="ej-h">${escapar(e[0])}</span> <span class="ej-p">${escapar(e[1])}</span> <span class="ej-es">${escapar(e[2])}</span></span></li>`
-    ).join("")}</ul>`;
+    return `<ul class="ej3">${d.ejemplos
+      .map(
+        (e) =>
+          `<li><button class="ej-say" type="button" data-say="${escapar(e[0])}" aria-label="Escuchar: ${escapar(e[0])}">🔊</button><span class="ej-txt"><span class="ej-h">${escapar(e[0])}</span> <span class="ej-p">${escapar(e[1])}</span> <span class="ej-es">${escapar(e[2])}</span></span></li>`,
+      )
+      .join("")}</ul>`;
   }
 
   function dibujarChips() {
@@ -56,7 +66,9 @@ export function montarApunte(raiz, deps) {
     let html = "";
     for (const c of categorias) {
       if (estado.cat !== "todas" && estado.cat !== c.id) continue;
-      const items = caracteres.filter((d) => d.categoria === c.id && coincide(d, q) && nivelOk(d));
+      const items = caracteres.filter(
+        (d) => d.categoria === c.id && coincide(d, q) && nivelOk(d),
+      );
       if (!items.length) continue;
       html += `<section class="group"><h2><span class="zh">${escapar(c.zh)}</span>${escapar(c.nombre)} <small>(${items.length})</small></h2><p class="desc">${escapar(c.desc)}</p><div class="grid">`;
       for (const d of items) {
@@ -66,8 +78,11 @@ export function montarApunte(raiz, deps) {
       }
       html += "</div></section>";
     }
-    $("#groups").innerHTML = html || `<p class="empty">No encontré caracteres con ese filtro. Probá con el pinyin sin tonos (ej. "xie"), una palabra en español u otro nivel.</p>`;
-    $("#count").textContent = estado.lista.length + " de " + caracteres.length + " caracteres";
+    $("#groups").innerHTML =
+      html ||
+      `<p class="empty">No encontré caracteres con ese filtro. Probá con el pinyin sin tonos (ej. "xie"), una palabra en español u otro nivel.</p>`;
+    $("#count").textContent =
+      estado.lista.length + " de " + caracteres.length + " caracteres";
   }
 
   async function abrir(i) {
@@ -84,19 +99,35 @@ export function montarApunte(raiz, deps) {
     const c = porId(d.categoria);
     $("#m-cat").textContent = c.icono + " " + c.nombre;
     const esPart = d.categoria === "particulas" || !!d.uso;
-    $("#m-mean-title").textContent = esPart ? "Uso y función" : "Significado en español";
-    $("#m-mean").innerHTML = "<b>" + escapar(d.significado) + "</b>" + (d.uso ? "<br>" + escapar(d.uso) : "");
+    $("#m-mean-title").textContent = esPart
+      ? "Uso y función"
+      : "Significado en español";
+    $("#m-mean").innerHTML =
+      "<b>" +
+      escapar(d.significado) +
+      "</b>" +
+      (d.uso ? "<br>" + escapar(d.uso) : "");
     const n = progreso.nivelDe(d.hanzi);
     const reg = progreso.registro(d.hanzi);
     const nota = reg && n < reg.base ? " · bajó por inactividad" : "";
-    $("#m-lv").innerHTML = puntitos(n) + `<b class="lvt">Nivel ${n}/5 · ${ETIQUETAS[n]}</b><small>${escapar(hace(reg) + nota)}</small>`;
-    $("#m-rad").innerHTML = d.radicales.map((r) => `<li><span class="sym">${escapar(r[0])}</span><span><b>${escapar(r[1])}</b></span></li>`).join("");
+    $("#m-lv").innerHTML =
+      puntitos(n) +
+      `<b class="lvt">Nivel ${n}/5 · ${ETIQUETAS[n]}</b><small>${escapar(hace(reg) + nota)}</small>`;
+    $("#m-rad").innerHTML = d.radicales
+      .map(
+        (r) =>
+          `<li><span class="sym">${escapar(r[0])}</span><span><b>${escapar(r[1])}</b></span></li>`,
+      )
+      .join("");
     $("#m-mnemo").textContent = "💡 " + d.mnemotecnia;
     const ex = d.ejemplo;
-    $("#m-ex").innerHTML = `<button type="button" aria-label="Escuchar ejemplo" data-say="${escapar(ex[0])}">🔊</button><div class="exh">${escapar(ex[0])}</div><div class="exp">${escapar(ex[1])}</div><div class="exs">${escapar(ex[2])}</div>` + oraciones(d);
+    $("#m-ex").innerHTML =
+      `<button type="button" aria-label="Escuchar ejemplo" data-say="${escapar(ex[0])}">🔊</button><div class="exh">${escapar(ex[0])}</div><div class="exp">${escapar(ex[1])}</div><div class="exs">${escapar(ex[2])}</div>` +
+      oraciones(d);
     const modal = $("#modal");
-    if (modal.showModal) { if (!modal.open) modal.showModal(); }
-    else modal.setAttribute("open", "");
+    if (modal.showModal) {
+      if (!modal.open) modal.showModal();
+    } else modal.setAttribute("open", "");
     modal.scrollTop = 0;
   }
 
@@ -116,7 +147,8 @@ export function montarApunte(raiz, deps) {
       const r = l + b.offsetWidth;
       const pad = 40;
       if (l < el.scrollLeft + pad) ir(l - pad);
-      else if (r > el.scrollLeft + el.clientWidth - pad) ir(r - el.clientWidth + pad);
+      else if (r > el.scrollLeft + el.clientWidth - pad)
+        ir(r - el.clientWidth + pad);
     };
     const actualizar = () => {
       const max = el.scrollWidth - el.clientWidth;
@@ -127,28 +159,42 @@ export function montarApunte(raiz, deps) {
       wrap.classList.toggle("fade-l", izq);
       wrap.classList.toggle("fade-r", der);
     };
-    const pagina = (dir) => ir(el.scrollLeft + dir * Math.max(120, el.clientWidth * 0.75));
+    const pagina = (dir) =>
+      ir(el.scrollLeft + dir * Math.max(120, el.clientWidth * 0.75));
     prev.addEventListener("click", () => pagina(-1));
     next.addEventListener("click", () => pagina(1));
     el.addEventListener("scroll", actualizar, { passive: true });
     const alRedimension = () => actualizar();
     window.addEventListener("resize", alRedimension);
-    el.addEventListener("wheel", (e) => {
-      if (e.ctrlKey) return;
-      let d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      if (!d) return;
-      if (e.deltaMode === 1) d *= 32;
-      else if (e.deltaMode === 2) d *= el.clientWidth;
-      const max = el.scrollWidth - el.clientWidth;
-      if ((d < 0 && el.scrollLeft <= 0) || (d > 0 && el.scrollLeft >= max - 1)) return;
-      e.preventDefault();
-      el.scrollLeft = Math.max(0, Math.min(max, el.scrollLeft + d));
-    }, { passive: false });
+    el.addEventListener(
+      "wheel",
+      (e) => {
+        if (e.ctrlKey) return;
+        let d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (!d) return;
+        if (e.deltaMode === 1) d *= 32;
+        else if (e.deltaMode === 2) d *= el.clientWidth;
+        const max = el.scrollWidth - el.clientWidth;
+        if (
+          (d < 0 && el.scrollLeft <= 0) ||
+          (d > 0 && el.scrollLeft >= max - 1)
+        )
+          return;
+        e.preventDefault();
+        el.scrollLeft = Math.max(0, Math.min(max, el.scrollLeft + d));
+      },
+      { passive: false },
+    );
     let arrastre = null;
     let tragar = false;
     el.addEventListener("pointerdown", (e) => {
       if (e.pointerType !== "mouse" || e.button !== 0) return;
-      arrastre = { x: e.clientX, left: el.scrollLeft, id: e.pointerId, moved: false };
+      arrastre = {
+        x: e.clientX,
+        left: el.scrollLeft,
+        id: e.pointerId,
+        moved: false,
+      };
     });
     el.addEventListener("pointermove", (e) => {
       if (!arrastre || e.pointerId !== arrastre.id) return;
@@ -156,24 +202,47 @@ export function montarApunte(raiz, deps) {
       if (!arrastre.moved && Math.abs(dx) > 5) {
         arrastre.moved = true;
         el.classList.add("dragging");
-        try { el.setPointerCapture(arrastre.id); } catch { /* el navegador no lo permite */ }
+        try {
+          el.setPointerCapture(arrastre.id);
+        } catch {
+          /* el navegador no lo permite */
+        }
       }
-      if (arrastre.moved) { el.scrollLeft = arrastre.left - dx; e.preventDefault(); }
+      if (arrastre.moved) {
+        el.scrollLeft = arrastre.left - dx;
+        e.preventDefault();
+      }
     });
     const fin = (e) => {
       if (!arrastre || (e && e.pointerId !== arrastre.id)) return;
-      if (arrastre.moved) { tragar = true; setTimeout(() => { tragar = false; }, 0); }
+      if (arrastre.moved) {
+        tragar = true;
+        setTimeout(() => {
+          tragar = false;
+        }, 0);
+      }
       el.classList.remove("dragging");
       arrastre = null;
     };
     el.addEventListener("pointerup", fin);
     el.addEventListener("pointercancel", fin);
-    el.addEventListener("click", (e) => { if (tragar) { e.preventDefault(); e.stopPropagation(); tragar = false; } }, true);
+    el.addEventListener(
+      "click",
+      (e) => {
+        if (tragar) {
+          e.preventDefault();
+          e.stopPropagation();
+          tragar = false;
+        }
+      },
+      true,
+    );
     el.addEventListener("keydown", (e) => {
       const chips = [...el.querySelectorAll(".chip")];
       const i = chips.indexOf(document.activeElement);
       let j = -1;
-      if (e.key === "ArrowRight") j = i < 0 ? 0 : Math.min(chips.length - 1, i + 1);
+      if (e.key === "ArrowRight")
+        j = i < 0 ? 0 : Math.min(chips.length - 1, i + 1);
       else if (e.key === "ArrowLeft") j = i < 0 ? 0 : Math.max(0, i - 1);
       else if (e.key === "Home") j = 0;
       else if (e.key === "End") j = chips.length - 1;
@@ -181,24 +250,42 @@ export function montarApunte(raiz, deps) {
       e.preventDefault();
       chips[j].focus({ preventScroll: true });
     });
-    el.addEventListener("focusin", (e) => { const b = e.target.closest && e.target.closest(".chip"); if (b) ver(b); });
+    el.addEventListener("focusin", (e) => {
+      const b = e.target.closest && e.target.closest(".chip");
+      if (b) ver(b);
+    });
     actualizar();
     return () => window.removeEventListener("resize", alRedimension);
   }
 
   const alClick = (e) => {
     const decir = e.target.closest && e.target.closest("[data-say]");
-    if (decir && raiz.contains(decir)) { e.stopPropagation(); hablar(decir.dataset.say); return; }
+    if (decir && raiz.contains(decir)) {
+      e.stopPropagation();
+      hablar(decir.dataset.say);
+      return;
+    }
     const chip = e.target.closest && e.target.closest("#chips .chip");
     if (chip && raiz.contains(chip)) {
       estado.cat = chip.dataset.cat;
-      $("#chips").querySelectorAll(".chip").forEach((x) => { x.classList.toggle("on", x === chip); x.setAttribute("aria-pressed", x === chip ? "true" : "false"); });
+      $("#chips")
+        .querySelectorAll(".chip")
+        .forEach((x) => {
+          x.classList.toggle("on", x === chip);
+          x.setAttribute("aria-pressed", x === chip ? "true" : "false");
+        });
       dibujar();
       return;
     }
     const card = e.target.closest && e.target.closest("#groups .card");
     if (card && raiz.contains(card)) {
-      if (raiz.classList.contains("repaso") && !card.classList.contains("peek")) { card.classList.add("peek"); return; }
+      if (
+        raiz.classList.contains("repaso") &&
+        !card.classList.contains("peek")
+      ) {
+        card.classList.add("peek");
+        return;
+      }
       abrir(+card.dataset.i);
     }
   };
@@ -214,24 +301,40 @@ export function montarApunte(raiz, deps) {
   $("#q").addEventListener("input", (e) => {
     clearTimeout(espera);
     const v = e.target.value;
-    espera = setTimeout(() => { estado.q = v; dibujar(); }, 120);
+    espera = setTimeout(() => {
+      estado.q = v;
+      dibujar();
+    }, 120);
   });
   $("#lvfilter").addEventListener("click", (e) => {
     const b = e.target.closest("[data-lv]");
     if (!b) return;
     estado.lv = b.dataset.lv;
-    $("#lvfilter").querySelectorAll("[data-lv]").forEach((x) => x.classList.toggle("on", x === b));
+    $("#lvfilter")
+      .querySelectorAll("[data-lv]")
+      .forEach((x) => x.classList.toggle("on", x === b));
     dibujar();
   });
   $("#repaso").addEventListener("change", (e) => {
     raiz.classList.toggle("repaso", e.target.checked);
-    raiz.querySelectorAll(".card.peek").forEach((x) => x.classList.remove("peek"));
+    raiz
+      .querySelectorAll(".card.peek")
+      .forEach((x) => x.classList.remove("peek"));
   });
-  $("#m-say").addEventListener("click", () => { const d = estado.lista[estado.idx]; if (d) hablar(d.hanzi); });
-  $("#m-prev").addEventListener("click", () => { if (estado.idx > 0) abrir(estado.idx - 1); });
-  $("#m-next").addEventListener("click", () => { if (estado.idx < estado.lista.length - 1) abrir(estado.idx + 1); });
+  $("#m-say").addEventListener("click", () => {
+    const d = estado.lista[estado.idx];
+    if (d) hablar(d.hanzi);
+  });
+  $("#m-prev").addEventListener("click", () => {
+    if (estado.idx > 0) abrir(estado.idx - 1);
+  });
+  $("#m-next").addEventListener("click", () => {
+    if (estado.idx < estado.lista.length - 1) abrir(estado.idx + 1);
+  });
   const modal = $("#modal");
-  modal.addEventListener("click", (e) => { if (e.target === modal && modal.close) modal.close(); });
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal && modal.close) modal.close();
+  });
   const soltarResize = armarCarrusel();
   dibujarChips();
   dibujar();

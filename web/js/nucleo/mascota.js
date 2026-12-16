@@ -5,7 +5,11 @@ export const MENSAJES = {
   quieto: ["¡加油!\nSeguí así"],
   saluda: ["¡Dale, esta es la tuya!"],
   festeja: ["¡Bien ahí!", "¡Eso!", "¡Qué groso!"],
-  consuela: ["Tranqui, la próxima sale", "Casi: no aflojes", "No pasa nada, seguí"],
+  consuela: [
+    "Tranqui, la próxima sale",
+    "Casi: no aflojes",
+    "No pasa nada, seguí",
+  ],
 };
 
 const PANDA = `<svg class="panda" viewBox="0 0 120 132" aria-hidden="true" focusable="false">
@@ -34,11 +38,18 @@ const PANDA = `<svg class="panda" viewBox="0 0 120 132" aria-hidden="true" focus
 
 export function elegirMensaje(animo, azar = Math.random) {
   const lista = MENSAJES[animo] || MENSAJES.quieto;
-  const i = Math.max(0, Math.min(lista.length - 1, Math.floor(azar() * lista.length)));
+  const i = Math.max(
+    0,
+    Math.min(lista.length - 1, Math.floor(azar() * lista.length)),
+  );
   return lista[i];
 }
 
-export function crearMascota({ animo = "quieto", mensaje = "", compacta = false } = {}) {
+export function crearMascota({
+  animo = "quieto",
+  mensaje = "",
+  compacta = false,
+} = {}) {
   const elemento = document.createElement("div");
   elemento.className = "mascota" + (compacta ? " compacta" : "");
   elemento.dataset.animo = animo;

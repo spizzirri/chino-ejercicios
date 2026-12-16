@@ -1,6 +1,11 @@
 // Grilla de categorías reales (las que trae la API). Un icono propio por id conocido;
 // si D1 suma una categoría, cae al icono genérico sin romper la pantalla.
-import { icono, iconoDeCategoria, estiloDeCategoria, montarSprite } from "/js/nucleo/iconos.js";
+import {
+  icono,
+  iconoDeCategoria,
+  estiloDeCategoria,
+  montarSprite,
+} from "/js/nucleo/iconos.js";
 import { crearMascota } from "/js/nucleo/mascota.js";
 import { htmlModos } from "/js/funcionalidades/caracteres/modos.js";
 
@@ -10,7 +15,9 @@ export function montarCategorias(contenedor, { datos }) {
   raiz.className = "practicar";
   const categorias = datos?.categorias || [];
   const caracteres = datos?.caracteres || [];
-  raiz.innerHTML = htmlModos("temas") + `<header class="practicar-cab">
+  raiz.innerHTML =
+    htmlModos("temas") +
+    `<header class="practicar-cab">
       <h2>Practicar caracteres</h2>
       <p class="muted">Elegí un tema. El carácter grande es el que representa a la categoría.</p>
     </header>`;
@@ -32,7 +39,10 @@ export function montarCategorias(contenedor, { datos }) {
     tarjeta.href = "#/caracteres/aprender?cat=" + encodeURIComponent(c.id);
     tarjeta.style.setProperty("--fondo", est.fondo);
     tarjeta.style.setProperty("--tinta-cat", est.tinta);
-    tarjeta.setAttribute("aria-label", c.nombre + (c.zh ? ", " + c.zh : "") + ", " + n + " caracteres");
+    tarjeta.setAttribute(
+      "aria-label",
+      c.nombre + (c.zh ? ", " + c.zh : "") + ", " + n + " caracteres",
+    );
     const nombre = document.createElement("span");
     nombre.className = "cat-nombre";
     nombre.textContent = c.nombre;
@@ -54,7 +64,10 @@ export function montarCategorias(contenedor, { datos }) {
   apunte.href = "#/caracteres/apunte";
   apunte.textContent = "Ver el apunte completo";
   links.append(apunte);
-  const mascota = crearMascota({ animo: "quieto", mensaje: "¡加油!\nSeguí así" });
+  const mascota = crearMascota({
+    animo: "quieto",
+    mensaje: "¡加油!\nSeguí así",
+  });
   raiz.append(grilla, links, mascota.elemento);
   contenedor.replaceChildren(raiz);
   return () => {};

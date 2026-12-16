@@ -75,7 +75,10 @@ export function montarSprite(doc = document) {
   holder.id = "iconos-sprite";
   holder.innerHTML = SPRITE;
   const svg = holder.querySelector("svg");
-  if (svg) { svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); }
+  if (svg) {
+    svg.setAttribute("width", "0");
+    svg.setAttribute("height", "0");
+  }
   doc.body.prepend(holder);
 }
 
