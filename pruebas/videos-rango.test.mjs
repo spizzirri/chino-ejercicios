@@ -598,16 +598,21 @@ describe("Dado un JSON de video que no se puede leer", () => {
   test("cuando el catálogo lo encuentra, entonces lo saltea y sigue con el resto", async () => {
     // Dado
     const env = baseDeVideos();
+    const pieza = (bytes, etag) => ({
+      bytes,
+      httpEtag: etag,
+    });
     env.VIDEOS = bucketFalso({
-      "videos/roto.json": {
-        bytes: new TextEncoder().encode("{"),
-        httpEtag: '"malo"',
-      },
+      "videos/roto.json": pieza(new TextEncoder().encode("{"), '"malo"'),
+      "videos/roto.mp4": pieza(new Uint8Array([0]), '"rm"'),
+      "videos/roto.jpg": pieza(new Uint8Array([0]), '"rj"'),
       "videos/unidades-01-07.json": {
         bytes: guion,
         httpEtag: '"j1"',
         httpMetadata: { contentType: "application/json" },
       },
+      "videos/unidades-01-07.mp4": pieza(mp4, '"v1"'),
+      "videos/unidades-01-07.jpg": pieza(new Uint8Array([0]), '"p1"'),
     });
 
     // Cuando
