@@ -45,6 +45,17 @@ Todo cambio de interfaz respeta esto:
 
 ## Pruebas y entrega
 - `npm test` debe pasar antes de mergear. En Workers Builds el comando de build es `npm test` y el de deploy sigue siendo `npx wrangler deploy`.
+- Todo PR a main tiene que pasar `npm run ci` (lo corre GitHub Actions en `.github/workflows/ci.yml`, y se puede correr igual en la máquina). El pipeline, en este orden:
+  - `npm run lint`: ESLint flat config, `eslint:recommended`, con globals de browser, service worker o node según la carpeta.
+  - `npm run format:check`: Prettier. El CSS no entra: lo mira Stylelint.
+  - `npm run stylelint`: `stylelint-config-standard`, con las reglas de formato apagadas para no pelearse con el CSS que ya está.
+  - `npm run html`: html-validate sobre los HTML.
+  - `npm test`: pruebas de `node:test` con cobertura de líneas. El umbral es 80 % sobre los módulos de `web/js` y `worker/src` que la suite carga. Si baja, el comando falla. Después corren los chequeos de corpus de `scripts/test-*.mjs`.
+  - `npm run validate`: JSON de `seed/` y `schema/`, manifiesto PWA (íconos en disco, `standalone`) y que cada URL de `SHELL` exista. Las migraciones y los SQL de `seed/` se aplican a un D1 local nuevo (`wrangler d1 execute --local`).
+  - `npm run secrets`: gitleaks. El token de la API no va en el repo.
+  - `npm run audit:high`: `npm audit` desde high, solo devDependencies.
+  - `npm run worker:check`: `wrangler deploy --dry-run`, sin credenciales.
+- `tsc --checkJs` no está en el pipeline. Con los imports absolutos (`/js/...`) y sin anotaciones de DOM tira más de cien errores que no dicen si la app anda. Meterlo en serio es otro trabajo, con JSDoc, no un flag permisivo.
 - Cada prueba unitaria de `pruebas/` sigue Dado / Cuando / Entonces:
   - `describe("Dado …")` arma el contexto.
   - `test("cuando …, entonces …")` cubre un solo comportamiento.

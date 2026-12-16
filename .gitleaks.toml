@@ -1,0 +1,7 @@
+title = "Chinito"
+
+[allowlist]
+description = "Claves de localStorage del progreso. No son tokens."
+regexes = [
+  '''chinito\.(examenes|validadas|examenes_unidad)\.v1''',
+]

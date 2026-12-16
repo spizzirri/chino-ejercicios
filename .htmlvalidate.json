@@ -1,0 +1,15 @@
+{
+  "extends": ["html-validate:recommended"],
+  "elements": ["html5"],
+  "rules": {
+    "doctype-style": "off",
+    "no-trailing-whitespace": "off",
+    "void-style": "off",
+    "wcag/h32": "off",
+    "wcag/h30": "off",
+    "prefer-native-element": "off",
+    "script-type": "off",
+    "no-inline-style": "off",
+    "input-missing-label": "off"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules
+coverage
+.wrangler
+seed
+web/audio
+herramientas/ilustraciones
+package-lock.json
+*.css

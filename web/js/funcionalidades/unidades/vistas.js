@@ -1,5 +1,5 @@
 import { traerEjercicios, traerUnidades, traerUnidad } from "/js/api.js";
-import { cargar, registrar, leccionCompletada, registrarLeccionCompletada, porcentajeRealizado, priorizar, muestrear, crearVidas, corazones, examenAprobado, examenes, registrarExamen, examenesUnidad, registrarExamenUnidad, unidadAprobada, unidadDesbloqueada, primeraPendiente } from "/js/storage.js";
+import { cargar, registrar, leccionCompletada, registrarLeccionCompletada, porcentajeRealizado, muestrear, crearVidas, corazones, examenAprobado, examenes, registrarExamen, examenesUnidad, registrarExamenUnidad, unidadAprobada, unidadDesbloqueada, primeraPendiente } from "/js/storage.js";
 import { armarExamenUnidad } from "/js/examen.js";
 import { colorear } from "/js/lineas.js";
 import { diccionarioHasta, usarProveedor } from "/js/diccionario.js";

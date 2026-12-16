@@ -122,7 +122,7 @@ function ampliar(ej, U, T) {
           if (otras.length < 3) return null;
           return { ...base(), tipo: "opcion_multiple", consigna: "En «" + f.dialogo.titulo + "», " + f.hablante + " pregunta: «" + f.hz + "». ¿Qué le contesta " + sig[0] + "?", opciones: opcs(sig[1], otras), respuesta: sig[1], explicacion: sig[1] + " (" + pinyin(sig[1]) + ") = " + sig[2] };
         }),
-        un: [0, 1, 2].map((g) => () => {
+        un: [0, 1, 2].map(() => () => {
           const lista = mezclar([...voc, ...mezclar(t.vocab.map(([hz]) => porHanzi.get(hz)), r)], r);
           const grupo = [];
           for (const v of lista) { if (grupo.length >= 4) break; if (!grupo.some((x) => x.hanzi === v.hanzi || x.pinyin === v.pinyin)) grupo.push(v); }

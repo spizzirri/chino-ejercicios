@@ -53,7 +53,6 @@ for (const t of teoria) for (const completa of [true, false]) {
 
 // ---- (2) ordenar_oracion
 const banco = JSON.parse(fs.readFileSync(path.join(raiz, "seed/ejercicios-libro.json"), "utf8")).filter((e) => e.tipo === "ordenar_oracion");
-const botones = (cont, cls) => cont.all().filter((x) => x.tagName === "button" && x.classList.contains(cls));
 for (const ej of banco) {
   const cont = new Nodo("div"); let res = null;
   ordenar.render(ej, cont, (bien, det) => { res = { bien, det }; });

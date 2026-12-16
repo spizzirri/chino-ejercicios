@@ -7,8 +7,6 @@ import { escapar, mezclar } from "/js/funcionalidades/caracteres/texto.js";
 import { svgVisible } from "/js/funcionalidades/caracteres/repositorio.js";
 import { estrategia, alAzar } from "/js/funcionalidades/caracteres/preguntas/registro.js";
 
-const NOMBRE = { dibujo: "🎨 Por dibujo", caracter: "字 Por carácter", audio: "🔊 Por audio", mixto: "🔀 Mixto" };
-
 export function montarAprendizaje(raiz, deps) {
   const { datos, progreso, pedirSvg, bus, azar = Math.random } = deps;
   const categorias = datos.categorias;

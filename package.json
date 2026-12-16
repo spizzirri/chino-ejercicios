@@ -2,10 +2,27 @@
   "name": "chino-ejercicios",
   "private": true,
   "scripts": {
-    "test": "node --test pruebas/*.test.mjs && node scripts/test-bloqueo.mjs && node scripts/test-lineas.mjs && node scripts/test-ordenar-teoria.mjs && node scripts/test-audio.mjs"
+    "test": "node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-include=web/js/**/*.js --test-coverage-include=worker/src/**/*.js --test-coverage-include=worker/src/**/*.mjs pruebas/*.test.mjs && node scripts/test-bloqueo.mjs && node scripts/test-lineas.mjs && node scripts/test-ordenar-teoria.mjs && node scripts/test-audio.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "stylelint": "stylelint \"web/**/*.css\"",
+    "html": "html-validate \"web/*.html\"",
+    "validate": "node scripts/validar.mjs",
+    "secrets": "gitleaks detect --source . --config .gitleaks.toml --redact --no-banner",
+    "audit:high": "npm audit --audit-level=high",
+    "worker:check": "wrangler deploy --dry-run --outdir /tmp/chinito-wrangler-dry",
+    "ci": "npm run lint && npm run format:check && npm run stylelint && npm run html && npm test && npm run validate && npm run secrets && npm run audit:high && npm run worker:check"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "html-validate": "^11.29.0",
     "jsdom": "^25.0.1",
+    "prettier": "^3.10.3",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
     "wrangler": "4.173.1"
   }
 }
