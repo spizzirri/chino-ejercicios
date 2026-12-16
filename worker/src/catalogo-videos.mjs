@@ -59,17 +59,25 @@ export function idDeClave(clave) {
 }
 
 // Recorre todo el prefijo. R2 pagina con cursor mientras truncated sea true.
-export async function listarClaves(bucket) {
-  const claves = [];
+// uploaded queda para el cron: el catálogo público solo usa la clave.
+export async function listarObjetos(bucket) {
+  const objetos = [];
   let cursor;
   do {
     const pagina = await bucket.list(
       cursor ? { prefix: PREFIJO, cursor } : { prefix: PREFIJO },
     );
-    for (const obj of pagina.objects || []) claves.push(String(obj.key));
+    for (const obj of pagina.objects || []) {
+      objetos.push({ key: String(obj.key), uploaded: obj.uploaded });
+    }
     cursor = pagina.truncated && pagina.cursor ? pagina.cursor : undefined;
   } while (cursor);
-  return claves;
+  return objetos;
+}
+
+export async function listarClaves(bucket) {
+  const objetos = await listarObjetos(bucket);
+  return objetos.map((obj) => obj.key);
 }
 
 // Ids que tienen las tres piezas, en el orden en que se vio la primera.

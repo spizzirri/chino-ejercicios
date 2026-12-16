@@ -24,7 +24,7 @@
 - Funciona offline (service worker) y es instalable en Android. Al cambiar archivos del shell, subir `VERSION` del SW.
 - Router por hash (`#/`, `#/unidades/...`, `#/caracteres/...`, `#/videos/...`) para que el botón Atrás de Android recorra las pantallas.
 - Cada push a main despliega solo. Tras desplegar: `curl -I` para verificar Content-Type (html, js, css, mp3, svg) y una prueba en vivo.
-- **Secretos**: nunca imprimir ni commitear `.api_token` ni API_TOKEN. No usar Cursor Origin.
+- **Secretos**: nunca imprimir ni commitear `.api_token`, `API_TOKEN` ni `VAPID_PRIVATE_KEY`. No usar Cursor Origin.
 - El sitio viejo del Apunte sigue vivo: esta app no lo redirige.
 
 ## Reglas de la feature Caracteres (de Damian)
@@ -139,3 +139,33 @@ Respuesta 201 la primera vez que ese video no tenía filas, 200 si reemplaza:
 ```
 
 Pantallas: `#/videos`, `#/videos/<id>` y `#/videos/<id>/ejercicios`. El id semanal entra en las tres. El service worker pide `GET /videos` network-first (si no hay red, sirve la copia de `chinito-api-v7`) y no cachea los mp4 (siempre por red, incluidos los rangos). El JSON, las portadas y los ejercicios sí pueden quedar en caché.
+
+## Avisos push
+
+Web Push nativo, sin librerías. El mismo Worker firma el JWT ES256 (VAPID, RFC 8292) y cifra el cuerpo con `aes128gcm` (RFC 8291) usando WebCrypto. El navegador descifra antes de entregar el evento `push`.
+
+Claves, generadas con `node scripts/generar-vapid.mjs`:
+
+- `VAPID_PUBLIC_KEY` en `vars` de `wrangler.jsonc`: punto P-256 sin comprimir, base64url (65 bytes, empieza en `0x04`).
+- `VAPID_SUBJECT` en `vars`: `https://chino-ejercicios.spizzirri.workers.dev`.
+- `VAPID_PRIVATE_KEY` es un secret, el escalar de 32 bytes en base64url. `npx wrangler secret put VAPID_PRIVATE_KEY`. Nunca va en el repo.
+- `API_TOKEN` (secret que ya existe) protege `POST /push/probar`.
+
+La migración no se aplica en el deploy. Después del merge, a mano:
+
+```
+npx wrangler d1 execute chino-ejercicios-db --remote --file=worker/migrations/0008_push.sql
+```
+
+`push_suscripciones` guarda `endpoint` (único), `p256dh`, `auth` y `creado`. `push_estado` guarda una sola fila: el último video avisado (`video_id`, `fecha`).
+
+Endpoints (también hay que listarlos en `run_worker_first`):
+
+- `GET /push/clave` devuelve `{ clave }` con la pública, para `pushManager.subscribe`.
+- `POST /push/suscribir` público. Cuerpo `{ endpoint, keys: { p256dh, auth } }`, como `PushSubscription.toJSON()`. Máximo 4 KB. Si el endpoint ya existe, actualiza las claves.
+- `POST /push/desuscribir` público. Cuerpo `{ endpoint }`.
+- `POST /push/probar` con `Authorization: Bearer <API_TOKEN>`. Manda `{ titulo, id, url }` de prueba a cada suscripción. Sin suscripciones responde `{ enviados: 0, fallidas: 0, borradas: 0 }`.
+
+El cron `0 * * * *` (handler `scheduled`) usa el mismo `list()` paginado y el mismo trío `.json` + `.mp4` + `.jpg` que `GET /videos`, incluidos los ids semanales. La fecha es la del JSON (`AAAA-MM-DD`); si no hay, el día UTC de la subida más nueva. Si `push_estado` está vacío, guarda el más nuevo y no avisa (así no suenan los videos viejos). Si hay completos más nuevos, manda un push por cada uno —del más viejo al más nuevo— a todas las suscripciones, borra las que responden 404 o 410, y actualiza `push_estado`. Si faltan las claves y hay alguien suscrito, no marca el video: el cron lo reintenta.
+
+En `#/videos` la campana pide permiso solo con el toque, y se puede apagar. Si el navegador no tiene Push o el permiso está denegado, el botón lo dice y no insiste. El service worker muestra la notificación con el título del video, el ícono de la app y `tag` = id. Al tocarla, enfoca una ventana de la app (o abre una) en `#/videos/<id>`.

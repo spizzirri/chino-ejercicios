@@ -1,6 +1,8 @@
 // Worker de Chinito HSK 1: API de ejercicios y caracteres (D1) + estáticos de la PWA.
 import { autorizado } from "./auth.mjs";
 import { responderCaracteres } from "./caracteres.mjs";
+import { revisarVideosNuevos } from "./novedades.mjs";
+import { responderPush } from "./push.mjs";
 import { responderVideos } from "./videos.mjs";
 const TIPOS = [
   "opcion_multiple",
@@ -574,7 +576,7 @@ async function guardarTeoria(request, env, unidadUrl) {
   );
 }
 
-export default {
+const worker = {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, "") || "/";
@@ -587,7 +589,9 @@ export default {
       path === "/caracteres" ||
       path.startsWith("/caracteres/") ||
       path === "/videos" ||
-      path.startsWith("/videos/");
+      path.startsWith("/videos/") ||
+      path === "/push" ||
+      path.startsWith("/push/");
     if (esApi && request.method === "OPTIONS")
       return new Response(null, { status: 204, headers: CORS });
     try {
@@ -595,6 +599,8 @@ export default {
         return await responderCaracteres(request, env, path);
       if (path === "/videos" || path.startsWith("/videos/"))
         return await responderVideos(request, env, path);
+      if (path === "/push" || path.startsWith("/push/"))
+        return await responderPush(request, env, path);
       if (path === "/ejercicios") {
         if (request.method === "GET") return await listar(url, env);
         if (request.method === "POST") return await guardar(request, env);
@@ -656,4 +662,22 @@ export default {
       return new Response(null, { status: 204, headers: CORS });
     return env.ASSETS.fetch(request);
   },
+
+  async scheduled(_evento, env, ctx) {
+    const tarea = revisarVideosNuevos(env);
+    ctx.waitUntil(tarea);
+    try {
+      await tarea;
+    } catch (error) {
+      console.error(
+        JSON.stringify({
+          evento: "push-cron",
+          error: String((error && error.message) || error),
+        }),
+      );
+      throw error;
+    }
+  },
 };
+
+export default worker;

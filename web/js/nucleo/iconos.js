@@ -38,6 +38,7 @@ export const SPRITE = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true
   <symbol id="icono-record" viewBox="${CAJA}"><path fill="currentColor" d="M18 8h28v10a14 14 0 0 1-28 0zm6 26h16v6H24zm-6 8h28v6H18zM8 10h8v8A12 12 0 0 1 8 10zm40 0h8a12 12 0 0 1-8 8z"/></symbol>
   <symbol id="icono-listo" viewBox="${CAJA}"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M12 34 26 48 52 18"/></symbol>
   <symbol id="icono-videos" viewBox="${CAJA}"><rect x="8" y="14" width="48" height="36" rx="8" fill="currentColor"/><path fill="#E6B325" d="M26 22 46 32 26 42Z"/></symbol>
+  <symbol id="icono-campana" viewBox="${CAJA}"><path fill="currentColor" d="M32 6a4 4 0 0 1 4 4v2c8 2 14 10 14 18v6l6 8H8l6-8v-6c0-8 6-16 14-18v-2a4 4 0 0 1 4-4z"/><path fill="currentColor" d="M26 46h12a6 6 0 0 1-12 0z"/></symbol>
 </svg>`;
 
 const CATEGORIAS = {
