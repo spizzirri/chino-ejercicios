@@ -11,7 +11,7 @@ export const menu = {
     const items = enMenu();
     contenedor.replaceChildren(h("section", { class: "card menu-inicio" },
       h("h2", {}, "¿Qué querés hacer?"),
-      h("p", { class: "muted" }, "Unidades del libro, o práctica de caracteres."),
+      h("p", { class: "muted" }, "Unidades del libro, caracteres, o los videos."),
       ...items.map((f, i) => h("a", {
         class: "btn" + (i ? " sec" : ""),
         href: "#/" + f.id,

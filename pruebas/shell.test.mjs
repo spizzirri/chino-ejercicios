@@ -31,11 +31,12 @@ function modulosDelArranque() {
   return { vistos, faltanEnDisco };
 }
 
-function shellDelServiceWorker() {
+function leerServiceWorker() {
   const sw = fs.readFileSync(path.join(web, "sw.js"), "utf8");
   const bloque = sw.match(/const SHELL = \[([\s\S]*?)\];/);
   const version = sw.match(/const VERSION = "([^"]+)"/);
   return {
+    fuente: sw,
     declarado: !!bloque && !!version,
     urls: bloque ? [...bloque[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]) : [],
     version: version ? version[1] : "",
@@ -46,25 +47,41 @@ describe("Dado el service worker y los módulos que carga el arranque", () => {
   test("cuando se arma el precache, entonces incluye cada módulo y las hojas del shell", () => {
     // Dado
     const { vistos, faltanEnDisco } = modulosDelArranque();
-    const shell = shellDelServiceWorker();
-    const pedidos = [...vistos, "/estilos/caracteres.css", "/styles.css"];
+    const shell = leerServiceWorker();
+    const pedidos = [...vistos, "/estilos/caracteres.css", "/estilos/videos.css", "/styles.css"];
 
     // Cuando
     const faltanEnPrecache = pedidos.filter((url) => !shell.urls.includes(url));
+    const rotos = shell.urls.filter((url) => url !== "/" && !fs.existsSync(path.join(web, url.replace(/^\//, ""))));
 
     // Entonces
     assert.equal(shell.declarado, true);
-    assert.deepEqual({ faltanEnDisco, faltanEnPrecache }, { faltanEnDisco: [], faltanEnPrecache: [] });
+    assert.deepEqual(
+      { faltanEnDisco, faltanEnPrecache, rotos },
+      { faltanEnDisco: [], faltanEnPrecache: [], rotos: [] },
+    );
   });
 
-  test("cuando se lee la versión de la caché, entonces es la del shell de juego", () => {
+  test("cuando se lee la versión de la caché, entonces es la del shell con videos", () => {
     // Dado
-    const shell = shellDelServiceWorker();
+    const shell = leerServiceWorker();
 
     // Cuando
     const version = shell.version;
 
     // Entonces
-    assert.equal(version, "chinito-v13-juego");
+    assert.equal(version, "chinito-v14-videos");
+  });
+
+  test("cuando se mira el precache, entonces ningún mp4 queda adentro y el fetch los pide siempre a la red", () => {
+    // Dado
+    const shell = leerServiceWorker();
+
+    // Cuando
+    const mp4 = shell.urls.filter((url) => url.endsWith(".mp4"));
+
+    // Entonces
+    assert.deepEqual(mp4, []);
+    assert.equal(shell.fuente.includes('pathname.endsWith(".mp4")'), true);
   });
 });
