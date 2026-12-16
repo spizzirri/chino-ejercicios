@@ -1,32 +1,72 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { armarNodos, dondeVaElPanda, esCoherente, estrellasPorAciertos } from "../web/js/funcionalidades/unidades/camino.js";
+import {
+  armarNodos,
+  dondeVaElPanda,
+  esCoherente,
+  estrellasPorAciertos,
+} from "../web/js/funcionalidades/unidades/camino.js";
 import { temaDe, temasDe } from "../web/js/funcionalidades/unidades/paradas.js";
 
 function lecciones(cantidad, tituloDe = (n) => "L" + n) {
-  return Array.from({ length: cantidad }, (_, i) => ({ numero: i + 1, titulo: tituloDe(i + 1) }));
+  return Array.from({ length: cantidad }, (_, i) => ({
+    numero: i + 1,
+    titulo: tituloDe(i + 1),
+  }));
 }
 
 function unidades(...cuentas) {
   return cuentas.map((n, i) => ({ unidad: i + 1, lecciones: lecciones(n) }));
 }
 
-function consultar({ abierta = () => true, completada = () => false, estrellas = () => 3 } = {}) {
-  const estaAbierta = typeof abierta === "number" ? (u) => u <= abierta : abierta;
+function consultar({
+  abierta = () => true,
+  completada = () => false,
+  estrellas = () => 3,
+} = {}) {
+  const estaAbierta =
+    typeof abierta === "number" ? (u) => u <= abierta : abierta;
   return { abierta: estaAbierta, completada, estrellas };
 }
 
 function nodo({ unidad, numero, titulo, estado, motivo = "", estrellas = 0 }) {
-  return { unidad, numero, titulo: titulo || "L" + numero, estado, motivo, estrellas };
+  return {
+    unidad,
+    numero,
+    titulo: titulo || "L" + numero,
+    estado,
+    motivo,
+    estrellas,
+  };
 }
 
 const UMBRALES_ESTRELLAS = [
   { aciertos: 9, intentos: 10, estrellas: 3, detalle: "90 % justo" },
-  { aciertos: 90, intentos: 100, estrellas: 3, detalle: "el mismo 90 % con otro total" },
-  { aciertos: 89, intentos: 100, estrellas: 2, detalle: "justo debajo de 90 %" },
+  {
+    aciertos: 90,
+    intentos: 100,
+    estrellas: 3,
+    detalle: "el mismo 90 % con otro total",
+  },
+  {
+    aciertos: 89,
+    intentos: 100,
+    estrellas: 2,
+    detalle: "justo debajo de 90 %",
+  },
   { aciertos: 70, intentos: 100, estrellas: 2, detalle: "70 % justo" },
-  { aciertos: 69, intentos: 100, estrellas: 1, detalle: "justo debajo de 70 %" },
-  { aciertos: 0, intentos: 5, estrellas: 1, detalle: "sin aciertos, con intentos" },
+  {
+    aciertos: 69,
+    intentos: 100,
+    estrellas: 1,
+    detalle: "justo debajo de 70 %",
+  },
+  {
+    aciertos: 0,
+    intentos: 5,
+    estrellas: 1,
+    detalle: "sin aciertos, con intentos",
+  },
   { aciertos: 0, intentos: 0, estrellas: 1, detalle: "sin intentos" },
 ];
 
@@ -47,11 +87,14 @@ describe("Dado el porcentaje de aciertos de una lección", () => {
 
 describe("Dado la unidad 1 abierta, con la primera lección hecha, y la unidad 2 cerrada", () => {
   function camino() {
-    return armarNodos(unidades(2, 1), consultar({
-      abierta: 1,
-      completada: (u, lec) => u === 1 && lec.numero === 1,
-      estrellas: () => 3,
-    }));
+    return armarNodos(
+      unidades(2, 1),
+      consultar({
+        abierta: 1,
+        completada: (u, lec) => u === 1 && lec.numero === 1,
+        estrellas: () => 3,
+      }),
+    );
   }
 
   test("cuando se arman los nodos, entonces la pendiente es la actual y la unidad cerrada queda bloqueada", () => {
@@ -86,13 +129,21 @@ describe("Dado la unidad 1 abierta, con la primera lección hecha, y la unidad 2
     const panda = dondeVaElPanda(nodos);
 
     // Entonces
-    assert.deepEqual(panda, { tipo: "nodo", unidad: 1, leccion: 2, mensaje: "¡Dale, esta es la tuya!" });
+    assert.deepEqual(panda, {
+      tipo: "nodo",
+      unidad: 1,
+      leccion: 2,
+      mensaje: "¡Dale, esta es la tuya!",
+    });
   });
 });
 
 describe("Dado una unidad abierta en la que no se hizo ninguna lección", () => {
   function camino() {
-    return armarNodos(unidades(3, 2), consultar({ abierta: 1, completada: () => false }));
+    return armarNodos(
+      unidades(3, 2),
+      consultar({ abierta: 1, completada: () => false }),
+    );
   }
 
   test("cuando se arman los nodos, entonces solo la primera está jugable y el resto espera", () => {
@@ -124,11 +175,14 @@ describe("Dado una unidad abierta en la que no se hizo ninguna lección", () => 
 
 describe("Dado una unidad abierta con la lección 1 y la 3 hechas, y la 2 sin hacer", () => {
   function camino() {
-    return armarNodos(unidades(4), consultar({
-      abierta: () => true,
-      completada: (_u, lec) => lec.numero === 1 || lec.numero === 3,
-      estrellas: () => 2,
-    }));
+    return armarNodos(
+      unidades(4),
+      consultar({
+        abierta: () => true,
+        completada: (_u, lec) => lec.numero === 1 || lec.numero === 3,
+        estrellas: () => 2,
+      }),
+    );
   }
 
   test("cuando se arman los nodos, entonces se abre solo el hueco y la hecha de más adelante sigue jugable", () => {
@@ -159,10 +213,13 @@ describe("Dado una unidad abierta con la lección 1 y la 3 hechas, y la 2 sin ha
 
 describe("Dado dos unidades abiertas y solo la primera lección de la primera hecha", () => {
   function camino() {
-    return armarNodos(unidades(2, 2), consultar({
-      abierta: () => true,
-      completada: (u, lec) => u === 1 && lec.numero === 1,
-    }));
+    return armarNodos(
+      unidades(2, 2),
+      consultar({
+        abierta: () => true,
+        completada: (u, lec) => u === 1 && lec.numero === 1,
+      }),
+    );
   }
 
   test("cuando se arman los nodos, entonces la primera de la otra unidad queda disponible", () => {
@@ -193,11 +250,14 @@ describe("Dado dos unidades abiertas y solo la primera lección de la primera he
 
 describe("Dado la unidad 1 completa y la unidad 2 todavía cerrada", () => {
   function camino() {
-    return armarNodos(unidades(2, 2), consultar({
-      abierta: 1,
-      completada: (u) => u === 1,
-      estrellas: () => 1,
-    }));
+    return armarNodos(
+      unidades(2, 2),
+      consultar({
+        abierta: 1,
+        completada: (u) => u === 1,
+        estrellas: () => 1,
+      }),
+    );
   }
 
   test("cuando se arman los nodos, entonces la unidad hecha no tiene pendiente y la siguiente está bloqueada", () => {
@@ -233,16 +293,23 @@ describe("Dado la unidad 1 completa y la unidad 2 todavía cerrada", () => {
     const panda = dondeVaElPanda(nodos);
 
     // Entonces
-    assert.deepEqual(panda, { tipo: "examen", unidad: 1, mensaje: "Aprobá el examen y seguimos." });
+    assert.deepEqual(panda, {
+      tipo: "examen",
+      unidad: 1,
+      mensaje: "Aprobá el examen y seguimos.",
+    });
   });
 });
 
 describe("Dado un camino en el que todas las lecciones están hechas", () => {
   function camino() {
-    return armarNodos(unidades(1, 1), consultar({
-      abierta: 2,
-      completada: () => true,
-    }));
+    return armarNodos(
+      unidades(1, 1),
+      consultar({
+        abierta: 2,
+        completada: () => true,
+      }),
+    );
   }
 
   test("cuando se arman los nodos, entonces no queda una lección actual", () => {
@@ -265,7 +332,10 @@ describe("Dado un camino en el que todas las lecciones están hechas", () => {
     const panda = dondeVaElPanda(nodos);
 
     // Entonces
-    assert.deepEqual(panda, { tipo: "fin", mensaje: "¡Llegaste al final del camino!" });
+    assert.deepEqual(panda, {
+      tipo: "fin",
+      mensaje: "¡Llegaste al final del camino!",
+    });
   });
 
   test("cuando se revisa el orden, entonces es coherente", () => {
@@ -297,7 +367,8 @@ const CAMINOS_INCOHERENTES = [
     coherente: false,
   },
   {
-    detalle: "la bloqueada queda después de una completada y no hay nada jugable",
+    detalle:
+      "la bloqueada queda después de una completada y no hay nada jugable",
     nodos: [{ estado: "completado" }, { estado: "bloqueado" }],
     coherente: true,
   },
@@ -322,12 +393,18 @@ const CAMINOS_SIN_JUGABLE = [
   {
     detalle: "no hay nodos",
     nodos: [],
-    panda: { tipo: "fin", mensaje: "Cuando se abra el camino, arrancamos por acá." },
+    panda: {
+      tipo: "fin",
+      mensaje: "Cuando se abra el camino, arrancamos por acá.",
+    },
   },
   {
     detalle: "todos los nodos están bloqueados",
     nodos: [{ estado: "bloqueado", unidad: 2, numero: 1 }],
-    panda: { tipo: "fin", mensaje: "Cuando se abra el camino, arrancamos por acá." },
+    panda: {
+      tipo: "fin",
+      mensaje: "Cuando se abra el camino, arrancamos por acá.",
+    },
   },
 ];
 
@@ -367,15 +444,32 @@ describe("Dado las lecciones que llegaron de la API", () => {
 
   test("cuando las lecciones llegan desordenadas, entonces salen por número con su título", () => {
     // Dado
-    const lista = [{ unidad: 4, lecciones: [{ numero: 2, titulo: "B" }, { numero: 1, titulo: "A" }] }];
+    const lista = [
+      {
+        unidad: 4,
+        lecciones: [
+          { numero: 2, titulo: "B" },
+          { numero: 1, titulo: "A" },
+        ],
+      },
+    ];
 
     // Cuando
-    const nodos = armarNodos(lista, consultar({ abierta: () => true, completada: () => false }));
+    const nodos = armarNodos(
+      lista,
+      consultar({ abierta: () => true, completada: () => false }),
+    );
 
     // Entonces
     assert.deepEqual(nodos, [
       nodo({ unidad: 4, numero: 1, titulo: "A", estado: "actual" }),
-      nodo({ unidad: 4, numero: 2, titulo: "B", estado: "bloqueado", motivo: "leccion" }),
+      nodo({
+        unidad: 4,
+        numero: 2,
+        titulo: "B",
+        estado: "bloqueado",
+        motivo: "leccion",
+      }),
     ]);
   });
 });
@@ -383,19 +477,47 @@ describe("Dado las lecciones que llegaron de la API", () => {
 const TEMAS_CONOCIDOS = [
   {
     unidad: { unidad: 1, titulo_es: "¡Hola!" },
-    tema: { unidad: 1, lugar: "Beijing", hito: "pagoda", zh: "北京", tituloLibro: "¡Hola!", lecciones: [] },
+    tema: {
+      unidad: 1,
+      lugar: "Beijing",
+      hito: "pagoda",
+      zh: "北京",
+      tituloLibro: "¡Hola!",
+      lecciones: [],
+    },
   },
   {
     unidad: { unidad: 2, titulo_es: "Nombres" },
-    tema: { unidad: 2, lugar: "La Gran Muralla", hito: "muralla", zh: "长城", tituloLibro: "Nombres", lecciones: [] },
+    tema: {
+      unidad: 2,
+      lugar: "La Gran Muralla",
+      hito: "muralla",
+      zh: "长城",
+      tituloLibro: "Nombres",
+      lecciones: [],
+    },
   },
   {
     unidad: { unidad: 14, titulo_es: "Cine" },
-    tema: { unidad: 14, lugar: "Shanghái", hito: "ciudad", zh: "上海", tituloLibro: "Cine", lecciones: [] },
+    tema: {
+      unidad: 14,
+      lugar: "Shanghái",
+      hito: "ciudad",
+      zh: "上海",
+      tituloLibro: "Cine",
+      lecciones: [],
+    },
   },
   {
     unidad: { unidad: 15, titulo_es: "Daxing" },
-    tema: { unidad: 15, lugar: "Aeropuerto Daxing", hito: "aeropuerto", zh: "大兴", tituloLibro: "Daxing", lecciones: [] },
+    tema: {
+      unidad: 15,
+      lugar: "Aeropuerto Daxing",
+      hito: "aeropuerto",
+      zh: "大兴",
+      tituloLibro: "Daxing",
+      lecciones: [],
+    },
   },
 ];
 
@@ -417,7 +539,11 @@ describe("Dado una unidad con lugar conocido", () => {
 describe("Dado una unidad que la API todavía no tiene en el mapa", () => {
   test("cuando se arma el tema, entonces usa el título del libro y un hito genérico", () => {
     // Dado
-    const unidad = { unidad: 16, titulo_es: "Unidad 16 · El mercado", lecciones: [{ numero: 1 }] };
+    const unidad = {
+      unidad: 16,
+      titulo_es: "Unidad 16 · El mercado",
+      lecciones: [{ numero: 1 }],
+    };
 
     // Cuando
     const tema = temaDe(unidad);
@@ -447,8 +573,22 @@ describe("Dado varias unidades en cualquier orden", () => {
 
     // Entonces
     assert.deepEqual(temas, [
-      { unidad: 1, lugar: "Beijing", hito: "pagoda", zh: "北京", tituloLibro: "A", lecciones: [{ numero: 1 }, { numero: 2 }] },
-      { unidad: 3, lugar: "Ciudad Prohibida", hito: "templo", zh: "故宫", tituloLibro: "C", lecciones: [] },
+      {
+        unidad: 1,
+        lugar: "Beijing",
+        hito: "pagoda",
+        zh: "北京",
+        tituloLibro: "A",
+        lecciones: [{ numero: 1 }, { numero: 2 }],
+      },
+      {
+        unidad: 3,
+        lugar: "Ciudad Prohibida",
+        hito: "templo",
+        zh: "故宫",
+        tituloLibro: "C",
+        lecciones: [],
+      },
     ]);
   });
 });

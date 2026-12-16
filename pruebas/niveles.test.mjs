@@ -1,6 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { DIA, nivelEfectivo, aplicarRespuesta, elegirPonderado, pasoRacha, PESO } from "../web/js/funcionalidades/caracteres/niveles.js";
+import {
+  DIA,
+  nivelEfectivo,
+  aplicarRespuesta,
+  elegirPonderado,
+  pasoRacha,
+  PESO,
+} from "../web/js/funcionalidades/caracteres/niveles.js";
 
 const T0 = 1.8e12;
 
@@ -110,7 +117,8 @@ describe("Dado el nivel de frescura de un carácter", () => {
     let registro = { base: 4, cuando: T0 };
 
     // Cuando
-    for (let i = 0; i < 6; i++) registro = aplicarRespuesta(registro, false, T0);
+    for (let i = 0; i < 6; i++)
+      registro = aplicarRespuesta(registro, false, T0);
 
     // Entonces
     assert.equal(registro.base, 1);
@@ -178,7 +186,10 @@ const CORTES = [
   { azar: (PESO[1] + PESO[2]) / TOTAL_PESO, id: "c" },
   { azar: (PESO[1] + PESO[2] + PESO[3] - 0.001) / TOTAL_PESO, id: "c" },
   { azar: (PESO[1] + PESO[2] + PESO[3]) / TOTAL_PESO, id: "d" },
-  { azar: (PESO[1] + PESO[2] + PESO[3] + PESO[4] - 0.001) / TOTAL_PESO, id: "d" },
+  {
+    azar: (PESO[1] + PESO[2] + PESO[3] + PESO[4] - 0.001) / TOTAL_PESO,
+    id: "d",
+  },
   { azar: (PESO[1] + PESO[2] + PESO[3] + PESO[4]) / TOTAL_PESO, id: "e" },
   { azar: 0.999, id: "e" },
 ];
@@ -214,7 +225,12 @@ describe("Dado cinco caracteres, uno por nivel", () => {
     const unico = ITEMS[0];
 
     // Cuando
-    const elegido = elegirPonderado([unico], (item) => item.n, unico, () => 0);
+    const elegido = elegirPonderado(
+      [unico],
+      (item) => item.n,
+      unico,
+      () => 0,
+    );
 
     // Entonces
     assert.equal(elegido, unico);

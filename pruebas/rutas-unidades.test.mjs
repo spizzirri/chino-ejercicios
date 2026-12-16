@@ -5,7 +5,10 @@ import { coincidir } from "../web/js/funcionalidades/unidades/rutas.js";
 const RUTAS = [
   { ruta: "/unidades", vista: { vista: "inicio" } },
   { ruta: "/unidades/3", vista: { vista: "unidad", n: 3, tab: "lecciones" } },
-  { ruta: "/unidades/3/teoria", vista: { vista: "unidad", n: 3, tab: "teoria" } },
+  {
+    ruta: "/unidades/3/teoria",
+    vista: { vista: "unidad", n: 3, tab: "teoria" },
+  },
   { ruta: "/unidades/3/leccion/2", vista: { vista: "leccion", n: 3, l: 2 } },
   { ruta: "/unidades/3/practicar", vista: { vista: "practicar", n: 3 } },
   { ruta: "/unidades/3/examen", vista: { vista: "examen-unidad", n: 3 } },

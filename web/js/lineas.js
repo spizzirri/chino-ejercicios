@@ -27,7 +27,9 @@ export function hablanteDe(lead) {
 // Sujeto de la primera oración (para resolver 他/她): «陈天中正在找…» → «陈天中».
 function sujetoInicial(texto) {
   const primera = texto.split(FIN_ZH)[0];
-  const m = primera.match(/^(.{1,5}?)(?:正在|今年|还没|还|在|去|想|有|是|会|的|很|都|也|没)/u);
+  const m = primera.match(
+    /^(.{1,5}?)(?:正在|今年|还没|还|在|去|想|有|是|会|的|很|都|也|没)/u,
+  );
   return m ? m[1] : "";
 }
 
@@ -36,28 +38,47 @@ export function dividirHablantes(texto) {
   const t = String(texto);
   const lineas = [];
   const re = /“[^”]*”/gu;
-  let pos = 0, m;
+  let pos = 0,
+    m;
   while ((m = re.exec(t))) {
     const antes = t.slice(pos, m.index);
     let corte = -1;
-    for (let k = antes.length - 1; k >= 0; k--) if (FIN_ZH.test(antes[k])) { corte = k; break; }
-    const narracion = antes.slice(0, corte + 1), lead = antes.slice(corte + 1);
-    if (narracion.trim()) lineas.push({ hablante: "", hanzi: narracion.trim() });
+    for (let k = antes.length - 1; k >= 0; k--)
+      if (FIN_ZH.test(antes[k])) {
+        corte = k;
+        break;
+      }
+    const narracion = antes.slice(0, corte + 1),
+      lead = antes.slice(corte + 1);
+    if (narracion.trim())
+      lineas.push({ hablante: "", hanzi: narracion.trim() });
     let fin = re.lastIndex;
     while (fin < t.length && "。，！？；".includes(t[fin])) fin++; // la puntuación pegada a la cita va en su línea
     re.lastIndex = fin;
-    lineas.push({ hablante: lead.trim() ? hablanteDe(lead) : "?", hanzi: (lead + t.slice(m.index, fin)).trim() });
+    lineas.push({
+      hablante: lead.trim() ? hablanteDe(lead) : "?",
+      hanzi: (lead + t.slice(m.index, fin)).trim(),
+    });
     pos = fin;
   }
   const resto = t.slice(pos);
   if (resto.trim()) lineas.push({ hablante: "", hanzi: resto.trim() });
   // 他/她 → el sujeto de la primera oración (en estos párrafos es el protagonista).
   const suj = sujetoInicial(t);
-  if (suj) for (const l of lineas) if (PRONOMBRES.has(l.hablante)) l.hablante = suj;
+  if (suj)
+    for (const l of lineas) if (PRONOMBRES.has(l.hablante)) l.hablante = suj;
   // «小雪» y «刘小雪» son la misma persona: se unifica al nombre más largo.
-  const nombres = [...new Set(lineas.map((l) => l.hablante).filter((x) => x && x !== "?"))];
+  const nombres = [
+    ...new Set(lineas.map((l) => l.hablante).filter((x) => x && x !== "?")),
+  ];
   for (const l of lineas) {
-    const largo = nombres.find((n) => n.length > l.hablante.length && l.hablante.length >= 2 && n.endsWith(l.hablante) && !n.startsWith("我"));
+    const largo = nombres.find(
+      (n) =>
+        n.length > l.hablante.length &&
+        l.hablante.length >= 2 &&
+        n.endsWith(l.hablante) &&
+        !n.startsWith("我"),
+    );
     if (largo) l.hablante = largo;
   }
   return lineas;
@@ -69,13 +90,16 @@ export function dividirTraduccion(es, lineas) {
   const t = String(es).replace(/^Traducción:\s*/i, "");
   const partes = [];
   const re = /«[^»]*»/gu;
-  let pos = 0, m;
+  let pos = 0,
+    m;
   while ((m = re.exec(t))) {
     const antes = t.slice(pos, m.index);
     let corte = -1;
-    const fin = /[.!?](?=\s|$)/g; let f;
+    const fin = /[.!?](?=\s|$)/g;
+    let f;
     while ((f = fin.exec(antes))) corte = f.index;
-    const narracion = antes.slice(0, corte + 1), lead = antes.slice(corte + 1);
+    const narracion = antes.slice(0, corte + 1),
+      lead = antes.slice(corte + 1);
     if (narracion.trim()) partes.push({ habla: false, t: narracion.trim() });
     let fi = re.lastIndex;
     while (fi < t.length && ".,;".includes(t[fi])) fi++;
@@ -86,19 +110,25 @@ export function dividirTraduccion(es, lineas) {
   const resto = t.slice(pos);
   if (resto.trim()) partes.push({ habla: false, t: resto.trim() });
   if (partes.length !== lineas.length) return null;
-  if (!partes.every((p, i) => p.habla === (lineas[i].hablante !== ""))) return null;
+  if (!partes.every((p, i) => p.habla === (lineas[i].hablante !== "")))
+    return null;
   return partes.map((p) => p.t);
 }
 
 // Color por hablante, en orden de aparición dentro del párrafo. La narración ("") no tiene color (texto normal).
 export function colorear(lineas) {
   const orden = [];
-  for (const l of lineas) if (l.hablante && !orden.includes(l.hablante)) orden.push(l.hablante);
-  return (hablante) => (hablante && orden.includes(hablante) ? PALETA[orden.indexOf(hablante) % PALETA.length] : null);
+  for (const l of lineas)
+    if (l.hablante && !orden.includes(l.hablante)) orden.push(l.hablante);
+  return (hablante) =>
+    hablante && orden.includes(hablante)
+      ? PALETA[orden.indexOf(hablante) % PALETA.length]
+      : null;
 }
 
 // Líneas de un ejercicio: las guardadas en los datos (opciones.lineas) o, si el ejercicio se publicó sin ellas, el parser.
 export function lineasDe(opciones) {
-  if (Array.isArray(opciones.lineas) && opciones.lineas.length) return opciones.lineas;
+  if (Array.isArray(opciones.lineas) && opciones.lineas.length)
+    return opciones.lineas;
   return dividirHablantes(opciones.texto);
 }

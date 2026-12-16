@@ -1,14 +1,42 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { etagCoincide, parsearRango, tipoPorClave } from "../worker/src/rango.mjs";
-import { claveDeArchivo, fichaPublica, responderVideos } from "../worker/src/videos.mjs";
+import {
+  etagCoincide,
+  parsearRango,
+  tipoPorClave,
+} from "../worker/src/rango.mjs";
+import {
+  claveDeArchivo,
+  fichaPublica,
+  responderVideos,
+} from "../worker/src/videos.mjs";
 
 const RANGOS = [
-  { header: "bytes=0-4", tamanio: 10, rango: { tipo: "parcial", inicio: 0, fin: 4 } },
-  { header: "bytes=8-", tamanio: 10, rango: { tipo: "parcial", inicio: 8, fin: 9 } },
-  { header: "bytes=-3", tamanio: 10, rango: { tipo: "parcial", inicio: 7, fin: 9 } },
-  { header: "bytes=0-99", tamanio: 10, rango: { tipo: "parcial", inicio: 0, fin: 9 } },
-  { header: "bytes=-500", tamanio: 10, rango: { tipo: "parcial", inicio: 0, fin: 9 } },
+  {
+    header: "bytes=0-4",
+    tamanio: 10,
+    rango: { tipo: "parcial", inicio: 0, fin: 4 },
+  },
+  {
+    header: "bytes=8-",
+    tamanio: 10,
+    rango: { tipo: "parcial", inicio: 8, fin: 9 },
+  },
+  {
+    header: "bytes=-3",
+    tamanio: 10,
+    rango: { tipo: "parcial", inicio: 7, fin: 9 },
+  },
+  {
+    header: "bytes=0-99",
+    tamanio: 10,
+    rango: { tipo: "parcial", inicio: 0, fin: 9 },
+  },
+  {
+    header: "bytes=-500",
+    tamanio: 10,
+    rango: { tipo: "parcial", inicio: 0, fin: 9 },
+  },
   { header: "bytes=10-20", tamanio: 10, rango: { tipo: "invalido" } },
   { header: "bytes=5-3", tamanio: 10, rango: { tipo: "invalido" } },
   { header: "bytes=-0", tamanio: 10, rango: { tipo: "invalido" } },
@@ -58,7 +86,10 @@ describe("Dado un If-None-Match", () => {
 
 const TIPOS = [
   { clave: "videos/unidades-01-07.mp4", tipo: "video/mp4" },
-  { clave: "videos/unidades-01-07.json", tipo: "application/json; charset=utf-8" },
+  {
+    clave: "videos/unidades-01-07.json",
+    tipo: "application/json; charset=utf-8",
+  },
   { clave: "videos/unidades-01-07.jpg", tipo: "image/jpeg" },
   { clave: "videos/unidades-01-07.webp", tipo: "image/webp" },
   { clave: "videos/unidades-01-07.bin", tipo: "application/octet-stream" },
@@ -141,7 +172,14 @@ function bucketFalso(objetos) {
   return {
     async head(clave) {
       const obj = objetos[clave];
-      return obj ? { size: obj.bytes.length, httpEtag: obj.httpEtag, httpMetadata: obj.httpMetadata, etag: obj.etag } : null;
+      return obj
+        ? {
+            size: obj.bytes.length,
+            httpEtag: obj.httpEtag,
+            httpMetadata: obj.httpMetadata,
+            etag: obj.etag,
+          }
+        : null;
     },
     async get(clave, opts) {
       const obj = objetos[clave];
@@ -149,7 +187,8 @@ function bucketFalso(objetos) {
       let bytes = obj.bytes;
       if (opts?.range) {
         const offset = opts.range.offset || 0;
-        const fin = opts.range.length == null ? bytes.length : offset + opts.range.length;
+        const fin =
+          opts.range.length == null ? bytes.length : offset + opts.range.length;
         bytes = bytes.subarray(offset, fin);
       }
       return {
@@ -157,13 +196,17 @@ function bucketFalso(objetos) {
         httpEtag: obj.httpEtag,
         httpMetadata: obj.httpMetadata,
         body: bytes,
-        async json() { return JSON.parse(new TextDecoder().decode(obj.bytes)); },
+        async json() {
+          return JSON.parse(new TextDecoder().decode(obj.bytes));
+        },
       };
     },
     async list(opciones) {
       const prefijo = opciones?.prefix || "";
       return {
-        objects: Object.keys(objetos).filter((clave) => clave.startsWith(prefijo)).map((key) => ({ key })),
+        objects: Object.keys(objetos)
+          .filter((clave) => clave.startsWith(prefijo))
+          .map((key) => ({ key })),
         truncated: false,
       };
     },
@@ -171,12 +214,14 @@ function bucketFalso(objetos) {
 }
 
 const mp4 = new TextEncoder().encode("0123456789abcdef");
-const guion = new TextEncoder().encode(JSON.stringify({
-  id: "unidades-01-07",
-  titulo: "Unidades 1–7",
-  unidades: [1, 7],
-  duracion_s: 165.6,
-}));
+const guion = new TextEncoder().encode(
+  JSON.stringify({
+    id: "unidades-01-07",
+    titulo: "Unidades 1–7",
+    unidades: [1, 7],
+    duracion_s: 165.6,
+  }),
+);
 
 const FILA = {
   id: "vid-1",
@@ -196,19 +241,34 @@ const FILA = {
 function baseDeVideos({ conTabla = true } = {}) {
   return {
     VIDEOS: bucketFalso({
-      "videos/unidades-01-07.mp4": { bytes: mp4, httpEtag: '"v1"', httpMetadata: { contentType: "video/mp4" } },
-      "videos/unidades-01-07.json": { bytes: guion, httpEtag: '"j1"', httpMetadata: { contentType: "application/json" } },
+      "videos/unidades-01-07.mp4": {
+        bytes: mp4,
+        httpEtag: '"v1"',
+        httpMetadata: { contentType: "video/mp4" },
+      },
+      "videos/unidades-01-07.json": {
+        bytes: guion,
+        httpEtag: '"j1"',
+        httpMetadata: { contentType: "application/json" },
+      },
       "videos/otro.txt": { bytes: new Uint8Array([1]), httpEtag: '"x"' },
     }),
     DB: {
       prepare(sql) {
         const stmt = {
           args: [],
-          bind(...a) { stmt.args = a; return stmt; },
+          bind(...a) {
+            stmt.args = a;
+            return stmt;
+          },
           async all() {
             if (!conTabla) throw new Error("no such table");
-            if (sql.includes("COUNT(*)")) return { results: [{ video: "unidades-01-07", n: 12 }] };
-            if (sql.includes("FROM ejercicios_video")) return { results: stmt.args[0] === "unidades-01-07" ? [FILA] : [] };
+            if (sql.includes("COUNT(*)"))
+              return { results: [{ video: "unidades-01-07", n: 12 }] };
+            if (sql.includes("FROM ejercicios_video"))
+              return {
+                results: stmt.args[0] === "unidades-01-07" ? [FILA] : [],
+              };
             return { results: [] };
           },
         };
@@ -226,33 +286,44 @@ describe("Dado un mp4 de 16 bytes en R2", () => {
   test("cuando el rango es bytes=0-3, entonces responde 206 con ese tramo", async () => {
     // Dado
     // Cuando
-    const respuesta = await pedir("/videos/unidades-01-07.mp4", { headers: { Range: "bytes=0-3" } });
-    const cuerpo = new TextDecoder().decode(new Uint8Array(await respuesta.arrayBuffer()));
+    const respuesta = await pedir("/videos/unidades-01-07.mp4", {
+      headers: { Range: "bytes=0-3" },
+    });
+    const cuerpo = new TextDecoder().decode(
+      new Uint8Array(await respuesta.arrayBuffer()),
+    );
 
     // Entonces
     assert.equal(respuesta.status, 206);
-    assert.deepEqual({
-      rango: respuesta.headers.get("content-range"),
-      acepta: respuesta.headers.get("accept-ranges"),
-      tipo: respuesta.headers.get("content-type"),
-      largo: respuesta.headers.get("content-length"),
-      cache: respuesta.headers.get("cache-control"),
-      cuerpo,
-    }, {
-      rango: "bytes 0-3/16",
-      acepta: "bytes",
-      tipo: "video/mp4",
-      largo: "4",
-      cache: "public, max-age=3600",
-      cuerpo: "0123",
-    });
+    assert.deepEqual(
+      {
+        rango: respuesta.headers.get("content-range"),
+        acepta: respuesta.headers.get("accept-ranges"),
+        tipo: respuesta.headers.get("content-type"),
+        largo: respuesta.headers.get("content-length"),
+        cache: respuesta.headers.get("cache-control"),
+        cuerpo,
+      },
+      {
+        rango: "bytes 0-3/16",
+        acepta: "bytes",
+        tipo: "video/mp4",
+        largo: "4",
+        cache: "public, max-age=3600",
+        cuerpo: "0123",
+      },
+    );
   });
 
   test("cuando el rango queda abierto, entonces responde el resto del archivo", async () => {
     // Dado
     // Cuando
-    const respuesta = await pedir("/videos/unidades-01-07.mp4", { headers: { Range: "bytes=12-" } });
-    const cuerpo = new TextDecoder().decode(new Uint8Array(await respuesta.arrayBuffer()));
+    const respuesta = await pedir("/videos/unidades-01-07.mp4", {
+      headers: { Range: "bytes=12-" },
+    });
+    const cuerpo = new TextDecoder().decode(
+      new Uint8Array(await respuesta.arrayBuffer()),
+    );
 
     // Entonces
     assert.equal(respuesta.status, 206);
@@ -263,8 +334,12 @@ describe("Dado un mp4 de 16 bytes en R2", () => {
   test("cuando el rango es un sufijo, entonces responde los últimos bytes", async () => {
     // Dado
     // Cuando
-    const respuesta = await pedir("/videos/unidades-01-07.mp4", { headers: { Range: "bytes=-4" } });
-    const cuerpo = new TextDecoder().decode(new Uint8Array(await respuesta.arrayBuffer()));
+    const respuesta = await pedir("/videos/unidades-01-07.mp4", {
+      headers: { Range: "bytes=-4" },
+    });
+    const cuerpo = new TextDecoder().decode(
+      new Uint8Array(await respuesta.arrayBuffer()),
+    );
 
     // Entonces
     assert.equal(respuesta.status, 206);
@@ -275,7 +350,9 @@ describe("Dado un mp4 de 16 bytes en R2", () => {
   test("cuando el rango no entra, entonces responde 416", async () => {
     // Dado
     // Cuando
-    const respuesta = await pedir("/videos/unidades-01-07.mp4", { headers: { Range: "bytes=40-50" } });
+    const respuesta = await pedir("/videos/unidades-01-07.mp4", {
+      headers: { Range: "bytes=40-50" },
+    });
 
     // Entonces
     assert.equal(respuesta.status, 416);
@@ -286,7 +363,9 @@ describe("Dado un mp4 de 16 bytes en R2", () => {
   test("cuando llegan dos rangos, entonces responde 416 y no arma un multipart", async () => {
     // Dado
     // Cuando
-    const respuesta = await pedir("/videos/unidades-01-07.mp4", { headers: { Range: "bytes=0-1,2-3" } });
+    const respuesta = await pedir("/videos/unidades-01-07.mp4", {
+      headers: { Range: "bytes=0-1,2-3" },
+    });
 
     // Entonces
     assert.equal(respuesta.status, 416);
@@ -296,7 +375,9 @@ describe("Dado un mp4 de 16 bytes en R2", () => {
   test("cuando If-None-Match trae el mismo ETag, entonces responde 304 sin cuerpo", async () => {
     // Dado
     // Cuando
-    const respuesta = await pedir("/videos/unidades-01-07.mp4", { headers: { "If-None-Match": '"v1"' } });
+    const respuesta = await pedir("/videos/unidades-01-07.mp4", {
+      headers: { "If-None-Match": '"v1"' },
+    });
 
     // Entonces
     assert.equal(respuesta.status, 304);
@@ -306,7 +387,9 @@ describe("Dado un mp4 de 16 bytes en R2", () => {
   test("cuando el método es HEAD, entonces trae el largo y no el cuerpo", async () => {
     // Dado
     // Cuando
-    const respuesta = await pedir("/videos/unidades-01-07.mp4", { method: "HEAD" });
+    const respuesta = await pedir("/videos/unidades-01-07.mp4", {
+      method: "HEAD",
+    });
 
     // Entonces
     assert.equal(respuesta.status, 200);
@@ -319,7 +402,9 @@ describe("Dado un mp4 de 16 bytes en R2", () => {
     // Dado
     // Cuando
     const respuesta = await pedir("/videos/unidades-01-07.mp4");
-    const cuerpo = new TextDecoder().decode(new Uint8Array(await respuesta.arrayBuffer()));
+    const cuerpo = new TextDecoder().decode(
+      new Uint8Array(await respuesta.arrayBuffer()),
+    );
 
     // Entonces
     assert.equal(respuesta.status, 200);
@@ -350,15 +435,17 @@ describe("Dado el catálogo de videos", () => {
     // Entonces
     assert.equal(respuesta.status, 200);
     assert.equal(respuesta.headers.get("cache-control"), "public, max-age=60");
-    assert.deepEqual(cuerpo.videos, [{
-      id: "unidades-01-07",
-      titulo: "Unidades 1–7",
-      unidades: [1, 7],
-      duracion_s: 165.6,
-      poster: "/videos/unidades-01-07.jpg",
-      video: "/videos/unidades-01-07.mp4",
-      ejercicios: 12,
-    }]);
+    assert.deepEqual(cuerpo.videos, [
+      {
+        id: "unidades-01-07",
+        titulo: "Unidades 1–7",
+        unidades: [1, 7],
+        duracion_s: 165.6,
+        poster: "/videos/unidades-01-07.jpg",
+        video: "/videos/unidades-01-07.mp4",
+        ejercicios: 12,
+      },
+    ]);
   });
 
   test("cuando la tabla de ejercicios todavía no existe, entonces el catálogo responde con cero", async () => {
@@ -384,17 +471,19 @@ describe("Dado el catálogo de videos", () => {
     assert.equal(respuesta.status, 200);
     assert.deepEqual(cuerpo, {
       video: "unidades-01-07",
-      ejercicios: [{
-        id: "vid-1",
-        video: "unidades-01-07",
-        orden: 1,
-        tipo: "opcion_multiple",
-        consigna: "¿Hola?",
-        opciones: ["hola", "chao"],
-        respuesta: "hola",
-        tema: "saludos",
-        marca_s: 12,
-      }],
+      ejercicios: [
+        {
+          id: "vid-1",
+          video: "unidades-01-07",
+          orden: 1,
+          tipo: "opcion_multiple",
+          consigna: "¿Hola?",
+          opciones: ["hola", "chao"],
+          respuesta: "hola",
+          tema: "saludos",
+          marca_s: 12,
+        },
+      ],
     });
   });
 
@@ -411,7 +500,9 @@ describe("Dado el catálogo de videos", () => {
   test("cuando llega un preflight, entonces responde 204", async () => {
     // Dado
     // Cuando
-    const respuesta = await pedir("/videos/unidades-01-07.mp4", { method: "OPTIONS" });
+    const respuesta = await pedir("/videos/unidades-01-07.mp4", {
+      method: "OPTIONS",
+    });
 
     // Entonces
     assert.equal(respuesta.status, 204);
@@ -427,6 +518,8 @@ describe("Dado el catálogo de videos", () => {
 
     // Entonces
     assert.equal(respuesta.status, 500);
-    assert.deepEqual(await respuesta.json(), { error: "Falta el binding VIDEOS" });
+    assert.deepEqual(await respuesta.json(), {
+      error: "Falta el binding VIDEOS",
+    });
   });
 });

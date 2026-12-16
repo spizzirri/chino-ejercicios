@@ -4,14 +4,7 @@
   "title": "Ejercicio Chinito HSK 1 (3.0)",
   "description": "Un ejercicio. POST /ejercicios acepta un ejercicio, un array, o { ejercicios: [...] }. Reglas extra que valida el Worker: en opcion_multiple/escuchar_elegir la respuesta debe estar en opciones; en unir_hanzi_pinyin respuesta mapea cada hanzi de opciones a su pinyin; en ordenar_oracion cada token de respuesta está en opciones con al menos la misma multiplicidad (opciones puede sumar fichas distractoras). En comprension_lectora respuesta tiene la opción correcta de cada pregunta de opciones.preguntas.",
   "type": "object",
-  "required": [
-    "tipo",
-    "consigna",
-    "opciones",
-    "respuesta",
-    "tema",
-    "fecha"
-  ],
+  "required": ["tipo", "consigna", "opciones", "respuesta", "tema", "fecha"],
   "properties": {
     "id": {
       "type": "string",
@@ -104,10 +97,7 @@
           "maxItems": 6,
           "items": {
             "type": "object",
-            "required": [
-              "hanzi",
-              "pinyin"
-            ],
+            "required": ["hanzi", "pinyin"],
             "additionalProperties": false,
             "properties": {
               "hanzi": {
@@ -162,9 +152,7 @@
     },
     {
       "title": "escuchar_elegir",
-      "required": [
-        "audio"
-      ],
+      "required": ["audio"],
       "properties": {
         "tipo": {
           "const": "escuchar_elegir"
@@ -191,9 +179,7 @@
     },
     {
       "title": "comprension_lectora",
-      "required": [
-        "audio"
-      ],
+      "required": ["audio"],
       "properties": {
         "tipo": {
           "const": "comprension_lectora"
@@ -205,10 +191,7 @@
         },
         "opciones": {
           "type": "object",
-          "required": [
-            "texto",
-            "preguntas"
-          ],
+          "required": ["texto", "preguntas"],
           "additionalProperties": false,
           "properties": {
             "texto": {
@@ -224,10 +207,7 @@
               "maxItems": 5,
               "items": {
                 "type": "object",
-                "required": [
-                  "pregunta",
-                  "opciones"
-                ],
+                "required": ["pregunta", "opciones"],
                 "additionalProperties": false,
                 "properties": {
                   "pregunta": {
@@ -254,9 +234,7 @@
               "description": "Opcional. El párrafo dividido en turnos: una línea por cada «quien habla + cita» y una por cada tramo de narración (hablante vacío o ausente). Concatenadas deben reconstruir `texto`. La app asigna un color por hablante; si falta, usa un parser de respaldo.",
               "items": {
                 "type": "object",
-                "required": [
-                  "hanzi"
-                ],
+                "required": ["hanzi"],
                 "additionalProperties": false,
                 "properties": {
                   "hablante": {
@@ -296,12 +274,7 @@
       "id": "saludos-001",
       "tipo": "opcion_multiple",
       "consigna": "¿Qué significa 你好?",
-      "opciones": [
-        "Hola",
-        "Gracias",
-        "Adiós",
-        "Perdón"
-      ],
+      "opciones": ["Hola", "Gracias", "Adiós", "Perdón"],
       "respuesta": "Hola",
       "tema": "Saludos",
       "fecha": "2026-12-11",
@@ -343,18 +316,8 @@
       "id": "familia-002",
       "tipo": "ordenar_oracion",
       "consigna": "Ordená: «Este es mi papá».",
-      "opciones": [
-        "爸爸",
-        "是",
-        "这",
-        "我"
-      ],
-      "respuesta": [
-        "这",
-        "是",
-        "我",
-        "爸爸"
-      ],
+      "opciones": ["爸爸", "是", "这", "我"],
+      "respuesta": ["这", "是", "我", "爸爸"],
       "tema": "Familia",
       "fecha": "2026-12-11",
       "audio": "这是我爸爸",
@@ -365,12 +328,7 @@
       "tipo": "escuchar_elegir",
       "consigna": "Escuchá y elegí lo que significa.",
       "audio": "谢谢",
-      "opciones": [
-        "Gracias",
-        "Hola",
-        "Perdón",
-        "Nos vemos"
-      ],
+      "opciones": ["Gracias", "Hola", "Perdón", "Nos vemos"],
       "respuesta": "Gracias",
       "tema": "Saludos",
       "fecha": "2026-12-11",

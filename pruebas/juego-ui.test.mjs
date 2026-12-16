@@ -8,11 +8,15 @@ register("./cargar-web.mjs", import.meta.url);
 const assert = (await import("node:assert/strict")).default;
 const { describe, test } = await import("node:test");
 const { JSDOM } = await import("jsdom");
-const { iconoDeCategoria, estiloDeCategoria, icono, montarSprite } = await import("../web/js/nucleo/iconos.js");
-const { crearMascota, escucharRespuestas, elegirMensaje, MENSAJES } = await import("../web/js/nucleo/mascota.js");
+const { iconoDeCategoria, estiloDeCategoria, icono, montarSprite } =
+  await import("../web/js/nucleo/iconos.js");
+const { crearMascota, escucharRespuestas, elegirMensaje, MENSAJES } =
+  await import("../web/js/nucleo/mascota.js");
 const { crearBus, emitir } = await import("../web/js/nucleo/eventos.js");
-const { dibujarMapa } = await import("../web/js/funcionalidades/unidades/mapa.js");
-const { htmlModos } = await import("../web/js/funcionalidades/caracteres/modos.js");
+const { dibujarMapa } =
+  await import("../web/js/funcionalidades/unidades/mapa.js");
+const { htmlModos } =
+  await import("../web/js/funcionalidades/caracteres/modos.js");
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dom = new JSDOM("<!doctype html><html><head></head><body></body></html>");
@@ -21,7 +25,10 @@ globalThis.document = dom.window.document;
 function cargarHojas() {
   for (const archivo of ["styles.css", "estilos/caracteres.css"]) {
     const style = document.createElement("style");
-    style.textContent = fs.readFileSync(path.join(raiz, "web", archivo), "utf8");
+    style.textContent = fs.readFileSync(
+      path.join(raiz, "web", archivo),
+      "utf8",
+    );
     document.head.append(style);
   }
 }
@@ -69,7 +76,11 @@ describe("Dado el catálogo de categorías", () => {
     const estilo = { icono: iconoDeCategoria(id), ...estiloDeCategoria(id) };
 
     // Entonces
-    assert.deepEqual(estilo, { icono: "categoria", fondo: "#F4EFE6", tinta: "#1F1A17" });
+    assert.deepEqual(estilo, {
+      icono: "categoria",
+      fondo: "#F4EFE6",
+      tinta: "#1F1A17",
+    });
   });
 });
 
@@ -77,9 +88,18 @@ const ICONOS_DE_LA_APP = [
   ...new Set([
     ...CATEGORIAS.map(([, estilo]) => estilo.icono),
     "categoria",
-    "mapa", "practicar", "estrella", "candado",
-    "pagoda", "muralla", "guerreros", "ciudad", "aeropuerto",
-    "temas", "apunte", "aprender",
+    "mapa",
+    "practicar",
+    "estrella",
+    "candado",
+    "pagoda",
+    "muralla",
+    "guerreros",
+    "ciudad",
+    "aeropuerto",
+    "temas",
+    "apunte",
+    "aprender",
   ]),
 ];
 
@@ -94,7 +114,10 @@ describe("Dado el sprite montado en el documento", () => {
       const svg = icono(nombre);
 
       // Entonces
-      assert.equal(svg.querySelector("use").getAttribute("href"), "#icono-" + nombre);
+      assert.equal(
+        svg.querySelector("use").getAttribute("href"),
+        "#icono-" + nombre,
+      );
       assert.equal(document.getElementById("icono-" + nombre) !== null, true);
     });
   }
@@ -116,7 +139,11 @@ describe("Dado la barra Temas, Apunte y Aprender", () => {
   const PESTANAS = [
     { nombre: "Temas", href: "#/caracteres", icono: "#icono-temas" },
     { nombre: "Apunte", href: "#/caracteres/apunte", icono: "#icono-apunte" },
-    { nombre: "Aprender", href: "#/caracteres/aprender", icono: "#icono-aprender" },
+    {
+      nombre: "Aprender",
+      href: "#/caracteres/aprender",
+      icono: "#icono-aprender",
+    },
   ];
 
   for (const activa of ["temas", "apunte", "aprender"]) {
@@ -134,15 +161,21 @@ describe("Dado la barra Temas, Apunte y Aprender", () => {
         href: b.getAttribute("href"),
         seleccionado: b.getAttribute("aria-selected"),
         icono: b.querySelector("use").getAttribute("href"),
-        symbol: document.getElementById(b.querySelector("use").getAttribute("href").slice(1)) !== null,
+        symbol:
+          document.getElementById(
+            b.querySelector("use").getAttribute("href").slice(1),
+          ) !== null,
       }));
 
       // Entonces
-      assert.deepEqual(pestanas, PESTANAS.map((p) => ({
-        ...p,
-        seleccionado: p.nombre.toLowerCase() === activa ? "true" : "false",
-        symbol: true,
-      })));
+      assert.deepEqual(
+        pestanas,
+        PESTANAS.map((p) => ({
+          ...p,
+          seleccionado: p.nombre.toLowerCase() === activa ? "true" : "false",
+          symbol: true,
+        })),
+      );
     });
   }
 
@@ -227,7 +260,10 @@ describe("Dado un panda enganchado al bus de respuestas", () => {
     // Entonces
     assert.equal(mascota.elemento.dataset.animo, "festeja");
     assert.equal(mascota.elemento.querySelector(".globo").hidden, false);
-    assert.equal(mascota.elemento.querySelector(".globo").textContent, "¡Bien ahí!");
+    assert.equal(
+      mascota.elemento.querySelector(".globo").textContent,
+      "¡Bien ahí!",
+    );
     soltar();
   });
 
@@ -240,7 +276,10 @@ describe("Dado un panda enganchado al bus de respuestas", () => {
 
     // Entonces
     assert.equal(mascota.elemento.dataset.animo, "consuela");
-    assert.equal(mascota.elemento.querySelector(".globo").textContent, "Tranqui, la próxima sale");
+    assert.equal(
+      mascota.elemento.querySelector(".globo").textContent,
+      "Tranqui, la próxima sale",
+    );
     soltar();
   });
 
@@ -255,7 +294,10 @@ describe("Dado un panda enganchado al bus de respuestas", () => {
 
     // Entonces
     assert.equal(mascota.elemento.dataset.animo, "festeja");
-    assert.equal(mascota.elemento.querySelector(".globo").textContent, "¡Bien ahí!");
+    assert.equal(
+      mascota.elemento.querySelector(".globo").textContent,
+      "¡Bien ahí!",
+    );
   });
 });
 
@@ -278,7 +320,10 @@ describe("Dado un panda que reacciona a la respuesta", () => {
       // Entonces
       assert.equal(mascota.elemento.classList.contains("reaccion"), true);
       assert.equal(mascota.elemento.dataset.animo, caso.animo);
-      assert.equal(mascota.elemento.querySelector(".globo").textContent, "aviso");
+      assert.equal(
+        mascota.elemento.querySelector(".globo").textContent,
+        "aviso",
+      );
       assert.equal(animacion, caso.animacion);
       mascota.elemento.remove();
     });
@@ -289,21 +334,60 @@ function modeloDeMapa() {
   return {
     resumen: { pct: 25, hechas: 1, total: 4 },
     paradas: [
-      { unidad: 1, lugar: "Beijing", hito: "pagoda", zh: "北京", tituloLibro: "Hola", abierta: true, aprobada: false, examenAprobado: false, integrador: null },
-      { unidad: 2, lugar: "La Gran Muralla", hito: "muralla", zh: "长城", tituloLibro: "Nombres", abierta: false, aprobada: false, examenAprobado: false, integrador: { k: 2, aprobado: false } },
+      {
+        unidad: 1,
+        lugar: "Beijing",
+        hito: "pagoda",
+        zh: "北京",
+        tituloLibro: "Hola",
+        abierta: true,
+        aprobada: false,
+        examenAprobado: false,
+        integrador: null,
+      },
+      {
+        unidad: 2,
+        lugar: "La Gran Muralla",
+        hito: "muralla",
+        zh: "长城",
+        tituloLibro: "Nombres",
+        abierta: false,
+        aprobada: false,
+        examenAprobado: false,
+        integrador: { k: 2, aprobado: false },
+      },
     ],
     nodos: [
-      { unidad: 1, numero: 1, titulo: "Saludar", estado: "completado", estrellas: 3 },
+      {
+        unidad: 1,
+        numero: 1,
+        titulo: "Saludar",
+        estado: "completado",
+        estrellas: 3,
+      },
       { unidad: 1, numero: 2, titulo: "Aula", estado: "actual", estrellas: 0 },
-      { unidad: 2, numero: 1, titulo: "Nombre", estado: "bloqueado", estrellas: 0 },
+      {
+        unidad: 2,
+        numero: 1,
+        titulo: "Nombre",
+        estado: "bloqueado",
+        estrellas: 0,
+      },
     ],
-    panda: { tipo: "nodo", unidad: 1, leccion: 2, mensaje: "¡Dale, esta es la tuya!" },
+    panda: {
+      tipo: "nodo",
+      unidad: 1,
+      leccion: 2,
+      mensaje: "¡Dale, esta es la tuya!",
+    },
   };
 }
 
 function accionesDeMapa(tocados) {
   return {
-    alNodo(nodo) { tocados.push(nodo.estado); },
+    alNodo(nodo) {
+      tocados.push(nodo.estado);
+    },
     alUnidad() {},
     alExamenUnidad() {},
     alIntegrador() {},
@@ -354,7 +438,9 @@ describe("Dado el mapa con una lección hecha, la actual y una bloqueada", () =>
     // Dado
     // Cuando
     const { cont } = dibujar();
-    const llenas = [...cont.querySelectorAll(".tramo")].map((tramo) => tramo.querySelectorAll(".estrella.llena").length);
+    const llenas = [...cont.querySelectorAll(".tramo")].map(
+      (tramo) => tramo.querySelectorAll(".estrella.llena").length,
+    );
 
     // Entonces
     assert.deepEqual(llenas, [3, 0, 0]);
@@ -364,12 +450,17 @@ describe("Dado el mapa con una lección hecha, la actual y una bloqueada", () =>
     // Dado
     // Cuando
     const { cont } = dibujar();
-    const tramo = cont.querySelector('.tramo[data-unidad="1"][data-leccion="2"]');
+    const tramo = cont.querySelector(
+      '.tramo[data-unidad="1"][data-leccion="2"]',
+    );
 
     // Entonces
     assert.equal(tramo.querySelector(".mascota").dataset.animo, "saluda");
     assert.equal(tramo.querySelector(".globo").hidden, false);
-    assert.equal(tramo.querySelector(".globo").textContent, "¡Dale, esta es la tuya!");
+    assert.equal(
+      tramo.querySelector(".globo").textContent,
+      "¡Dale, esta es la tuya!",
+    );
   });
 
   test("cuando se lee la parada, entonces se ve el lugar y no hay XP, racha ni monedas", () => {
@@ -377,10 +468,15 @@ describe("Dado el mapa con una lección hecha, la actual y una bloqueada", () =>
     // Cuando
     const { cont } = dibujar();
     const texto = cont.textContent.toLowerCase();
-    const prohibidas = ["xp", "racha", "moneda"].filter((palabra) => texto.includes(palabra));
+    const prohibidas = ["xp", "racha", "moneda"].filter((palabra) =>
+      texto.includes(palabra),
+    );
 
     // Entonces
-    assert.equal(cont.querySelector(".parada-lugar").textContent, "北京 · Beijing");
+    assert.equal(
+      cont.querySelector(".parada-lugar").textContent,
+      "北京 · Beijing",
+    );
     assert.deepEqual(prohibidas, []);
   });
 
@@ -398,8 +494,16 @@ describe("Dado el mapa con una lección hecha, la actual y una bloqueada", () =>
 });
 
 const MOVIMIENTO = [
-  { reducido: false, behavior: "smooth", detalle: "el movimiento está permitido" },
-  { reducido: true, behavior: "auto", detalle: "la persona pidió menos movimiento" },
+  {
+    reducido: false,
+    behavior: "smooth",
+    detalle: "el movimiento está permitido",
+  },
+  {
+    reducido: true,
+    behavior: "auto",
+    detalle: "la persona pidió menos movimiento",
+  },
 ];
 
 describe("Dado el botón para ir a la lección actual", () => {
@@ -410,7 +514,9 @@ describe("Dado el botón para ir a la lección actual", () => {
       const proto = document.defaultView.Element.prototype;
       const scrollPrevio = proto.scrollIntoView;
       const matchPrevio = globalThis.matchMedia;
-      proto.scrollIntoView = function (opciones) { llamadas.push(opciones); };
+      proto.scrollIntoView = function (opciones) {
+        llamadas.push(opciones);
+      };
       globalThis.matchMedia = (consulta) => ({
         matches: caso.reducido && String(consulta).includes("reduce"),
         media: consulta,
@@ -425,7 +531,9 @@ describe("Dado el botón para ir a la lección actual", () => {
       cont.querySelector(".btn.sec.chico").click();
 
       // Entonces
-      assert.deepEqual(llamadas, [{ behavior: caso.behavior, block: "center" }]);
+      assert.deepEqual(llamadas, [
+        { behavior: caso.behavior, block: "center" },
+      ]);
     });
   }
 });

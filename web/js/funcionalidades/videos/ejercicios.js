@@ -29,49 +29,86 @@ function mensajeFinal(estrellas) {
 }
 
 export async function montarEjercicios(contenedor, { id, vigente }) {
-  contenedor.replaceChildren(h("p", { class: "vacio" }, "Cargando ejercicios…"));
+  contenedor.replaceChildren(
+    h("p", { class: "vacio" }, "Cargando ejercicios…"),
+  );
   let ronda = [];
-  try { ronda = await traerEjercicios(id); } catch { ronda = null; }
+  try {
+    ronda = await traerEjercicios(id);
+  } catch {
+    ronda = null;
+  }
   if (!vigente()) return;
   if (!ronda) {
-    contenedor.replaceChildren(h("section", { class: "videos" },
-      h("p", { class: "vacio" }, "No pude traer los ejercicios."),
-      h("a", { class: "btn sec", href: "#/videos/" + id }, "Volver al video")));
+    contenedor.replaceChildren(
+      h(
+        "section",
+        { class: "videos" },
+        h("p", { class: "vacio" }, "No pude traer los ejercicios."),
+        h("a", { class: "btn sec", href: "#/videos/" + id }, "Volver al video"),
+      ),
+    );
     return;
   }
   if (!ronda.length) {
-    const panda = crearMascota({ animo: "consuela", mensaje: "Todavía no hay\nejercicios acá", compacta: true });
-    contenedor.replaceChildren(h("section", { class: "videos" },
-      panda.elemento,
-      h("p", { class: "vacio" }, "Todavía no hay ejercicios de este video."),
-      h("a", { class: "btn sec", href: "#/videos/" + id }, "Volver al video")));
+    const panda = crearMascota({
+      animo: "consuela",
+      mensaje: "Todavía no hay\nejercicios acá",
+      compacta: true,
+    });
+    contenedor.replaceChildren(
+      h(
+        "section",
+        { class: "videos" },
+        panda.elemento,
+        h("p", { class: "vacio" }, "Todavía no hay ejercicios de este video."),
+        h("a", { class: "btn sec", href: "#/videos/" + id }, "Volver al video"),
+      ),
+    );
     return;
   }
 
   let i = 0;
   let buenos = 0;
-  const panda = crearMascota({ animo: "quieto", mensaje: "¡A ver si estabas\natento!", compacta: true });
+  const panda = crearMascota({
+    animo: "quieto",
+    mensaje: "¡A ver si estabas\natento!",
+    compacta: true,
+  });
 
   function fragmento(marca) {
     if (marca == null || marca === "") return null;
-    return h("a", {
-      class: "btn sec fragmento",
-      href: "#/videos/" + id + "?t=" + marca,
-      "aria-label": "Volver a ver ese fragmento",
-      title: "Volver a ver ese fragmento",
-    }, icono("videos"), h("span", {}, "Ver " + formatearMarca(marca)));
+    return h(
+      "a",
+      {
+        class: "btn sec fragmento",
+        href: "#/videos/" + id + "?t=" + marca,
+        "aria-label": "Volver a ver ese fragmento",
+        title: "Volver a ver ese fragmento",
+      },
+      icono("videos"),
+      h("span", {}, "Ver " + formatearMarca(marca)),
+    );
   }
 
   function final() {
     const r = resumen(leer()[id], ronda.length);
-    panda.reaccionar(r.estrellas >= 2 ? "festeja" : "consuela", mensajeFinal(r.estrellas));
-    contenedor.replaceChildren(h("section", { class: "videos card" },
-      h("p", { class: "grande" }, r.estrellas >= 2 ? "🏆" : "💪"),
-      h("h2", {}, buenos + " de " + ronda.length + " bien"),
-      h("p", {}, r.estrellas + " de 3 estrellas"),
-      panda.elemento,
-      h("a", { class: "btn", href: "#/videos/" + id }, "Volver a ver"),
-      h("a", { class: "btn sec", href: "#/videos" }, "Volver a los videos")));
+    panda.reaccionar(
+      r.estrellas >= 2 ? "festeja" : "consuela",
+      mensajeFinal(r.estrellas),
+    );
+    contenedor.replaceChildren(
+      h(
+        "section",
+        { class: "videos card" },
+        h("p", { class: "grande" }, r.estrellas >= 2 ? "🏆" : "💪"),
+        h("h2", {}, buenos + " de " + ronda.length + " bien"),
+        h("p", {}, r.estrellas + " de 3 estrellas"),
+        panda.elemento,
+        h("a", { class: "btn", href: "#/videos/" + id }, "Volver a ver"),
+        h("a", { class: "btn sec", href: "#/videos" }, "Volver a los videos"),
+      ),
+    );
   }
 
   function mostrar() {
@@ -80,21 +117,47 @@ export async function montarEjercicios(contenedor, { id, vigente }) {
     const ej = ronda[i];
     const cuerpo = h("div");
     const pie = h("div");
-    contenedor.replaceChildren(h("section", { class: "videos card" },
-      h("div", { class: "progreso-sup" }, h("i", { style: "width:" + Math.round((i / ronda.length) * 100) + "%" })),
-      h("div", { class: "fila" },
-        h("a", { class: "volver", href: "#/videos/" + id, "aria-label": "Volver al video", title: "Volver al video" },
-          icono("videos"), h("span", {}, "Video")),
-        h("span", { class: "muted" }, (i + 1) + " / " + ronda.length)),
-      h("p", { class: "muted" }, NOMBRES_TIPO[ej.tipo] || ej.tipo),
-      h("p", { class: "consigna" }, ej.consigna),
-      fragmento(ej.marca_s),
-      cuerpo,
-      pie,
-      panda.elemento));
+    contenedor.replaceChildren(
+      h(
+        "section",
+        { class: "videos card" },
+        h(
+          "div",
+          { class: "progreso-sup" },
+          h("i", {
+            style: "width:" + Math.round((i / ronda.length) * 100) + "%",
+          }),
+        ),
+        h(
+          "div",
+          { class: "fila" },
+          h(
+            "a",
+            {
+              class: "volver",
+              href: "#/videos/" + id,
+              "aria-label": "Volver al video",
+              title: "Volver al video",
+            },
+            icono("videos"),
+            h("span", {}, "Video"),
+          ),
+          h("span", { class: "muted" }, i + 1 + " / " + ronda.length),
+        ),
+        h("p", { class: "muted" }, NOMBRES_TIPO[ej.tipo] || ej.tipo),
+        h("p", { class: "consigna" }, ej.consigna),
+        fragmento(ej.marca_s),
+        cuerpo,
+        pie,
+        panda.elemento,
+      ),
+    );
     window.scrollTo(0, 0);
     const mod = RENDER[ej.tipo];
-    if (!mod) { i++; return mostrar(); }
+    if (!mod) {
+      i++;
+      return mostrar();
+    }
     let respondido = false;
     mod.render(ej, cuerpo, (ok, detalle) => {
       if (respondido || !vigente()) return;
@@ -102,13 +165,32 @@ export async function montarEjercicios(contenedor, { id, vigente }) {
       registrar(id, ej.id, ok);
       if (ok) buenos++;
       pitido(ok);
-      panda.reaccionar(ok ? "festeja" : "consuela", ok ? "¡Bien ahí!" : "Casi: mirá el fragmento");
+      panda.reaccionar(
+        ok ? "festeja" : "consuela",
+        ok ? "¡Bien ahí!" : "Casi: mirá el fragmento",
+      );
       const ultimo = i + 1 >= ronda.length;
       pie.append(
-        h("div", { class: "feedback " + (ok ? "ok" : "mal") }, ok ? "¡Bien!" : "Casi…",
+        h(
+          "div",
+          { class: "feedback " + (ok ? "ok" : "mal") },
+          ok ? "¡Bien!" : "Casi…",
           detalle ? h("p", {}, detalle) : null,
-          ej.explicacion ? h("p", {}, ej.explicacion) : null),
-        h("button", { type: "button", class: "btn", onclick: () => { i++; mostrar(); } }, ultimo ? "Ver resultado" : "Siguiente"));
+          ej.explicacion ? h("p", {}, ej.explicacion) : null,
+        ),
+        h(
+          "button",
+          {
+            type: "button",
+            class: "btn",
+            onclick: () => {
+              i++;
+              mostrar();
+            },
+          },
+          ultimo ? "Ver resultado" : "Siguiente",
+        ),
+      );
     });
   }
 

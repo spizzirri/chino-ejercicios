@@ -36,7 +36,9 @@ export function armarNodos(unidades, consultar) {
   let hayActual = false;
   const lista = [...(unidades || [])].sort((a, b) => a.unidad - b.unidad);
   for (const u of lista) {
-    const lecciones = [...(u.lecciones || [])].sort((a, b) => a.numero - b.numero);
+    const lecciones = [...(u.lecciones || [])].sort(
+      (a, b) => a.numero - b.numero,
+    );
     const abierta = !!consultar.abierta(u.unidad);
     // Se cierra al encontrar la primera lección sin completar: las de después esperan.
     let sigueCerrada = false;
@@ -45,17 +47,30 @@ export function armarNodos(unidades, consultar) {
       let estado;
       let motivo = "";
       if (completa) estado = "completado";
-      else if (!abierta) { estado = "bloqueado"; motivo = "unidad"; }
-      else if (sigueCerrada) { estado = "bloqueado"; motivo = "leccion"; }
-      else if (!hayActual) { estado = "actual"; hayActual = true; sigueCerrada = true; }
-      else { estado = "disponible"; sigueCerrada = true; }
+      else if (!abierta) {
+        estado = "bloqueado";
+        motivo = "unidad";
+      } else if (sigueCerrada) {
+        estado = "bloqueado";
+        motivo = "leccion";
+      } else if (!hayActual) {
+        estado = "actual";
+        hayActual = true;
+        sigueCerrada = true;
+      } else {
+        estado = "disponible";
+        sigueCerrada = true;
+      }
       nodos.push({
         unidad: u.unidad,
         numero: lec.numero,
-        titulo: lec.titulo || ("Lección " + lec.numero),
+        titulo: lec.titulo || "Lección " + lec.numero,
         estado,
         motivo,
-        estrellas: estado === "completado" ? clampEstrellas(consultar.estrellas(u.unidad, lec)) : 0,
+        estrellas:
+          estado === "completado"
+            ? clampEstrellas(consultar.estrellas(u.unidad, lec))
+            : 0,
       });
     }
   }
@@ -66,7 +81,9 @@ export function armarNodos(unidades, consultar) {
 export function esCoherente(nodos) {
   const actuales = nodos.filter((n) => n.estado === "actual").length;
   if (actuales > 1) return false;
-  const primeroJugable = nodos.findIndex((n) => n.estado === "actual" || n.estado === "disponible");
+  const primeroJugable = nodos.findIndex(
+    (n) => n.estado === "actual" || n.estado === "disponible",
+  );
   if (primeroJugable < 0) return true;
   return nodos.slice(0, primeroJugable).every((n) => n.estado !== "bloqueado");
 }
@@ -75,11 +92,27 @@ export function esCoherente(nodos) {
 // señala el examen de la última unidad ya recorrida, o el final del camino.
 export function dondeVaElPanda(nodos) {
   const actual = (nodos || []).find((n) => n.estado === "actual");
-  if (actual) return { tipo: "nodo", unidad: actual.unidad, leccion: actual.numero, mensaje: "¡Dale, esta es la tuya!" };
-  const ultima = [...(nodos || [])].reverse().find((n) => n.estado !== "bloqueado");
-  if (!ultima) return { tipo: "fin", mensaje: "Cuando se abra el camino, arrancamos por acá." };
+  if (actual)
+    return {
+      tipo: "nodo",
+      unidad: actual.unidad,
+      leccion: actual.numero,
+      mensaje: "¡Dale, esta es la tuya!",
+    };
+  const ultima = [...(nodos || [])]
+    .reverse()
+    .find((n) => n.estado !== "bloqueado");
+  if (!ultima)
+    return {
+      tipo: "fin",
+      mensaje: "Cuando se abra el camino, arrancamos por acá.",
+    };
   if ((nodos || []).some((n) => n.estado === "bloqueado")) {
-    return { tipo: "examen", unidad: ultima.unidad, mensaje: "Aprobá el examen y seguimos." };
+    return {
+      tipo: "examen",
+      unidad: ultima.unidad,
+      mensaje: "Aprobá el examen y seguimos.",
+    };
   }
   return { tipo: "fin", mensaje: "¡Llegaste al final del camino!" };
 }

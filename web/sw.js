@@ -7,31 +7,112 @@ const AUDIO_CACHE = "chinito-audio-v1";
 const API_CACHE = "chinito-api-v6";
 // Solo URLs que responden 200 directo (nada de /index.html: el Worker lo redirige con 307 a "/").
 const SHELL = [
-  "/", "/styles.css", "/estilos/caracteres.css", "/estilos/videos.css", "/config.js", "/manifest.webmanifest",
-  "/js/arranque.js", "/js/examen.js", "/js/api.js", "/js/storage.js", "/js/tts.js", "/js/ui.js", "/js/lineas.js", "/js/palabras.js", "/js/diccionario.js", "/js/popup.js", "/js/audio-clave.js", "/audio/manifest.json",
-  "/js/nucleo/router.js", "/js/nucleo/registro.js", "/js/nucleo/eventos.js", "/js/nucleo/almacenamiento.js", "/js/nucleo/audio.js", "/js/nucleo/pinyin.js", "/js/nucleo/sonidos.js", "/js/nucleo/ajuste-pantalla.js",
-  "/js/nucleo/iconos.js", "/js/nucleo/mascota.js", "/js/nucleo/barra.js",
-  "/js/funcionalidades/menu/inicio.js", "/js/funcionalidades/unidades/index.js", "/js/funcionalidades/unidades/rutas.js", "/js/funcionalidades/unidades/vistas.js",
-  "/js/funcionalidades/unidades/camino.js", "/js/funcionalidades/unidades/paradas.js", "/js/funcionalidades/unidades/escena.js", "/js/funcionalidades/unidades/mapa.js",
-  "/js/funcionalidades/caracteres/index.js", "/js/funcionalidades/caracteres/apunte.js", "/js/funcionalidades/caracteres/aprendizaje.js", "/js/funcionalidades/caracteres/categorias.js", "/js/funcionalidades/caracteres/modos.js",
-  "/js/funcionalidades/caracteres/repositorio.js", "/js/funcionalidades/caracteres/progreso.js", "/js/funcionalidades/caracteres/niveles.js", "/js/funcionalidades/caracteres/texto.js",
-  "/js/funcionalidades/caracteres/preguntas/registro.js", "/js/funcionalidades/caracteres/preguntas/dibujo.js", "/js/funcionalidades/caracteres/preguntas/caracter.js", "/js/funcionalidades/caracteres/preguntas/audio.js",
-  "/js/tipos/opcion_multiple.js", "/js/tipos/unir_hanzi_pinyin.js", "/js/tipos/ordenar_oracion.js", "/js/tipos/escuchar_elegir.js", "/js/tipos/comprension_lectora.js",
-  "/js/funcionalidades/videos/index.js", "/js/funcionalidades/videos/rutas.js", "/js/funcionalidades/videos/lista.js",
-  "/js/funcionalidades/videos/reproductor.js", "/js/funcionalidades/videos/ejercicios.js", "/js/funcionalidades/videos/repositorio.js",
-  "/js/funcionalidades/videos/progreso.js", "/js/funcionalidades/videos/sesion.js", "/js/funcionalidades/videos/subtitulos.js",
-  "/icons/icon-192.png", "/icons/icon-512.png", "/icons/icon-maskable-512.png",
+  "/",
+  "/styles.css",
+  "/estilos/caracteres.css",
+  "/estilos/videos.css",
+  "/config.js",
+  "/manifest.webmanifest",
+  "/js/arranque.js",
+  "/js/examen.js",
+  "/js/api.js",
+  "/js/storage.js",
+  "/js/tts.js",
+  "/js/ui.js",
+  "/js/lineas.js",
+  "/js/palabras.js",
+  "/js/diccionario.js",
+  "/js/popup.js",
+  "/js/audio-clave.js",
+  "/audio/manifest.json",
+  "/js/nucleo/router.js",
+  "/js/nucleo/registro.js",
+  "/js/nucleo/eventos.js",
+  "/js/nucleo/almacenamiento.js",
+  "/js/nucleo/audio.js",
+  "/js/nucleo/pinyin.js",
+  "/js/nucleo/sonidos.js",
+  "/js/nucleo/ajuste-pantalla.js",
+  "/js/nucleo/iconos.js",
+  "/js/nucleo/mascota.js",
+  "/js/nucleo/barra.js",
+  "/js/funcionalidades/menu/inicio.js",
+  "/js/funcionalidades/unidades/index.js",
+  "/js/funcionalidades/unidades/rutas.js",
+  "/js/funcionalidades/unidades/vistas.js",
+  "/js/funcionalidades/unidades/camino.js",
+  "/js/funcionalidades/unidades/paradas.js",
+  "/js/funcionalidades/unidades/escena.js",
+  "/js/funcionalidades/unidades/mapa.js",
+  "/js/funcionalidades/caracteres/index.js",
+  "/js/funcionalidades/caracteres/apunte.js",
+  "/js/funcionalidades/caracteres/aprendizaje.js",
+  "/js/funcionalidades/caracteres/categorias.js",
+  "/js/funcionalidades/caracteres/modos.js",
+  "/js/funcionalidades/caracteres/repositorio.js",
+  "/js/funcionalidades/caracteres/progreso.js",
+  "/js/funcionalidades/caracteres/niveles.js",
+  "/js/funcionalidades/caracteres/texto.js",
+  "/js/funcionalidades/caracteres/preguntas/registro.js",
+  "/js/funcionalidades/caracteres/preguntas/dibujo.js",
+  "/js/funcionalidades/caracteres/preguntas/caracter.js",
+  "/js/funcionalidades/caracteres/preguntas/audio.js",
+  "/js/tipos/opcion_multiple.js",
+  "/js/tipos/unir_hanzi_pinyin.js",
+  "/js/tipos/ordenar_oracion.js",
+  "/js/tipos/escuchar_elegir.js",
+  "/js/tipos/comprension_lectora.js",
+  "/js/funcionalidades/videos/index.js",
+  "/js/funcionalidades/videos/rutas.js",
+  "/js/funcionalidades/videos/lista.js",
+  "/js/funcionalidades/videos/reproductor.js",
+  "/js/funcionalidades/videos/ejercicios.js",
+  "/js/funcionalidades/videos/repositorio.js",
+  "/js/funcionalidades/videos/progreso.js",
+  "/js/funcionalidades/videos/sesion.js",
+  "/js/funcionalidades/videos/subtitulos.js",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
+  "/icons/icon-maskable-512.png",
 ];
 
 self.addEventListener("install", (e) => {
   // cache: "reload" salta la caché HTTP del navegador para que el precache sea de la versión recién desplegada.
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches
+      .open(VERSION)
+      .then((c) =>
+        c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))),
+      )
+      .then(() => self.skipWaiting()),
+  );
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION && k !== API_CACHE && k !== AUDIO_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(
+    caches
+      .keys()
+      .then((ks) =>
+        Promise.all(
+          ks
+            .filter(
+              (k) => k !== VERSION && k !== API_CACHE && k !== AUDIO_CACHE,
+            )
+            .map((k) => caches.delete(k)),
+        ),
+      )
+      .then(() => self.clients.claim()),
+  );
 });
 
-const esAPI = (p) => p.startsWith("/ejercicios") || p === "/temas" || p === "/unidades" || p.startsWith("/unidades/") || p === "/caracteres" || p.startsWith("/caracteres/") || p === "/videos" || /^\/videos\/[^/]+\/ejercicios$/.test(p);
+const esAPI = (p) =>
+  p.startsWith("/ejercicios") ||
+  p === "/temas" ||
+  p === "/unidades" ||
+  p.startsWith("/unidades/") ||
+  p === "/caracteres" ||
+  p.startsWith("/caracteres/") ||
+  p === "/videos" ||
+  /^\/videos\/[^/]+\/ejercicios$/.test(p);
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
@@ -40,10 +121,35 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return;
   if (esAPI(url.pathname)) {
     // Network-first: siempre lo último de D1; si no hay red, lo último guardado.
-    e.respondWith(fetch(req).then((res) => {
-      if (res.ok) { const copia = res.clone(); caches.open(API_CACHE).then((c) => c.put(req, copia)); }
-      return res;
-    }).catch(() => caches.match(req).then((r) => r || new Response(JSON.stringify({ ejercicios: [], temas: [], unidades: [], caracteres: [], categorias: [], videos: [], total: 0, offline: true }), { headers: { "Content-Type": "application/json" } }))));
+    e.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res.ok) {
+            const copia = res.clone();
+            caches.open(API_CACHE).then((c) => c.put(req, copia));
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(req).then(
+            (r) =>
+              r ||
+              new Response(
+                JSON.stringify({
+                  ejercicios: [],
+                  temas: [],
+                  unidades: [],
+                  caracteres: [],
+                  categorias: [],
+                  videos: [],
+                  total: 0,
+                  offline: true,
+                }),
+                { headers: { "Content-Type": "application/json" } },
+              ),
+          ),
+        ),
+    );
     return;
   }
   // Los mp4 no se guardan: un video pesa ~20 MB y el reproductor pide rangos (206).
@@ -53,20 +159,45 @@ self.addEventListener("fetch", (e) => {
   }
   if (url.pathname.startsWith("/audio/") && url.pathname.endsWith(".mp3")) {
     // <audio> puede pedir rangos (206, no se pueden guardar): se cachea la respuesta completa y se sirve esa.
-    e.respondWith(caches.open(AUDIO_CACHE).then((c) => c.match(url.pathname).then((hit) => hit || fetch(url.pathname).then((res) => {
-      if (res.ok && res.status === 200) c.put(url.pathname, res.clone());
-      return res;
-    }))).catch(() => Response.error()));
+    e.respondWith(
+      caches
+        .open(AUDIO_CACHE)
+        .then((c) =>
+          c.match(url.pathname).then(
+            (hit) =>
+              hit ||
+              fetch(url.pathname).then((res) => {
+                if (res.ok && res.status === 200)
+                  c.put(url.pathname, res.clone());
+                return res;
+              }),
+          ),
+        )
+        .catch(() => Response.error()),
+    );
     return;
   }
   if (req.mode === "navigate") {
     // Navegación: red; si falla, la app shell guardada ("/", nunca una respuesta redirigida).
-    e.respondWith(fetch(req).catch(() => caches.match("/", { ignoreSearch: true }).then((r) => r || Response.error())));
+    e.respondWith(
+      fetch(req).catch(() =>
+        caches
+          .match("/", { ignoreSearch: true })
+          .then((r) => r || Response.error()),
+      ),
+    );
     return;
   }
   // Estáticos (js, css, iconos): network-first con respaldo en caché; si la red devuelve 200 se actualiza la copia.
-  e.respondWith(fetch(req).then((res) => {
-    if (res.ok && !res.redirected) { const c = res.clone(); caches.open(VERSION).then((cc) => cc.put(req, c)); }
-    return res;
-  }).catch(() => caches.match(req).then((r) => r || Response.error())));
+  e.respondWith(
+    fetch(req)
+      .then((res) => {
+        if (res.ok && !res.redirected) {
+          const c = res.clone();
+          caches.open(VERSION).then((cc) => cc.put(req, c));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then((r) => r || Response.error())),
+  );
 });

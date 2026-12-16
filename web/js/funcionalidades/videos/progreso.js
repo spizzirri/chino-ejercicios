@@ -4,9 +4,14 @@
 
 export function registrarRespuesta(estado, videoId, ejercicioId, acierto) {
   const base = estado && typeof estado === "object" ? estado : {};
-  const previo = base[videoId] && typeof base[videoId] === "object" ? base[videoId] : {};
+  const previo =
+    base[videoId] && typeof base[videoId] === "object" ? base[videoId] : {};
   const ejercicios = { ...(previo.ejercicios || {}) };
-  const antes = ejercicios[ejercicioId] || { intentos: 0, aciertos: 0, ultimo: null };
+  const antes = ejercicios[ejercicioId] || {
+    intentos: 0,
+    aciertos: 0,
+    ultimo: null,
+  };
   ejercicios[ejercicioId] = {
     intentos: (antes.intentos || 0) + 1,
     aciertos: (antes.aciertos || 0) + (acierto ? 1 : 0),
@@ -17,10 +22,15 @@ export function registrarRespuesta(estado, videoId, ejercicioId, acierto) {
 
 export function marcarVisto(estado, videoId) {
   const base = estado && typeof estado === "object" ? estado : {};
-  const previo = base[videoId] && typeof base[videoId] === "object" ? base[videoId] : {};
+  const previo =
+    base[videoId] && typeof base[videoId] === "object" ? base[videoId] : {};
   return {
     ...base,
-    [videoId]: { ...previo, ejercicios: { ...(previo.ejercicios || {}) }, visto: true },
+    [videoId]: {
+      ...previo,
+      ejercicios: { ...(previo.ejercicios || {}) },
+      visto: true,
+    },
   };
 }
 

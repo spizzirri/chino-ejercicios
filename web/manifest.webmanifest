@@ -5,8 +5,16 @@
   "lang": "es-AR",
   "start_url": "/#/",
   "shortcuts": [
-    { "name": "Unidades y lecciones", "short_name": "Unidades", "url": "/#/unidades" },
-    { "name": "Practicar caracteres", "short_name": "Caracteres", "url": "/#/caracteres" }
+    {
+      "name": "Unidades y lecciones",
+      "short_name": "Unidades",
+      "url": "/#/unidades"
+    },
+    {
+      "name": "Practicar caracteres",
+      "short_name": "Caracteres",
+      "url": "/#/caracteres"
+    }
   ],
   "scope": "/",
   "display": "standalone",

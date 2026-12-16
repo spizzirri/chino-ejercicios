@@ -16,9 +16,9 @@ Android / navegador ──► Cloudflare Worker "chino-ejercicios"
 El frontend es una PWA con menú (`#/`), **Unidades y lecciones** (`#/unidades/...`) y **Practicar caracteres** (`#/caracteres` y `#/caracteres/aprender`). El router es por hash para que el Atrás de Android recorra las pantallas. El núcleo (`web/js/nucleo`) no importa funcionalidades; `web/js/arranque.js` es el que las registra. Cada funcionalidad expone `{ id, titulo, montar, desmontar }`.
 
 - **Un solo Worker con Static Assets en vez de Pages + Worker:** mismo origen para app y API (sin líos de CORS), un solo deploy y sigue siendo gratis. Es lo que Cloudflare recomienda hoy para proyectos nuevos.
-- **Los ejercicios viven en D1, no en el repo:** separar *datos* de *código*. Publicar un ejercicio es un `POST`, no un commit: no hay merge ni redeploy.
+- **Los ejercicios viven en D1, no en el repo:** separar _datos_ de _código_. Publicar un ejercicio es un `POST`, no un commit: no hay merge ni redeploy.
 - **Frontend sin librerías ni build:** HTML, CSS y ES modules nativos. Lo que ves en `web/` es lo que se sirve.
-- **Offline:** el service worker precachea la app y usa *network-first* para la API: con red ves lo último de D1; sin red, lo último que bajaste.
+- **Offline:** el service worker precachea la app y usa _network-first_ para la API: con red ves lo último de D1; sin red, lo último que bajaste.
 - **Progreso en localStorage:** sin login ni backend de usuarios. Si algún día hace falta ranking, se agrega aparte.
 - **Audio:** MP3 pregrabados en web/audio/ (grabaciones nativas de Audio-CMN + voz neural Edge TTS, ver /creditos.html), servidos por Static Assets y cacheados cache-first por el service worker. Clave = texto (+ pinyin si es un carácter polifónico) → archivo, vía audio/manifest.json. Si un texto no tiene MP3 (ejercicio nuevo por POST /ejercicios) o falla, cae a Web Speech API zh-CN. Scripts en audio_gen/ y scripts/test-audio.mjs.
 
@@ -40,12 +40,12 @@ scripts/preparar-deploy.mjs  Respaldo manual de assets por API
 
 Campos comunes: `id` (opcional; si falta se genera un UUID, si existe se actualiza), `tipo`, `consigna`, `opciones`, `respuesta`, `tema`, `fecha` (`YYYY-MM-DD`), `explicacion` (opcional), `audio` (opcional, texto en chino para TTS).
 
-| tipo | opciones | respuesta |
-|---|---|---|
-| `opcion_multiple` | array de 2 a 6 strings | string, una de las opciones |
-| `unir_hanzi_pinyin` | array de 2 a 6 pares `{ "hanzi", "pinyin" }` | objeto `{ hanzi: pinyin }` con los mismos pares |
-| `ordenar_oracion` | array de 2 a 12 tokens | array con los mismos tokens en el orden correcto |
-| `escuchar_elegir` | array de 2 a 6 strings (+ `audio` obligatorio) | string, una de las opciones |
+| tipo                | opciones                                       | respuesta                                        |
+| ------------------- | ---------------------------------------------- | ------------------------------------------------ |
+| `opcion_multiple`   | array de 2 a 6 strings                         | string, una de las opciones                      |
+| `unir_hanzi_pinyin` | array de 2 a 6 pares `{ "hanzi", "pinyin" }`   | objeto `{ hanzi: pinyin }` con los mismos pares  |
+| `ordenar_oracion`   | array de 2 a 12 tokens                         | array con los mismos tokens en el orden correcto |
+| `escuchar_elegir`   | array de 2 a 6 strings (+ `audio` obligatorio) | string, una de las opciones                      |
 
 Ejemplos:
 
@@ -76,7 +76,13 @@ Los caracteres (texto, ejemplos e ilustración SVG) viven en D1, no en un JSON e
 Ejemplo:
 
 ```json
-{ "hanzi": "你", "pinyin": "nǐ", "significado": "vos", "categoria": "pronombres", "nivel": 1 }
+{
+  "hanzi": "你",
+  "pinyin": "nǐ",
+  "significado": "vos",
+  "categoria": "pronombres",
+  "nivel": 1
+}
 ```
 
 El service worker guarda esas respuestas (red primero, caché si no hay red) y los mp3 de `web/audio/caracteres/` (nombre = codepoints en hex unidos por `-`). Un carácter sin mp3 cae a Web Speech `zh-CN`.
@@ -107,12 +113,12 @@ API_TOKEN=xxxx ./scripts/publicar.sh seed/ejercicios-iniciales.json
 
 Cada push a `main` se publica con [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/). No hay build del frontend: lo que está en `web/` es lo que se sirve. En el Worker `chino-ejercicios`, **Settings → Build**:
 
-| Ajuste | Valor |
-|---|---|
-| Rama de producción | `main` |
-| Directorio raíz | `/` |
-| Comando de build | `npm test` |
-| Comando de deploy | `npx wrangler deploy` |
+| Ajuste             | Valor                 |
+| ------------------ | --------------------- |
+| Rama de producción | `main`                |
+| Directorio raíz    | `/`                   |
+| Comando de build   | `npm test`            |
+| Comando de deploy  | `npx wrangler deploy` |
 
 Workers Builds instala las dependencias de `package.json` y corre `npm test` en la raíz. Si las pruebas fallan, no despliega. El deploy sigue siendo `npx wrangler deploy`. `wrangler.jsonc` reproduce el Worker: estáticos de `web/` (incluido `web/audio/`), la API (`/ejercicios`, `/temas`, `/unidades`, `/caracteres`) y el binding D1 `DB` a `chino-ejercicios-db`. No declara migraciones ni `vars`. Un deploy no toca los datos de D1 ni corre semillas. El secreto `API_TOKEN` no está en el repo; `wrangler deploy` no lo borra.
 

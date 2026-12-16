@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { armarVtt, cuesEn, formatearDuracion, formatearMarca, marcaVtt, textoCue, textoUnidades } from "../web/js/funcionalidades/videos/subtitulos.js";
+import {
+  armarVtt,
+  cuesEn,
+  formatearDuracion,
+  formatearMarca,
+  marcaVtt,
+  textoCue,
+  textoUnidades,
+} from "../web/js/funcionalidades/videos/subtitulos.js";
 
 const linea = {
   inicio_s: 1.9,
@@ -41,7 +49,10 @@ describe("Dado una réplica con personaje", () => {
     const vtt = armarVtt(transcripcion, "hanzi");
 
     // Entonces
-    assert.equal(vtt, "WEBVTT\n\n1\n00:00:01.900 --> 00:00:03.980\n李文：小语，你好！\n");
+    assert.equal(
+      vtt,
+      "WEBVTT\n\n1\n00:00:01.900 --> 00:00:03.980\n李文：小语，你好！\n",
+    );
   });
 
   test("cuando se pide pinyin o español, entonces el texto es el de esa pista", () => {
@@ -54,7 +65,11 @@ describe("Dado una réplica con personaje", () => {
     };
 
     // Entonces
-    assert.deepEqual(pistas, { pinyin: "Xiǎoyǔ, nǐ hǎo!", es: "¡Xiaoyu, hola!", otra: "" });
+    assert.deepEqual(pistas, {
+      pinyin: "Xiǎoyǔ, nǐ hǎo!",
+      es: "¡Xiaoyu, hola!",
+      otra: "",
+    });
   });
 });
 

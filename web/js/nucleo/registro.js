@@ -2,14 +2,20 @@
 const funcionalidades = [];
 
 export function registrar(funcionalidad) {
-  if (!funcionalidad || !funcionalidad.id) throw new Error("La funcionalidad necesita id");
-  if (funcionalidades.some((f) => f.id === funcionalidad.id)) throw new Error("Funcionalidad repetida: " + funcionalidad.id);
+  if (!funcionalidad || !funcionalidad.id)
+    throw new Error("La funcionalidad necesita id");
+  if (funcionalidades.some((f) => f.id === funcionalidad.id))
+    throw new Error("Funcionalidad repetida: " + funcionalidad.id);
   funcionalidades.push(funcionalidad);
 }
 
-export function listar() { return funcionalidades.slice(); }
+export function listar() {
+  return funcionalidades.slice();
+}
 
-export function enMenu() { return funcionalidades.filter((f) => f.enMenu); }
+export function enMenu() {
+  return funcionalidades.filter((f) => f.enMenu);
+}
 
 // La primera que reconozca el path gana. El menú conviene registrarlo primero.
 export function resolver(path) {

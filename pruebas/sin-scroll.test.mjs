@@ -11,7 +11,9 @@ const ALTO_ENCABEZADO = 64;
 
 const VISTAS = [320, 360, 768, 1280, 1920, 2560].flatMap((ancho) =>
   [568, 640, 800, 1024, 1440].flatMap((alto) =>
-    [180, 700, 1600, 4000].map((altoNatural) => ({ ancho, alto, altoNatural }))));
+    [180, 700, 1600, 4000].map((altoNatural) => ({ ancho, alto, altoNatural })),
+  ),
+);
 
 describe("Dado el alto libre debajo del encabezado", () => {
   for (const caso of VISTAS) {
@@ -31,17 +33,26 @@ describe("Dado el alto libre debajo del encabezado", () => {
 
       // Entonces
       assert.equal(cuenta.apretado, false);
-      assert.ok(visual <= libre + 1, `queda en ${visual} px y el hueco es ${libre} px`);
+      assert.ok(
+        visual <= libre + 1,
+        `queda en ${visual} px y el hueco es ${libre} px`,
+      );
     });
   }
 });
 
 function domConHojas(cuerpo) {
   const estilos = fs.readFileSync(path.join(raiz, "web/styles.css"), "utf8");
-  const caracteres = fs.readFileSync(path.join(raiz, "web/estilos/caracteres.css"), "utf8");
-  return new JSDOM(`<!doctype html><html class="aprendizaje"><head><style>${estilos}\n${caracteres}</style></head><body>${cuerpo}</body></html>`, {
-    pretendToBeVisual: true,
-  });
+  const caracteres = fs.readFileSync(
+    path.join(raiz, "web/estilos/caracteres.css"),
+    "utf8",
+  );
+  return new JSDOM(
+    `<!doctype html><html class="aprendizaje"><head><style>${estilos}\n${caracteres}</style></head><body>${cuerpo}</body></html>`,
+    {
+      pretendToBeVisual: true,
+    },
+  );
 }
 
 describe("Dado el modo aprendizaje con las hojas reales", () => {
@@ -55,7 +66,10 @@ describe("Dado el modo aprendizaje con las hojas reales", () => {
       <div id="offline" class="offline">sin red</div>
     `);
     const doc = dom.window.document;
-    const estilo = (sel) => dom.window.getComputedStyle(sel === "html" ? doc.documentElement : doc.querySelector(sel));
+    const estilo = (sel) =>
+      dom.window.getComputedStyle(
+        sel === "html" ? doc.documentElement : doc.querySelector(sel),
+      );
 
     // Cuando
     const pantalla = {
@@ -90,8 +104,12 @@ describe("Dado el modo aprendizaje con las hojas reales", () => {
     ];
 
     // Cuando
-    const familia = dom.window.getComputedStyle(dom.window.document.querySelector(".caracteres")).fontFamily;
-    const pedidos = [html, ...hojas].filter((texto) => texto.includes("fonts.googleapis"));
+    const familia = dom.window.getComputedStyle(
+      dom.window.document.querySelector(".caracteres"),
+    ).fontFamily;
+    const pedidos = [html, ...hojas].filter((texto) =>
+      texto.includes("fonts.googleapis"),
+    );
 
     // Entonces
     assert.equal(familia.split(",")[0].trim().replaceAll('"', ""), "system-ui");

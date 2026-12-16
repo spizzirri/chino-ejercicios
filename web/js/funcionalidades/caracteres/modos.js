@@ -1,8 +1,18 @@
 // La misma barra en Temas, Apunte y Aprender. Iconos del sprite; el nombre va en aria-label y title.
 const ITEMS = [
   { id: "temas", href: "#/caracteres", icono: "temas", nombre: "Temas" },
-  { id: "apunte", href: "#/caracteres/apunte", icono: "apunte", nombre: "Apunte" },
-  { id: "aprender", href: "#/caracteres/aprender", icono: "aprender", nombre: "Aprender" },
+  {
+    id: "apunte",
+    href: "#/caracteres/apunte",
+    icono: "apunte",
+    nombre: "Apunte",
+  },
+  {
+    id: "aprender",
+    href: "#/caracteres/aprender",
+    icono: "aprender",
+    nombre: "Aprender",
+  },
 ];
 
 function boton(item, activo) {

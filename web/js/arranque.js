@@ -13,8 +13,16 @@ registrar(unidades);
 registrar(caracteres);
 registrar(videos);
 
-const ICONOS_BARRA = { unidades: "mapa", caracteres: "practicar", videos: "videos" };
-const NOMBRES_BARRA = { unidades: "Mapa", caracteres: "Practicar", videos: "Videos" };
+const ICONOS_BARRA = {
+  unidades: "mapa",
+  caracteres: "practicar",
+  videos: "videos",
+};
+const NOMBRES_BARRA = {
+  unidades: "Mapa",
+  caracteres: "Practicar",
+  videos: "Videos",
+};
 
 function secciones(ruta) {
   return enMenu().map((f) => ({
@@ -42,7 +50,12 @@ if ("serviceWorker" in navigator) {
   const habiaSW = !!navigator.serviceWorker.controller;
   let recargado = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (habiaSW && !recargado) { recargado = true; location.reload(); }
+    if (habiaSW && !recargado) {
+      recargado = true;
+      location.reload();
+    }
   });
-  addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(console.warn));
+  addEventListener("load", () =>
+    navigator.serviceWorker.register("/sw.js").catch(console.warn),
+  );
 }

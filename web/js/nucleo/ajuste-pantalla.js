@@ -4,15 +4,26 @@
 export function calcularZoom({ altoVista, anchoHost, top, medirAlto }) {
   const altoDisp = altoVista - top - 6;
   const anchoDisp = anchoHost;
-  if (!(altoDisp > 0) || !anchoDisp) return { zoom: 1, ancho: anchoDisp || 0, wide: false, apretado: false, altoDisp };
-  if (altoDisp < 110) return { zoom: 1, ancho: anchoDisp, wide: false, apretado: true, altoDisp };
+  if (!(altoDisp > 0) || !anchoDisp)
+    return {
+      zoom: 1,
+      ancho: anchoDisp || 0,
+      wide: false,
+      apretado: false,
+      altoDisp,
+    };
+  if (altoDisp < 110)
+    return { zoom: 1, ancho: anchoDisp, wide: false, apretado: true, altoDisp };
   const wide = anchoDisp >= 600 && anchoDisp / altoDisp >= 1.15;
   const diseno = Math.min(anchoDisp, wide ? 960 : 560);
   let ancho = diseno;
   let alto = medirAlto(ancho) || 1;
   let zoom = Math.min(altoDisp / alto, anchoDisp / ancho, 1.9);
   for (let i = 0; i < 4 && zoom < 1; i++) {
-    ancho = Math.max(diseno, Math.min(anchoDisp / zoom, diseno * (wide ? 1.25 : 1.5)));
+    ancho = Math.max(
+      diseno,
+      Math.min(anchoDisp / zoom, diseno * (wide ? 1.25 : 1.5)),
+    );
     alto = medirAlto(ancho) || 1;
     zoom = Math.min(altoDisp / alto, anchoDisp / ancho, 1.9);
   }
@@ -50,7 +61,10 @@ export function calzar(el, { medir, wideCls = false } = {}) {
   });
   if (sonda !== el && sonda.parentNode) sonda.parentNode.removeChild(sonda);
   if (wideCls) el.classList.toggle("wide", cuenta.wide);
-  if (cuenta.apretado) { el.classList.add("squeezed"); return 1; }
+  if (cuenta.apretado) {
+    el.classList.add("squeezed");
+    return 1;
+  }
   const zoom = cuenta.zoom;
   const full = anchoHost / zoom;
   const pad = Math.max(0, (full - cuenta.ancho) / 2);

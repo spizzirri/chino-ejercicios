@@ -1,6 +1,9 @@
 // localStorage de Videos. La clave queda chinito.videos.progreso.v1 y no pisa a las otras secciones.
 import { crearAlmacen } from "/js/nucleo/almacenamiento.js";
-import { marcarVisto, registrarRespuesta } from "/js/funcionalidades/videos/progreso.js";
+import {
+  marcarVisto,
+  registrarRespuesta,
+} from "/js/funcionalidades/videos/progreso.js";
 
 const almacen = crearAlmacen("chinito.videos.");
 const NOMBRE = "progreso.v1";

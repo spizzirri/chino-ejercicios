@@ -20,7 +20,9 @@ bus.addEventListener("respuesta-registrada", (ev) => {
   if (!ev.detail.sonar) return;
   pitido(ev.detail.acierto);
   const token = ev.detail.token;
-  setTimeout(() => { if (ev.detail.vigente(token)) hablarCaracter(ev.detail.hanzi); }, 250);
+  setTimeout(() => {
+    if (ev.detail.vigente(token)) hablarCaracter(ev.detail.hanzi);
+  }, 250);
 });
 
 let generacion = 0;
@@ -46,7 +48,9 @@ function mostrarMascotaDeJuego() {
   const ubicar = () => {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      const slot = document.querySelector("#mc .reveal .rv-row, #fc .reveal .rv-row");
+      const slot = document.querySelector(
+        "#mc .reveal .rv-row, #fc .reveal .rv-row",
+      );
       if (!slot || slot.contains(m.elemento)) return;
       m.elemento.classList.remove("flotante");
       m.elemento.classList.add("en-feedback");
@@ -128,21 +132,28 @@ export const caracteres = {
   descripcion: "Apunte, niveles y modo aprendizaje",
   enMenu: true,
   coincidir,
-  esAprendizaje(path) { return path === "/caracteres/aprender"; },
+  esAprendizaje(path) {
+    return path === "/caracteres/aprender";
+  },
   async montar(contenedor, ctx) {
     const g = generacion;
     const vista = ctx.vista || "apunte";
-    contenedor.innerHTML = vista === "categorias"
-      ? `<p class="vacio cr-estado">Cargando caracteres…</p>`
-      : esqueleto(vista) + `<p class="vacio cr-estado">Cargando caracteres…</p>`;
+    contenedor.innerHTML =
+      vista === "categorias"
+        ? `<p class="vacio cr-estado">Cargando caracteres…</p>`
+        : esqueleto(vista) +
+          `<p class="vacio cr-estado">Cargando caracteres…</p>`;
     let datos;
-    try { datos = await repo.listar(); }
-    catch (e) { console.warn("caracteres", e);
+    try {
+      datos = await repo.listar();
+    } catch (e) {
+      console.warn("caracteres", e);
       if (g !== generacion) return;
       const estado = contenedor.querySelector(".cr-estado");
-      if (estado) estado.textContent = navigator.onLine
-        ? "No pude cargar los caracteres."
-        : "Sin conexión: abrí Practicar caracteres una vez con internet.";
+      if (estado)
+        estado.textContent = navigator.onLine
+          ? "No pude cargar los caracteres."
+          : "Sin conexión: abrí Practicar caracteres una vez con internet.";
       return;
     }
     if (g !== generacion) return;
@@ -161,7 +172,10 @@ export const caracteres = {
       ahora: () => Date.now(),
       categoriaInicial: ctx.consulta?.get("cat") || "",
     };
-    limpiar = vista === "aprender" ? montarAprendizaje(raiz, deps) : montarApunte(raiz, deps);
+    limpiar =
+      vista === "aprender"
+        ? montarAprendizaje(raiz, deps)
+        : montarApunte(raiz, deps);
     if (vista === "aprender") mostrarMascotaDeJuego();
   },
   desmontar() {

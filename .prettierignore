@@ -4,5 +4,6 @@ coverage
 seed
 web/audio
 herramientas/ilustraciones
+audio_gen
 package-lock.json
 *.css

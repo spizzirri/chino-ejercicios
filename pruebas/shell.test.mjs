@@ -48,11 +48,19 @@ describe("Dado el service worker y los módulos que carga el arranque", () => {
     // Dado
     const { vistos, faltanEnDisco } = modulosDelArranque();
     const shell = leerServiceWorker();
-    const pedidos = [...vistos, "/estilos/caracteres.css", "/estilos/videos.css", "/styles.css"];
+    const pedidos = [
+      ...vistos,
+      "/estilos/caracteres.css",
+      "/estilos/videos.css",
+      "/styles.css",
+    ];
 
     // Cuando
     const faltanEnPrecache = pedidos.filter((url) => !shell.urls.includes(url));
-    const rotos = shell.urls.filter((url) => url !== "/" && !fs.existsSync(path.join(web, url.replace(/^\//, ""))));
+    const rotos = shell.urls.filter(
+      (url) =>
+        url !== "/" && !fs.existsSync(path.join(web, url.replace(/^\//, ""))),
+    );
 
     // Entonces
     assert.equal(shell.declarado, true);

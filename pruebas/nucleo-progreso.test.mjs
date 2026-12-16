@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { crearAlmacen } from "../web/js/nucleo/almacenamiento.js";
-import { enMenu, listar, registrar, resolver } from "../web/js/nucleo/registro.js";
+import {
+  enMenu,
+  listar,
+  registrar,
+  resolver,
+} from "../web/js/nucleo/registro.js";
 
 const mem = new Map();
 globalThis.localStorage = {
@@ -44,19 +49,37 @@ describe("Dado el almacén con prefijo", () => {
 describe("Dado el registro de funcionalidades", () => {
   test("cuando se registran dos y una no va al menú, entonces el menú solo lista la visible", () => {
     // Dado
-    const menu = { id: "menu-prueba-" + Date.now(), titulo: "Inicio", enMenu: false, coincidir: (p) => (p === "/" ? { vista: "inicio" } : null) };
-    const videos = { id: "videos-prueba-" + Date.now(), titulo: "Videos", enMenu: true, coincidir: (p) => (p === "/videos" ? { vista: "lista" } : null) };
+    const menu = {
+      id: "menu-prueba-" + Date.now(),
+      titulo: "Inicio",
+      enMenu: false,
+      coincidir: (p) => (p === "/" ? { vista: "inicio" } : null),
+    };
+    const videos = {
+      id: "videos-prueba-" + Date.now(),
+      titulo: "Videos",
+      enMenu: true,
+      coincidir: (p) => (p === "/videos" ? { vista: "lista" } : null),
+    };
 
     // Cuando
     registrar(menu);
     registrar(videos);
-    const enElMenu = enMenu().filter((f) => f.id === menu.id || f.id === videos.id);
+    const enElMenu = enMenu().filter(
+      (f) => f.id === menu.id || f.id === videos.id,
+    );
     const hallado = resolver("/videos");
 
     // Entonces
-    assert.deepEqual(enElMenu.map((f) => f.id), [videos.id]);
+    assert.deepEqual(
+      enElMenu.map((f) => f.id),
+      [videos.id],
+    );
     assert.equal(hallado.funcionalidad.id, videos.id);
-    assert.equal(listar().some((f) => f.id === menu.id), true);
+    assert.equal(
+      listar().some((f) => f.id === menu.id),
+      true,
+    );
   });
 });
 
@@ -74,7 +97,11 @@ describe("Dado el progreso de unidades en localStorage", () => {
     assert.equal(despues.racha, 0);
     assert.equal(despues.mejorRacha, 2);
     assert.deepEqual(
-      { ultimo: despues.ejercicios.a.ultimo, intentos: despues.ejercicios.a.intentos, aciertos: despues.ejercicios.a.aciertos },
+      {
+        ultimo: despues.ejercicios.a.ultimo,
+        intentos: despues.ejercicios.a.intentos,
+        aciertos: despues.ejercicios.a.aciertos,
+      },
       { ultimo: "ok", intentos: 2, aciertos: 2 },
     );
   });
@@ -94,7 +121,15 @@ describe("Dado el progreso de unidades en localStorage", () => {
     const pct = storage.porcentajeRealizado(banco, 8);
 
     // Entonces
-    assert.equal(storage.leccionCompletada(1, 1, banco.filter((e) => e.leccion === 1), 8), true);
+    assert.equal(
+      storage.leccionCompletada(
+        1,
+        1,
+        banco.filter((e) => e.leccion === 1),
+        8,
+      ),
+      true,
+    );
     assert.deepEqual(pct, { hechas: 1, total: 2, pct: 50 });
   });
 
@@ -107,12 +142,20 @@ describe("Dado el progreso de unidades en localStorage", () => {
     const alto = storage.registrarExamenUnidad(1, 12, 14);
 
     // Entonces
-    assert.deepEqual({ bajo: bajo.aprobado, alto: alto.aprobado, u2: storage.unidadDesbloqueada(2), u3: storage.unidadDesbloqueada(3) }, {
-      bajo: false,
-      alto: true,
-      u2: true,
-      u3: false,
-    });
+    assert.deepEqual(
+      {
+        bajo: bajo.aprobado,
+        alto: alto.aprobado,
+        u2: storage.unidadDesbloqueada(2),
+        u3: storage.unidadDesbloqueada(3),
+      },
+      {
+        bajo: false,
+        alto: true,
+        u2: true,
+        u3: false,
+      },
+    );
   });
 
   test("cuando el integrador 1–6 se aprueba, entonces valida esas unidades y abre la 7", () => {
@@ -160,7 +203,13 @@ describe("Dado las vidas de una partida", () => {
 
     // Entonces
     assert.deepEqual(
-      { max: vidas.max, vidas: vidas.vidas, fallos: vidas.fallos, sinVidas: vidas.sinVidas, corazones: storage.corazones(vidas) },
+      {
+        max: vidas.max,
+        vidas: vidas.vidas,
+        fallos: vidas.fallos,
+        sinVidas: vidas.sinVidas,
+        corazones: storage.corazones(vidas),
+      },
       { max: 3, vidas: 0, fallos: 4, sinVidas: true, corazones: "🤍🤍🤍" },
     );
   });

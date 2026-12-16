@@ -28,7 +28,9 @@ function leerJson(archivo) {
   try {
     return JSON.parse(fs.readFileSync(archivo, "utf8"));
   } catch (error) {
-    fallar("JSON inválido en " + path.relative(raiz, archivo) + ": " + error.message);
+    fallar(
+      "JSON inválido en " + path.relative(raiz, archivo) + ": " + error.message,
+    );
   }
 }
 
@@ -42,13 +44,18 @@ for (const archivo of jsons) leerJson(archivo);
 console.log("JSON ok:", jsons.length);
 
 const manifest = leerJson(path.join(web, "manifest.webmanifest"));
-const faltan = ["name", "short_name", "start_url", "display", "icons"].filter((clave) => manifest[clave] == null || manifest[clave] === "");
+const faltan = ["name", "short_name", "start_url", "display", "icons"].filter(
+  (clave) => manifest[clave] == null || manifest[clave] === "",
+);
 if (faltan.length) fallar("al manifiesto le falta: " + faltan.join(", "));
-if (manifest.display !== "standalone") fallar("el manifiesto no está en standalone");
-if (!Array.isArray(manifest.icons) || !manifest.icons.length) fallar("el manifiesto no tiene íconos");
+if (manifest.display !== "standalone")
+  fallar("el manifiesto no está en standalone");
+if (!Array.isArray(manifest.icons) || !manifest.icons.length)
+  fallar("el manifiesto no tiene íconos");
 for (const icono of manifest.icons) {
   const archivo = path.join(web, String(icono.src || "").replace(/^\//, ""));
-  if (!icono.src || !icono.sizes || !icono.type) fallar("ícono incompleto: " + JSON.stringify(icono));
+  if (!icono.src || !icono.sizes || !icono.type)
+    fallar("ícono incompleto: " + JSON.stringify(icono));
   if (!fs.existsSync(archivo)) fallar("falta el ícono " + icono.src);
 }
 console.log("manifiesto ok");
@@ -57,9 +64,14 @@ const sw = fs.readFileSync(path.join(web, "sw.js"), "utf8");
 const bloque = sw.match(/const SHELL = \[([\s\S]*?)\];/);
 if (!bloque) fallar("el service worker no declara SHELL");
 const urls = [...bloque[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
-const rotos = urls.filter((url) => url !== "/" && !fs.existsSync(path.join(web, url.replace(/^\//, ""))));
-if (rotos.length) fallar("el precache apunta a archivos que no existen:\n" + rotos.join("\n"));
-if (urls.some((url) => url.endsWith(".mp4"))) fallar("el precache no tiene que incluir mp4");
+const rotos = urls.filter(
+  (url) =>
+    url !== "/" && !fs.existsSync(path.join(web, url.replace(/^\//, ""))),
+);
+if (rotos.length)
+  fallar("el precache apunta a archivos que no existen:\n" + rotos.join("\n"));
+if (urls.some((url) => url.endsWith(".mp4")))
+  fallar("el precache no tiene que incluir mp4");
 console.log("precache ok:", urls.length);
 
 const sql = [
@@ -68,10 +80,21 @@ const sql = [
 ];
 const persistencia = fs.mkdtempSync(path.join(os.tmpdir(), "chinito-d1-"));
 for (const archivo of sql) {
-  const resultado = spawnSync("npx", [
-    "wrangler", "d1", "execute", "chino-ejercicios-db",
-    "--local", "--persist-to", persistencia, "--file", archivo,
-  ], { cwd: raiz, encoding: "utf8" });
+  const resultado = spawnSync(
+    "npx",
+    [
+      "wrangler",
+      "d1",
+      "execute",
+      "chino-ejercicios-db",
+      "--local",
+      "--persist-to",
+      persistencia,
+      "--file",
+      archivo,
+    ],
+    { cwd: raiz, encoding: "utf8" },
+  );
   if (resultado.status !== 0) {
     console.error(resultado.stdout);
     console.error(resultado.stderr);

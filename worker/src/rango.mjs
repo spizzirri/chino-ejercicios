@@ -6,14 +6,16 @@ const UNIDAD = /^bytes\s*=\s*(.*)$/i;
 export function parsearRango(header, tamanio) {
   const total = Number(tamanio);
   if (!Number.isInteger(total) || total < 0) return { tipo: "invalido" };
-  if (header == null || String(header).trim() === "") return { tipo: "completo" };
+  if (header == null || String(header).trim() === "")
+    return { tipo: "completo" };
   const pedido = String(header).trim();
   const unidad = pedido.match(UNIDAD);
   if (!unidad) return { tipo: "completo" };
   const spec = unidad[1].trim();
   if (spec.includes(",")) return { tipo: "multiple" };
   const partes = spec.match(/^(\d*)-(\d*)$/);
-  if (!partes || (partes[1] === "" && partes[2] === "")) return { tipo: "invalido" };
+  if (!partes || (partes[1] === "" && partes[2] === ""))
+    return { tipo: "invalido" };
   if (partes[1] === "") {
     const n = Number(partes[2]);
     if (n <= 0 || total === 0) return { tipo: "invalido" };

@@ -2,7 +2,9 @@
 import { API_BASE } from "/config.js";
 
 async function getJSON(path) {
-  const res = await fetch(API_BASE + path, { headers: { Accept: "application/json" } });
+  const res = await fetch(API_BASE + path, {
+    headers: { Accept: "application/json" },
+  });
   if (!res.ok) throw new Error("HTTP " + res.status);
   return res.json();
 }
@@ -16,5 +18,7 @@ export function traerGuion(id) {
 }
 
 export function traerEjercicios(id) {
-  return getJSON("/videos/" + encodeURIComponent(id) + "/ejercicios").then((data) => data.ejercicios || []);
+  return getJSON("/videos/" + encodeURIComponent(id) + "/ejercicios").then(
+    (data) => data.ejercicios || [],
+  );
 }

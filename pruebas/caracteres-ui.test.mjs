@@ -17,45 +17,86 @@ const personajes = ["人", "口", "水", "火"].map((hanzi, i) => ({
   radicales: [["一", "trazo"]],
   mnemotecnia: "pista " + hanzi,
   ejemplo: [hanzi + "。", "x.", "ejemplo"],
-  ejemplos: [[hanzi + "吗？", "x ma?", "uno"], ["很" + hanzi, "hen", "dos"], ["不" + hanzi, "bu", "tres"]],
+  ejemplos: [
+    [hanzi + "吗？", "x ma?", "uno"],
+    ["很" + hanzi, "hen", "dos"],
+    ["不" + hanzi, "bu", "tres"],
+  ],
 }));
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><g class="trazos"><path d="M1 1" stroke="#171717"/></g></svg>`;
 
 const tipos = [];
 const sonados = [];
 class AudioFalso {
-  constructor() { this.onerror = null; }
+  constructor() {
+    this.onerror = null;
+  }
   pause() {}
-  play() { sonados.push(this.src); return Promise.resolve(); }
+  play() {
+    sonados.push(this.src);
+    return Promise.resolve();
+  }
   set currentTime(_v) {}
 }
 
-const dom = new JSDOM(`<!doctype html><html><head></head><body><header class="topbar">Chinito</header><main id="app"></main><footer class="pie">pie</footer></body></html>`, {
-  url: "https://chinito.test/",
-  pretendToBeVisual: true,
-});
+const dom = new JSDOM(
+  `<!doctype html><html><head></head><body><header class="topbar">Chinito</header><main id="app"></main><footer class="pie">pie</footer></body></html>`,
+  {
+    url: "https://chinito.test/",
+    pretendToBeVisual: true,
+  },
+);
 const w = dom.window;
-w.HTMLDialogElement.prototype.showModal = function () { this.open = true; };
-w.HTMLDialogElement.prototype.close = function () { this.open = false; };
+w.HTMLDialogElement.prototype.showModal = function () {
+  this.open = true;
+};
+w.HTMLDialogElement.prototype.close = function () {
+  this.open = false;
+};
 w.AudioContext = function () {
   this.currentTime = 0;
   this.state = "running";
   this.destination = {};
   this.resume = () => {};
-  this.createGain = () => ({ gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {} });
+  this.createGain = () => ({
+    gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} },
+    connect() {},
+  });
   this.createOscillator = () => {
-    const o = { frequency: { setValueAtTime() {}, linearRampToValueAtTime() {} }, connect() {}, start() {}, stop() {} };
+    const o = {
+      frequency: { setValueAtTime() {}, linearRampToValueAtTime() {} },
+      connect() {},
+      start() {},
+      stop() {},
+    };
     let tipo = "";
-    Object.defineProperty(o, "type", { set(v) { tipo = v; tipos.push(v); }, get() { return tipo; } });
+    Object.defineProperty(o, "type", {
+      set(v) {
+        tipo = v;
+        tipos.push(v);
+      },
+      get() {
+        return tipo;
+      },
+    });
     return o;
   };
 };
-w.speechSynthesis = { getVoices: () => [], cancel() {}, speak() {}, addEventListener() {} };
+w.speechSynthesis = {
+  getVoices: () => [],
+  cancel() {},
+  speak() {},
+  addEventListener() {},
+};
 w.Audio = AudioFalso;
 w.alert = () => {};
 let scrolls = 0;
-w.scrollTo = () => { scrolls++; };
-w.Element.prototype.scrollIntoView = () => { scrolls++; };
+w.scrollTo = () => {
+  scrolls++;
+};
+w.Element.prototype.scrollIntoView = () => {
+  scrolls++;
+};
 globalThis.window = w;
 globalThis.document = w.document;
 globalThis.localStorage = w.localStorage;
@@ -68,22 +109,37 @@ globalThis.fetch = async (url) => {
   const u = String(url);
   if (u.endsWith("/ilustracion")) return new Response(svg, { status: 200 });
   if (u.endsWith("/caracteres")) {
-    return new Response(JSON.stringify({
-      categorias: [{ id: "personas", zh: "人", nombre: "Personas", icono: "👪", descripcion: "Familia", orden: 0 }],
-      caracteres: personajes,
-    }), { status: 200, headers: { "Content-Type": "application/json" } });
+    return new Response(
+      JSON.stringify({
+        categorias: [
+          {
+            id: "personas",
+            zh: "人",
+            nombre: "Personas",
+            icono: "👪",
+            descripcion: "Familia",
+            orden: 0,
+          },
+        ],
+        caracteres: personajes,
+      }),
+      { status: 200, headers: { "Content-Type": "application/json" } },
+    );
   }
   return new Response("no", { status: 404 });
 };
 
-const { caracteres } = await import("../web/js/funcionalidades/caracteres/index.js");
+const { caracteres } =
+  await import("../web/js/funcionalidades/caracteres/index.js");
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Azar fijo en 0: la primera opción del pool es el carácter, y el shuffle es estable.
 function azarCero() {
   const previo = Math.random;
   Math.random = () => 0;
-  return () => { Math.random = previo; };
+  return () => {
+    Math.random = previo;
+  };
 }
 
 function limpiarProgreso() {
@@ -145,11 +201,14 @@ describe("Dado el apunte con cuatro caracteres", () => {
     }));
 
     // Entonces
-    assert.deepEqual(tarjetas, personajes.map((p) => ({
-      hanzi: p.hanzi,
-      pinyin: p.pinyin,
-      significado: p.significado,
-    })));
+    assert.deepEqual(
+      tarjetas,
+      personajes.map((p) => ({
+        hanzi: p.hanzi,
+        pinyin: p.pinyin,
+        significado: p.significado,
+      })),
+    );
   });
 
   test("cuando se abre la primera tarjeta, entonces la ficha muestra el dibujo y los tres ejemplos", async (t) => {
@@ -159,12 +218,17 @@ describe("Dado el apunte con cuatro caracteres", () => {
     // Cuando
     cont.querySelector(".card").click();
     await espera(20);
-    const ejemplos = [...cont.querySelectorAll("#m-ex .ej3 li .ej-h")].map((n) => n.textContent);
+    const ejemplos = [...cont.querySelectorAll("#m-ex .ej3 li .ej-h")].map(
+      (n) => n.textContent,
+    );
 
     // Entonces
     assert.equal(cont.querySelector("#modal").open, true);
     assert.equal(cont.querySelector("#m-illu svg") !== null, true);
-    assert.deepEqual(ejemplos, personajes[0].ejemplos.map((e) => e[0]));
+    assert.deepEqual(
+      ejemplos,
+      personajes[0].ejemplos.map((e) => e[0]),
+    );
   });
 });
 
@@ -174,7 +238,9 @@ describe("Dado el modo aprender en «por dibujo», con el azar fijo", () => {
     const cont = await preguntaPorDibujo(t);
 
     // Cuando
-    const opciones = [...cont.querySelectorAll("#mc .opt")].map((b) => b.dataset.h);
+    const opciones = [...cont.querySelectorAll("#mc .opt")].map(
+      (b) => b.dataset.h,
+    );
 
     // Entonces
     assert.deepEqual(opciones, ORDEN_OPCIONES);
@@ -256,7 +322,9 @@ describe("Dado el modo aprender en «por dibujo», con el azar fijo", () => {
 
     // Cuando
     cont.querySelector(`#mc .opt[data-h="${HANZI_PREGUNTA}"]`).click();
-    const niveles = JSON.parse(w.localStorage.getItem("chinito.caracteres.niveles.v1"));
+    const niveles = JSON.parse(
+      w.localStorage.getItem("chinito.caracteres.niveles.v1"),
+    );
 
     // Entonces
     assert.equal(niveles[HANZI_PREGUNTA].base, 2);
@@ -268,7 +336,9 @@ describe("Dado el modo aprender en «por dibujo», con el azar fijo", () => {
     // Dado
     const previo = w.matchMedia;
     w.matchMedia = () => ({ matches: true });
-    t.after(() => { w.matchMedia = previo; });
+    t.after(() => {
+      w.matchMedia = previo;
+    });
     const cont = await preguntaPorDibujo(t);
 
     // Cuando
@@ -296,7 +366,9 @@ describe("Dado las flashcards del mismo progreso", () => {
 
     // Cuando
     cont.querySelector("#fc-know").click();
-    const racha = JSON.parse(w.localStorage.getItem("chinito.caracteres.racha.v1"));
+    const racha = JSON.parse(
+      w.localStorage.getItem("chinito.caracteres.racha.v1"),
+    );
 
     // Entonces
     assert.deepEqual(racha, { actual: 1, record: 1 });

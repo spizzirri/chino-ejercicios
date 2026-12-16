@@ -22,14 +22,19 @@ const TEMAS = {
 export function temaDe(unidad) {
   const n = Number(unidad?.unidad);
   const conocido = TEMAS[n] || {};
-  const titulo = (unidad?.titulo_es || unidad?.titulo || "").replace(/^Unidad \d+ · /, "");
+  const titulo = (unidad?.titulo_es || unidad?.titulo || "").replace(
+    /^Unidad \d+ · /,
+    "",
+  );
   return {
     unidad: n,
-    lugar: conocido.lugar || titulo || ("Unidad " + n),
+    lugar: conocido.lugar || titulo || "Unidad " + n,
     hito: conocido.hito || "pagoda",
     zh: conocido.zh || "",
     tituloLibro: titulo,
-    lecciones: [...(unidad?.lecciones || [])].sort((a, b) => a.numero - b.numero),
+    lecciones: [...(unidad?.lecciones || [])].sort(
+      (a, b) => a.numero - b.numero,
+    ),
   };
 }
 

@@ -2,17 +2,71 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { describe, test } from "node:test";
 import { ejercicios, DURACION, sqlEjercicios } from "../seed/videos/banco.mjs";
-import { estrellasDe, marcarVisto, registrarRespuesta, resumen } from "../web/js/funcionalidades/videos/progreso.js";
+import {
+  estrellasDe,
+  marcarVisto,
+  registrarRespuesta,
+  resumen,
+} from "../web/js/funcionalidades/videos/progreso.js";
 import { coincidir } from "../web/js/funcionalidades/videos/rutas.js";
 
 const ESTRELLAS = [
-  { aciertos: 0, intentos: 0, respondidos: 0, total: 12, estrellas: 0, detalle: "todavía no se respondió nada" },
-  { aciertos: 1, intentos: 1, respondidos: 1, total: 12, estrellas: 0, detalle: "falta responder el resto" },
-  { aciertos: 11, intentos: 12, respondidos: 12, total: 12, estrellas: 3, detalle: "el banco completo está en 90 % o más" },
-  { aciertos: 9, intentos: 10, respondidos: 10, total: 10, estrellas: 3, detalle: "90 % justo" },
-  { aciertos: 89, intentos: 100, respondidos: 12, total: 12, estrellas: 2, detalle: "justo debajo de 90 %" },
-  { aciertos: 7, intentos: 10, respondidos: 10, total: 10, estrellas: 2, detalle: "70 % justo" },
-  { aciertos: 69, intentos: 100, respondidos: 12, total: 12, estrellas: 1, detalle: "justo debajo de 70 %" },
+  {
+    aciertos: 0,
+    intentos: 0,
+    respondidos: 0,
+    total: 12,
+    estrellas: 0,
+    detalle: "todavía no se respondió nada",
+  },
+  {
+    aciertos: 1,
+    intentos: 1,
+    respondidos: 1,
+    total: 12,
+    estrellas: 0,
+    detalle: "falta responder el resto",
+  },
+  {
+    aciertos: 11,
+    intentos: 12,
+    respondidos: 12,
+    total: 12,
+    estrellas: 3,
+    detalle: "el banco completo está en 90 % o más",
+  },
+  {
+    aciertos: 9,
+    intentos: 10,
+    respondidos: 10,
+    total: 10,
+    estrellas: 3,
+    detalle: "90 % justo",
+  },
+  {
+    aciertos: 89,
+    intentos: 100,
+    respondidos: 12,
+    total: 12,
+    estrellas: 2,
+    detalle: "justo debajo de 90 %",
+  },
+  {
+    aciertos: 7,
+    intentos: 10,
+    respondidos: 10,
+    total: 10,
+    estrellas: 2,
+    detalle: "70 % justo",
+  },
+  {
+    aciertos: 69,
+    intentos: 100,
+    respondidos: 12,
+    total: 12,
+    estrellas: 1,
+    detalle: "justo debajo de 70 %",
+  },
 ];
 
 describe("Dado el porcentaje de aciertos de un video", () => {
@@ -53,7 +107,12 @@ describe("Dado un video sin respuestas guardadas", () => {
 describe("Dado un video al que todavía le faltan ejercicios", () => {
   test("cuando se anota un acierto y se marca visto, entonces hay progreso pero las estrellas siguen en cero", () => {
     // Dado
-    const conRespuesta = registrarRespuesta({}, "unidades-01-07", "vid-0107-01", true);
+    const conRespuesta = registrarRespuesta(
+      {},
+      "unidades-01-07",
+      "vid-0107-01",
+      true,
+    );
 
     // Cuando
     const visto = marcarVisto(conRespuesta, "unidades-01-07");
@@ -83,17 +142,35 @@ describe("Dado dos videos y un ejercicio que se responde dos veces", () => {
 
     // Entonces
     assert.equal(vacio["unidades-01-07"], undefined);
-    assert.deepEqual(uno["unidades-01-07"].ejercicios.a, { intentos: 1, aciertos: 1, ultimo: "ok" });
-    assert.deepEqual(dos["unidades-01-07"].ejercicios.a, { intentos: 2, aciertos: 1, ultimo: "mal" });
-    assert.deepEqual(otro["unidades-08-15"].ejercicios.b, { intentos: 1, aciertos: 1, ultimo: "ok" });
+    assert.deepEqual(uno["unidades-01-07"].ejercicios.a, {
+      intentos: 1,
+      aciertos: 1,
+      ultimo: "ok",
+    });
+    assert.deepEqual(dos["unidades-01-07"].ejercicios.a, {
+      intentos: 2,
+      aciertos: 1,
+      ultimo: "mal",
+    });
+    assert.deepEqual(otro["unidades-08-15"].ejercicios.b, {
+      intentos: 1,
+      aciertos: 1,
+      ultimo: "ok",
+    });
     assert.equal(otro["unidades-01-07"].ejercicios.a.intentos, 2);
   });
 });
 
 const RUTAS = [
   { ruta: "/videos", vista: { vista: "lista" } },
-  { ruta: "/videos/unidades-01-07", vista: { vista: "ver", id: "unidades-01-07" } },
-  { ruta: "/videos/unidades-08-15/ejercicios", vista: { vista: "ejercicios", id: "unidades-08-15" } },
+  {
+    ruta: "/videos/unidades-01-07",
+    vista: { vista: "ver", id: "unidades-01-07" },
+  },
+  {
+    ruta: "/videos/unidades-08-15/ejercicios",
+    vista: { vista: "ejercicios", id: "unidades-08-15" },
+  },
   { ruta: "/videos/../secreto", vista: null },
   { ruta: "/unidades", vista: null },
 ];
@@ -113,7 +190,13 @@ describe("Dado el hash de Videos", () => {
   }
 });
 
-const TIPOS = ["opcion_multiple", "unir_hanzi_pinyin", "ordenar_oracion", "escuchar_elegir", "comprension_lectora"];
+const TIPOS = [
+  "opcion_multiple",
+  "unir_hanzi_pinyin",
+  "ordenar_oracion",
+  "escuchar_elegir",
+  "comprension_lectora",
+];
 
 describe("Dado el banco de ejercicios de cada video", () => {
   for (const video of Object.keys(DURACION)) {
@@ -138,16 +221,23 @@ describe("Dado el banco de ejercicios de cada video", () => {
     const marcas = ejercicios.map((ej) => ({
       id: ej.id,
       consigna: ej.consigna.trim().length > 0,
-      marca: ej.marca_s == null || (ej.marca_s >= 0 && ej.marca_s <= DURACION[ej.video]),
+      marca:
+        ej.marca_s == null ||
+        (ej.marca_s >= 0 && ej.marca_s <= DURACION[ej.video]),
     }));
 
     // Entonces
-    assert.deepEqual(marcas, ejercicios.map((ej) => ({ id: ej.id, consigna: true, marca: true })));
+    assert.deepEqual(
+      marcas,
+      ejercicios.map((ej) => ({ id: ej.id, consigna: true, marca: true })),
+    );
   });
 
   test("cuando el tipo es opción o audio, entonces la respuesta es una de las opciones", () => {
     // Dado
-    const lista = ejercicios.filter((e) => e.tipo === "opcion_multiple" || e.tipo === "escuchar_elegir");
+    const lista = ejercicios.filter(
+      (e) => e.tipo === "opcion_multiple" || e.tipo === "escuchar_elegir",
+    );
 
     // Cuando
     const informe = lista.map((ej) => ({
@@ -158,7 +248,15 @@ describe("Dado el banco de ejercicios de cada video", () => {
     }));
 
     // Entonces
-    assert.deepEqual(informe, lista.map((ej) => ({ id: ej.id, sinRepetidos: true, respuestaAdentro: true, audio: true })));
+    assert.deepEqual(
+      informe,
+      lista.map((ej) => ({
+        id: ej.id,
+        sinRepetidos: true,
+        respuestaAdentro: true,
+        audio: true,
+      })),
+    );
   });
 
   test("cuando el tipo es unir, entonces cada hanzi apunta a su pinyin", () => {
@@ -173,7 +271,10 @@ describe("Dado el banco de ejercicios de cada video", () => {
     }));
 
     // Entonces
-    assert.deepEqual(informe, lista.map((ej) => ({ id: ej.id, cantidad: true, pares: true })));
+    assert.deepEqual(
+      informe,
+      lista.map((ej) => ({ id: ej.id, cantidad: true, pares: true })),
+    );
   });
 
   test("cuando el tipo es ordenar, entonces las fichas de la respuesta reconstruyen la oración", () => {
@@ -189,7 +290,15 @@ describe("Dado el banco de ejercicios de cada video", () => {
     }));
 
     // Entonces
-    assert.deepEqual(informe, lista.map((ej) => ({ id: ej.id, oracion: true, fichas: true, distractores: true })));
+    assert.deepEqual(
+      informe,
+      lista.map((ej) => ({
+        id: ej.id,
+        oracion: true,
+        fichas: true,
+        distractores: true,
+      })),
+    );
   });
 
   test("cuando el tipo es lectura, entonces las líneas reconstruyen el texto y cada pregunta tiene su respuesta", () => {
@@ -199,14 +308,26 @@ describe("Dado el banco de ejercicios de cada video", () => {
     // Cuando
     const informe = lista.map((ej) => ({
       id: ej.id,
-      texto: ej.opciones.lineas.map((l) => l.hanzi).join("") === ej.opciones.texto,
-      respuestas: ej.respuesta.length === ej.opciones.preguntas.length
-        && ej.opciones.preguntas.every((p, i) => p.opciones.includes(ej.respuesta[i])),
+      texto:
+        ej.opciones.lineas.map((l) => l.hanzi).join("") === ej.opciones.texto,
+      respuestas:
+        ej.respuesta.length === ej.opciones.preguntas.length &&
+        ej.opciones.preguntas.every((p, i) =>
+          p.opciones.includes(ej.respuesta[i]),
+        ),
       audio: ej.audio === ej.opciones.texto,
     }));
 
     // Entonces
-    assert.deepEqual(informe, lista.map((ej) => ({ id: ej.id, texto: true, respuestas: true, audio: true })));
+    assert.deepEqual(
+      informe,
+      lista.map((ej) => ({
+        id: ej.id,
+        texto: true,
+        respuestas: true,
+        audio: true,
+      })),
+    );
   });
 
   test("cuando se escribe la semilla, entonces el SQL del repo es el mismo", () => {

@@ -2,7 +2,8 @@
 // Cada pista (hanzi, pinyin, español) sale del mismo tramo de tiempo.
 
 const PISTAS = {
-  hanzi: (linea) => (linea.personaje ? linea.personaje + "：" : "") + (linea.hanzi || ""),
+  hanzi: (linea) =>
+    (linea.personaje ? linea.personaje + "：" : "") + (linea.hanzi || ""),
   pinyin: (linea) => linea.pinyin || "",
   es: (linea) => linea.es || "",
 };
@@ -32,7 +33,9 @@ export function armarVtt(transcripcion, pista) {
     const fin = Number(linea.fin_s);
     const texto = textoCue(linea, pista).trim();
     if (!(fin > inicio) || !texto) return;
-    cues.push((i + 1) + "\n" + marcaVtt(inicio) + " --> " + marcaVtt(fin) + "\n" + texto);
+    cues.push(
+      i + 1 + "\n" + marcaVtt(inicio) + " --> " + marcaVtt(fin) + "\n" + texto,
+    );
   });
   return "WEBVTT\n\n" + (cues.length ? cues.join("\n\n") + "\n" : "");
 }
@@ -41,7 +44,9 @@ export function armarVtt(transcripcion, pista) {
 export function cuesEn(transcripcion, tiempo) {
   const t = Number(tiempo);
   if (!Number.isFinite(t)) return [];
-  return (transcripcion || []).filter((linea) => t >= Number(linea.inicio_s) && t < Number(linea.fin_s));
+  return (transcripcion || []).filter(
+    (linea) => t >= Number(linea.inicio_s) && t < Number(linea.fin_s),
+  );
 }
 
 export function formatearDuracion(segundos) {
