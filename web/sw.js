@@ -1,6 +1,6 @@
 // Service worker: app shell precacheada + network-first para TODO (API y estáticos), con caché solo como respaldo offline.
 // Network-first en estáticos evita mezclar módulos viejos y nuevos tras un deploy (el Worker responde con ETag, así que es barato).
-const VERSION = "chinito-v17-curiosidades";
+const VERSION = "chinito-v18-audio";
 // Audios MP3: cache-first a demanda (no se precachean). Caché aparte que sobrevive a los cambios de versión:
 // el nombre del archivo es un hash del texto, así que si el audio cambia, cambia la URL.
 const AUDIO_CACHE = "chinito-audio-v1";
@@ -190,23 +190,8 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   if (url.pathname.startsWith("/audio/") && url.pathname.endsWith(".mp3")) {
-    // <audio> puede pedir rangos (206, no se pueden guardar): se cachea la respuesta completa y se sirve esa.
-    e.respondWith(
-      caches
-        .open(AUDIO_CACHE)
-        .then((c) =>
-          c.match(url.pathname).then(
-            (hit) =>
-              hit ||
-              fetch(url.pathname).then((res) => {
-                if (res.ok && res.status === 200)
-                  c.put(url.pathname, res.clone());
-                return res;
-              }),
-          ),
-        )
-        .catch(() => Response.error()),
-    );
+    // <audio> pide rangos; la caché guarda el 200 entero y de ahí se arma el 206.
+    e.respondWith(servirAudio(e.request, url.pathname));
     return;
   }
   if (req.mode === "navigate") {
@@ -233,6 +218,67 @@ self.addEventListener("fetch", (e) => {
       .catch(() => caches.match(req).then((r) => r || Response.error())),
   );
 });
+
+function rangoPedido(cabecera, tamano) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec((cabecera || "").trim());
+  if (!m || (m[1] === "" && m[2] === "")) return null;
+  let inicio;
+  let fin;
+  if (m[1] === "") {
+    const sufijo = Number(m[2]);
+    if (!sufijo) return { fuera: true };
+    inicio = Math.max(tamano - sufijo, 0);
+    fin = tamano - 1;
+  } else {
+    inicio = Number(m[1]);
+    fin = m[2] === "" ? tamano - 1 : Number(m[2]);
+  }
+  if (!tamano || inicio >= tamano || inicio > fin) return { fuera: true };
+  return { inicio, fin: Math.min(fin, tamano - 1) };
+}
+
+async function cuerpoAudio(pathname) {
+  const cache = await caches.open(AUDIO_CACHE);
+  const hit = await cache.match(pathname);
+  if (hit) return hit;
+  const red = await fetch(pathname);
+  if (red.ok && red.status === 200) await cache.put(pathname, red.clone());
+  return red;
+}
+
+async function servirAudio(req, pathname) {
+  try {
+    const base = await cuerpoAudio(pathname);
+    const rango = req.headers.get("Range");
+    if (!rango || !base.ok) return base;
+    const buf = await base.clone().arrayBuffer();
+    const tamano = buf.byteLength;
+    const pedido = rangoPedido(rango, tamano);
+    if (!pedido) return base;
+    if (pedido.fuera) {
+      return new Response(null, {
+        status: 416,
+        headers: { "Content-Range": "bytes */" + tamano },
+      });
+    }
+    const trozo = buf.slice(pedido.inicio, pedido.fin + 1);
+    const headers = new Headers(base.headers);
+    headers.set(
+      "Content-Range",
+      "bytes " + pedido.inicio + "-" + pedido.fin + "/" + tamano,
+    );
+    headers.set("Content-Length", String(trozo.byteLength));
+    headers.set("Accept-Ranges", "bytes");
+    if (!headers.get("Content-Type")) headers.set("Content-Type", "audio/mpeg");
+    return new Response(trozo, {
+      status: 206,
+      statusText: "Partial Content",
+      headers,
+    });
+  } catch {
+    return Response.error();
+  }
+}
 
 function leerAviso(evento) {
   const base = { titulo: "Video nuevo", id: "video", url: "/#/videos" };
