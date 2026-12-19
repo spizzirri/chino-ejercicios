@@ -26,12 +26,32 @@ const cargando = fetch("/audio/manifest.json")
   .then((m) => (manifiesto = m || {}));
 
 let sonando = null;
+// Chromium recolecta la utterance si no queda una referencia viva: onend no dispara.
+let utteranceViva = null;
+
+function hayVoz() {
+  return "speechSynthesis" in window;
+}
+
+// En Android, cancel() en reposo o cancel()+speak() en el mismo tick puede tragar la voz.
+function cortarVoz() {
+  if (!hayVoz()) return;
+  const colgada =
+    speechSynthesis.paused ||
+    speechSynthesis.speaking ||
+    speechSynthesis.pending;
+  if (speechSynthesis.paused && typeof speechSynthesis.resume === "function")
+    speechSynthesis.resume();
+  if (colgada) speechSynthesis.cancel();
+  utteranceViva = null;
+}
+
 function detener() {
   if (sonando) {
     sonando.pause();
     sonando = null;
   }
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  cortarVoz();
 }
 
 export function hayTTS() {
@@ -54,11 +74,17 @@ function sintetizar(texto, { lento = false, silencioso = false } = {}) {
       );
     return false;
   }
-  speechSynthesis.cancel();
+  cortarVoz();
   const u = new SpeechSynthesisUtterance(texto);
+  utteranceViva = u;
   u.lang = "zh-CN";
   if (voz || elegirVoz()) u.voice = voz;
   u.rate = lento ? 0.6 : 0.85;
+  const soltar = () => {
+    if (utteranceViva === u) utteranceViva = null;
+  };
+  u.onend = soltar;
+  u.onerror = soltar;
   speechSynthesis.speak(u);
   return !!voz;
 }
@@ -84,8 +110,8 @@ export function hablar(texto, opciones = {}) {
   };
   a.addEventListener("error", caer);
   a.play().catch((e) => {
-    if (e && e.name === "NotAllowedError") return;
+    if (e && (e.name === "NotAllowedError" || e.name === "AbortError")) return;
     caer();
-  }); // sin gesto del usuario no se insiste
+  }); // sin gesto del usuario no se insiste; AbortError es un corte nuestro
   return true;
 }

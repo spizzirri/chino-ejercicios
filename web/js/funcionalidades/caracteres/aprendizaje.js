@@ -11,7 +11,7 @@ import {
 } from "/js/funcionalidades/caracteres/preguntas/registro.js";
 
 export function montarAprendizaje(raiz, deps) {
-  const { datos, progreso, pedirSvg, bus, azar = Math.random } = deps;
+  const { datos, progreso, pedirSvg, bus, hablar, azar = Math.random } = deps;
   const categorias = datos.categorias;
   const caracteres = datos.caracteres;
   const $ = (s) => raiz.querySelector(s);
@@ -183,7 +183,12 @@ export function montarAprendizaje(raiz, deps) {
     dlg.innerHTML = `<button class="lb-x" type="button" aria-label="Cerrar">✕</button><div class="lb-body"></div>`;
     document.body.appendChild(dlg);
     dlg.addEventListener("click", (e) => {
-      if (e.target.closest("[data-say]")) return;
+      const decir = e.target.closest("[data-say]");
+      if (decir) {
+        e.stopPropagation();
+        hablar(decir.dataset.say);
+        return;
+      }
       if (clase === "lb" || e.target === dlg || e.target.closest(".lb-x"))
         dlg.close?.();
     });
@@ -517,6 +522,13 @@ export function montarAprendizaje(raiz, deps) {
     resumen();
     siguienteMC();
   });
+  const alDecir = (e) => {
+    const boton = e.target.closest && e.target.closest("[data-say]");
+    if (!boton || !raiz.contains(boton)) return;
+    e.stopPropagation();
+    hablar(boton.dataset.say);
+  };
+  raiz.addEventListener("click", alDecir);
   $("#mc").addEventListener("click", (e) => {
     const ayudaBtn = e.target.closest(".help-open");
     if (ayudaBtn) {
@@ -570,6 +582,7 @@ export function montarAprendizaje(raiz, deps) {
   return () => {
     clearTimeout(ajusteTimer);
     juego.token++;
+    raiz.removeEventListener("click", alDecir);
     document.removeEventListener("click", alZoom, true);
     document.removeEventListener("keydown", alZoom, true);
     window.removeEventListener("resize", alResize);

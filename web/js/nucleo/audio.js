@@ -25,28 +25,75 @@ export function urlCaracter(texto) {
 
 let elemento = null;
 let turno = 0;
+// Chromium recolecta la utterance si no queda una referencia viva: onend no dispara.
+let utteranceViva = null;
+
+function hayVoz() {
+  return typeof window !== "undefined" && "speechSynthesis" in window;
+}
+
+// En Android, cancel() en reposo o cancel()+speak() en el mismo tick puede tragar la voz.
+function cortarVoz() {
+  if (!hayVoz()) return;
+  const colgada =
+    speechSynthesis.paused ||
+    speechSynthesis.speaking ||
+    speechSynthesis.pending;
+  if (speechSynthesis.paused && typeof speechSynthesis.resume === "function")
+    speechSynthesis.resume();
+  if (colgada) speechSynthesis.cancel();
+  utteranceViva = null;
+}
 
 function decirConVoz(texto) {
-  if (!("speechSynthesis" in window)) return false;
-  speechSynthesis.cancel();
+  if (!hayVoz()) return false;
+  cortarVoz();
   const u = new SpeechSynthesisUtterance(texto);
+  utteranceViva = u;
   u.lang = "zh-CN";
   u.rate = 0.8;
   if (voz || elegirVoz()) u.voice = voz;
+  const soltar = () => {
+    if (utteranceViva === u) utteranceViva = null;
+  };
+  u.onend = soltar;
+  u.onerror = soltar;
   speechSynthesis.speak(u);
   return true;
+}
+
+function srcActual(a) {
+  if (typeof a.getAttribute === "function") return a.getAttribute("src") || "";
+  return a.src || "";
+}
+
+// El mismo <audio> tiene que poder rearrancar: si no, el segundo toque queda mudo.
+function preparar(a, url) {
+  a.onerror = null;
+  a.pause();
+  const misma = srcActual(a) === url;
+  if (!misma) a.src = url;
+  else if (typeof a.load === "function") {
+    try {
+      a.load();
+    } catch {
+      /* si load no está, se intenta igual con currentTime */
+    }
+  }
+  try {
+    a.currentTime = 0;
+  } catch {
+    /* algunos navegadores no dejan antes de cargar */
+  }
 }
 
 // Corta lo anterior y prueba el mp3. Si el navegador no lo puede reproducir, cae a la voz.
 export function hablarCaracter(texto) {
   const miTurno = ++turno;
-  if (typeof window !== "undefined" && "speechSynthesis" in window)
-    speechSynthesis.cancel();
+  cortarVoz();
   if (typeof Audio === "undefined") return decirConVoz(texto);
   if (!elemento) elemento = new Audio();
   const a = elemento;
-  a.onerror = null;
-  a.pause();
   let fallo = false;
   const caer = () => {
     if (fallo || miTurno !== turno) return;
@@ -54,13 +101,8 @@ export function hablarCaracter(texto) {
     a.onerror = null;
     decirConVoz(texto);
   };
+  preparar(a, urlCaracter(texto));
   a.onerror = caer;
-  a.src = urlCaracter(texto);
-  try {
-    a.currentTime = 0;
-  } catch {
-    /* algunos navegadores no dejan antes de cargar */
-  }
   let promesa;
   try {
     promesa = a.play();
@@ -83,6 +125,5 @@ export function cortarCaracter() {
     elemento.pause();
     elemento.onerror = null;
   }
-  if (typeof window !== "undefined" && "speechSynthesis" in window)
-    speechSynthesis.cancel();
+  cortarVoz();
 }

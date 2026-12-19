@@ -16,11 +16,31 @@ globalThis.document = w.document;
 const hablados = [];
 let alVoces = () => {};
 const voces = [];
+let canceladas = 0;
+let reanudadas = 0;
 w.speechSynthesis = {
+  speaking: false,
+  pending: false,
+  paused: false,
   getVoices: () => voces,
-  cancel() {},
+  cancel() {
+    canceladas += 1;
+    this.speaking = false;
+    this.pending = false;
+    this.paused = false;
+  },
+  resume() {
+    reanudadas += 1;
+    this.paused = false;
+  },
   speak(u) {
-    hablados.push({ texto: u.text, rate: u.rate, voz: u.voice });
+    this.speaking = true;
+    hablados.push({
+      texto: u.text,
+      rate: u.rate,
+      voz: u.voice,
+      utterance: u,
+    });
   },
   addEventListener(tipo, fn) {
     if (tipo === "voiceschanged") alVoces = fn;
@@ -47,7 +67,13 @@ class AudioFalso {
     this.playbackRate = 1;
     this.listeners = {};
     this.resultado = Promise.resolve();
+    this.veces = 0;
+    this.cargas = 0;
+    this.tiempo = 0;
     audios.push(this);
+  }
+  getAttribute(nombre) {
+    return nombre === "src" ? this.src : null;
   }
   addEventListener(tipo, fn) {
     this.listeners[tipo] = fn;
@@ -55,7 +81,19 @@ class AudioFalso {
   pause() {
     this.pausado = true;
   }
+  load() {
+    this.cargas += 1;
+    this.tiempo = 0;
+  }
+  set currentTime(v) {
+    this.tiempo = v;
+  }
+  get currentTime() {
+    return this.tiempo;
+  }
   play() {
+    this.veces += 1;
+    this.pausado = false;
     return this.resultado;
   }
 }
@@ -230,6 +268,8 @@ describe("Dado el audio de un carácter", () => {
     hablarCaracter("好");
     await tick();
     AudioFalso.prototype.play = function () {
+      this.veces += 1;
+      this.pausado = false;
       return this.resultado;
     };
 
@@ -255,6 +295,253 @@ describe("Dado el audio de un carácter", () => {
     // Entonces
     assert.equal(ok, true);
     assert.equal(hablados.at(-1).texto, "水");
+  });
+
+  test("cuando se pide el mismo carácter varias veces, entonces play se llama en cada pedido", () => {
+    // Dado
+    hablarCaracter("你");
+    const audio = audios.at(-1);
+    const antes = audio.veces;
+
+    // Cuando
+    hablarCaracter("你");
+    hablarCaracter("你");
+    hablarCaracter("你");
+
+    // Entonces
+    assert.equal(audio.veces, antes + 3);
+    assert.equal(audio.src.endsWith("/4f60.mp3"), true);
+    assert.equal(audio.cargas >= 3, true);
+    assert.equal(audio.tiempo, 0);
+  });
+
+  test("cuando se cambia de carácter, entonces el mismo reproductor pasa al mp3 nuevo", () => {
+    // Dado
+    hablarCaracter("你");
+    const audio = audios.at(-1);
+
+    // Cuando
+    hablarCaracter("好");
+
+    // Entonces
+    assert.equal(audio.src.endsWith("/597d.mp3"), true);
+    assert.equal(audio.pausado, false);
+  });
+
+  test("cuando play rechaza con AbortError, entonces no cae a la voz", async () => {
+    // Dado
+    hablados.length = 0;
+    AudioFalso.prototype.play = function () {
+      this.veces += 1;
+      return Promise.reject(
+        Object.assign(new Error("cortado"), { name: "AbortError" }),
+      );
+    };
+
+    // Cuando
+    hablarCaracter("火");
+    await tick();
+    AudioFalso.prototype.play = function () {
+      this.veces += 1;
+      this.pausado = false;
+      return this.resultado;
+    };
+
+    // Entonces
+    assert.deepEqual(hablados, []);
+  });
+
+  test("cuando la voz no dispara onend, entonces el siguiente pedido igual habla", () => {
+    // Dado
+    hablados.length = 0;
+    const AudioPrevio = globalThis.Audio;
+    globalThis.Audio = undefined;
+    w.Audio = undefined;
+    w.speechSynthesis.speaking = true;
+
+    // Cuando
+    hablarCaracter("水");
+    hablarCaracter("火");
+    globalThis.Audio = AudioPrevio;
+    w.Audio = AudioPrevio;
+
+    // Entonces
+    assert.deepEqual(
+      hablados.map((h) => h.texto),
+      ["水", "火"],
+    );
+    assert.equal(
+      hablados[0].utterance instanceof SpeechSynthesisUtterance,
+      true,
+    );
+  });
+
+  test("cuando la síntesis está pausada, entonces reanuda y cancela antes de hablar", () => {
+    // Dado
+    hablados.length = 0;
+    canceladas = 0;
+    reanudadas = 0;
+    const AudioPrevio = globalThis.Audio;
+    globalThis.Audio = undefined;
+    w.Audio = undefined;
+    w.speechSynthesis.paused = true;
+    w.speechSynthesis.speaking = true;
+
+    // Cuando
+    hablarCaracter("口");
+    globalThis.Audio = AudioPrevio;
+    w.Audio = AudioPrevio;
+
+    // Entonces
+    assert.equal(reanudadas >= 1, true);
+    assert.equal(canceladas >= 1, true);
+    assert.equal(hablados.at(-1).texto, "口");
+  });
+
+  test("cuando la síntesis está en reposo, entonces no llama a cancel", () => {
+    // Dado
+    canceladas = 0;
+    w.speechSynthesis.speaking = false;
+    w.speechSynthesis.pending = false;
+    w.speechSynthesis.paused = false;
+    const AudioPrevio = globalThis.Audio;
+    globalThis.Audio = undefined;
+    w.Audio = undefined;
+
+    // Cuando
+    hablarCaracter("人");
+    globalThis.Audio = AudioPrevio;
+    w.Audio = AudioPrevio;
+
+    // Entonces
+    assert.equal(canceladas, 0);
+  });
+
+  test("cuando termina o falla la utterance, entonces suelta la referencia viva", () => {
+    // Dado
+    hablados.length = 0;
+    const AudioPrevio = globalThis.Audio;
+    globalThis.Audio = undefined;
+    w.Audio = undefined;
+
+    // Cuando
+    hablarCaracter("水");
+    const primera = hablados.at(-1).utterance;
+    primera.onend();
+    hablarCaracter("火");
+    const segunda = hablados.at(-1).utterance;
+    segunda.onerror();
+    globalThis.Audio = AudioPrevio;
+    w.Audio = AudioPrevio;
+
+    // Entonces
+    assert.deepEqual(
+      hablados.map((h) => h.texto),
+      ["水", "火"],
+    );
+  });
+
+  test("cuando load o currentTime fallan, entonces igual intenta play", () => {
+    // Dado
+    hablarCaracter("你");
+    const audio = audios.find((a) => a.src.endsWith("/4f60.mp3")) || audios[0];
+    const vecesAntes = audio.veces;
+    const loadPrevio = audio.load;
+    audio.load = () => {
+      throw new Error("sin load");
+    };
+    Object.defineProperty(audio, "currentTime", {
+      configurable: true,
+      get() {
+        return 0;
+      },
+      set() {
+        throw new Error("sin seek");
+      },
+    });
+
+    // Cuando
+    const ok = hablarCaracter("你");
+    audio.load = loadPrevio;
+    delete audio.currentTime;
+
+    // Entonces
+    assert.equal(ok, true);
+    assert.equal(audio.veces, vecesAntes + 1);
+  });
+
+  test("cuando play tira al llamarlo, entonces cae a la voz", () => {
+    // Dado
+    hablados.length = 0;
+    const playPrevio = AudioFalso.prototype.play;
+    AudioFalso.prototype.play = function () {
+      throw new Error("play roto");
+    };
+
+    // Cuando
+    const ok = hablarCaracter("火");
+    AudioFalso.prototype.play = playPrevio;
+
+    // Entonces
+    assert.equal(ok, false);
+    assert.equal(
+      hablados.some((h) => h.texto === "火"),
+      true,
+    );
+  });
+});
+
+describe("Dado un mp3 de unidades que se pide de nuevo", () => {
+  test("cuando se toca dos veces el mismo texto, entonces suenan dos reproductores", async () => {
+    // Dado
+    await tick();
+    const antes = audios.length;
+
+    // Cuando
+    hablar("你好");
+    hablar("你好");
+
+    // Entonces
+    assert.equal(audios.length, antes + 2);
+    assert.equal(audios.at(-2).pausado, true);
+    assert.equal(audios.at(-1).src, "/audio/nihao.mp3");
+  });
+
+  test("cuando play del anterior rechaza con AbortError, entonces no cae a la voz", async () => {
+    // Dado
+    hablados.length = 0;
+    const previo = AudioFalso.prototype.play;
+    AudioFalso.prototype.play = function () {
+      this.veces += 1;
+      return Promise.reject(
+        Object.assign(new Error("cortado"), { name: "AbortError" }),
+      );
+    };
+
+    // Cuando
+    hablar("你好");
+    await tick();
+    AudioFalso.prototype.play = previo;
+
+    // Entonces
+    assert.deepEqual(hablados, []);
+  });
+
+  test("cuando la utterance de unidades termina, entonces el siguiente texto igual habla", () => {
+    // Dado
+    voces.splice(0, voces.length, { lang: "zh-CN" });
+    alVoces();
+    hablados.length = 0;
+
+    // Cuando
+    hablar("再见");
+    hablados.at(-1).utterance.onend();
+    hablar("再见");
+    hablados.at(-1).utterance.onerror({ error: "interrupted" });
+
+    // Entonces
+    assert.equal(hablados.length, 2);
+    assert.equal(hablados[1].texto, "再见");
   });
 });
 

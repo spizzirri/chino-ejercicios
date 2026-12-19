@@ -30,8 +30,13 @@ const sonados = [];
 class AudioFalso {
   constructor() {
     this.onerror = null;
+    this.src = "";
+  }
+  getAttribute(nombre) {
+    return nombre === "src" ? this.src : null;
   }
   pause() {}
+  load() {}
   play() {
     sonados.push(this.src);
     return Promise.resolve();
@@ -355,6 +360,116 @@ describe("Dado el modo aprender en «por dibujo», con el azar fijo", () => {
   });
 });
 
+describe("Dado los parlantes del modo aprendizaje", () => {
+  test("cuando se toca varias veces el parlante del feedback, entonces el carácter vuelve a sonar", async (t) => {
+    // Dado
+    const cont = await preguntaPorDibujo(t);
+    cont.querySelector(`#mc .opt[data-h="${HANZI_PREGUNTA}"]`).click();
+    await espera(400);
+    const parlante = cont.querySelector("#mc .rv-btns .say");
+    const antes = sonados.length;
+
+    // Cuando
+    parlante.click();
+    parlante.click();
+    parlante.click();
+
+    // Entonces
+    assert.deepEqual(sonados.slice(antes), [
+      urlCaracter(HANZI_PREGUNTA),
+      urlCaracter(HANZI_PREGUNTA),
+      urlCaracter(HANZI_PREGUNTA),
+    ]);
+  });
+
+  test("cuando se tocan las tres oraciones de ejemplo y se repite una, entonces cada toque pide su mp3", async (t) => {
+    // Dado
+    const cont = await preguntaPorDibujo(t);
+    cont.querySelector(`#mc .opt[data-h="${HANZI_PREGUNTA}"]`).click();
+    await espera(400);
+    let botones = [...cont.querySelectorAll("#mc .ej-say")];
+    if (!botones.length) {
+      cont.querySelector(".help-open")?.click();
+      botones = [...w.document.querySelectorAll("#helpsheet .ej-say")];
+    }
+    const textos = botones.map((b) => b.dataset.say);
+    const antes = sonados.length;
+
+    // Cuando
+    botones[2].click();
+    botones[0].click();
+    botones[1].click();
+    botones[0].click();
+
+    // Entonces
+    assert.equal(botones.length, 3);
+    assert.deepEqual(sonados.slice(antes), [
+      urlCaracter(textos[2]),
+      urlCaracter(textos[0]),
+      urlCaracter(textos[1]),
+      urlCaracter(textos[0]),
+    ]);
+  });
+
+  test("cuando las oraciones están en la hoja de ayuda, entonces cada parlante suena y se puede repetir", async (t) => {
+    // Dado
+    const cont = await preguntaPorDibujo(t);
+    cont.querySelector("#mc").classList.add("help-compact");
+    cont.querySelector(`#mc .opt[data-h="${HANZI_PREGUNTA}"]`).click();
+    await espera(400);
+    cont.querySelector(".help-open").click();
+    const botones = [...w.document.querySelectorAll("#helpsheet .ej-say")];
+    const textos = botones.map((b) => b.dataset.say);
+    const antes = sonados.length;
+
+    // Cuando
+    botones[1].click();
+    botones[0].click();
+    botones[1].click();
+    w.document.querySelector("#helpsheet .lb-x").click();
+
+    // Entonces
+    assert.equal(botones.length, 3);
+    assert.equal(w.document.querySelector("#helpsheet").open, false);
+    assert.deepEqual(sonados.slice(antes), [
+      urlCaracter(textos[1]),
+      urlCaracter(textos[0]),
+      urlCaracter(textos[1]),
+    ]);
+  });
+
+  test("cuando la pregunta es por audio y se toca Reproducir, entonces cada toque vuelve a pedir el mp3", async (t) => {
+    // Dado
+    const restaurar = azarCero();
+    t.after(restaurar);
+    limpiarProgreso();
+    w.document.documentElement.classList.add("aprendizaje");
+    const cont = contenedorNuevo();
+    t.after(() => {
+      caracteres.desmontar();
+      cont.remove();
+      w.document.documentElement.classList.remove("aprendizaje");
+    });
+    await caracteres.montar(cont, { vista: "aprender" });
+    await espera(40);
+    cont.querySelector("[data-q=audio]").click();
+    await espera(300);
+    const boton = cont.querySelector(".big-say");
+    const hanzi = boton.dataset.say;
+    const antes = sonados.length;
+
+    // Cuando
+    boton.click();
+    boton.click();
+
+    // Entonces
+    assert.deepEqual(sonados.slice(antes), [
+      urlCaracter(hanzi),
+      urlCaracter(hanzi),
+    ]);
+  });
+});
+
 describe("Dado las flashcards del mismo progreso", () => {
   test("cuando se marca «lo sé», entonces la racha sube uno y sigue habiendo tarjeta", async (t) => {
     // Dado
@@ -377,6 +492,32 @@ describe("Dado las flashcards del mismo progreso", () => {
     // Entonces
     assert.deepEqual(racha, { actual: 1, record: 1 });
     assert.equal(cont.querySelector("#fc-card") !== null, true);
+  });
+
+  test("cuando se toca el parlante de la tarjeta varias veces, entonces el carácter vuelve a sonar", async (t) => {
+    // Dado
+    limpiarProgreso();
+    const cont = contenedorNuevo();
+    t.after(() => {
+      caracteres.desmontar();
+      cont.remove();
+    });
+    await caracteres.montar(cont, { vista: "aprender" });
+    cont.querySelector("[data-mode=fc]").click();
+    await espera(30);
+    const parlante = cont.querySelector("#fc .say");
+    const hanzi = parlante.dataset.say;
+    const antes = sonados.length;
+
+    // Cuando
+    parlante.click();
+    parlante.click();
+
+    // Entonces
+    assert.deepEqual(sonados.slice(antes), [
+      urlCaracter(hanzi),
+      urlCaracter(hanzi),
+    ]);
   });
 });
 
@@ -452,6 +593,24 @@ describe("Dado el apunte ya abierto", () => {
     assert.equal(hanzi, "口");
     assert.equal(cont.querySelector("#m-h").textContent, "人");
     assert.equal(sonados.length >= 1, true);
+  });
+
+  test("cuando se toca Escuchar dos veces en la ficha, entonces el mp3 se pide las dos veces", async (t) => {
+    // Dado
+    const cont = await montarApunte(t);
+    cont.querySelector(".card").click();
+    await espera(20);
+    const antes = sonados.length;
+
+    // Cuando
+    cont.querySelector("#m-say").click();
+    cont.querySelector("#m-say").click();
+
+    // Entonces
+    assert.deepEqual(sonados.slice(antes), [
+      urlCaracter("人"),
+      urlCaracter("人"),
+    ]);
   });
 
   test("cuando el modo repaso está activo, entonces el primer toque solo muestra la pista", async (t) => {
