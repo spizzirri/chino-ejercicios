@@ -20,7 +20,7 @@
 
 - 100 % gratis en Cloudflare: un Worker con Static Assets, D1 y el bucket R2 privado `chinito-videos` (binding `VIDEOS`). Los ejercicios de unidades y los caracteres (texto, ejemplos e ilustración SVG) viven en D1. Los mp4, las portadas y el JSON de cada video viven en R2. Las curiosidades viven en D1 y sus imágenes en el mismo bucket, bajo `curiosidades/`.
 - Las migraciones y las semillas **no** forman parte del build ni del deploy. Se aplican a mano sobre `chino-ejercicios-db`.
-- El progreso del jugador vive en localStorage. Unidades sigue en las claves `chinito.progreso.v1`, `chinito.lecciones.v1`, `chinito.examenes.v1`, `chinito.validadas.v1` y `chinito.examenes_unidad.v1` (no cambiarlas: hay progreso real). Caracteres usa `chinito.caracteres.<cosa>.v1`. Videos usa `chinito.videos.progreso.v1`. Un reset de una funcionalidad no toca la otra. No se migra el progreso viejo del Apunte (`hsk1_*`).
+- El progreso del jugador vive en localStorage y se comparte entre dispositivos con D1 (`GET`/`PUT /progreso`). Unidades sigue en las claves `chinito.progreso.v1`, `chinito.lecciones.v1`, `chinito.examenes.v1`, `chinito.validadas.v1` y `chinito.examenes_unidad.v1` (no cambiarlas: hay progreso real). Caracteres usa `chinito.caracteres.<cosa>.v1`. Videos usa `chinito.videos.progreso.v1`. Un reset de una funcionalidad no toca la otra. No se migra el progreso viejo del Apunte (`hsk1_*`).
 - Funciona offline (service worker) y es instalable en Android. Al cambiar archivos del shell, subir `VERSION` del SW.
 - Router por hash (`#/`, `#/unidades/...`, `#/caracteres/...`, `#/videos/...`, `#/curiosidades/...`) para que el botón Atrás de Android recorra las pantallas.
 - Cada push a main despliega solo. Tras desplegar: `curl -I` para verificar Content-Type (html, js, css, mp3, svg) y una prueba en vivo.
@@ -81,6 +81,46 @@ Los tipos con varios ítems son `comprension_lectora` (preguntas del párrafo) y
 - Cambios simples: sin pruebas visuales innecesarias.
 - Explicar brevemente a Damian las decisiones de arquitectura (quiere aprender).
 - Mensajes a Damian: español rioplatense, cortos y claros.
+
+## Lecciones tras un integrador
+
+Si se aprueba un examen integrador 1–K, las unidades 1..K quedan en `chinito.validadas.v1` y **todas** sus lecciones se pueden jugar, aunque no estén completadas. La unidad K+1 se abre y adentro las lecciones siguen abriéndose de a una. El examen de una sola unidad aprueba esa unidad y abre la siguiente; no libera las lecciones internas. El mapa (`camino.js`), la ficha de la unidad y las rutas `#/unidades/<n>/leccion/<l>` usan la misma regla (`leccionesLibres`).
+
+## Progreso compartido
+
+La app no tiene login: hay un solo perfil. Cualquier dispositivo lee y escribe el mismo documento. El `API_TOKEN` no va en el frontend.
+
+La migración `worker/migrations/0010_progreso.sql` no se aplica en el deploy. Después del merge, a mano:
+
+```
+npx wrangler d1 execute chino-ejercicios-db --remote --file=worker/migrations/0010_progreso.sql
+```
+
+Tabla `progreso`: `id` (TEXT, PK, siempre `unico`), `documento` (JSON) y `actualizado_en`.
+
+- `GET /progreso` es público. Devuelve `{ progreso, actualizado_en }`. Si no hay fila o la tabla todavía no existe, `progreso` es el documento vacío y no rompe. `Cache-Control: no-store`.
+- `PUT /progreso` es público. Cuerpo: el documento o `{ progreso: ... }`. Tiene que ser JSON objeto y no pasar de 512 KB; si no, 400. El Worker **fusiona** con lo ya guardado (unión y máximos) para que un dispositivo atrasado no pise avances. 201 la primera vez, 200 después. Si falta la tabla, 503.
+
+El documento tiene `unidades`, `caracteres`, `videos`, `resets` y `marcas` (milisegundos por sección).
+
+Claves que se sincronizan: las cinco de unidades, `chinito.caracteres.niveles.v1`, `chinito.caracteres.racha.v1`, `chinito.caracteres.dominados.v1` y `chinito.videos.progreso.v1`. Quedan afuera las preferencias de dispositivo (hoy no hay una clave de sonido) y los metadatos locales `chinito.sync.resets.v1`, `chinito.sync.marcas.v1` y `chinito.sync.pendiente.v1` (estos dos primeros viajan dentro del documento).
+
+localStorage sigue siendo la copia local y la app anda offline. Al abrir, al volver a primer plano y al recuperar conexión se baja el remoto y se fusiona. Después de cada cambio se sube con debounce. Si no hay red, queda `chinito.sync.pendiente.v1` y se reintenta.
+
+Fusión (idempotente):
+
+- Conjuntos (lecciones, validadas, dominados, videos vistos): unión.
+- Mejores puntajes, récords, intentos y aciertos: máximo (no se suman: sincronizar dos veces no duplica).
+- Un examen aprobado en cualquier lado queda aprobado.
+- Fechas (`fecha`, `ultimo`, `cuando`): la más nueva.
+- Racha actual: la del lado con actividad más reciente; el récord es el máximo.
+- Nunca se reemplaza un progreso con uno vacío, salvo un reset.
+
+Reset: `resetear` de una sección guarda `resets.<seccion> = ahora`. En la fusión, los datos de esa sección con `marcas.<seccion> <= reset` se descartan. Un avance posterior al reset sí se conserva. Así el reset viaja y no reaparece desde el servidor ni desde otro dispositivo.
+
+Si la fusión cambia lo que se ve (unidades o lecciones habilitadas), se vuelve a pintar la ruta actual.
+
+El service worker pide `/progreso` siempre a la red y no guarda la respuesta. `VERSION` del SW: `chinito-v20-progreso`. Hay que sumar `/progreso` a `run_worker_first`.
 
 ## Videos
 

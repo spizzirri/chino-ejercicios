@@ -6,11 +6,24 @@ import path from "node:path";
 import assert from "node:assert/strict";
 const web = path.resolve(import.meta.dirname, "../web/js");
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "chinito-"));
-for (const f of ["storage.js", "examen.js", "ui.js"])
-  fs.writeFileSync(
-    path.join(tmp, f),
-    fs.readFileSync(path.join(web, f), "utf8").replaceAll('"/js/', '"./'),
-  );
+function copiar(rel) {
+  const dest = path.join(tmp, rel);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  let src = fs.readFileSync(path.join(web, rel), "utf8");
+  src = rel.startsWith("nucleo/")
+    ? src.replaceAll('"/js/nucleo/', '"./')
+    : src.replaceAll('"/js/', '"./');
+  fs.writeFileSync(dest, src);
+}
+for (const f of [
+  "storage.js",
+  "examen.js",
+  "ui.js",
+  "nucleo/aviso-progreso.js",
+  "nucleo/instantanea-progreso.js",
+  "nucleo/fusion-progreso.js",
+])
+  copiar(f);
 const mem = new Map();
 globalThis.localStorage = {
   getItem: (k) => mem.get(k) ?? null,

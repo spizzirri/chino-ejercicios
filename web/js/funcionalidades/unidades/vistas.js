@@ -16,6 +16,7 @@ import {
   unidadAprobada,
   unidadDesbloqueada,
   primeraPendiente,
+  leccionesLibres,
 } from "/js/storage.js";
 import { armarExamenUnidad } from "/js/examen.js";
 import { colorear } from "/js/lineas.js";
@@ -231,6 +232,7 @@ function nodosDelCamino() {
     abierta: (u) => unidadDesbloqueada(u),
     completada: (u, lec) => leccionHecha(u, lec),
     estrellas: (u, lec) => aciertosDeLeccion(u, lec.numero),
+    leccionesLibres: (u) => leccionesLibres(u),
   });
 }
 function avisoSiBloqueada(nodo) {
@@ -1324,7 +1326,7 @@ async function vistaExamen(ex) {
         { class: "muted" },
         "Si aprobás, las unidades 1–" +
           ex.k +
-          " quedan validadas y podés pasar directo a la " +
+          " quedan validadas, todas sus lecciones se pueden jugar y podés pasar directo a la " +
           (ex.k < TOTAL_UNIDADES ? "Unidad " + (ex.k + 1) : "meta") +
           ".",
       ),

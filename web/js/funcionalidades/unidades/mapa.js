@@ -226,7 +226,7 @@ export function dibujarMapa(contenedor, modelo, acciones) {
       h(
         "p",
         { class: "muted chico" },
-        "La próxima lección se abre cuando terminás la anterior. La unidad de adelante, cuando aprobás el examen.",
+        "La próxima lección se abre cuando terminás la anterior. Si aprobás un integrador, las lecciones de esas unidades quedan abiertas. La unidad de adelante, cuando aprobás el examen.",
       ),
       h(
         "div",

@@ -1,5 +1,6 @@
 // Progreso de caracteres. Claves nuevas: no lee ni escribe las de Unidades ni las viejas hsk1_*.
 import { crearAlmacen } from "/js/nucleo/almacenamiento.js";
+import { avisarCambioProgreso } from "/js/nucleo/aviso-progreso.js";
 import {
   nivelEfectivo,
   aplicarRespuesta,
@@ -35,6 +36,7 @@ export function crearProgreso(ahora = () => Date.now()) {
       guardarNiveles(mapa);
       const paso = pasoRacha(this.racha(), acierto);
       almacen.guardar(RACHA, { actual: paso.actual, record: paso.record });
+      avisarCambioProgreso("caracteres");
       return {
         antes,
         despues: mapa[hanzi].base,
@@ -47,6 +49,13 @@ export function crearProgreso(ahora = () => Date.now()) {
       if (si) d[hanzi] = 1;
       else delete d[hanzi];
       almacen.guardar(DOMINADOS, d);
+      avisarCambioProgreso("caracteres");
+    },
+    resetear() {
+      almacen.borrar(NIVELES);
+      almacen.borrar(RACHA);
+      almacen.borrar(DOMINADOS);
+      avisarCambioProgreso("caracteres", { reset: true });
     },
   };
 }

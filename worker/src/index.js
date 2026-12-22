@@ -5,6 +5,7 @@ import { revisarVideosNuevos } from "./novedades.mjs";
 import { responderPush } from "./push.mjs";
 import { responderCuriosidades } from "./curiosidades.mjs";
 import { responderVideos } from "./videos.mjs";
+import { responderProgreso } from "./progreso.mjs";
 const TIPOS = [
   "opcion_multiple",
   "unir_hanzi_pinyin",
@@ -594,7 +595,8 @@ const worker = {
       path === "/curiosidades" ||
       path.startsWith("/curiosidades/") ||
       path === "/push" ||
-      path.startsWith("/push/");
+      path.startsWith("/push/") ||
+      path === "/progreso";
     if (esApi && request.method === "OPTIONS")
       return new Response(null, { status: 204, headers: CORS });
     try {
@@ -606,6 +608,7 @@ const worker = {
         return await responderCuriosidades(request, env, path);
       if (path === "/push" || path.startsWith("/push/"))
         return await responderPush(request, env, path);
+      if (path === "/progreso") return await responderProgreso(request, env);
       if (path === "/ejercicios") {
         if (request.method === "GET") return await listar(url, env);
         if (request.method === "POST") return await guardar(request, env);

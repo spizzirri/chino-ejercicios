@@ -1,4 +1,6 @@
 // Progreso del jugador en localStorage (sin login).
+import { avisarCambioProgreso } from "/js/nucleo/aviso-progreso.js";
+
 const KEY = "chinito.progreso.v1";
 
 function vacio() {
@@ -14,6 +16,7 @@ export function cargar() {
 }
 function guardar(p) {
   localStorage.setItem(KEY, JSON.stringify(p));
+  avisarCambioProgreso("unidades");
 }
 
 export function registrar(ej, correcto) {
@@ -40,6 +43,7 @@ export function resetear() {
   localStorage.removeItem("chinito.validadas.v1");
   localStorage.removeItem("chinito.examenes_unidad.v1");
   localStorage.removeItem(KEY_LEC);
+  avisarCambioProgreso("unidades", { reset: true });
 }
 
 // Prioridad: primero los nunca respondidos, después los que fallaste, al final los acertados.
@@ -118,6 +122,7 @@ export function registrarLeccionCompletada(u, l) {
     k = u + "-" + l;
   m[k] = { veces: (m[k]?.veces || 0) + 1, ultimo: Date.now() };
   localStorage.setItem(KEY_LEC, JSON.stringify(m));
+  avisarCambioProgreso("unidades");
 }
 export function leccionCompletada(u, l, lista = [], minimo = 8) {
   if (leccionesCompletadas()[u + "-" + l]) return true;
@@ -175,15 +180,22 @@ export function registrarExamen(k, buenos, total, opts = {}) {
     for (let u = 1; u <= k; u++) v.add(u);
     localStorage.setItem(KEY_VAL, JSON.stringify([...v].sort((a, b) => a - b)));
   }
+  avisarCambioProgreso("unidades");
   return { pct, aprobado };
 }
 // Unidades "validadas por examen" (salteadas): siguen abiertas para practicar.
 export function validadas() {
   return leer(KEY_VAL, []);
 }
+// Tras un integrador 1–K, las lecciones de 1..K se pueden jugar aunque no estén hechas.
+// El examen de una sola unidad no entra acá: adentro sigue el orden de a una.
+export function leccionesLibres(u) {
+  return validadas().includes(u);
+}
 export function resetearExamenes() {
   localStorage.removeItem(KEY_EX);
   localStorage.removeItem(KEY_VAL);
+  avisarCambioProgreso("unidades");
 }
 
 // ---------- Examen de cada unidad + bloqueo progresivo ----------
@@ -207,6 +219,7 @@ export function registrarExamenUnidad(u, buenos, total, opts = {}) {
     ultimo: Date.now(),
   };
   localStorage.setItem(KEY_EXU, JSON.stringify(ex));
+  avisarCambioProgreso("unidades");
   return { pct, aprobado };
 }
 // Una unidad está aprobada si aprobaste su examen (>= 80 %) o algún examen integrador 1–K con K >= u.

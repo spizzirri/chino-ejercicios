@@ -8,6 +8,7 @@ import { unidades } from "/js/funcionalidades/unidades/index.js";
 import { caracteres } from "/js/funcionalidades/caracteres/index.js";
 import { videos } from "/js/funcionalidades/videos/index.js";
 import { curiosidades } from "/js/funcionalidades/curiosidades/index.js";
+import { iniciarSincronizacion } from "/js/nucleo/sincronizar-progreso.js";
 
 registrar(menu);
 registrar(unidades);
@@ -48,6 +49,11 @@ montarSprite();
 const app = document.getElementById("app");
 iniciar(app, { alRuta });
 unidades.preparar();
+iniciarSincronizacion({
+  alAplicar() {
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  },
+});
 
 if ("serviceWorker" in navigator) {
   // Si ya había un SW y toma el control uno nuevo (deploy), recargamos una vez para no quedar con módulos viejos.

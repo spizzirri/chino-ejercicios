@@ -1,6 +1,6 @@
 // Service worker: app shell precacheada + network-first para TODO (API y estáticos), con caché solo como respaldo offline.
 // Network-first en estáticos evita mezclar módulos viejos y nuevos tras un deploy (el Worker responde con ETag, así que es barato).
-const VERSION = "chinito-v19-vidas";
+const VERSION = "chinito-v20-progreso";
 // Audios MP3: cache-first a demanda (no se precachean). Caché aparte que sobrevive a los cambios de versión:
 // el nombre del archivo es un hash del texto, así que si el audio cambia, cambia la URL.
 const AUDIO_CACHE = "chinito-audio-v1";
@@ -37,6 +37,10 @@ const SHELL = [
   "/js/nucleo/mascota.js",
   "/js/nucleo/barra.js",
   "/js/nucleo/aciertos.js",
+  "/js/nucleo/fusion-progreso.js",
+  "/js/nucleo/instantanea-progreso.js",
+  "/js/nucleo/aviso-progreso.js",
+  "/js/nucleo/sincronizar-progreso.js",
   "/js/funcionalidades/menu/inicio.js",
   "/js/funcionalidades/unidades/index.js",
   "/js/funcionalidades/unidades/rutas.js",
@@ -136,6 +140,11 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  // El progreso compartido nunca se sirve de una copia: si no hay red, el cliente usa localStorage.
+  if (url.pathname === "/progreso") {
+    e.respondWith(fetch(req));
+    return;
+  }
   // Las imágenes de curiosidades se guardan un día: network-first y, si no hay red, la copia.
   if (url.pathname.startsWith("/curiosidades/imagenes/")) {
     e.respondWith(

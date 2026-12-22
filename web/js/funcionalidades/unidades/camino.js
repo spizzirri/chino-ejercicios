@@ -6,6 +6,9 @@
 // - Dentro de una unidad abierta las lecciones se abren de a una. La primera está disponible;
 //   la siguiente se abre al completar la anterior. Si la unidad ya tenía un hueco, solo ese
 //   hueco (el primero sin completar) queda jugable: las de más adelante siguen cerradas.
+// - Si `leccionesLibres(unidad)` es verdadero (la unidad quedó validada por un integrador),
+//   todas las lecciones de esa unidad se pueden jugar aunque no estén completadas.
+//   La unidad siguiente, si está abierta, sigue abriendo de a una.
 // - Una lección ya completada sigue jugable, aunque esté después de un hueco o en una unidad
 //   que hoy figure cerrada. Completar no se pierde.
 // - El nodo "actual" es la primera pendiente jugable del camino: ahí se para el panda.
@@ -40,7 +43,11 @@ export function armarNodos(unidades, consultar) {
       (a, b) => a.numero - b.numero,
     );
     const abierta = !!consultar.abierta(u.unidad);
+    const libres =
+      typeof consultar.leccionesLibres === "function" &&
+      !!consultar.leccionesLibres(u.unidad);
     // Se cierra al encontrar la primera lección sin completar: las de después esperan.
+    // Con lecciones libres (integrador) no se cierra: todas quedan jugables.
     let sigueCerrada = false;
     for (const lec of lecciones) {
       const completa = !!consultar.completada(u.unidad, lec);
@@ -56,10 +63,10 @@ export function armarNodos(unidades, consultar) {
       } else if (!hayActual) {
         estado = "actual";
         hayActual = true;
-        sigueCerrada = true;
+        if (!libres) sigueCerrada = true;
       } else {
         estado = "disponible";
-        sigueCerrada = true;
+        if (!libres) sigueCerrada = true;
       }
       nodos.push({
         unidad: u.unidad,

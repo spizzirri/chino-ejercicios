@@ -564,6 +564,47 @@ describe("Dado la ficha de la unidad 1", () => {
   });
 });
 
+describe("Dado un integrador 1–2 aprobado sin haber hecho las lecciones", () => {
+  test("cuando se abre el mapa, entonces las lecciones de la unidad 1 se pueden jugar", async () => {
+    // Dado
+    localStorage.clear();
+    localStorage.setItem("chinito.validadas.v1", JSON.stringify([1, 2]));
+    localStorage.setItem(
+      "chinito.examenes.v1",
+      JSON.stringify({
+        2: { aprobado: true, mejor: 20, mejorPct: 100, total: 20, intentos: 1 },
+      }),
+    );
+
+    // Cuando
+    await ir({ vista: "inicio" });
+    const nodosUnidad1 = [...app.querySelectorAll('.tramo[data-unidad="1"]')];
+    const bloqueadas = nodosUnidad1.filter((n) =>
+      n.querySelector(".nodo.bloqueado"),
+    );
+
+    // Entonces
+    assert.equal(nodosUnidad1.length, 4);
+    assert.equal(bloqueadas.length, 0);
+    assert.equal(app.querySelector(".nodo.actual") !== null, true);
+  });
+
+  test("cuando se entra a la lección 2 de la unidad 1, entonces no vuelve al mapa", async () => {
+    // Dado
+    localStorage.setItem("chinito.validadas.v1", JSON.stringify([1, 2]));
+
+    // Cuando
+    await ir({ vista: "leccion", n: 1, l: 2, consulta: new URLSearchParams() });
+
+    // Entonces
+    assert.equal(app.querySelector(".consigna") !== null, true);
+    assert.equal(
+      app.textContent.includes("Terminá la lección anterior"),
+      false,
+    );
+  });
+});
+
 describe("Dado el examen de la unidad y el integrador", () => {
   test("cuando se aprueba el examen de la unidad, entonces se abre la siguiente", async () => {
     // Dado
