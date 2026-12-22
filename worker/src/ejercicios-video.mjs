@@ -126,11 +126,11 @@ export function erroresDeEjercicio(e) {
     case "unir_hanzi_pinyin": {
       const ok =
         Array.isArray(o) &&
-        o.length >= 2 &&
-        o.length <= 6 &&
+        o.length >= 3 &&
+        o.length <= 5 &&
         o.every((p) => p && esTexto(p.hanzi) && esTexto(p.pinyin));
       if (!ok) {
-        err.push("opciones debe ser un array de 2 a 6 pares { hanzi, pinyin }");
+        err.push("opciones debe ser un array de 3 a 5 pares { hanzi, pinyin }");
         break;
       }
       if (new Set(o.map((p) => p.hanzi)).size !== o.length)
@@ -193,8 +193,8 @@ export function erroresDeEjercicio(e) {
           );
       }
       const ps = o.preguntas;
-      if (!Array.isArray(ps) || ps.length < 1 || ps.length > 5) {
-        err.push("opciones.preguntas debe tener de 1 a 5 preguntas");
+      if (!Array.isArray(ps) || ps.length < 3 || ps.length > 5) {
+        err.push("opciones.preguntas debe tener de 3 a 5 preguntas");
         break;
       }
       ps.forEach((p, i) => {
@@ -426,9 +426,9 @@ function paresUnir(vocab) {
     if (pinyin.has(item.pinyin)) continue;
     pinyin.add(item.pinyin);
     pares.push({ hanzi: item.hanzi, pinyin: item.pinyin });
-    if (pares.length === 4) break;
+    if (pares.length === 5) break;
   }
-  return pares.length >= 2 ? pares : [];
+  return pares.length >= 3 ? pares : [];
 }
 
 function segmentar(hanzi, vocab) {
@@ -488,9 +488,20 @@ function ejercicioOrdenar(linea, vocab) {
   return base;
 }
 
+function agregarPregunta(preguntas, respuesta, pregunta, correcta, otras) {
+  const opciones = [correcta];
+  for (const otra of otras) {
+    if (opciones.length >= 4) break;
+    if (otra && !opciones.includes(otra)) opciones.push(otra);
+  }
+  if (opciones.length < 2) return;
+  preguntas.push({ pregunta, opciones });
+  respuesta.push(correcta);
+}
+
 function ejercicioLectura(lineas) {
   if (lineas.length < 2) return null;
-  const elegidas = lineas.slice(0, 3);
+  const elegidas = lineas.slice(0, 5);
   const armadas = elegidas.map((linea) => {
     const fila = {
       hablante: linea.personaje,
@@ -509,27 +520,43 @@ function ejercicioLectura(lineas) {
   }
   const preguntas = [];
   const respuesta = [];
-  if (hablantes.length >= 2) {
-    preguntas.push({
-      pregunta: "¿Quién habla primero?",
-      opciones: hablantes.slice(0, 4),
-    });
-    respuesta.push(hablantes[0]);
-  }
+  if (hablantes.length >= 2)
+    agregarPregunta(
+      preguntas,
+      respuesta,
+      "¿Quién habla primero?",
+      hablantes[0],
+      hablantes.slice(1),
+    );
   const traducciones = [];
   for (const linea of elegidas) {
     if (linea.es && !traducciones.includes(linea.es))
       traducciones.push(linea.es);
   }
-  if (elegidas[0].es && traducciones.length >= 2) {
-    const otras = traducciones.filter((t) => t !== elegidas[0].es);
-    preguntas.push({
-      pregunta: "¿Cómo se traduce la primera frase?",
-      opciones: [elegidas[0].es, ...otras].slice(0, 4),
-    });
-    respuesta.push(elegidas[0].es);
+  for (let i = 0; i < elegidas.length && preguntas.length < 5; i++) {
+    if (!elegidas[i].es || traducciones.length < 2) continue;
+    agregarPregunta(
+      preguntas,
+      respuesta,
+      i === 0
+        ? "¿Cómo se traduce la primera frase?"
+        : "¿Cómo se traduce la frase " + (i + 1) + "?",
+      elegidas[i].es,
+      traducciones.filter((t) => t !== elegidas[i].es),
+    );
   }
-  if (!preguntas.length) return null;
+  if (preguntas.length < 3 && hablantes.length >= 2) {
+    const ultima = [...elegidas].reverse().find((linea) => linea.personaje);
+    if (ultima)
+      agregarPregunta(
+        preguntas,
+        respuesta,
+        "¿Quién habla al final?",
+        ultima.personaje,
+        hablantes.filter((h) => h !== ultima.personaje),
+      );
+  }
+  if (preguntas.length < 3 || preguntas.length > 5) return null;
   const texto = armadas.map((l) => l.hanzi).join("");
   const lectura = {
     tipo: "comprension_lectora",

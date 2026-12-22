@@ -139,9 +139,13 @@ const DESDE_GUION = [
           pregunta: "¿Cómo se traduce la primera frase?",
           opciones: ["Hola, profe", "Hola"],
         },
+        {
+          pregunta: "¿Cómo se traduce la frase 2?",
+          opciones: ["Hola", "Hola, profe"],
+        },
       ],
     },
-    respuesta: ["王老师", "Hola, profe"],
+    respuesta: ["王老师", "Hola, profe", "Hola"],
     tema: "Clase",
     explicacion: "Sale de la transcripción del video.",
     audio: "王老师：“老师好”小语：“你好”",
@@ -433,6 +437,53 @@ describe("Dado un video cuyo D1 no tiene ejercicios", () => {
       ],
     );
     assert.equal(cuerpo.origen, "guion");
+  });
+
+  test("cuando el guion no alcanza 3 pares ni 3 preguntas, entonces no arma esos tipos", async () => {
+    // Dado
+    const env = {
+      VIDEOS: {
+        async get(clave) {
+          if (clave !== "videos/corto.json") return null;
+          return {
+            async json() {
+              return {
+                id: "corto",
+                titulo: "Corto",
+                vocabulario: [
+                  { hanzi: "你", pinyin: "nǐ", es: "vos" },
+                  { hanzi: "好", pinyin: "hǎo", es: "bien" },
+                ],
+                transcripcion: [
+                  {
+                    inicio_s: 1,
+                    personaje: "Ana",
+                    hanzi: "你好",
+                    pinyin: "nǐ hǎo",
+                    es: "hola",
+                  },
+                ],
+              };
+            },
+          };
+        },
+      },
+      DB: baseVacia(),
+    };
+
+    // Cuando
+    const respuesta = await pedir("/videos/corto/ejercicios", env);
+    const cuerpo = await respuesta.json();
+
+    // Entonces
+    assert.equal(
+      cuerpo.ejercicios.some((e) => e.tipo === "unir_hanzi_pinyin"),
+      false,
+    );
+    assert.equal(
+      cuerpo.ejercicios.some((e) => e.tipo === "comprension_lectora"),
+      false,
+    );
   });
 });
 

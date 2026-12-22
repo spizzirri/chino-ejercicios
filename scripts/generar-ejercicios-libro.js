@@ -1652,7 +1652,7 @@ for (const u of U) {
     }),
   );
 }
-// Comprensión lectora: párrafos con el vocabulario visto hasta la unidad (2 en U1–6, 3 en U7–15).
+// Comprensión lectora: párrafos con el vocabulario visto hasta la unidad (2 en U1–6, 3 en U7–10, 5 en U11–15). Cada párrafo lleva de 3 a 5 preguntas.
 const LECTURAS = require("./lecturas-libro.js");
 let pinyinDe = null;
 try {

@@ -3,6 +3,7 @@ import { h, NOMBRES_TIPO } from "/js/ui.js";
 import { icono } from "/js/nucleo/iconos.js";
 import { crearMascota } from "/js/nucleo/mascota.js";
 import { pitido } from "/js/nucleo/sonidos.js";
+import { avisoParcial, leerResultado } from "/js/nucleo/aciertos.js";
 import { traerEjercicios } from "/js/funcionalidades/videos/repositorio.js";
 import { resumen } from "/js/funcionalidades/videos/progreso.js";
 import { leer, registrar } from "/js/funcionalidades/videos/sesion.js";
@@ -159,22 +160,34 @@ export async function montarEjercicios(contenedor, { id, vigente }) {
       return mostrar();
     }
     let respondido = false;
-    mod.render(ej, cuerpo, (ok, detalle) => {
+    mod.render(ej, cuerpo, (ok, detalle, extra) => {
       if (respondido || !vigente()) return;
       respondido = true;
-      registrar(id, ej.id, ok);
-      if (ok) buenos++;
-      pitido(ok);
+      const resultado = leerResultado(ok, extra);
+      registrar(id, ej.id, resultado.aprobado);
+      if (resultado.aprobado) buenos++;
+      pitido(resultado.aprobado);
       panda.reaccionar(
-        ok ? "festeja" : "consuela",
-        ok ? "¡Bien ahí!" : "Casi: mirá el fragmento",
+        resultado.aprobado ? "festeja" : "consuela",
+        resultado.perfecto
+          ? "¡Bien ahí!"
+          : resultado.aprobado
+            ? "Casi todo bien"
+            : "Casi: mirá el fragmento",
       );
       const ultimo = i + 1 >= ronda.length;
+      const titulo = resultado.perfecto
+        ? "¡Bien!"
+        : resultado.aprobado
+          ? "Bien a medias"
+          : "Casi…";
+      const parcial = avisoParcial(resultado);
       pie.append(
         h(
           "div",
-          { class: "feedback " + (ok ? "ok" : "mal") },
-          ok ? "¡Bien!" : "Casi…",
+          { class: "feedback " + (resultado.aprobado ? "ok" : "mal") },
+          titulo,
+          parcial ? h("p", {}, parcial) : null,
           detalle ? h("p", {}, detalle) : null,
           ej.explicacion ? h("p", {}, ej.explicacion) : null,
         ),

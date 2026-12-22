@@ -274,7 +274,7 @@ describe("Dado el banco de ejercicios de cada video", () => {
     // Cuando
     const informe = lista.map((ej) => ({
       id: ej.id,
-      cantidad: ej.opciones.length >= 2 && ej.opciones.length <= 6,
+      cantidad: ej.opciones.length >= 3 && ej.opciones.length <= 5,
       pares: ej.opciones.every((par) => ej.respuesta[par.hanzi] === par.pinyin),
     }));
 
@@ -324,6 +324,8 @@ describe("Dado el banco de ejercicios de cada video", () => {
           p.opciones.includes(ej.respuesta[i]),
         ),
       audio: ej.audio === ej.opciones.texto,
+      cantidad:
+        ej.opciones.preguntas.length >= 3 && ej.opciones.preguntas.length <= 5,
     }));
 
     // Entonces
@@ -334,6 +336,7 @@ describe("Dado el banco de ejercicios de cada video", () => {
         texto: true,
         respuestas: true,
         audio: true,
+        cantidad: true,
       })),
     );
   });

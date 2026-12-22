@@ -498,8 +498,9 @@ describe("Dado la API de ejercicios", () => {
       opciones: [
         { hanzi: "你", pinyin: "nǐ" },
         { hanzi: "好", pinyin: "hǎo" },
+        { hanzi: "我", pinyin: "wǒ" },
       ],
-      respuesta: { 你: "nǐ", 好: "hǎo" },
+      respuesta: { 你: "nǐ", 好: "hǎo", 我: "wǒ" },
     };
 
     // Cuando
@@ -526,8 +527,9 @@ describe("Dado la API de ejercicios", () => {
       opciones: [
         { hanzi: "你", pinyin: "nǐ" },
         { hanzi: "你", pinyin: "nín" },
+        { hanzi: "我", pinyin: "wǒ" },
       ],
-      respuesta: { 你: "nǐ" },
+      respuesta: { 你: "nǐ", 我: "wǒ" },
     };
 
     // Cuando
@@ -560,9 +562,13 @@ describe("Dado la API de ejercicios", () => {
         lineas: [
           { hablante: "李文", hanzi: "你好。", pinyin: "nǐ hǎo", es: "hola" },
         ],
-        preguntas: [{ pregunta: "¿Saluda?", opciones: ["sí", "no"] }],
+        preguntas: [
+          { pregunta: "¿Saluda?", opciones: ["sí", "no"] },
+          { pregunta: "¿Es de día?", opciones: ["sí", "no"] },
+          { pregunta: "¿Hay alguien?", opciones: ["sí", "no"] },
+        ],
       },
-      respuesta: ["sí"],
+      respuesta: ["sí", "sí", "sí"],
     };
 
     // Cuando
@@ -590,9 +596,13 @@ describe("Dado la API de ejercicios", () => {
       opciones: {
         texto: "hola",
         lineas: [{ hanzi: "otro" }],
-        preguntas: [{ pregunta: "¿Qué?", opciones: ["a", "b"] }],
+        preguntas: [
+          { pregunta: "¿Qué?", opciones: ["a", "b"] },
+          { pregunta: "¿Otra?", opciones: ["a", "b"] },
+          { pregunta: "¿Más?", opciones: ["a", "b"] },
+        ],
       },
-      respuesta: ["a"],
+      respuesta: ["a", "a", "a"],
     };
 
     // Cuando
@@ -855,7 +865,7 @@ const RECHAZOS = [
       opciones: [{ hanzi: "你", pinyin: "nǐ" }],
       respuesta: { 你: "nǐ" },
     }),
-    errores: ["opciones debe ser un array de 2 a 6 pares { hanzi, pinyin }"],
+    errores: ["opciones debe ser un array de 3 a 5 pares { hanzi, pinyin }"],
   },
   {
     detalle: "unir manda la respuesta como texto",
@@ -864,6 +874,7 @@ const RECHAZOS = [
       opciones: [
         { hanzi: "你", pinyin: "nǐ" },
         { hanzi: "好", pinyin: "hǎo" },
+        { hanzi: "我", pinyin: "wǒ" },
       ],
       respuesta: "nǐ",
     }),
@@ -876,8 +887,9 @@ const RECHAZOS = [
       opciones: [
         { hanzi: "你", pinyin: "nǐ" },
         { hanzi: "好", pinyin: "hǎo" },
+        { hanzi: "我", pinyin: "wǒ" },
       ],
-      respuesta: { 你: "hǎo", 好: "nǐ" },
+      respuesta: { 你: "hǎo", 好: "nǐ", 我: "wǒ" },
     }),
     errores: ["respuesta debe mapear cada hanzi de opciones a su pinyin"],
   },
@@ -899,9 +911,13 @@ const RECHAZOS = [
       opciones: {
         texto: "你好。",
         pinyin: 1,
-        preguntas: [{ pregunta: "¿Saludo?", opciones: ["sí", "no"] }],
+        preguntas: [
+          { pregunta: "¿Saludo?", opciones: ["sí", "no"] },
+          { pregunta: "¿Es de día?", opciones: ["sí", "no"] },
+          { pregunta: "¿Hay alguien?", opciones: ["sí", "no"] },
+        ],
       },
-      respuesta: ["sí"],
+      respuesta: ["sí", "sí", "sí"],
     }),
     errores: ["opciones.pinyin debe ser string"],
   },
@@ -913,9 +929,13 @@ const RECHAZOS = [
       opciones: {
         texto: "你好。",
         lineas: [{ hanzi: "" }],
-        preguntas: [{ pregunta: "¿Saludo?", opciones: ["sí", "no"] }],
+        preguntas: [
+          { pregunta: "¿Saludo?", opciones: ["sí", "no"] },
+          { pregunta: "¿Es de día?", opciones: ["sí", "no"] },
+          { pregunta: "¿Hay alguien?", opciones: ["sí", "no"] },
+        ],
       },
-      respuesta: ["sí"],
+      respuesta: ["sí", "sí", "sí"],
     }),
     errores: [
       "opciones.lineas debe ser un array de 1 a 40 { hablante?, hanzi, pinyin?, es? } (hablante vacío = narración)",
@@ -929,7 +949,7 @@ const RECHAZOS = [
       opciones: { texto: "你好。", preguntas: [] },
       respuesta: [],
     }),
-    errores: ["opciones.preguntas debe tener de 1 a 5 preguntas"],
+    errores: ["opciones.preguntas debe tener de 3 a 5 preguntas"],
   },
   {
     detalle: "una pregunta tiene una sola opción",
@@ -938,9 +958,13 @@ const RECHAZOS = [
       audio: "你好。",
       opciones: {
         texto: "你好。",
-        preguntas: [{ pregunta: "¿Saludo?", opciones: ["sí"] }],
+        preguntas: [
+          { pregunta: "¿Saludo?", opciones: ["sí"] },
+          { pregunta: "¿Es de día?", opciones: ["sí", "no"] },
+          { pregunta: "¿Hay alguien?", opciones: ["sí", "no"] },
+        ],
       },
-      respuesta: ["sí"],
+      respuesta: ["sí", "sí", "sí"],
     }),
     errores: ["pregunta 1: necesita pregunta y 2 a 6 opciones distintas"],
   },
@@ -951,9 +975,13 @@ const RECHAZOS = [
       audio: "你好。",
       opciones: {
         texto: "你好。",
-        preguntas: [{ pregunta: "¿Saludo?", opciones: ["sí", "no"] }],
+        preguntas: [
+          { pregunta: "¿Saludo?", opciones: ["sí", "no"] },
+          { pregunta: "¿Es de día?", opciones: ["sí", "no"] },
+          { pregunta: "¿Hay alguien?", opciones: ["sí", "no"] },
+        ],
       },
-      respuesta: ["capaz"],
+      respuesta: ["capaz", "sí", "sí"],
     }),
     errores: [
       "respuesta debe ser un array con la opción correcta de cada pregunta",
@@ -965,9 +993,13 @@ const RECHAZOS = [
       tipo: "comprension_lectora",
       opciones: {
         texto: "你好。",
-        preguntas: [{ pregunta: "¿Saludo?", opciones: ["sí", "no"] }],
+        preguntas: [
+          { pregunta: "¿Saludo?", opciones: ["sí", "no"] },
+          { pregunta: "¿Es de día?", opciones: ["sí", "no"] },
+          { pregunta: "¿Hay alguien?", opciones: ["sí", "no"] },
+        ],
       },
-      respuesta: ["sí"],
+      respuesta: ["sí", "sí", "sí"],
     }),
     errores: [
       "audio es obligatorio en comprension_lectora (el párrafo para TTS)",
@@ -1398,4 +1430,72 @@ describe("Dado una teoría incompleta", () => {
     assert.deepEqual(await respuesta.json(), { error: "No autorizado" });
     assert.deepEqual(db.db.teoria, []);
   });
+});
+
+function paresUnir(n) {
+  const base = [
+    { hanzi: "你", pinyin: "nǐ" },
+    { hanzi: "好", pinyin: "hǎo" },
+    { hanzi: "我", pinyin: "wǒ" },
+    { hanzi: "他", pinyin: "tā" },
+    { hanzi: "她", pinyin: "nǐmen" },
+    { hanzi: "您", pinyin: "nín" },
+  ].slice(0, n);
+  return {
+    opciones: base,
+    respuesta: Object.fromEntries(base.map((p) => [p.hanzi, p.pinyin])),
+  };
+}
+
+function lecturaCon(n) {
+  const preguntas = [];
+  const respuesta = [];
+  for (let i = 0; i < n; i++) {
+    preguntas.push({ pregunta: "Pregunta " + (i + 1), opciones: ["sí", "no"] });
+    respuesta.push("sí");
+  }
+  return {
+    audio: "你好。",
+    opciones: { texto: "你好。", preguntas },
+    respuesta,
+  };
+}
+
+const RANGOS_POST = [
+  { tipo: "unir", n: 2, status: 400 },
+  { tipo: "unir", n: 3, status: 201 },
+  { tipo: "unir", n: 5, status: 201 },
+  { tipo: "unir", n: 6, status: 400 },
+  { tipo: "lectura", n: 2, status: 400 },
+  { tipo: "lectura", n: 3, status: 201 },
+  { tipo: "lectura", n: 5, status: 201 },
+  { tipo: "lectura", n: 6, status: 400 },
+];
+
+describe("Dado el rango de 3 a 5 ítems en POST /ejercicios", () => {
+  for (const fila of RANGOS_POST) {
+    test(`cuando ${fila.tipo} trae ${fila.n} ítems, entonces responde ${fila.status}`, async () => {
+      // Dado
+      const db = crearBase();
+      const extra =
+        fila.tipo === "unir"
+          ? { tipo: "unir_hanzi_pinyin", ...paresUnir(fila.n) }
+          : { tipo: "comprension_lectora", ...lecturaCon(fila.n) };
+      const cuerpo = { ...EJERCICIO, id: fila.tipo + "-" + fila.n, ...extra };
+
+      // Cuando
+      const respuesta = await pedir(
+        "/ejercicios",
+        {
+          method: "POST",
+          headers: { Authorization: "Bearer " + TOKEN },
+          body: JSON.stringify(cuerpo),
+        },
+        entorno(db),
+      );
+
+      // Entonces
+      assert.equal(respuesta.status, fila.status);
+    });
+  }
 });

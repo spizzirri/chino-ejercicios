@@ -71,7 +71,7 @@ describe("Dado el service worker y los módulos que carga el arranque", () => {
     );
   });
 
-  test("cuando se lee la versión de la caché, entonces es la del shell con el arreglo de audio", () => {
+  test("cuando se lee la versión de la caché, entonces es la del shell con la regla de vidas", () => {
     // Dado
     const shell = leerServiceWorker();
 
@@ -79,7 +79,7 @@ describe("Dado el service worker y los módulos que carga el arranque", () => {
     const version = shell.version;
 
     // Entonces
-    assert.equal(version, "chinito-v18-audio");
+    assert.equal(version, "chinito-v19-vidas");
   });
 
   test("cuando se mira el precache, entonces ningún mp4 queda adentro y el fetch los pide siempre a la red", () => {

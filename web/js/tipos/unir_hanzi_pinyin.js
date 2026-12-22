@@ -1,13 +1,15 @@
 import { h, mezclar } from "/js/ui.js";
 import { hablar } from "/js/tts.js";
+import { resultadoDe } from "/js/nucleo/aciertos.js";
 
 // Tocás un hanzi y después su pinyin. Si está bien, quedan en verde.
+// Cada par cuenta como acierto solo si el primer intento de ese hanzi fue el pinyin correcto.
 export function render(ej, cont, onResponder) {
   const pares = ej.opciones;
   const colH = h("div", { class: "col" }),
     colP = h("div", { class: "col" });
+  const primerIntento = new Map();
   let selHz = null,
-    errores = 0,
     hechos = 0;
   const btnsH = mezclar(pares).map((p) => {
     const b = h(
@@ -44,19 +46,31 @@ export function render(ej, cont, onResponder) {
   function elegirP(b, pinyin) {
     if (!selHz || b.disabled) return;
     const bh = btnsH.find((x) => x.dataset.hanzi === selHz);
-    if (ej.respuesta[selHz] === pinyin) {
+    const acerto = ej.respuesta[selHz] === pinyin;
+    if (!primerIntento.has(selHz)) primerIntento.set(selHz, acerto);
+    if (acerto) {
       bh.classList.replace("sel", "ok");
       b.classList.add("ok");
       bh.disabled = b.disabled = true;
       hechos++;
       selHz = null;
-      if (hechos === pares.length)
+      if (hechos === pares.length) {
+        let aciertos = 0;
+        for (const par of pares) if (primerIntento.get(par.hanzi)) aciertos++;
+        const resultado = resultadoDe(aciertos, pares.length);
         onResponder(
-          errores === 0,
-          errores ? "Completaste con " + errores + " error(es)." : null,
+          resultado.aprobado,
+          resultado.perfecto
+            ? null
+            : "Acertaste " +
+                aciertos +
+                " de " +
+                pares.length +
+                " al primer intento.",
+          { aciertos, total: pares.length },
         );
+      }
     } else {
-      errores++;
       b.classList.add("mal");
       setTimeout(() => b.classList.remove("mal"), 500);
     }

@@ -49,6 +49,13 @@ Todo cambio de interfaz respeta esto:
 - El área táctil mide al menos 44 px. Nada se desborda en 320 px de ancho.
 - Respetar `prefers-reduced-motion`.
 
+## Ejercicios multi-ítem
+
+Los tipos con varios ítems son `comprension_lectora` (preguntas del párrafo) y `unir_hanzi_pinyin` (pares hanzi-pinyin). No hay otro tipo multi-ítem.
+
+1. **Vidas.** Solo se pierde una vida si se acierta menos del 50 % de los ítems (`aciertos * 2 < total`). Con 3 ítems, 1/3 pierde y 2/3 no; con 4, 1/4 pierde y 2/4 no; con 5, 2/5 pierde y 3/5 no. En un ejercicio de un solo ítem (`opcion_multiple`, `escuchar_elegir`, `ordenar_oracion`) el fallo sigue costando una vida. En `unir_hanzi_pinyin` cada par cuenta como acierto solo si el primer intento de ese hanzi fue el pinyin correcto. Si el jugador acierta al menos la mitad pero no todo, el feedback dice cuántos ítems acertó y que no pierde vida. Lecciones, práctica, exámenes y videos usan la misma cuenta.
+2. **Cantidad.** `POST /ejercicios` y `POST /videos/<id>/ejercicios` exigen de 3 a 5 preguntas en `comprension_lectora` (`opciones.preguntas` y `respuesta` del mismo largo) y de 3 a 5 pares en `unir_hanzi_pinyin`. Fuera de ese rango responden 400. El generador de respaldo de videos no arma esos tipos si no llega a 3 ítems, y nunca pasa de 5.
+
 ## Pruebas y entrega
 
 - **Regla obligatoria.** Todo cambio de la aplicación, sea un desarrollo nuevo o una modificación, incluye pruebas unitarias (convención Dado / Cuando / Entonces) que validen el funcionamiento. Hay que revisar que esas pruebas existan y que `npm run ci` pase en verde antes de pedir el merge.

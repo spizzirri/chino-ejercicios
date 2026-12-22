@@ -25,6 +25,7 @@ import { hablar } from "/js/tts.js";
 import { irA } from "/js/nucleo/router.js";
 import { crearBus, emitir } from "/js/nucleo/eventos.js";
 import { crearMascota, escucharRespuestas } from "/js/nucleo/mascota.js";
+import { avisoParcial, leerResultado } from "/js/nucleo/aciertos.js";
 import { h, mezclar, NOMBRES_TIPO } from "/js/ui.js";
 import {
   armarNodos,
@@ -449,11 +450,12 @@ function vistaJuego(ronda, ctx = {}) {
     mod.render(
       ej,
       cuerpo,
-      (ok, detalle) => {
+      (ok, detalle, extra) => {
         if (respondido) return;
         respondido = true;
-        registrar(ej, ok);
-        if (ok) buenos++;
+        const resultado = leerResultado(ok, extra);
+        registrar(ej, resultado.aprobado);
+        if (resultado.aprobado) buenos++;
         else {
           vidas.fallar();
           vidasEl.textContent = corazones(vidas);
@@ -463,9 +465,11 @@ function vistaJuego(ronda, ctx = {}) {
           );
           vidasEl.classList.add("pierde");
         }
-        resultados.push({ ej, ok });
-        emitir(busJuego, "respuesta-registrada", { acierto: ok });
-        const aviso = !ok
+        resultados.push({ ej, ok: resultado.aprobado });
+        emitir(busJuego, "respuesta-registrada", {
+          acierto: resultado.aprobado,
+        });
+        const aviso = resultado.pierdeVida
           ? vidas.sinVidas
             ? esExamen
               ? "💔 Segundo fallo: se terminó el examen."
@@ -473,12 +477,17 @@ function vistaJuego(ronda, ctx = {}) {
             : esExamen
               ? "⚠️ Te queda 1 vida (un fallo más y se termina el examen)"
               : "Perdiste una vida: te quedan " + vidas.vidas + "."
-          : null;
+          : avisoParcial(resultado, { conVidas: true });
+        const titulo = resultado.perfecto
+          ? "¡Bien! 很好!"
+          : resultado.aprobado
+            ? "Bien a medias"
+            : "Casi…";
         pie.append(
           h(
             "div",
-            { class: "feedback " + (ok ? "ok" : "mal") },
-            ok ? "¡Bien! 很好!" : "Casi…",
+            { class: "feedback " + (resultado.aprobado ? "ok" : "mal") },
+            titulo,
             detalle ? h("p", {}, detalle) : null,
             ej.explicacion ? h("p", {}, ej.explicacion) : null,
             aviso ? h("p", { class: "aviso-vida" }, aviso) : null,

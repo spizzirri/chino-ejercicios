@@ -93,11 +93,11 @@ function validar(e) {
     case "unir_hanzi_pinyin": {
       const ok =
         Array.isArray(o) &&
-        o.length >= 2 &&
-        o.length <= 6 &&
+        o.length >= 3 &&
+        o.length <= 5 &&
         o.every((p) => p && esTexto(p.hanzi) && esTexto(p.pinyin));
       if (!ok) {
-        err.push("opciones debe ser un array de 2 a 6 pares { hanzi, pinyin }");
+        err.push("opciones debe ser un array de 3 a 5 pares { hanzi, pinyin }");
         break;
       }
       if (new Set(o.map((p) => p.hanzi)).size !== o.length)
@@ -162,8 +162,8 @@ function validar(e) {
           );
       }
       const ps = o.preguntas;
-      if (!Array.isArray(ps) || ps.length < 1 || ps.length > 5) {
-        err.push("opciones.preguntas debe tener de 1 a 5 preguntas");
+      if (!Array.isArray(ps) || ps.length < 3 || ps.length > 5) {
+        err.push("opciones.preguntas debe tener de 3 a 5 preguntas");
         break;
       }
       ps.forEach((p, i) => {
