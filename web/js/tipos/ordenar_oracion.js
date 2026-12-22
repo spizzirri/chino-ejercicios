@@ -208,6 +208,7 @@ export function render(ej, cont, onResponder, opts = {}) {
     onResponder(
       ok,
       ok ? null : "El orden correcto es: " + ej.respuesta.join(" "),
+      { aciertos: ok ? 1 : 0, total: 1 },
     );
   }
 }

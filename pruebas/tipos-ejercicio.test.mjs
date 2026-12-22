@@ -66,6 +66,13 @@ function boton(cont, texto) {
   );
 }
 
+function responderPregunta(cont, indice, texto) {
+  const bloque = cont.querySelectorAll(".pregunta")[indice];
+  [...bloque.querySelectorAll("button")]
+    .find((b) => b.textContent === texto)
+    .click();
+}
+
 describe("Dado una lectura con pinyin por línea", () => {
   const ejercicio = {
     unidad: 1,
@@ -86,9 +93,10 @@ describe("Dado una lectura con pinyin por línea", () => {
           opciones: ["un estudiante", "un profesor"],
         },
         { pregunta: "¿Es profesor?", opciones: ["sí", "no"] },
+        { pregunta: "¿Saluda?", opciones: ["sí", "no"] },
       ],
     },
-    respuesta: ["un estudiante", "no"],
+    respuesta: ["un estudiante", "no", "sí"],
   };
 
   test("cuando se muestran y se ocultan el pinyin, entonces el botón cambia de rótulo", () => {
@@ -125,13 +133,14 @@ describe("Dado una lectura con pinyin por línea", () => {
     // Cuando
     boton(cont, "Escuchar párrafo").click();
     boton(cont, "Más lento").click();
-    boton(cont, "un estudiante").click();
-    boton(cont, "no").click();
+    responderPregunta(cont, 0, "un estudiante");
+    responderPregunta(cont, 1, "no");
+    responderPregunta(cont, 2, "sí");
 
     // Entonces
     assert.equal(cont.querySelector(".linea-es").hidden, false);
     assert.deepEqual(resultados, [
-      { ok: true, detalle: "2 de 2 preguntas bien." },
+      { ok: true, detalle: "3 de 3 preguntas bien." },
     ]);
     assert.deepEqual(tocados, [{ tag: "SPAN", texto: "我是学生。" }]);
     assert.equal(dichos.includes("我是学生。"), true);
@@ -146,14 +155,15 @@ describe("Dado una lectura con pinyin por línea", () => {
     );
 
     // Cuando
-    boton(cont, "un profesor").click();
-    boton(cont, "sí").click();
+    responderPregunta(cont, 0, "un profesor");
+    responderPregunta(cont, 1, "sí");
+    responderPregunta(cont, 2, "no");
 
     // Entonces
     assert.equal(cont.querySelector("button.ok").textContent, "un estudiante");
     assert.equal(cont.querySelector("button.mal").textContent, "un profesor");
     assert.deepEqual(resultados, [
-      { ok: false, detalle: "0 de 2 preguntas bien." },
+      { ok: false, detalle: "0 de 3 preguntas bien." },
     ]);
   });
 });
@@ -238,11 +248,12 @@ describe("Dado unir hanzi y pinyin", () => {
     opciones: [
       { hanzi: "你", pinyin: "nǐ" },
       { hanzi: "好", pinyin: "hǎo" },
+      { hanzi: "我", pinyin: "wǒ" },
     ],
-    respuesta: { 你: "nǐ", 好: "hǎo" },
+    respuesta: { 你: "nǐ", 好: "hǎo", 我: "wǒ" },
   };
 
-  test("cuando se empareja mal y después bien, entonces el resultado cuenta el error", async () => {
+  test("cuando se empareja mal y después bien, entonces el resultado cuenta el primer intento", async () => {
     // Dado
     const cont = caja();
     const resultados = [];
@@ -258,13 +269,15 @@ describe("Dado unir hanzi y pinyin", () => {
     boton(cont, "nǐ").click();
     boton(cont, "好").click();
     boton(cont, "hǎo").click();
+    boton(cont, "我").click();
+    boton(cont, "wǒ").click();
 
     // Entonces
     assert.equal(mal, true);
     assert.equal(cont.querySelector("button.mal"), null);
-    assert.equal(resultados.length, 1);
-    assert.equal(resultados[0].ok, false);
-    assert.equal(resultados[0].detalle.includes("1 error"), true);
+    assert.deepEqual(resultados, [
+      { ok: true, detalle: "Acertaste 2 de 3 al primer intento." },
+    ]);
   });
 
   test("cuando se empareja todo bien de entrada, entonces no hay mensaje de error", () => {
@@ -280,6 +293,8 @@ describe("Dado unir hanzi y pinyin", () => {
     boton(cont, "nǐ").click();
     boton(cont, "好").click();
     boton(cont, "hǎo").click();
+    boton(cont, "我").click();
+    boton(cont, "wǒ").click();
     boton(cont, "nǐ").click();
 
     // Entonces
@@ -423,4 +438,125 @@ describe("Dado ordenar una oración con una ficha de más", () => {
     // Entonces
     assert.deepEqual(orden, ["我", "是"]);
   });
+});
+
+function lecturaDe(total) {
+  const preguntas = [];
+  const respuesta = [];
+  for (let i = 0; i < total; i++) {
+    preguntas.push({
+      pregunta: "Pregunta " + (i + 1),
+      opciones: ["sí", "no"],
+    });
+    respuesta.push("sí");
+  }
+  return {
+    audio: "你好",
+    opciones: { texto: "你好。", preguntas },
+    respuesta,
+  };
+}
+
+function unirDe(total) {
+  const pares = [
+    { hanzi: "你", pinyin: "nǐ" },
+    { hanzi: "好", pinyin: "hǎo" },
+    { hanzi: "我", pinyin: "wǒ" },
+    { hanzi: "他", pinyin: "tā" },
+    { hanzi: "她", pinyin: "nǐmen" },
+  ].slice(0, total);
+  return {
+    opciones: pares,
+    respuesta: Object.fromEntries(pares.map((p) => [p.hanzi, p.pinyin])),
+  };
+}
+
+function botonExacto(cont, texto) {
+  return [...cont.querySelectorAll("button")].find(
+    (b) => b.textContent === texto && !b.disabled,
+  );
+}
+
+async function fallarPrimerosUnir(cont, ejercicio, fallos) {
+  for (let i = 0; i < ejercicio.opciones.length; i++) {
+    const par = ejercicio.opciones[i];
+    botonExacto(cont, par.hanzi).click();
+    if (i < fallos) {
+      const otro = ejercicio.opciones[(i + 1) % ejercicio.opciones.length];
+      botonExacto(cont, otro.pinyin).click();
+      await new Promise((r) => setTimeout(r, 520));
+    }
+    botonExacto(cont, par.pinyin).click();
+  }
+}
+
+const BORDES_LECTURA = [
+  { total: 3, aciertos: 1, ok: false },
+  { total: 3, aciertos: 2, ok: true },
+  { total: 4, aciertos: 1, ok: false },
+  { total: 4, aciertos: 2, ok: true },
+  { total: 5, aciertos: 2, ok: false },
+  { total: 5, aciertos: 3, ok: true },
+];
+
+describe("Dado una lectura con varios ítems", () => {
+  for (const fila of BORDES_LECTURA) {
+    test(`cuando acierta ${fila.aciertos} de ${fila.total}, entonces ${fila.ok ? "aprueba" : "no aprueba"}`, () => {
+      // Dado
+      const ejercicio = lecturaDe(fila.total);
+      const cont = caja();
+      const resultados = [];
+      renderLectura(ejercicio, cont, (ok, detalle, extra) =>
+        resultados.push({ ok, detalle, extra }),
+      );
+
+      // Cuando
+      for (let i = 0; i < fila.total; i++) {
+        const quiere = i < fila.aciertos ? "sí" : "no";
+        responderPregunta(cont, i, quiere);
+      }
+
+      // Entonces
+      assert.deepEqual(resultados, [
+        {
+          ok: fila.ok,
+          detalle: fila.aciertos + " de " + fila.total + " preguntas bien.",
+          extra: { aciertos: fila.aciertos, total: fila.total },
+        },
+      ]);
+    });
+  }
+});
+
+describe("Dado un unir con varios ítems", () => {
+  for (const fila of BORDES_LECTURA) {
+    test(`cuando acierta ${fila.aciertos} de ${fila.total} al primer intento, entonces ${fila.ok ? "aprueba" : "no aprueba"}`, async () => {
+      // Dado
+      const ejercicio = unirDe(fila.total);
+      const cont = caja();
+      const resultados = [];
+      renderUnir(ejercicio, cont, (ok, detalle, extra) =>
+        resultados.push({ ok, detalle, extra }),
+      );
+
+      // Cuando
+      await fallarPrimerosUnir(cont, ejercicio, fila.total - fila.aciertos);
+
+      // Entonces
+      assert.deepEqual(resultados, [
+        {
+          ok: fila.ok,
+          detalle:
+            fila.aciertos === fila.total
+              ? null
+              : "Acertaste " +
+                fila.aciertos +
+                " de " +
+                fila.total +
+                " al primer intento.",
+          extra: { aciertos: fila.aciertos, total: fila.total },
+        },
+      ]);
+    });
+  }
 });

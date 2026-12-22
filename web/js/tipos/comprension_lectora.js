@@ -1,6 +1,7 @@
 import { h, mezclar } from "/js/ui.js";
 import { hablar, hayTTS } from "/js/tts.js";
 import { lineasDe, colorear } from "/js/lineas.js";
+import { resultadoDe } from "/js/nucleo/aciertos.js";
 
 // Comprensión lectora: párrafo en hanzi grande, un turno por línea y un color por hablante (la narración va en el color normal),
 // pinyin oculto (se muestra a pedido, también por línea), audio normal y lento, y preguntas con corrección inmediata.
@@ -118,9 +119,11 @@ export function render(ej, cont, onResponder, opts = {}) {
       if (ok) buenas++;
       if (respondidas === preguntas.length) {
         for (const t of traducciones) t.hidden = false; // recién ahora: la traducción línea por línea
+        const resultado = resultadoDe(buenas, preguntas.length);
         onResponder(
-          buenas === preguntas.length,
+          resultado.aprobado,
           buenas + " de " + preguntas.length + " preguntas bien.",
+          { aciertos: buenas, total: preguntas.length },
         );
       }
     }

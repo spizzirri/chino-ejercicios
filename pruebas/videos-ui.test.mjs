@@ -417,6 +417,58 @@ describe("Dado los ejercicios de un video", () => {
       { intentos: 1, aciertos: 1, ultimo: "ok" },
     );
   });
+
+  test("cuando una lectura acierta 2 de 3, entonces cuenta como bien y muestra el parcial", async () => {
+    // Dado
+    limpiar();
+    responder("/videos/unidades-01-07/ejercicios", {
+      ejercicios: [
+        {
+          id: "vid-cl",
+          tipo: "comprension_lectora",
+          consigna: "Leé",
+          audio: "我是学生。",
+          opciones: {
+            texto: "我是学生。",
+            preguntas: [
+              { pregunta: "¿Quién?", opciones: ["estudiante", "profesor"] },
+              { pregunta: "¿Estudia?", opciones: ["sí", "no"] },
+              { pregunta: "¿Es profe?", opciones: ["sí", "no"] },
+            ],
+          },
+          respuesta: ["estudiante", "sí", "no"],
+        },
+      ],
+    });
+    const cont = document.createElement("div");
+    await montarEjercicios(cont, { id: "unidades-01-07", vigente: () => true });
+
+    // Cuando
+    const preguntas = [...cont.querySelectorAll(".pregunta")];
+    [...preguntas[0].querySelectorAll("button")]
+      .find((b) => b.textContent === "estudiante")
+      .click();
+    [...preguntas[1].querySelectorAll("button")]
+      .find((b) => b.textContent === "sí")
+      .click();
+    [...preguntas[2].querySelectorAll("button")]
+      .find((b) => b.textContent === "sí")
+      .click();
+    const feedback = cont.querySelector(".feedback").textContent;
+    [...cont.querySelectorAll("button")]
+      .find((b) => b.textContent === "Ver resultado")
+      .click();
+
+    // Entonces
+    assert.equal(feedback.includes("Acertaste 2 de 3."), true);
+    assert.equal(cont.querySelector("h2").textContent, "1 de 1 bien");
+    assert.deepEqual(
+      JSON.parse(w.localStorage.getItem("chinito.videos.progreso.v1"))[
+        "unidades-01-07"
+      ].ejercicios["vid-cl"],
+      { intentos: 1, aciertos: 1, ultimo: "ok" },
+    );
+  });
 });
 
 describe("Dado el repositorio de videos", () => {

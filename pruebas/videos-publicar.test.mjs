@@ -24,8 +24,9 @@ const UNIR = {
   opciones: [
     { hanzi: "你", pinyin: "nǐ" },
     { hanzi: "好", pinyin: "hǎo" },
+    { hanzi: "我", pinyin: "wǒ" },
   ],
-  respuesta: { 你: "nǐ", 好: "hǎo" },
+  respuesta: { 你: "nǐ", 好: "hǎo", 我: "wǒ" },
 };
 
 const ORDENAR = {
@@ -52,9 +53,13 @@ const LECTURA = {
   audio: "你好",
   opciones: {
     texto: "你好",
-    preguntas: [{ pregunta: "¿Qué?", opciones: ["hola", "chao"] }],
+    preguntas: [
+      { pregunta: "¿Qué?", opciones: ["hola", "chao"] },
+      { pregunta: "¿Saluda?", opciones: ["sí", "no"] },
+      { pregunta: "¿Hay alguien?", opciones: ["sí", "no"] },
+    ],
   },
-  respuesta: ["hola"],
+  respuesta: ["hola", "sí", "sí"],
 };
 
 const CASOS = [
@@ -141,7 +146,7 @@ const CASOS = [
   {
     rotulo: "unir sin pares",
     ejercicio: { ...UNIR, opciones: ["你", "好"] },
-    errores: ["opciones debe ser un array de 2 a 6 pares { hanzi, pinyin }"],
+    errores: ["opciones debe ser un array de 3 a 5 pares { hanzi, pinyin }"],
   },
   {
     rotulo: "pinyin repetido",
@@ -150,8 +155,9 @@ const CASOS = [
       opciones: [
         { hanzi: "你", pinyin: "nǐ" },
         { hanzi: "好", pinyin: "nǐ" },
+        { hanzi: "我", pinyin: "wǒ" },
       ],
-      respuesta: { 你: "nǐ", 好: "nǐ" },
+      respuesta: { 你: "nǐ", 好: "nǐ", 我: "wǒ" },
     },
     errores: ["pinyin repetidos en opciones"],
   },
@@ -186,9 +192,13 @@ const CASOS = [
       ...LECTURA,
       opciones: {
         texto: "你好",
-        preguntas: [{ pregunta: "¿Qué?", opciones: ["a", "a"] }],
+        preguntas: [
+          { pregunta: "¿Qué?", opciones: ["a", "a"] },
+          { pregunta: "¿Saluda?", opciones: ["sí", "no"] },
+          { pregunta: "¿Hay alguien?", opciones: ["sí", "no"] },
+        ],
       },
-      respuesta: ["a"],
+      respuesta: ["a", "sí", "sí"],
     },
     errores: ["pregunta 1: necesita pregunta y 2 a 6 opciones distintas"],
   },
@@ -199,9 +209,13 @@ const CASOS = [
       opciones: {
         texto: "hola",
         lineas: [{ hablante: "Ana", hanzi: "otro" }],
-        preguntas: [{ pregunta: "¿Qué?", opciones: ["a", "b"] }],
+        preguntas: [
+          { pregunta: "¿Qué?", opciones: ["a", "b"] },
+          { pregunta: "¿Saluda?", opciones: ["sí", "no"] },
+          { pregunta: "¿Hay alguien?", opciones: ["sí", "no"] },
+        ],
       },
-      respuesta: ["a"],
+      respuesta: ["a", "sí", "sí"],
     },
     errores: ["opciones.lineas concatenadas deben reconstruir opciones.texto"],
   },
@@ -603,4 +617,62 @@ describe("Dado el POST de ejercicios de un video", () => {
       [{ id: "vid-1", video: "unidades-08-15" }],
     );
   });
+});
+
+function paresUnir(n) {
+  const base = [
+    { hanzi: "你", pinyin: "nǐ" },
+    { hanzi: "好", pinyin: "hǎo" },
+    { hanzi: "我", pinyin: "wǒ" },
+    { hanzi: "他", pinyin: "tā" },
+    { hanzi: "她", pinyin: "nǐmen" },
+    { hanzi: "您", pinyin: "nín" },
+  ].slice(0, n);
+  return {
+    ...UNIR,
+    opciones: base,
+    respuesta: Object.fromEntries(base.map((p) => [p.hanzi, p.pinyin])),
+  };
+}
+
+function lecturaCon(n) {
+  const preguntas = [];
+  const respuesta = [];
+  for (let i = 0; i < n; i++) {
+    preguntas.push({ pregunta: "Pregunta " + (i + 1), opciones: ["sí", "no"] });
+    respuesta.push("sí");
+  }
+  return {
+    ...LECTURA,
+    opciones: { texto: "你好", preguntas },
+    respuesta,
+  };
+}
+
+const RANGOS_VIDEO = [
+  { tipo: "unir", n: 2, status: 400 },
+  { tipo: "unir", n: 3, status: 201 },
+  { tipo: "unir", n: 5, status: 201 },
+  { tipo: "unir", n: 6, status: 400 },
+  { tipo: "lectura", n: 2, status: 400 },
+  { tipo: "lectura", n: 3, status: 201 },
+  { tipo: "lectura", n: 5, status: 201 },
+  { tipo: "lectura", n: 6, status: 400 },
+];
+
+describe("Dado el rango de 3 a 5 ítems en POST /videos/:id/ejercicios", () => {
+  for (const fila of RANGOS_VIDEO) {
+    test(`cuando ${fila.tipo} trae ${fila.n} ítems, entonces responde ${fila.status}`, async () => {
+      // Dado
+      const env = entorno(crearTabla());
+      const ejercicio =
+        fila.tipo === "unir" ? paresUnir(fila.n) : lecturaCon(fila.n);
+
+      // Cuando
+      const respuesta = await postear(env, { ejercicios: [ejercicio] });
+
+      // Entonces
+      assert.equal(respuesta.status, fila.status);
+    });
+  }
 });

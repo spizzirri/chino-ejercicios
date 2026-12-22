@@ -310,6 +310,8 @@ const rw = (f, out) =>
     path.join(tmp, out),
     fs.readFileSync(path.join(web, f), "utf8").replaceAll('"/js/', '"./'),
   );
+fs.mkdirSync(path.join(tmp, "nucleo"));
+rw("nucleo/aciertos.js", "nucleo/aciertos.js");
 rw("tipos/comprension_lectora.js", "lectora.js");
 rw("tipos/ordenar_oracion.js", "ordenar.js");
 const lectora = await import(path.join(tmp, "lectora.js")),

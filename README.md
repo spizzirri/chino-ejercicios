@@ -40,12 +40,13 @@ scripts/preparar-deploy.mjs  Respaldo manual de assets por API
 
 Campos comunes: `id` (opcional; si falta se genera un UUID, si existe se actualiza), `tipo`, `consigna`, `opciones`, `respuesta`, `tema`, `fecha` (`YYYY-MM-DD`), `explicacion` (opcional), `audio` (opcional, texto en chino para TTS).
 
-| tipo                | opciones                                       | respuesta                                        |
-| ------------------- | ---------------------------------------------- | ------------------------------------------------ |
-| `opcion_multiple`   | array de 2 a 6 strings                         | string, una de las opciones                      |
-| `unir_hanzi_pinyin` | array de 2 a 6 pares `{ "hanzi", "pinyin" }`   | objeto `{ hanzi: pinyin }` con los mismos pares  |
-| `ordenar_oracion`   | array de 2 a 12 tokens                         | array con los mismos tokens en el orden correcto |
-| `escuchar_elegir`   | array de 2 a 6 strings (+ `audio` obligatorio) | string, una de las opciones                      |
+| tipo                  | opciones                                       | respuesta                                        |
+| --------------------- | ---------------------------------------------- | ------------------------------------------------ |
+| `opcion_multiple`     | array de 2 a 6 strings                         | string, una de las opciones                      |
+| `unir_hanzi_pinyin`   | array de 3 a 5 pares `{ "hanzi", "pinyin" }`   | objeto `{ hanzi: pinyin }` con los mismos pares  |
+| `ordenar_oracion`     | array de 2 a 12 tokens                         | array con los mismos tokens en el orden correcto |
+| `escuchar_elegir`     | array de 2 a 6 strings (+ `audio` obligatorio) | string, una de las opciones                      |
+| `comprension_lectora` | `{ texto, preguntas }` con 3 a 5 preguntas     | array con la opción correcta de cada pregunta    |
 
 Ejemplos:
 

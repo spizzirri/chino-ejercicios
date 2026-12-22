@@ -1569,6 +1569,15 @@
             "No contestan",
             "Despidiéndose"
           ]
+        },
+        {
+          "pregunta": "¿Cómo saluda el profe al final?",
+          "opciones": [
+            "¡Hola, chicos!",
+            "Chau",
+            "Gracias",
+            "Perdón"
+          ]
         }
       ],
       "pinyin": "Wáng lǎoshī:“Dàjiā hǎo!” xuéshengmen:“Lǎoshī, nín hǎo!” Wáng lǎoshī:“Tóngxuémen hǎo!”",
@@ -1595,7 +1604,8 @@
     },
     "respuesta": [
       "El profe Wang",
-      "Con respeto, usando 您"
+      "Con respeto, usando 您",
+      "¡Hola, chicos!"
     ],
     "explicacion": "Traducción: Profe Wang: «¡Hola a todos!» Alumnos: «¡Hola, profe!» Profe Wang: «¡Hola, chicos!»",
     "tema": "Unidad 1 · AI小语，你好!",
@@ -1627,6 +1637,15 @@
             "Se saludan otra vez",
             "Se presentan",
             "Se piden perdón"
+          ]
+        },
+        {
+          "pregunta": "¿Quién habla primero?",
+          "opciones": [
+            "Xiaoyu",
+            "El profe Wang",
+            "Los alumnos",
+            "Nadie"
           ]
         }
       ],
@@ -1660,7 +1679,8 @@
     },
     "respuesta": [
       "Gracias",
-      "Se despiden"
+      "Se despiden",
+      "Xiaoyu"
     ],
     "explicacion": "Traducción: Xiaoyu: «¡Hola, profe Wang!» Profe: «¡Hola, Xiaoyu! ¡Gracias!» Xiaoyu: «De nada. ¡Chau, profe!» Profe: «¡Chau!»",
     "tema": "Unidad 1 · AI小语，你好!",
@@ -3278,13 +3298,23 @@
             "Es médico",
             "Sí, es profesor"
           ]
+        },
+        {
+          "pregunta": "¿A quién conoce?",
+          "opciones": [
+            "A Bai Jiayue",
+            "A Annie",
+            "Al profe",
+            "A nadie"
+          ]
         }
       ],
       "pinyin": "Wǒ jiào Lǐ Wén. Wǒ shì xuésheng, wǒ bú shì lǎoshī. Wǒ rènshi Bái Jiāyuè, wǒ hěn gāoxìng."
     },
     "respuesta": [
       "Li Wen",
-      "No, es alumno"
+      "No, es alumno",
+      "A Bai Jiayue"
     ],
     "explicacion": "Traducción: Me llamo Li Wen. Soy alumno, no soy profesor. Conozco a Bai Jiayue y estoy muy contento.",
     "tema": "Unidad 2 · 我叫李文",
@@ -3316,6 +3346,15 @@
             "Gracias",
             "No pasa nada",
             "Mucho gusto"
+          ]
+        },
+        {
+          "pregunta": "¿Quién pide perdón?",
+          "opciones": [
+            "Chen Tianzhong",
+            "Bai Jiayue",
+            "Annie",
+            "Li Wen"
           ]
         }
       ],
@@ -3349,7 +3388,8 @@
     },
     "respuesta": [
       "Con Annie",
-      "No pasa nada"
+      "No pasa nada",
+      "Chen Tianzhong"
     ],
     "explicacion": "Traducción: Chen: «¡Hola, Annie!» Bai: «No soy Annie, soy Bai Jiayue.» Chen: «¡Perdón!» Bai: «No pasa nada.»",
     "tema": "Unidad 2 · 我叫李文",
@@ -5016,13 +5056,23 @@
             "El profe Wang, que es chino",
             "Li Wen"
           ]
+        },
+        {
+          "pregunta": "¿De dónde es Li Wen?",
+          "opciones": [
+            "De China",
+            "De Francia",
+            "De Tailandia",
+            "No lo dice"
+          ]
         }
       ],
       "pinyin": "Wǒ jiào Lǐ Wén, wǒ shì Zhōngguórén. Bái Jiāyuè shì Fǎguórén. Wǒmen de Zhōngwén lǎoshī shì Wáng lǎoshī, tā yě shì Zhōngguórén."
     },
     "respuesta": [
       "De Francia",
-      "El profe Wang, que es chino"
+      "El profe Wang, que es chino",
+      "De China"
     ],
     "explicacion": "Traducción: Me llamo Li Wen, soy chino. Bai Jiayue es francesa. Nuestro profe de chino es el profe Wang; él también es chino.",
     "tema": "Unidad 3 · 我是中国人",
@@ -5055,13 +5105,23 @@
             "Sí, es chino",
             "No, es tailandés"
           ]
+        },
+        {
+          "pregunta": "¿Qué son ellos?",
+          "opciones": [
+            "Estudiantes",
+            "Profesores",
+            "Médicos",
+            "No lo dice"
+          ]
         }
       ],
       "pinyin": "Zhè shì Chén Tiānzhōng de nǚpéngyou. Tā bú shì Zhōngguórén, tā shì Tàiguórén. Chén Tiānzhōng yě shì Tàiguórén. Tāmen shì xuésheng."
     },
     "respuesta": [
       "De Tailandia",
-      "No, es tailandés"
+      "No, es tailandés",
+      "Estudiantes"
     ],
     "explicacion": "Traducción: Esta es la novia de Chen Tianzhong. No es china, es tailandesa. Chen Tianzhong también es tailandés. Son estudiantes.",
     "tema": "Unidad 3 · 我是中国人",
@@ -6724,13 +6784,23 @@
             "Veinte",
             "Diez"
           ]
+        },
+        {
+          "pregunta": "¿Tiene hermanos mayores?",
+          "opciones": [
+            "No",
+            "Sí, uno",
+            "Sí, dos",
+            "No lo dice"
+          ]
         }
       ],
       "pinyin": "Wǒ jiào Yáng Tónglè. Wǒ jiā yǒu sì kǒu rén: bàba, māma, mèimei hé wǒ. Wǒ méi yǒu gēge. Wǒ mèimei jīnnián shí'èr suì."
     },
     "respuesta": [
       "Cuatro",
-      "Doce"
+      "Doce",
+      "No"
     ],
     "explicacion": "Traducción: Me llamo Yang Tongle. En mi familia somos cuatro: papá, mamá, mi hermana menor y yo. No tengo hermanos mayores. Mi hermana tiene doce años.",
     "tema": "Unidad 4 · 我有两个孩子",
@@ -6763,13 +6833,23 @@
             "Doce",
             "Cinco"
           ]
+        },
+        {
+          "pregunta": "¿Cuántos años tiene el hijo?",
+          "opciones": [
+            "Cinco",
+            "Doce",
+            "Veinte",
+            "Dos"
+          ]
         }
       ],
       "pinyin": "Wáng Yīxuě yǒu liǎng ge háizi, yí ge érzi, yí ge nǚ'ér. Tā nǚ'ér jīnnián shí'èr suì, tā érzi jīnnián wǔ suì. Wáng Yīxuě de jiějie shì lǎoshī, tā yǒu èrshí gè xuésheng."
     },
     "respuesta": [
       "Dos: un hijo y una hija",
-      "Veinte"
+      "Veinte",
+      "Cinco"
     ],
     "explicacion": "Traducción: Wang Yixue tiene dos hijos, un varón y una nena. La hija tiene 12 y el hijo 5. Su hermana mayor es profe y tiene veinte alumnos.",
     "tema": "Unidad 4 · 我有两个孩子",
@@ -8408,13 +8488,23 @@
             "Arroz",
             "Nada"
           ]
+        },
+        {
+          "pregunta": "¿Qué hace mañana?",
+          "opciones": [
+            "Trabaja",
+            "Descansa",
+            "Cocina fideos",
+            "Va al súper"
+          ]
         }
       ],
       "pinyin": "Jīntiān wǔ yuè shí hào, xīngqīrì. Jīntiān wǒ bú shàngbān, wǒ xiūxi. Wǒ huì zuò fàn, wǒ zuò miàntiáor. Míngtiān xīngqī yī, wǒ shàngbān."
     },
     "respuesta": [
       "Domingo",
-      "Fideos"
+      "Fideos",
+      "Trabaja"
     ],
     "explicacion": "Traducción: Hoy es 10 de mayo, domingo. Hoy no trabajo, descanso. Sé cocinar: hago fideos. Mañana es lunes y trabajo.",
     "tema": "Unidad 5 · 今天我休息",
@@ -8447,13 +8537,23 @@
             "Solo arroz",
             "Solo fideos"
           ]
+        },
+        {
+          "pregunta": "¿Cuándo cocina también?",
+          "opciones": [
+            "Los domingos",
+            "Los lunes",
+            "Nunca",
+            "Solo de noche"
+          ]
         }
       ],
       "pinyin": "Yáng Tónglè yǒu yí ge xīn diànnǎo. Tā hěn xǐhuan tā, tā hěn hǎokàn. Yáng Tónglè huì zuò jiǎozi, yě huì zuò yìxiē cài. Xīngqītiān tā yě zuò fàn."
     },
     "respuesta": [
       "Una computadora",
-      "Dumplings y algunos platos"
+      "Dumplings y algunos platos",
+      "Los domingos"
     ],
     "explicacion": "Traducción: Yang Tongle tiene una computadora nueva. Le gusta mucho, es linda. Sabe hacer dumplings y algunos platos. Los domingos también cocina.",
     "tema": "Unidad 5 · 今天我休息",
@@ -10150,13 +10250,23 @@
             "Nada",
             "Leche"
           ]
+        },
+        {
+          "pregunta": "¿Adónde quieren ir mañana?",
+          "opciones": [
+            "Al súper",
+            "Al cine",
+            "Al hospital",
+            "A la escuela"
+          ]
         }
       ],
       "pinyin": "Míngtiān Bái Jiāyuè xiǎng qù chāoshì mǎi dōngxi. Tā xiǎng mǎi xiē niúnǎi. Chén Tiānzhōng yě xiǎng qù chāoshì, tā xiǎng mǎi miàntiáor."
     },
     "respuesta": [
       "Leche",
-      "Fideos"
+      "Fideos",
+      "Al súper"
     ],
     "explicacion": "Traducción: Mañana Bai Jiayue quiere ir al súper a comprar cosas: un poco de leche. Chen Tianzhong también quiere ir: quiere comprar fideos.",
     "tema": "Unidad 6 · 你的手机号是多少?",
@@ -10189,13 +10299,23 @@
             "En avión",
             "En tren"
           ]
+        },
+        {
+          "pregunta": "¿Qué quiere comer Liu Xiaoxue?",
+          "opciones": [
+            "Baozi",
+            "Arroz",
+            "Fideos",
+            "Dumplings"
+          ]
         }
       ],
       "pinyin": "Xīngqītiān Liú Míng yì jiā rén qù Xī'ān Fàndiàn chī wǎnfàn. Nàbiān de bāozi fēicháng hǎochī. Liú Xiǎoxuě xiǎng chī bāozi, Liú Xiǎomíng bù xiǎng chī bāozi, tā xiǎng chī mǐfàn. Tāmen zuò chūzūchē qù."
     },
     "respuesta": [
       "Arroz",
-      "En taxi"
+      "En taxi",
+      "Baozi"
     ],
     "explicacion": "Traducción: El domingo la familia de Liu Ming va a cenar al restaurante Xi'an. Los baozi de ahí son riquísimos. Liu Xiaoxue quiere baozi; Liu Xiaoming no, quiere arroz. Van en taxi.",
     "tema": "Unidad 6 · 你的手机号是多少?",
@@ -11870,13 +11990,23 @@
             "Con Annie",
             "Con nadie"
           ]
+        },
+        {
+          "pregunta": "¿Qué hora es ahora?",
+          "opciones": [
+            "Las 9 de la mañana",
+            "Las 10:10",
+            "Las 2 de la tarde",
+            "Las 4:30"
+          ]
         }
       ],
       "pinyin": "Xiànzài shàngwǔ jiǔ diǎn. Bái Jiāyuè shí diǎn shí fēn yǒu kè. Xiàwǔ liǎng diǎn tā hé Ānní jiàn."
     },
     "respuesta": [
       "A las 10:10",
-      "Con Annie"
+      "Con Annie",
+      "Las 9 de la mañana"
     ],
     "explicacion": "Traducción: Son las 9 de la mañana. Bai Jiayue tiene clase a las 10:10. A las 2 de la tarde se ve con Annie.",
     "tema": "Unidad 7 · 我晚上六点半下班",
@@ -11909,13 +12039,23 @@
             "A las 4:30",
             "A las 10:10"
           ]
+        },
+        {
+          "pregunta": "¿Por qué Bai Jiayue no quiere ir?",
+          "opciones": [
+            "Tiene cosas que hacer",
+            "Está enferma",
+            "No le gusta el cine",
+            "Trabaja"
+          ]
         }
       ],
       "pinyin": "Lǐ Wén xiàwǔ xiǎng qù diànyǐngyuàn kàn diànyǐng. Bái Jiāyuè xiàwǔ yǒu shì, bù xiǎng qù. Tā míngtiān xiàwǔ liǎng diǎn hái shàng kè ne, sì diǎn bàn xià kè."
     },
     "respuesta": [
       "Ir al cine",
-      "A las 4:30"
+      "A las 4:30",
+      "Tiene cosas que hacer"
     ],
     "explicacion": "Traducción: Li Wen quiere ir al cine a la tarde. Bai Jiayue tiene cosas que hacer y no quiere ir. Mañana a las 2 todavía tiene clase y sale a las 4:30.",
     "tema": "Unidad 7 · 我晚上六点半下班",
@@ -11948,6 +12088,15 @@
             "No va",
             "A las diez"
           ]
+        },
+        {
+          "pregunta": "¿Dónde está Liu Ming?",
+          "opciones": [
+            "En casa",
+            "En el negocio",
+            "En el trabajo",
+            "En el súper"
+          ]
         }
       ],
       "pinyin": "Wáng Yīxuě wǎnshang liù diǎn bàn xiàbān. Liú Míng zài jiā li. Wáng Yīxuě:“Nǐ qù diàn li mǎi xiē cài ba.” Liú Míng:“Hǎo, wǒ shí fēnzhōng hòu qù.”",
@@ -11974,7 +12123,8 @@
     },
     "respuesta": [
       "A las 18:30",
-      "En diez minutos"
+      "En diez minutos",
+      "En casa"
     ],
     "explicacion": "Traducción: Wang Yixue sale del trabajo a las 18:30. Liu Ming está en casa. Ella le dice: «Andá al negocio a comprar verduras». Él: «Bueno, voy en diez minutos».",
     "tema": "Unidad 7 · 我晚上六点半下班",
@@ -13633,6 +13783,15 @@
             "Que es de él",
             "Que es muy lindo"
           ]
+        },
+        {
+          "pregunta": "¿En casa de quién están?",
+          "opciones": [
+            "De Wang Yifei",
+            "De Li Wen",
+            "De Chen Tianzhong",
+            "De Bai Jiayue"
+          ]
         }
       ],
       "pinyin": "Bái Jiāyuè hé Chén Tiānzhōng zài Wáng Yīfēi jiā. Fángjiān wài yǒu yì zhī xiǎomāo. Xiǎomāo zài zhuōzi xià. Chén Tiānzhōng:“Zhè zhī xiǎomāo zhēn piàoliang!”",
@@ -13653,7 +13812,8 @@
     },
     "respuesta": [
       "Debajo de la mesa",
-      "Que es muy lindo"
+      "Que es muy lindo",
+      "De Wang Yifei"
     ],
     "explicacion": "Traducción: Bai Jiayue y Chen Tianzhong están en la casa de Wang Yifei. Afuera de la habitación hay un gatito, debajo de la mesa. Chen dice: «¡Qué lindo este gatito!»",
     "tema": "Unidad 8 · 我爸爸也在医院工作",
@@ -13686,13 +13846,23 @@
             "En casa",
             "En un restaurante"
           ]
+        },
+        {
+          "pregunta": "¿A qué hora puede llegar Li Wen?",
+          "opciones": [
+            "A las 2",
+            "Al mediodía",
+            "A las 4",
+            "A las 10"
+          ]
         }
       ],
       "pinyin": "Bái Jiāyuè hé Lǐ Wén xiàwǔ zài xuéxiào shūdiàn qián jiàn. Lǐ Wén zhōngwǔ zài xuéxiào chī wǔfàn, xiàwǔ liǎng diǎn néng dào."
     },
     "respuesta": [
       "Frente a la librería de la escuela",
-      "En la escuela"
+      "En la escuela",
+      "A las 2"
     ],
     "explicacion": "Traducción: Bai Jiayue y Li Wen se ven a la tarde frente a la librería de la escuela. Li Wen almuerza en la escuela y puede llegar a las 2.",
     "tema": "Unidad 8 · 我爸爸也在医院工作",
@@ -13725,13 +13895,23 @@
             "El papá del doctor Hu",
             "Nadie"
           ]
+        },
+        {
+          "pregunta": "¿Cómo están los médicos?",
+          "opciones": [
+            "Muy ocupados",
+            "De vacaciones",
+            "En casa",
+            "Poco ocupados"
+          ]
         }
       ],
       "pinyin": "Liú Míng shì yīshēng, tā zài dà yīyuàn gōngzuò. Dà yīyuàn bìngrén duō, yīshēng fēicháng máng. Hú yīshēng de bàba yě shì yīshēng, tā yě zài yīyuàn gōngzuò."
     },
     "respuesta": [
       "En un hospital grande",
-      "El papá del doctor Hu"
+      "El papá del doctor Hu",
+      "Muy ocupados"
     ],
     "explicacion": "Traducción: Liu Ming es médico y trabaja en un hospital grande. Hay muchos pacientes y los médicos están muy ocupados. El papá del doctor Hu también es médico.",
     "tema": "Unidad 8 · 我爸爸也在医院工作",
@@ -15394,13 +15574,23 @@
             "A las nueve",
             "A las cinco"
           ]
+        },
+        {
+          "pregunta": "¿Quiénes van al cine?",
+          "opciones": [
+            "Li Wen y Bai Jiayue",
+            "Chen y Annie",
+            "El profe",
+            "Nadie"
+          ]
         }
       ],
       "pinyin": "Xuéxiào qiánbian yǒu yì jiā diànyǐngyuàn. Lǐ Wén hé Bái Jiāyuè wǎnshang qù nàge diànyǐngyuàn kàn diànyǐng. Tāmen qī diǎn zài diànyǐngyuàn wàibian jiàn."
     },
     "respuesta": [
       "Un cine",
-      "A las siete"
+      "A las siete",
+      "Li Wen y Bai Jiayue"
     ],
     "explicacion": "Traducción: Delante de la escuela hay un cine. Li Wen y Bai Jiayue van a la noche. Se ven a las 7 afuera del cine.",
     "tema": "Unidad 9 · 我明天上午在学校学习",
@@ -15433,13 +15623,23 @@
             "El tercero",
             "No dice"
           ]
+        },
+        {
+          "pregunta": "¿Dónde está el libro?",
+          "opciones": [
+            "Sobre la silla",
+            "Sobre la mesa",
+            "En la escuela",
+            "Debajo de la silla"
+          ]
         }
       ],
       "pinyin": "Yǐzi shàng yǒu yì běn Zhōngwén shū. Nà shì Chén Tiānzhōng de shū, shì tā de dì-èr běn Zhōngwén shū. Chén Tiānzhōng míngtiān shàngwǔ zài xuéxiào xuéxí."
     },
     "respuesta": [
       "De Chen Tianzhong",
-      "El segundo"
+      "El segundo",
+      "Sobre la silla"
     ],
     "explicacion": "Traducción: Sobre la silla hay un libro de chino. Es de Chen Tianzhong, su segundo libro de chino. Mañana a la mañana estudia en la escuela.",
     "tema": "Unidad 9 · 我明天上午在学校学习",
@@ -15472,13 +15672,23 @@
             "Con sus hijos y el perrito",
             "Con nadie"
           ]
+        },
+        {
+          "pregunta": "¿Qué hace Yang Tongle de día?",
+          "opciones": [
+            "Lee en casa",
+            "Canta",
+            "Cocina",
+            "Trabaja"
+          ]
         }
       ],
       "pinyin": "Míngtiān xīngqīliù. Yáng Tónglè báitiān zài jiā li dú shū, wǎnshang hé péngyoumen qù wàibian chàng gē. Wáng Yīxuě zài jiā li zuò fàn, kàn diànshì, hé háizi men, xiǎogǒu wán."
     },
     "respuesta": [
       "Va a cantar con amigos",
-      "Con sus hijos y el perrito"
+      "Con sus hijos y el perrito",
+      "Lee en casa"
     ],
     "explicacion": "Traducción: Mañana es sábado. Yang Tongle de día lee en casa y a la noche sale a cantar con amigos. Wang Yixue cocina, mira tele y juega con los chicos y el perrito.",
     "tema": "Unidad 9 · 我明天上午在学校学习",
@@ -17114,6 +17324,15 @@
             "Un vaso",
             "Ropa"
           ]
+        },
+        {
+          "pregunta": "¿Cuánto cuestan aquellos vasos?",
+          "opciones": [
+            "10 yuanes cada uno",
+            "5 yuanes cada uno",
+            "3,50",
+            "100"
+          ]
         }
       ],
       "pinyin": "Wáng Yīxuě xiǎng mǎi bēizi. Shòuhuòyuán:“Zhèxiē wǔ kuài qián yí ge, nàxiē shí kuài qián yí ge.” Wáng Yīxuě:“Wǒ mǎi zhège ba.”",
@@ -17140,7 +17359,8 @@
     },
     "respuesta": [
       "5 yuanes cada uno",
-      "Un vaso"
+      "Un vaso",
+      "10 yuanes cada uno"
     ],
     "explicacion": "Traducción: Wang Yixue quiere comprar vasos. El vendedor: «Estos salen 5 cada uno; aquellos, 10». Ella: «Me llevo este».",
     "tema": "Unidad 10 · 这儿的苹果真便宜!",
@@ -17173,13 +17393,23 @@
             "Sí, muy caras",
             "No, son baratas"
           ]
+        },
+        {
+          "pregunta": "¿Qué quiere comprar Wang Yixue?",
+          "opciones": [
+            "Algunas manzanas",
+            "Un vaso",
+            "Ropa",
+            "Leche"
+          ]
         }
       ],
       "pinyin": "Zhèr de shuǐguǒ zhēn bù shǎo. Píngguǒ sān kuài wǔ yì jīn, zhēn piányi! Wáng Yīxuě xiǎng mǎi yìxiē píngguǒ."
     },
     "respuesta": [
       "3,50 el jin",
-      "No, son baratas"
+      "No, son baratas",
+      "Algunas manzanas"
     ],
     "explicacion": "Traducción: Acá hay mucha fruta. Las manzanas salen 3,50 el jin, ¡baratísimas! Wang Yixue quiere comprar algunas.",
     "tema": "Unidad 10 · 这儿的苹果真便宜!",
@@ -17212,13 +17442,23 @@
             "En casa",
             "Allá"
           ]
+        },
+        {
+          "pregunta": "¿A quién le va esta prenda?",
+          "opciones": [
+            "A Xiaoxue",
+            "A Xiaoming",
+            "A Liu Ming",
+            "A nadie"
+          ]
         }
       ],
       "pinyin": "Liú Míng hé Wáng Yīxuě zài shāngdiàn mǎi yīfu. Zhè jiàn yīfu yì bǎi kuài, Xiǎoxuě néng chuān. Zhèxiē shì nǚháizi chuān de yīfu, nánháizi de yīfu zài nà ér."
     },
     "respuesta": [
       "100 yuanes",
-      "Allá"
+      "Allá",
+      "A Xiaoxue"
     ],
     "explicacion": "Traducción: Liu Ming y Wang Yixue compran ropa. Esta prenda sale 100 y le va a Xiaoxue. Esta es ropa de nena; la de nene está allá.",
     "tema": "Unidad 10 · 这儿的苹果真便宜!",
@@ -18872,6 +19112,15 @@
             "No, va en transporte",
             "Va a pie"
           ]
+        },
+        {
+          "pregunta": "¿Qué le pregunta Wang Yifei?",
+          "opciones": [
+            "Cuándo llega",
+            "Dónde está el súper",
+            "Si manejó",
+            "Qué hora es"
+          ]
         }
       ],
       "pinyin": "Lǐ Wén zhèngzài zhǎo fàndiàn. Wáng Yīfēi wèn tā:“Nǐ shénme shíhou néng dào?” Lǐ Wén shuō:“Hái bù zhīdào.” fàndiàn zài chāoshì hòubian. Lǐ Wén méi kāi chē, tā zuò chē ne.",
@@ -18904,7 +19153,8 @@
     },
     "respuesta": [
       "Detrás del súper",
-      "No, va en transporte"
+      "No, va en transporte",
+      "Cuándo llega"
     ],
     "explicacion": "Traducción: Li Wen está buscando el restaurante. Wang Yifei le pregunta: «¿Cuándo llegás?». Li Wen: «Todavía no sé». El restaurante está detrás del súper. Li Wen no manejó, va en transporte.",
     "tema": "Unidad 11 · 我读大学呢",
@@ -18937,13 +19187,23 @@
             "Muy ocupado, tiene muchas clases",
             "Tiene pocas clases"
           ]
+        },
+        {
+          "pregunta": "¿Li Wen ya terminó la universidad?",
+          "opciones": [
+            "No, todavía estudia",
+            "Sí",
+            "No estudia",
+            "Es profesor"
+          ]
         }
       ],
       "pinyin": "Lǐ Wén hái zài dú dàxué, tā shì dàxuéshēng. Tā xué yī, tāmen de kè hěn duō, xuéxí fēicháng máng."
     },
     "respuesta": [
       "Medicina",
-      "Muy ocupado, tiene muchas clases"
+      "Muy ocupado, tiene muchas clases",
+      "No, todavía estudia"
     ],
     "explicacion": "Traducción: Li Wen todavía está en la universidad. Estudia medicina; tienen muchas clases y está muy ocupado.",
     "tema": "Unidad 11 · 我读大学呢",
@@ -18976,13 +19236,23 @@
             "Estudiar",
             "Ir al hospital"
           ]
+        },
+        {
+          "pregunta": "¿Adónde va Liu Ming el sábado?",
+          "opciones": [
+            "Al hospital",
+            "Al súper",
+            "A la escuela",
+            "A casa"
+          ]
         }
       ],
       "pinyin": "Xīngqīliù shàngwǔ, Liú Míng yào qù yīyuàn. Dìdi méi qǐ chuáng, hái zài shuì jiào ne. Dìdi jīntiān bú qù chāoshì, tā yào hé xiǎopéngyou wán."
     },
     "respuesta": [
       "Está durmiendo",
-      "Jugar con amiguitos"
+      "Jugar con amiguitos",
+      "Al hospital"
     ],
     "explicacion": "Traducción: El sábado a la mañana Liu Ming va al hospital. El hermanito no se levantó, sigue durmiendo. Hoy no va al súper: quiere jugar con amiguitos.",
     "tema": "Unidad 11 · 我读大学呢",
@@ -19014,6 +19284,15 @@
             "Arriba de la mesa",
             "En la escuela",
             "Debajo de la mesa"
+          ]
+        },
+        {
+          "pregunta": "¿A quién le pregunta por el celular?",
+          "opciones": [
+            "A su mamá",
+            "A su papá",
+            "Al profe",
+            "A un amigo"
           ]
         }
       ],
@@ -19053,7 +19332,8 @@
     },
     "respuesta": [
       "Su celular",
-      "Debajo de la mesa"
+      "Debajo de la mesa",
+      "A su mamá"
     ],
     "explicacion": "Traducción: Chen Tianzhong está buscando su celular. Le pregunta a su mamá: «¿Dónde está mi celular?». La mamá: «No sé. ¿No estará en tu cuarto?». Chen: «Ahí no está». La mamá: «¡Mirá, está debajo de la mesa!»",
     "tema": "Unidad 11 · 我读大学呢",
@@ -19086,6 +19366,15 @@
             "El sábado",
             "Mañana"
           ]
+        },
+        {
+          "pregunta": "¿Cuántos años tiene el hermanito?",
+          "opciones": [
+            "Seis",
+            "Nueve",
+            "Siete",
+            "Cinco"
+          ]
         }
       ],
       "pinyin": "Wǒ dìdi jīnnián liù suì, tā hěn xǐhuan wán. Xīngqītiān tā jiǔ diǎn qǐ chuáng, xiàwǔ hé xiǎopéngyou qù wàibian wán, wǎnshang jiǔ diǎn shuì jiào. Wǒ wèn tā:“Nǐ shénme shíhou xuéxí?” tā shuō:“Míngtiān!”",
@@ -19112,7 +19401,8 @@
     },
     "respuesta": [
       "A las nueve",
-      "Mañana"
+      "Mañana",
+      "Seis"
     ],
     "explicacion": "Traducción: Mi hermanito tiene seis años y le encanta jugar. El domingo se levanta a las nueve, a la tarde sale a jugar afuera con amiguitos y a las nueve de la noche se duerme. Le pregunto: «¿Cuándo estudiás?». Me dice: «¡Mañana!»",
     "tema": "Unidad 11 · 我读大学呢",
@@ -20769,13 +21059,23 @@
             "Está enfermo",
             "Tiene mucho frío"
           ]
+        },
+        {
+          "pregunta": "¿Qué pasa hoy donde está Wang Yifei?",
+          "opciones": [
+            "Llueve",
+            "Nieva",
+            "Hace calor",
+            "Nada"
+          ]
         }
       ],
       "pinyin": "Wáng Yīfēi nà ér zuótiān xià xuě le, jīntiān xià yǔ le. Yǔ yǒudiǎnr dà, tā juéde hěn lěng."
     },
     "respuesta": [
       "Nevó",
-      "Tiene mucho frío"
+      "Tiene mucho frío",
+      "Llueve"
     ],
     "explicacion": "Traducción: Donde está Wang Yifei ayer nevó y hoy llueve. La lluvia es algo fuerte y él siente mucho frío.",
     "tema": "Unidad 12 · 昨天下雪了",
@@ -20808,13 +21108,23 @@
             "Al súper",
             "Al hospital"
           ]
+        },
+        {
+          "pregunta": "¿Vino hoy a la empresa?",
+          "opciones": [
+            "Sí",
+            "No",
+            "No lo dice",
+            "Fue al cine"
+          ]
         }
       ],
       "pinyin": "Yáng Tónglè zuótiān méi lái gōngsī. Tā shēng bìng le, qù yīyuàn kàn bìng le. Jīntiān tā lái gōngsī le."
     },
     "respuesta": [
       "Porque estaba enfermo",
-      "Al hospital"
+      "Al hospital",
+      "Sí"
     ],
     "explicacion": "Traducción: Ayer Yang Tongle no vino a la empresa: se enfermó y fue al médico. Hoy sí vino.",
     "tema": "Unidad 12 · 昨天下雪了",
@@ -20847,6 +21157,15 @@
             "Té frío",
             "Agua caliente"
           ]
+        },
+        {
+          "pregunta": "¿Qué tiene que hacer primero?",
+          "opciones": [
+            "Tomar un poco de remedio",
+            "Tomar agua caliente",
+            "Ir al súper",
+            "Nada"
+          ]
         }
       ],
       "pinyin": "Hú yīshēng shuō:“Chī yìdiǎnr yào, jīntiān xiūxi bàntiān ba. Huí jiā hòu zài hē xiē rè shuǐ.” Yáng Tónglè shuō:“Hǎo de, xièxie yīshēng!”",
@@ -20867,7 +21186,8 @@
     },
     "respuesta": [
       "Medio día",
-      "Agua caliente"
+      "Agua caliente",
+      "Tomar un poco de remedio"
     ],
     "explicacion": "Traducción: El doctor Hu: «Tomá un poco de remedio y hoy descansá medio día. Al volver a casa tomá agua caliente». Yang Tongle: «Bueno, ¡gracias, doctor!»",
     "tema": "Unidad 12 · 昨天下雪了",
@@ -20900,13 +21220,23 @@
             "Leche y pan",
             "Un remedio"
           ]
+        },
+        {
+          "pregunta": "¿Cuántas manzanas comió?",
+          "opciones": [
+            "Dos",
+            "Una",
+            "Tres",
+            "Ninguna"
+          ]
         }
       ],
       "pinyin": "Jīntiān tiānqì tài rè le! Wáng Yīxuě xiàbān hòu méi huí jiā, tā qù chāoshì mǎi le yìxiē shuǐguǒ hé shuǐ. Huí jiā hòu, tā hē le hěn duō shuǐ, chī le liǎng ge píngguǒ."
     },
     "respuesta": [
       "Mucho calor",
-      "Fruta y agua"
+      "Fruta y agua",
+      "Dos"
     ],
     "explicacion": "Traducción: ¡Hoy hace muchísimo calor! Al salir del trabajo, Wang Yixue no volvió a casa: fue al súper y compró fruta y agua. Al llegar a casa tomó mucha agua y se comió dos manzanas.",
     "tema": "Unidad 12 · 昨天下雪了",
@@ -20939,13 +21269,23 @@
             "No, y le gusta mucho el lugar",
             "Sí, por el frío"
           ]
+        },
+        {
+          "pregunta": "¿Qué día nevó?",
+          "opciones": [
+            "El lunes",
+            "El miércoles",
+            "El domingo",
+            "Hoy"
+          ]
         }
       ],
       "pinyin": "Bái Jiāyuè lái Zhōngguó sān gè yuè le. Tā juéde zhèli de tiānqì yǒudiǎnr lěng, xīngqī yíxià xuě le, xīngqī sān xià yǔ le. Tā méi shēng bìng, tā hěn xǐhuan zhèli."
     },
     "respuesta": [
       "Tres meses",
-      "No, y le gusta mucho el lugar"
+      "No, y le gusta mucho el lugar",
+      "El lunes"
     ],
     "explicacion": "Traducción: Bai Jiayue vino a China hace tres meses. Le parece que acá el clima es algo frío: el lunes nevó y el miércoles llovió. No se enfermó y le gusta mucho este lugar.",
     "tema": "Unidad 12 · 昨天下雪了",
@@ -22631,6 +22971,15 @@
             "Llamar por teléfono y preguntar",
             "Comprar un celular"
           ]
+        },
+        {
+          "pregunta": "¿Quién hace la pregunta?",
+          "opciones": [
+            "Bai Jiayue",
+            "El profe Wang",
+            "Li Wen",
+            "Annie"
+          ]
         }
       ],
       "pinyin": "Bái Jiāyuè wèn Wáng lǎoshī:“Wǒ kěyǐ zài wèn nín yí ge wèntí ma? Nàge xiǎo diàn mài bú mài shǒujī?” Wáng lǎoshī shuō:“Wǒ bù zhīdào, nǐ kěyǐ dǎ diànhuà wèn yíxià.”",
@@ -22651,7 +23000,8 @@
     },
     "respuesta": [
       "Si el negocito vende celulares",
-      "Llamar por teléfono y preguntar"
+      "Llamar por teléfono y preguntar",
+      "Bai Jiayue"
     ],
     "explicacion": "Traducción: Bai Jiayue le pregunta al profe Wang: «¿Puedo hacerle otra pregunta? ¿Ese negocito vende celulares?». El profe Wang: «No sé; podés llamar por teléfono para preguntar».",
     "tema": "Unidad 13 · 请给我一杯茶",
@@ -22684,6 +23034,15 @@
             "Arroz",
             "Dumplings"
           ]
+        },
+        {
+          "pregunta": "¿Ya desayunó?",
+          "opciones": [
+            "Todavía no",
+            "Sí",
+            "No come",
+            "No lo dice"
+          ]
         }
       ],
       "pinyin": "Wáng Yīxuě hái méi chī zǎofàn. Tā duì fúwùyuán shuō:“Qǐng gěi wǒ yì bēi chá.” tā hái yào yí ge miànbāo hé jīdàn.",
@@ -22710,7 +23069,8 @@
     },
     "respuesta": [
       "Té",
-      "Pan y huevo"
+      "Pan y huevo",
+      "Todavía no"
     ],
     "explicacion": "Traducción: Wang Yixue todavía no desayunó. Le dice al mozo: «Un té, por favor». También pide un pan y huevo.",
     "tema": "Unidad 13 · 请给我一杯茶",
@@ -22743,6 +23103,15 @@
             "Agua caliente",
             "Una taza de té"
           ]
+        },
+        {
+          "pregunta": "¿Qué dice el mozo de un jin de dumplings?",
+          "opciones": [
+            "Que es mucho",
+            "Que es poco",
+            "Que es barato",
+            "Que no hay"
+          ]
         }
       ],
       "pinyin": "Liú Míng zài fàndiàn chī fàn. Fúwùyuán shuō:“Yì jīn jiǎozi hěn duō.” Liú Míng shuō:“Tài duō le, wǒ yào yíbàn ba, zài yào yì bēi chá.”",
@@ -22769,7 +23138,8 @@
     },
     "respuesta": [
       "Medio jin",
-      "Una taza de té"
+      "Una taza de té",
+      "Que es mucho"
     ],
     "explicacion": "Traducción: Liu Ming come en un restaurante. El mozo: «Un jin de dumplings es mucho». Liu Ming: «Es demasiado, quiero la mitad, y además un té».",
     "tema": "Unidad 13 · 请给我一杯茶",
@@ -22801,6 +23171,15 @@
             "Seis yuanes",
             "Diez yuanes",
             "No paga"
+          ]
+        },
+        {
+          "pregunta": "¿Cuántos jin pide?",
+          "opciones": [
+            "Dos",
+            "Uno",
+            "Seis",
+            "Diez"
           ]
         }
       ],
@@ -22840,7 +23219,8 @@
     },
     "respuesta": [
       "Seis yuanes",
-      "Diez yuanes"
+      "Diez yuanes",
+      "Dos"
     ],
     "explicacion": "Traducción: El señor Wang va a un negocio a comprar fruta. Le pregunta al vendedor: «¿A cuánto el jin de manzanas?». El vendedor: «Seis yuanes». El señor Wang: «Deme dos jin, por favor. ¿Me lo deja un poco más barato?». El vendedor: «Sí, diez yuanes».",
     "tema": "Unidad 13 · 请给我一杯茶",
@@ -22873,6 +23253,15 @@
             "Dumplings",
             "Fideos"
           ]
+        },
+        {
+          "pregunta": "¿A quién llama?",
+          "opciones": [
+            "A su mamá",
+            "A su papá",
+            "Al profe",
+            "A un amigo"
+          ]
         }
       ],
       "pinyin": "Liú Xiǎoxuě gěi māma dǎ diànhuà:“Māma, wǒ jīntiān zhōngwǔ bù huí jiā chī fàn le, wǒ zài xuéxiào chī.” māma shuō:“Hǎo de. Wǎnshang nǐ xiǎng chī shénme?” Xiǎoxuě shuō:“Wǒ xiǎng chī jiǎozi!”",
@@ -22899,7 +23288,8 @@
     },
     "respuesta": [
       "En la escuela",
-      "Dumplings"
+      "Dumplings",
+      "A su mamá"
     ],
     "explicacion": "Traducción: Liu Xiaoxue llama a su mamá: «Mamá, hoy al mediodía no vuelvo a casa a comer, como en la escuela». La mamá: «Bueno. ¿Qué querés comer a la noche?». Xiaoxue: «¡Quiero dumplings!»",
     "tema": "Unidad 13 · 请给我一杯茶",
@@ -24510,13 +24900,23 @@
             "Sí",
             "Sí, en el cine"
           ]
+        },
+        {
+          "pregunta": "¿Qué hicieron algunos en el tren?",
+          "opciones": [
+            "Se durmieron o leyeron",
+            "Cantaron",
+            "Cocinaron",
+            "Bajaron"
+          ]
         }
       ],
       "pinyin": "Shàng huǒchē hòu, yǒuxiē rén shuì jiào le, yǒuxiē rén kàn shū. Chén Tiānzhōng kàn le yí ge diànyǐng, tā méi kànjiàn Wáng lǎoshī."
     },
     "respuesta": [
       "Vio una película",
-      "No"
+      "No",
+      "Se durmieron o leyeron"
     ],
     "explicacion": "Traducción: Después de subir al tren, algunos se durmieron y otros leyeron. Chen Tianzhong vio una película y no vio al profe Wang.",
     "tema": "Unidad 14 · 我看了一个电影",
@@ -24549,6 +24949,15 @@
             "Que no hablen",
             "Que hablen más"
           ]
+        },
+        {
+          "pregunta": "¿Qué sabe escribir Chen Tianzhong?",
+          "opciones": [
+            "Muchos caracteres",
+            "Nada",
+            "Solo su nombre",
+            "Francés"
+          ]
         }
       ],
       "pinyin": "Tóngxuémen dōu huì shuō Hànyǔ le, yě huì xiě Hànzì le. Wáng lǎoshī shuō:“Qǐng dàjiā búyào shuō huà!” Chén Tiānzhōng huì xiě hěn duō zì.",
@@ -24575,7 +24984,8 @@
     },
     "respuesta": [
       "Hablar chino y escribir hanzi",
-      "Que no hablen"
+      "Que no hablen",
+      "Muchos caracteres"
     ],
     "explicacion": "Traducción: Los compañeros ya saben hablar chino y escribir caracteres. El profe pide: «¡Por favor, no hablen!» Chen Tianzhong sabe escribir muchos caracteres.",
     "tema": "Unidad 14 · 我看了一个电影",
@@ -24608,13 +25018,23 @@
             "Aburridos",
             "De vacaciones"
           ]
+        },
+        {
+          "pregunta": "¿Qué empieza el hijo el año que viene?",
+          "opciones": [
+            "La primaria",
+            "La secundaria",
+            "La universidad",
+            "A trabajar"
+          ]
         }
       ],
       "pinyin": "Míngnián Liú Míng de nǚ'ér shàng zhōngxué, érzi shàng xiǎoxué. Tāmen jiā yǒu le yí ge zhōngxuéshēng, hái yǒu le yí ge xiǎoxuéshēng. Shàng xué hòu, háizi men dōu máng le."
     },
     "respuesta": [
       "La secundaria",
-      "Ocupados"
+      "Ocupados",
+      "La primaria"
     ],
     "explicacion": "Traducción: El año que viene la hija de Liu Ming empieza la secundaria y el hijo la primaria. Van a tener una alumna de secundaria y un alumno de primaria, y los dos van a estar ocupados.",
     "tema": "Unidad 14 · 我看了一个电影",
@@ -24647,6 +25067,15 @@
             "Hablar francés",
             "Manejar"
           ]
+        },
+        {
+          "pregunta": "¿Cuántos años tiene el hijo?",
+          "opciones": [
+            "Siete",
+            "Cinco",
+            "Doce",
+            "Tres"
+          ]
         }
       ],
       "pinyin": "Yáng Tónglè de érzi jīnnián qī suì, shàng xiǎoxué le. Tā huì xiě yìxiē Hànzì le, hái huì chàng Hànyǔ gē. Yáng Tónglè wèn tā:“Nǐ huì xiě nǎxiē zì?” érzi shuō:“Wǒ huì xiě‘ dà’,‘ xiǎo’,‘ rén’ hé‘ kǒu’!”",
@@ -24673,7 +25102,8 @@
     },
     "respuesta": [
       "A la primaria",
-      "Cantar canciones en chino"
+      "Cantar canciones en chino",
+      "Siete"
     ],
     "explicacion": "Traducción: El hijo de Yang Tongle tiene siete años y ya va a la primaria. Ya sabe escribir algunos caracteres y también cantar canciones en chino. Yang Tongle le pregunta: «¿Qué caracteres sabés escribir?». El hijo: «¡Sé escribir 大, 小, 人 y 口!»",
     "tema": "Unidad 14 · 我看了一个电影",
@@ -24706,13 +25136,23 @@
             "Nada",
             "Alguien cantando, y le gustó"
           ]
+        },
+        {
+          "pregunta": "¿A qué hora llegó el tren?",
+          "opciones": [
+            "A las once de la noche",
+            "A las nueve",
+            "Al mediodía",
+            "A las siete"
+          ]
         }
       ],
       "pinyin": "Zuótiān wǎnshang, Wáng Yīfēi zuò huǒchē huí jiā. Huǒchē shàng yǒude rén zài shuō huà, yǒude rén zài shuì jiào. Wáng Yīfēi tīngjiàn yǒu rén chàng gē, tā juéde hěn hǎotīng. Huǒchē wǎnshang shí yī diǎn dào, tài wǎn le!"
     },
     "respuesta": [
       "En tren",
-      "Alguien cantando, y le gustó"
+      "Alguien cantando, y le gustó",
+      "A las once de la noche"
     ],
     "explicacion": "Traducción: Anoche Wang Yifei volvió a casa en tren. En el tren algunos charlaban y otros dormían. Wang Yifei escuchó a alguien cantar y le pareció muy lindo. El tren llegó a las once de la noche: ¡re tarde!",
     "tema": "Unidad 14 · 我看了一个电影",
@@ -26372,13 +26812,23 @@
             "Que son ricos y lindos",
             "Que son pocos"
           ]
+        },
+        {
+          "pregunta": "¿A quién le gusta este plato y aquel?",
+          "opciones": [
+            "A Bai Jiayue",
+            "A Li Wen",
+            "A Chen Tianzhong",
+            "A nadie"
+          ]
         }
       ],
       "pinyin": "Lǐ Wén ài chī Zhōngguó cài, yě xǐhuan zuò. Bái Jiāyuè xǐhuan zhège cài, yě xǐhuan nàge cài. Chén Tiānzhōng shuō zhèxiē cài dōu hǎochī, hái hěn hǎokàn."
     },
     "respuesta": [
       "Comer y cocinar comida china",
-      "Que son ricos y lindos"
+      "Que son ricos y lindos",
+      "A Bai Jiayue"
     ],
     "explicacion": "Traducción: A Li Wen le encanta la comida china y también cocinarla. A Bai Jiayue le gusta este plato y también aquel. Chen dice que todos son ricos y además lindos.",
     "tema": "Unidad 15 · 大兴机场见!",
@@ -26411,13 +26861,23 @@
             "A Xi'an",
             "No dice"
           ]
+        },
+        {
+          "pregunta": "¿Con quién fue Annie el año pasado?",
+          "opciones": [
+            "Con su novio",
+            "Con Bai Jiayue",
+            "Con el profe",
+            "Sola"
+          ]
         }
       ],
       "pinyin": "Qùnián Ānní hé nánpéngyou qù le Xī'ān. Bái Jiāyuè qián jǐ nián qù le Xī'ān, fēicháng hǎowánr. Jīnnián tāmen dōu xiǎng qù Běijīng."
     },
     "respuesta": [
       "A Xi'an",
-      "A Beijing"
+      "A Beijing",
+      "Con su novio"
     ],
     "explicacion": "Traducción: El año pasado Annie fue a Xi'an con su novio. Bai Jiayue fue hace unos años y fue muy divertido. Este año las dos quieren ir a Beijing.",
     "tema": "Unidad 15 · 大兴机场见!",
@@ -26450,13 +26910,23 @@
             "La hermana del profe Wang",
             "El profe Wang"
           ]
+        },
+        {
+          "pregunta": "¿Dónde está la familia del profe Wang?",
+          "opciones": [
+            "En Beijing",
+            "En Xi'an",
+            "En Daxing",
+            "En Francia"
+          ]
         }
       ],
       "pinyin": "Bái Jiāyuè hé Ānní zuò fēijī qù Běijīng, yào jiǔ gè xiǎoshí. Wáng lǎoshī de jiārén dōu zài Běijīng. Xīngqītiān tā jiějie yǒu shíjiān, kěyǐ qù Dàxīng Jīchǎng jiē tāmen, tāmen yě kěyǐ zhù Wáng lǎoshī jiā."
     },
     "respuesta": [
       "Nueve",
-      "La hermana del profe Wang"
+      "La hermana del profe Wang",
+      "En Beijing"
     ],
     "explicacion": "Traducción: Bai Jiayue y Annie van en avión a Beijing: son nueve horas. La familia del profe Wang está en Beijing. El domingo su hermana puede buscarlas en el aeropuerto de Daxing y pueden quedarse en su casa.",
     "tema": "Unidad 15 · 大兴机场见!",
@@ -26489,6 +26959,15 @@
             "Buscarlos al aeropuerto",
             "Nada"
           ]
+        },
+        {
+          "pregunta": "¿Cómo quieren venir sus papás?",
+          "opciones": [
+            "En avión",
+            "En tren",
+            "En taxi",
+            "A pie"
+          ]
         }
       ],
       "pinyin": "Wáng Yīfēi de jiārén dōu zhù zài Běijīng. Jīnnián tā méi yǒu shíjiān huí jiā, tā de bàba māma xiǎng zuò fēijī lái kàn tā. Wáng Yīfēi shuō:“Tài hǎo le! Wǒ qù jīchǎng jiē nǐmen.”",
@@ -26509,7 +26988,8 @@
     },
     "respuesta": [
       "En Beijing",
-      "Buscarlos al aeropuerto"
+      "Buscarlos al aeropuerto",
+      "En avión"
     ],
     "explicacion": "Traducción: Toda la familia de Wang Yifei vive en Beijing. Este año él no tiene tiempo de volver a casa, así que su papá y su mamá quieren venir en avión a verlo. Wang Yifei: «¡Genial! Los voy a buscar al aeropuerto».",
     "tema": "Unidad 15 · 大兴机场见!",
@@ -26542,13 +27022,23 @@
             "Trabajar en Francia",
             "Ir a Beijing a estudiar chino"
           ]
+        },
+        {
+          "pregunta": "¿Qué le gustó comer en Xi'an?",
+          "opciones": [
+            "Los fideos",
+            "Los dumplings",
+            "El arroz",
+            "El té"
+          ]
         }
       ],
       "pinyin": "Ānní hěn ài Zhōngguó. Qùnián tā zài Xī'ān zhù le sān gè yuè, tā juéde nàli fēicháng hǎowánr, yě hěn xǐhuan chī nàli de miàntiáor. Míngnián tā xiǎng zǎo yìdiǎnr qù Běijīng, zài nà ér xuéxí Hànyǔ."
     },
     "respuesta": [
       "Tres meses",
-      "Ir a Beijing a estudiar chino"
+      "Ir a Beijing a estudiar chino",
+      "Los fideos"
     ],
     "explicacion": "Traducción: Annie ama China. El año pasado vivió tres meses en Xi'an; le pareció un lugar muy divertido y le encantaron los fideos de ahí. El año que viene quiere ir a Beijing un poco antes para estudiar chino.",
     "tema": "Unidad 15 · 大兴机场见!",

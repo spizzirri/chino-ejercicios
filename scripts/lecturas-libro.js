@@ -18,6 +18,10 @@ const L = {
             "No contestan",
           ],
         ],
+        [
+          "¿Cómo saluda el profe al final?",
+          ["¡Hola, chicos!", "Chau", "Gracias", "Perdón"],
+        ],
       ],
       "Profe Wang: «¡Hola a todos!» Alumnos: «¡Hola, profe!» Profe Wang: «¡Hola, chicos!»",
     ],
@@ -38,6 +42,10 @@ const L = {
             "Se saludan otra vez",
           ],
         ],
+        [
+          "¿Quién habla primero?",
+          ["Xiaoyu", "El profe Wang", "Los alumnos", "Nadie"],
+        ],
       ],
       "Xiaoyu: «¡Hola, profe Wang!» Profe: «¡Hola, Xiaoyu! ¡Gracias!» Xiaoyu: «De nada. ¡Chau, profe!» Profe: «¡Chau!»",
     ],
@@ -51,6 +59,10 @@ const L = {
         [
           "¿Es profesor?",
           ["No, es alumno", "Sí, es profesor", "No lo dice", "Es médico"],
+        ],
+        [
+          "¿A quién conoce?",
+          ["A Bai Jiayue", "A Annie", "Al profe", "A nadie"],
         ],
       ],
       "Me llamo Li Wen. Soy alumno, no soy profesor. Conozco a Bai Jiayue y estoy muy contento.",
@@ -66,6 +78,10 @@ const L = {
         [
           "¿Qué contesta ella al 对不起?",
           ["No pasa nada", "Gracias", "Chau", "Mucho gusto"],
+        ],
+        [
+          "¿Quién pide perdón?",
+          ["Chen Tianzhong", "Bai Jiayue", "Annie", "Li Wen"],
         ],
       ],
       "Chen: «¡Hola, Annie!» Bai: «No soy Annie, soy Bai Jiayue.» Chen: «¡Perdón!» Bai: «No pasa nada.»",
@@ -89,6 +105,10 @@ const L = {
             "Un profe francés",
           ],
         ],
+        [
+          "¿De dónde es Li Wen?",
+          ["De China", "De Francia", "De Tailandia", "No lo dice"],
+        ],
       ],
       "Me llamo Li Wen, soy chino. Bai Jiayue es francesa. Nuestro profe de chino es el profe Wang; él también es chino.",
     ],
@@ -104,6 +124,10 @@ const L = {
           "¿Chen Tianzhong es chino?",
           ["No, es tailandés", "Sí, es chino", "Es francés", "Es profesor"],
         ],
+        [
+          "¿Qué son ellos?",
+          ["Estudiantes", "Profesores", "Médicos", "No lo dice"],
+        ],
       ],
       "Esta es la novia de Chen Tianzhong. No es china, es tailandesa. Chen Tianzhong también es tailandés. Son estudiantes.",
     ],
@@ -117,6 +141,10 @@ const L = {
         [
           "¿Cuántos años tiene su hermana menor?",
           ["Doce", "Diez", "Veinte", "Dos"],
+        ],
+        [
+          "¿Tiene hermanos mayores?",
+          ["No", "Sí, uno", "Sí, dos", "No lo dice"],
         ],
       ],
       "Me llamo Yang Tongle. En mi familia somos cuatro: papá, mamá, mi hermana menor y yo. No tengo hermanos mayores. Mi hermana tiene doce años.",
@@ -133,6 +161,7 @@ const L = {
           "¿Cuántos alumnos tiene su hermana?",
           ["Veinte", "Doce", "Dos", "Cinco"],
         ],
+        ["¿Cuántos años tiene el hijo?", ["Cinco", "Doce", "Veinte", "Dos"]],
       ],
       "Wang Yixue tiene dos hijos, un varón y una nena. La hija tiene 12 y el hijo 5. Su hermana mayor es profe y tiene veinte alumnos.",
     ],
@@ -147,6 +176,10 @@ const L = {
           ["Domingo", "Lunes", "Sábado", "Viernes"],
         ],
         ["¿Qué cocina hoy?", ["Fideos", "Dumplings", "Arroz", "Nada"]],
+        [
+          "¿Qué hace mañana?",
+          ["Trabaja", "Descansa", "Cocina fideos", "Va al súper"],
+        ],
       ],
       "Hoy es 10 de mayo, domingo. Hoy no trabajo, descanso. Sé cocinar: hago fideos. Mañana es lunes y trabajo.",
     ],
@@ -161,6 +194,10 @@ const L = {
         [
           "¿Qué sabe cocinar?",
           ["Dumplings y algunos platos", "Solo fideos", "Nada", "Solo arroz"],
+        ],
+        [
+          "¿Cuándo cocina también?",
+          ["Los domingos", "Los lunes", "Nunca", "Solo de noche"],
         ],
       ],
       "Yang Tongle tiene una computadora nueva. Le gusta mucho, es linda. Sabe hacer dumplings y algunos platos. Los domingos también cocina.",
@@ -179,6 +216,10 @@ const L = {
           "¿Qué quiere comprar Chen Tianzhong?",
           ["Fideos", "Leche", "Un celular", "Nada"],
         ],
+        [
+          "¿Adónde quieren ir mañana?",
+          ["Al súper", "Al cine", "Al hospital", "A la escuela"],
+        ],
       ],
       "Mañana Bai Jiayue quiere ir al súper a comprar cosas: un poco de leche. Chen Tianzhong también quiere ir: quiere comprar fideos.",
     ],
@@ -193,6 +234,10 @@ const L = {
         [
           "¿Cómo van al restaurante?",
           ["En taxi", "A pie", "En tren", "En avión"],
+        ],
+        [
+          "¿Qué quiere comer Liu Xiaoxue?",
+          ["Baozi", "Arroz", "Fideos", "Dumplings"],
         ],
       ],
       "El domingo la familia de Liu Ming va a cenar al restaurante Xi'an. Los baozi de ahí son riquísimos. Liu Xiaoxue quiere baozi; Liu Xiaoming no, quiere arroz. Van en taxi.",
@@ -211,6 +256,10 @@ const L = {
           "¿Con quién se ve a las 2 de la tarde?",
           ["Con Annie", "Con Li Wen", "Con el profe", "Con nadie"],
         ],
+        [
+          "¿Qué hora es ahora?",
+          ["Las 9 de la mañana", "Las 10:10", "Las 2 de la tarde", "Las 4:30"],
+        ],
       ],
       "Son las 9 de la mañana. Bai Jiayue tiene clase a las 10:10. A las 2 de la tarde se ve con Annie.",
     ],
@@ -226,6 +275,15 @@ const L = {
           "¿A qué hora sale de clase Bai Jiayue mañana?",
           ["A las 4:30", "A las 2:00", "A las 6:30", "A las 10:10"],
         ],
+        [
+          "¿Por qué Bai Jiayue no quiere ir?",
+          [
+            "Tiene cosas que hacer",
+            "Está enferma",
+            "No le gusta el cine",
+            "Trabaja",
+          ],
+        ],
       ],
       "Li Wen quiere ir al cine a la tarde. Bai Jiayue tiene cosas que hacer y no quiere ir. Mañana a las 2 todavía tiene clase y sale a las 4:30.",
     ],
@@ -240,6 +298,10 @@ const L = {
         [
           "¿Cuándo va Liu Ming a comprar verduras?",
           ["En diez minutos", "Mañana", "A las diez", "No va"],
+        ],
+        [
+          "¿Dónde está Liu Ming?",
+          ["En casa", "En el negocio", "En el trabajo", "En el súper"],
         ],
       ],
       "Wang Yixue sale del trabajo a las 18:30. Liu Ming está en casa. Ella le dice: «Andá al negocio a comprar verduras». Él: «Bueno, voy en diez minutos».",
@@ -263,6 +325,10 @@ const L = {
           "¿Qué dice Chen Tianzhong del gatito?",
           ["Que es muy lindo", "Que es chico", "Que no lo ve", "Que es de él"],
         ],
+        [
+          "¿En casa de quién están?",
+          ["De Wang Yifei", "De Li Wen", "De Chen Tianzhong", "De Bai Jiayue"],
+        ],
       ],
       "Bai Jiayue y Chen Tianzhong están en la casa de Wang Yifei. Afuera de la habitación hay un gatito, debajo de la mesa. Chen dice: «¡Qué lindo este gatito!»",
     ],
@@ -282,6 +348,10 @@ const L = {
         [
           "¿Dónde almuerza Li Wen?",
           ["En la escuela", "En casa", "En un restaurante", "No almuerza"],
+        ],
+        [
+          "¿A qué hora puede llegar Li Wen?",
+          ["A las 2", "Al mediodía", "A las 4", "A las 10"],
         ],
       ],
       "Bai Jiayue y Li Wen se ven a la tarde frente a la librería de la escuela. Li Wen almuerza en la escuela y puede llegar a las 2.",
@@ -308,6 +378,10 @@ const L = {
             "Nadie",
           ],
         ],
+        [
+          "¿Cómo están los médicos?",
+          ["Muy ocupados", "De vacaciones", "En casa", "Poco ocupados"],
+        ],
       ],
       "Liu Ming es médico y trabaja en un hospital grande. Hay muchos pacientes y los médicos están muy ocupados. El papá del doctor Hu también es médico.",
     ],
@@ -325,6 +399,10 @@ const L = {
           "¿A qué hora se ven?",
           ["A las siete", "A las dos", "A las nueve", "A las cinco"],
         ],
+        [
+          "¿Quiénes van al cine?",
+          ["Li Wen y Bai Jiayue", "Chen y Annie", "El profe", "Nadie"],
+        ],
       ],
       "Delante de la escuela hay un cine. Li Wen y Bai Jiayue van a la noche. Se ven a las 7 afuera del cine.",
     ],
@@ -339,6 +417,15 @@ const L = {
         [
           "¿Qué libro de chino es para él?",
           ["El segundo", "El primero", "El tercero", "No dice"],
+        ],
+        [
+          "¿Dónde está el libro?",
+          [
+            "Sobre la silla",
+            "Sobre la mesa",
+            "En la escuela",
+            "Debajo de la silla",
+          ],
         ],
       ],
       "Sobre la silla hay un libro de chino. Es de Chen Tianzhong, su segundo libro de chino. Mañana a la mañana estudia en la escuela.",
@@ -360,6 +447,10 @@ const L = {
             "Con nadie",
           ],
         ],
+        [
+          "¿Qué hace Yang Tongle de día?",
+          ["Lee en casa", "Canta", "Cocina", "Trabaja"],
+        ],
       ],
       "Mañana es sábado. Yang Tongle de día lee en casa y a la noche sale a cantar con amigos. Wang Yixue cocina, mira tele y juega con los chicos y el perrito.",
     ],
@@ -377,6 +468,10 @@ const L = {
           "¿Qué quiere comprar Wang Yixue?",
           ["Un vaso", "Manzanas", "Ropa", "Leche"],
         ],
+        [
+          "¿Cuánto cuestan aquellos vasos?",
+          ["10 yuanes cada uno", "5 yuanes cada uno", "3,50", "100"],
+        ],
       ],
       "Wang Yixue quiere comprar vasos. El vendedor: «Estos salen 5 cada uno; aquellos, 10». Ella: «Me llevo este».",
     ],
@@ -392,6 +487,10 @@ const L = {
           "¿Las manzanas son caras?",
           ["No, son baratas", "Sí, muy caras", "No dice", "No hay manzanas"],
         ],
+        [
+          "¿Qué quiere comprar Wang Yixue?",
+          ["Algunas manzanas", "Un vaso", "Ropa", "Leche"],
+        ],
       ],
       "Acá hay mucha fruta. Las manzanas salen 3,50 el jin, ¡baratísimas! Wang Yixue quiere comprar algunas.",
     ],
@@ -404,6 +503,10 @@ const L = {
           ["100 yuanes", "10 yuanes", "5 yuanes", "3,50"],
         ],
         ["¿Dónde está la ropa de nene?", ["Allá", "Acá", "No hay", "En casa"]],
+        [
+          "¿A quién le va esta prenda?",
+          ["A Xiaoxue", "A Xiaoming", "A Liu Ming", "A nadie"],
+        ],
       ],
       "Liu Ming y Wang Yixue compran ropa. Esta prenda sale 100 y le va a Xiaoxue. Esta es ropa de nena; la de nene está allá.",
     ],
@@ -426,6 +529,10 @@ const L = {
           "¿Li Wen fue manejando?",
           ["No, va en transporte", "Sí, manejó", "Va a pie", "No dice"],
         ],
+        [
+          "¿Qué le pregunta Wang Yifei?",
+          ["Cuándo llega", "Dónde está el súper", "Si manejó", "Qué hora es"],
+        ],
       ],
       "Li Wen está buscando el restaurante. Wang Yifei le pregunta: «¿Cuándo llegás?». Li Wen: «Todavía no sé». El restaurante está detrás del súper. Li Wen no manejó, va en transporte.",
     ],
@@ -442,6 +549,10 @@ const L = {
             "Ya terminó",
             "No estudia",
           ],
+        ],
+        [
+          "¿Li Wen ya terminó la universidad?",
+          ["No, todavía estudia", "Sí", "No estudia", "Es profesor"],
         ],
       ],
       "Li Wen todavía está en la universidad. Estudia medicina; tienen muchas clases y está muy ocupado.",
@@ -463,6 +574,10 @@ const L = {
           "¿Qué quiere hacer hoy?",
           ["Jugar con amiguitos", "Ir al súper", "Ir al hospital", "Estudiar"],
         ],
+        [
+          "¿Adónde va Liu Ming el sábado?",
+          ["Al hospital", "Al súper", "A la escuela", "A casa"],
+        ],
       ],
       "El sábado a la mañana Liu Ming va al hospital. El hermanito no se levantó, sigue durmiendo. Hoy no va al súper: quiere jugar con amiguitos.",
     ],
@@ -479,6 +594,10 @@ const L = {
         [
           "¿Cómo se siente él?",
           ["Tiene mucho frío", "Tiene calor", "Está enfermo", "Está contento"],
+        ],
+        [
+          "¿Qué pasa hoy donde está Wang Yifei?",
+          ["Llueve", "Nieva", "Hace calor", "Nada"],
         ],
       ],
       "Donde está Wang Yifei ayer nevó y hoy llueve. La lluvia es algo fuerte y él siente mucho frío.",
@@ -500,6 +619,7 @@ const L = {
           "¿Adónde fue ayer?",
           ["Al hospital", "Al súper", "Al cine", "A la escuela"],
         ],
+        ["¿Vino hoy a la empresa?", ["Sí", "No", "No lo dice", "Fue al cine"]],
       ],
       "Ayer Yang Tongle no vino a la empresa: se enfermó y fue al médico. Hoy sí vino.",
     ],
@@ -514,6 +634,15 @@ const L = {
         [
           "¿Qué tiene que tomar al volver a casa?",
           ["Agua caliente", "Té frío", "Leche", "Nada"],
+        ],
+        [
+          "¿Qué tiene que hacer primero?",
+          [
+            "Tomar un poco de remedio",
+            "Tomar agua caliente",
+            "Ir al súper",
+            "Nada",
+          ],
         ],
       ],
       "El doctor Hu: «Tomá un poco de remedio y hoy descansá medio día. Al volver a casa tomá agua caliente». Yang Tongle: «Bueno, ¡gracias, doctor!»",
@@ -542,6 +671,10 @@ const L = {
             "Nada",
           ],
         ],
+        [
+          "¿Quién hace la pregunta?",
+          ["Bai Jiayue", "El profe Wang", "Li Wen", "Annie"],
+        ],
       ],
       "Bai Jiayue le pregunta al profe Wang: «¿Puedo hacerle otra pregunta? ¿Ese negocito vende celulares?». El profe Wang: «No sé; podés llamar por teléfono para preguntar».",
     ],
@@ -551,6 +684,7 @@ const L = {
       [
         ["¿Qué toma Wang Yixue?", ["Té", "Leche", "Agua", "Nada"]],
         ["¿Qué come?", ["Pan y huevo", "Dumplings", "Arroz", "Baozi"]],
+        ["¿Ya desayunó?", ["Todavía no", "Sí", "No come", "No lo dice"]],
       ],
       "Wang Yixue todavía no desayunó. Le dice al mozo: «Un té, por favor». También pide un pan y huevo.",
     ],
@@ -563,6 +697,10 @@ const L = {
           ["Medio jin", "Un jin", "Dos jin", "Ninguno"],
         ],
         ["¿Qué toma?", ["Una taza de té", "Leche", "Agua caliente", "Nada"]],
+        [
+          "¿Qué dice el mozo de un jin de dumplings?",
+          ["Que es mucho", "Que es poco", "Que es barato", "Que no hay"],
+        ],
       ],
       "Liu Ming come en un restaurante. El mozo: «Un jin de dumplings es mucho». Liu Ming: «Es demasiado, quiero la mitad, y además un té».",
     ],
@@ -577,6 +715,10 @@ const L = {
           ["Vio una película", "Durmió", "Leyó un libro", "Habló con el profe"],
         ],
         ["¿Vio al profe Wang?", ["No", "Sí", "No dice", "Sí, en el cine"]],
+        [
+          "¿Qué hicieron algunos en el tren?",
+          ["Se durmieron o leyeron", "Cantaron", "Cocinaron", "Bajaron"],
+        ],
       ],
       "Después de subir al tren, algunos se durmieron y otros leyeron. Chen Tianzhong vio una película y no vio al profe Wang.",
     ],
@@ -597,6 +739,10 @@ const L = {
           "¿Qué pide el profe Wang?",
           ["Que no hablen", "Que hablen más", "Que escriban", "Que se vayan"],
         ],
+        [
+          "¿Qué sabe escribir Chen Tianzhong?",
+          ["Muchos caracteres", "Nada", "Solo su nombre", "Francés"],
+        ],
       ],
       "Los compañeros ya saben hablar chino y escribir caracteres. El profe pide: «¡Por favor, no hablen!» Chen Tianzhong sabe escribir muchos caracteres.",
     ],
@@ -611,6 +757,10 @@ const L = {
         [
           "¿Cómo van a estar los chicos al empezar?",
           ["Ocupados", "Aburridos", "Enfermos", "De vacaciones"],
+        ],
+        [
+          "¿Qué empieza el hijo el año que viene?",
+          ["La primaria", "La secundaria", "La universidad", "A trabajar"],
         ],
       ],
       "El año que viene la hija de Liu Ming empieza la secundaria y el hijo la primaria. Van a tener una alumna de secundaria y un alumno de primaria, y los dos van a estar ocupados.",
@@ -639,6 +789,10 @@ const L = {
             "Que son pocos",
           ],
         ],
+        [
+          "¿A quién le gusta este plato y aquel?",
+          ["A Bai Jiayue", "A Li Wen", "A Chen Tianzhong", "A nadie"],
+        ],
       ],
       "A Li Wen le encanta la comida china y también cocinarla. A Bai Jiayue le gusta este plato y también aquel. Chen dice que todos son ricos y además lindos.",
     ],
@@ -654,6 +808,10 @@ const L = {
           "¿Adónde quieren ir este año?",
           ["A Beijing", "A Xi'an", "A casa", "No dice"],
         ],
+        [
+          "¿Con quién fue Annie el año pasado?",
+          ["Con su novio", "Con Bai Jiayue", "Con el profe", "Sola"],
+        ],
       ],
       "El año pasado Annie fue a Xi'an con su novio. Bai Jiayue fue hace unos años y fue muy divertido. Este año las dos quieren ir a Beijing.",
     ],
@@ -665,6 +823,10 @@ const L = {
         [
           "¿Quién las va a buscar al aeropuerto?",
           ["La hermana del profe Wang", "Li Wen", "El profe Wang", "Nadie"],
+        ],
+        [
+          "¿Dónde está la familia del profe Wang?",
+          ["En Beijing", "En Xi'an", "En Daxing", "En Francia"],
         ],
       ],
       "Bai Jiayue y Annie van en avión a Beijing: son nueve horas. La familia del profe Wang está en Beijing. El domingo su hermana puede buscarlas en el aeropuerto de Daxing y pueden quedarse en su casa.",
@@ -691,6 +853,10 @@ const EXTRA5 = {
             "Arriba de la mesa",
           ],
         ],
+        [
+          "¿A quién le pregunta por el celular?",
+          ["A su mamá", "A su papá", "Al profe", "A un amigo"],
+        ],
       ],
       "Chen Tianzhong está buscando su celular. Le pregunta a su mamá: «¿Dónde está mi celular?». La mamá: «No sé. ¿No estará en tu cuarto?». Chen: «Ahí no está». La mamá: «¡Mirá, está debajo de la mesa!»",
     ],
@@ -705,6 +871,10 @@ const EXTRA5 = {
         [
           "¿Cuándo dice que va a estudiar?",
           ["Mañana", "Hoy a la tarde", "Nunca", "El sábado"],
+        ],
+        [
+          "¿Cuántos años tiene el hermanito?",
+          ["Seis", "Nueve", "Siete", "Cinco"],
         ],
       ],
       "Mi hermanito tiene seis años y le encanta jugar. El domingo se levanta a las nueve, a la tarde sale a jugar afuera con amiguitos y a las nueve de la noche se duerme. Le pregunto: «¿Cuándo estudiás?». Me dice: «¡Mañana!»",
@@ -723,6 +893,7 @@ const EXTRA5 = {
           "¿Qué compró en el súper?",
           ["Fruta y agua", "Leche y pan", "Un remedio", "Nada"],
         ],
+        ["¿Cuántas manzanas comió?", ["Dos", "Una", "Tres", "Ninguna"]],
       ],
       "¡Hoy hace muchísimo calor! Al salir del trabajo, Wang Yixue no volvió a casa: fue al súper y compró fruta y agua. Al llegar a casa tomó mucha agua y se comió dos manzanas.",
     ],
@@ -743,6 +914,7 @@ const EXTRA5 = {
             "No dice",
           ],
         ],
+        ["¿Qué día nevó?", ["El lunes", "El miércoles", "El domingo", "Hoy"]],
       ],
       "Bai Jiayue vino a China hace tres meses. Le parece que acá el clima es algo frío: el lunes nevó y el miércoles llovió. No se enfermó y le gusta mucho este lugar.",
     ],
@@ -760,6 +932,7 @@ const EXTRA5 = {
           "¿Cuánto paga al final por los dos jin?",
           ["Diez yuanes", "Doce yuanes", "Seis yuanes", "No paga"],
         ],
+        ["¿Cuántos jin pide?", ["Dos", "Uno", "Seis", "Diez"]],
       ],
       "El señor Wang va a un negocio a comprar fruta. Le pregunta al vendedor: «¿A cuánto el jin de manzanas?». El vendedor: «Seis yuanes». El señor Wang: «Deme dos jin, por favor. ¿Me lo deja un poco más barato?». El vendedor: «Sí, diez yuanes».",
     ],
@@ -774,6 +947,10 @@ const EXTRA5 = {
         [
           "¿Qué quiere comer a la noche?",
           ["Dumplings", "Fideos", "Baozi", "Arroz"],
+        ],
+        [
+          "¿A quién llama?",
+          ["A su mamá", "A su papá", "Al profe", "A un amigo"],
         ],
       ],
       "Liu Xiaoxue llama a su mamá: «Mamá, hoy al mediodía no vuelvo a casa a comer, como en la escuela». La mamá: «Bueno. ¿Qué querés comer a la noche?». Xiaoxue: «¡Quiero dumplings!»",
@@ -797,6 +974,7 @@ const EXTRA5 = {
           "¿Qué más sabe hacer?",
           ["Cantar canciones en chino", "Manejar", "Cocinar", "Hablar francés"],
         ],
+        ["¿Cuántos años tiene el hijo?", ["Siete", "Cinco", "Doce", "Tres"]],
       ],
       "El hijo de Yang Tongle tiene siete años y ya va a la primaria. Ya sabe escribir algunos caracteres y también cantar canciones en chino. Yang Tongle le pregunta: «¿Qué caracteres sabés escribir?». El hijo: «¡Sé escribir 大, 小, 人 y 口!»",
     ],
@@ -817,6 +995,15 @@ const EXTRA5 = {
             "Nada",
           ],
         ],
+        [
+          "¿A qué hora llegó el tren?",
+          [
+            "A las once de la noche",
+            "A las nueve",
+            "Al mediodía",
+            "A las siete",
+          ],
+        ],
       ],
       "Anoche Wang Yifei volvió a casa en tren. En el tren algunos charlaban y otros dormían. Wang Yifei escuchó a alguien cantar y le pareció muy lindo. El tren llegó a las once de la noche: ¡re tarde!",
     ],
@@ -833,6 +1020,10 @@ const EXTRA5 = {
         [
           "¿Qué va a hacer Wang Yifei?",
           ["Buscarlos al aeropuerto", "Viajar a Beijing", "Trabajar", "Nada"],
+        ],
+        [
+          "¿Cómo quieren venir sus papás?",
+          ["En avión", "En tren", "En taxi", "A pie"],
         ],
       ],
       "Toda la familia de Wang Yifei vive en Beijing. Este año él no tiene tiempo de volver a casa, así que su papá y su mamá quieren venir en avión a verlo. Wang Yifei: «¡Genial! Los voy a buscar al aeropuerto».",
@@ -853,6 +1044,10 @@ const EXTRA5 = {
             "Trabajar en Francia",
             "Aprender a cocinar fideos",
           ],
+        ],
+        [
+          "¿Qué le gustó comer en Xi'an?",
+          ["Los fideos", "Los dumplings", "El arroz", "El té"],
         ],
       ],
       "Annie ama China. El año pasado vivió tres meses en Xi'an; le pareció un lugar muy divertido y le encantaron los fideos de ahí. El año que viene quiere ir a Beijing un poco antes para estudiar chino.",

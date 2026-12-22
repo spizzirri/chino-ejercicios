@@ -15,6 +15,9 @@ export function render(ej, cont, onResponder) {
       if (b.textContent === ej.respuesta) b.classList.add("ok");
       else if (b.textContent === op) b.classList.add("mal");
     }
-    onResponder(ok, ok ? null : "La respuesta era: " + ej.respuesta);
+    onResponder(ok, ok ? null : "La respuesta era: " + ej.respuesta, {
+      aciertos: ok ? 1 : 0,
+      total: 1,
+    });
   }
 }

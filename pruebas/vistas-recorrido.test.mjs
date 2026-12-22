@@ -170,9 +170,11 @@ const BANCO = [
       pinyin: "wǒ shì xuéshēng",
       preguntas: [
         { pregunta: "¿Quién?", opciones: ["estudiante", "profesor"] },
+        { pregunta: "¿Estudia?", opciones: ["sí", "no"] },
+        { pregunta: "¿Es profe?", opciones: ["sí", "no"] },
       ],
     },
-    respuesta: ["estudiante"],
+    respuesta: ["estudiante", "sí", "no"],
     tema: "lectura",
     unidad: 1,
     leccion: 4,
@@ -280,6 +282,15 @@ function elegir(texto) {
     (x) => x.textContent === texto,
   );
   b.click();
+}
+
+function responderLectura(respuestas) {
+  respuestas.forEach((texto, i) => {
+    const bloque = app.querySelectorAll(".pregunta")[i];
+    [...bloque.querySelectorAll("button.op")]
+      .find((b) => b.textContent === texto)
+      .click();
+  });
 }
 
 describe("Dado el mapa cuando la primera carga falla", () => {
@@ -467,7 +478,7 @@ describe("Dado las otras lecciones de la unidad 1", () => {
     const ordeno = app.textContent.includes("1 de 1 bien");
 
     await ir({ vista: "leccion", n: 1, l: 4, consulta: new URLSearchParams() });
-    boton("estudiante").click();
+    responderLectura(["estudiante", "sí", "no"]);
     boton("Ver resultado").click();
 
     // Entonces
@@ -601,7 +612,7 @@ describe("Dado el examen de la unidad y el integrador", () => {
         boton("学生").click();
         boton("Comprobar").click();
       } else if (tipo.includes("Comprensión")) {
-        boton("estudiante").click();
+        responderLectura(["estudiante", "sí", "no"]);
       }
       (boton("Siguiente") || boton("Ver resultado")).click();
       guard++;
@@ -681,5 +692,35 @@ describe("Dado un banco para un examen integrador", () => {
 
     // Entonces
     assert.deepEqual(ronda, []);
+  });
+});
+
+describe("Dado una lectura de 3 preguntas en la lección", () => {
+  test("cuando acierta 2 de 3, entonces no pierde vida y lo dice", async () => {
+    // Dado
+    await ir({ vista: "leccion", n: 1, l: 4, consulta: new URLSearchParams() });
+
+    // Cuando
+    responderLectura(["estudiante", "sí", "sí"]);
+
+    // Entonces
+    assert.equal(app.querySelector(".vidas").textContent, "❤️❤️❤️");
+    assert.equal(
+      app.textContent.includes("Acertaste 2 de 3. No perdés vida."),
+      true,
+    );
+    assert.equal(app.textContent.includes("2 de 3 preguntas bien."), true);
+  });
+
+  test("cuando acierta 1 de 3, entonces pierde una vida", async () => {
+    // Dado
+    await ir({ vista: "leccion", n: 1, l: 4, consulta: new URLSearchParams() });
+
+    // Cuando
+    responderLectura(["estudiante", "no", "sí"]);
+
+    // Entonces
+    assert.equal(app.querySelector(".vidas").textContent, "❤️❤️🤍");
+    assert.equal(app.textContent.includes("Perdiste una vida"), true);
   });
 });
