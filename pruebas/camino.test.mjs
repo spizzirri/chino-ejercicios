@@ -23,10 +23,13 @@ function consultar({
   abierta = () => true,
   completada = () => false,
   estrellas = () => 3,
+  leccionesLibres,
 } = {}) {
   const estaAbierta =
     typeof abierta === "number" ? (u) => u <= abierta : abierta;
-  return { abierta: estaAbierta, completada, estrellas };
+  const consulta = { abierta: estaAbierta, completada, estrellas };
+  if (leccionesLibres) consulta.leccionesLibres = leccionesLibres;
+  return consulta;
 }
 
 function nodo({ unidad, numero, titulo, estado, motivo = "", estrellas = 0 }) {
@@ -557,6 +560,49 @@ describe("Dado una unidad que la API todavía no tiene en el mapa", () => {
       tituloLibro: "El mercado",
       lecciones: [{ numero: 1 }],
     });
+  });
+});
+
+describe("Dado un integrador que validó las unidades 1 y 2, y la 3 abierta", () => {
+  function camino() {
+    return armarNodos(
+      unidades(3, 3, 3),
+      consultar({
+        abierta: 3,
+        completada: () => false,
+        leccionesLibres: (u) => u <= 2,
+      }),
+    );
+  }
+
+  test("cuando se arman los nodos, entonces las lecciones de 1 y 2 quedan jugables y la 3 abre de a una", () => {
+    // Dado
+    // Cuando
+    const nodos = camino();
+
+    // Entonces
+    assert.deepEqual(nodos, [
+      nodo({ unidad: 1, numero: 1, estado: "actual" }),
+      nodo({ unidad: 1, numero: 2, estado: "disponible" }),
+      nodo({ unidad: 1, numero: 3, estado: "disponible" }),
+      nodo({ unidad: 2, numero: 1, estado: "disponible" }),
+      nodo({ unidad: 2, numero: 2, estado: "disponible" }),
+      nodo({ unidad: 2, numero: 3, estado: "disponible" }),
+      nodo({ unidad: 3, numero: 1, estado: "disponible" }),
+      nodo({ unidad: 3, numero: 2, estado: "bloqueado", motivo: "leccion" }),
+      nodo({ unidad: 3, numero: 3, estado: "bloqueado", motivo: "leccion" }),
+    ]);
+  });
+
+  test("cuando se revisa el orden, entonces es coherente", () => {
+    // Dado
+    const nodos = camino();
+
+    // Cuando
+    const coherente = esCoherente(nodos);
+
+    // Entonces
+    assert.equal(coherente, true);
   });
 });
 

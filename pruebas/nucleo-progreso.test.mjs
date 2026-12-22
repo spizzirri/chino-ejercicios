@@ -1,12 +1,12 @@
-import assert from "node:assert/strict";
-import { describe, test } from "node:test";
-import { crearAlmacen } from "../web/js/nucleo/almacenamiento.js";
-import {
-  enMenu,
-  listar,
-  registrar,
-  resolver,
-} from "../web/js/nucleo/registro.js";
+import { register } from "node:module";
+
+register("./cargar-web.mjs", import.meta.url);
+
+const assert = (await import("node:assert/strict")).default;
+const { describe, test } = await import("node:test");
+const { crearAlmacen } = await import("../web/js/nucleo/almacenamiento.js");
+const { enMenu, listar, registrar, resolver } =
+  await import("../web/js/nucleo/registro.js");
 
 const mem = new Map();
 globalThis.localStorage = {
@@ -171,6 +171,21 @@ describe("Dado el progreso de unidades en localStorage", () => {
     assert.deepEqual(aprobadas, [true, true, true, true, true, true]);
     assert.equal(storage.unidadDesbloqueada(7), true);
     assert.equal(storage.primeraPendiente(8), 7);
+    assert.equal(storage.leccionesLibres(6), true);
+    assert.equal(storage.leccionesLibres(7), false);
+  });
+
+  test("cuando solo se aprueba el examen de la unidad 1, entonces esa unidad no deja las lecciones libres", () => {
+    // Dado
+    mem.clear();
+
+    // Cuando
+    storage.registrarExamenUnidad(1, 14, 14);
+
+    // Entonces
+    assert.equal(storage.unidadAprobada(1), true);
+    assert.equal(storage.leccionesLibres(1), false);
+    assert.equal(storage.unidadDesbloqueada(2), true);
   });
 
   test("cuando se resetea, entonces las claves de unidades quedan vacías y la 1 sigue abierta", () => {

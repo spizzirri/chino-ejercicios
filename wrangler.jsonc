@@ -26,6 +26,7 @@
       "/curiosidades/*",
       "/push",
       "/push/*",
+      "/progreso",
     ],
   },
   "r2_buckets": [
