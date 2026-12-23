@@ -120,7 +120,7 @@ Reset: `resetear` de una sección guarda `resets.<seccion> = ahora`. En la fusi�
 
 Si la fusión cambia lo que se ve (unidades o lecciones habilitadas), se vuelve a pintar la ruta actual.
 
-El service worker pide `/progreso` siempre a la red y no guarda la respuesta. `VERSION` del SW: `chinito-v20-progreso`. Hay que sumar `/progreso` a `run_worker_first`.
+El service worker pide `/progreso` siempre a la red y no guarda la respuesta. `VERSION` del SW: `chinito-v21-audio-ba`. Hay que sumar `/progreso` a `run_worker_first`.
 
 ## Videos
 

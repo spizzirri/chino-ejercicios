@@ -9,6 +9,7 @@ D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D)
 AP = '/workspace/apunte-hsk1/audio_gen'
 for d in ('dl', 'src', 'out'): os.makedirs(d, exist_ok=True)
 INV = json.load(open('inventario.json'))
+FIJOS = json.load(open('fijos.json')) if os.path.exists('fijos.json') else {}
 L = json.load(open(AP + '/cmn/lists.json'))
 S = set(p.split('cmn-')[1][:-4] for p in L['s']); H = set(p.split('cmn-', 1)[1][:-4] for p in L['h'])
 TM = {'ā':'a1','á':'a2','ǎ':'a3','à':'a4','ē':'e1','é':'e2','ě':'e3','è':'e4','ī':'i1','í':'i2','ǐ':'i3','ì':'i4','ō':'o1','ó':'o2','ǒ':'o3','ò':'o4','ū':'u1','ú':'u2','ǔ':'u3','ù':'u4','ǖ':'v1','ǘ':'v2','ǚ':'v3','ǜ':'v4'}
@@ -47,6 +48,9 @@ plan = {}; claves = {}
 for it in INV:
     canon, src = plan_de(it['texto'], it.get('pinyin'))
     plan.setdefault(canon, {'texto': it['texto'], 'src': src, 'archivo': nombre(canon), 'tipos': []})
+    if canon in FIJOS:
+        plan[canon]['archivo'] = FIJOS[canon]
+        plan[canon]['src'] = ('tts', plan[canon]['texto'])
     for t in it['tipos']:
         if t not in plan[canon]['tipos']: plan[canon]['tipos'].append(t)
     claves[it['clave']] = plan[canon]['archivo']
@@ -86,6 +90,7 @@ asyncio.run(main())
 TRIM = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.25,areverse"
 for p in plan.values():
     s = fuente(p); o = 'out/' + p['archivo']
+    if p['archivo'] in FIJOS.values() and os.path.exists(o): continue  # no pisar un mp3 fijado a mano
     if os.path.exists(o) and not p.get('force') and (len(sys.argv) < 2 or p['texto'] not in sys.argv[1:]): continue
     if p['src'][0] == 'apunte': shutil.copy(s, o); continue  # ya procesado y verificado en Apunte HSK 1
     mx = subprocess.run(['ffmpeg', '-v', 'info', '-i', s, '-af', TRIM + ',volumedetect', '-f', 'null', '-'], capture_output=True, text=True).stderr
