@@ -4,6 +4,10 @@
 import json, os, shutil
 D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D)
 plan = json.load(open('plan.json')); claves = json.load(open('claves.json'))
+if os.path.exists('fijos.json'):
+    for canon, archivo in json.load(open('fijos.json')).items():
+        claves[canon] = archivo
+        if '|' in canon: claves[canon.split('|')[0]] = archivo
 dst = '../web/audio'; os.makedirs(dst, exist_ok=True)
 usados = set(claves.values())
 for f in os.listdir(dst):

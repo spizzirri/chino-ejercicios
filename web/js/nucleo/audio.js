@@ -16,10 +16,16 @@ if (typeof window !== "undefined" && "speechSynthesis" in window) {
   speechSynthesis.addEventListener?.("voiceschanged", elegirVoz);
 }
 
+// 吧: 5427.mp3 era una frase larga mal etiquetada. El archivo nuevo evita la caché por URL.
+const ARCHIVO_DE = { 吧: "5427-2" };
+
 export function urlCaracter(texto) {
-  const nombre = Array.from(texto || "")
-    .map((ch) => ch.codePointAt(0).toString(16))
-    .join("-");
+  const t = String(texto || "");
+  const nombre =
+    ARCHIVO_DE[t] ||
+    Array.from(t)
+      .map((ch) => ch.codePointAt(0).toString(16))
+      .join("-");
   return "/audio/caracteres/" + nombre + ".mp3";
 }
 

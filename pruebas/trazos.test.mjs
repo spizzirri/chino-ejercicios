@@ -11,6 +11,7 @@ import {
   nombreMp3,
   textosHablables,
 } from "../herramientas/semilla-caracteres.mjs";
+import { urlCaracter } from "../web/js/nucleo/audio.js";
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TOPE_SQL = 400 * 1024;
@@ -112,7 +113,9 @@ describe("Dado los textos que el apunte puede decir", () => {
       .readdirSync(dir)
       .filter((f) => f.endsWith(".mp3"))
       .sort();
-    const esperados = textos.map((texto) => nombreMp3(texto)).sort();
+    const esperados = textos
+      .map((texto) => urlCaracter(texto).split("/").pop())
+      .sort();
 
     // Entonces
     assert.deepEqual(enDisco, esperados);

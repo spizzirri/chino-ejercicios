@@ -3431,10 +3431,10 @@
 "吧|ba": {
 "texto": "吧",
 "src": [
-"syl",
-"ba5"
+"tts",
+"吧"
 ],
-"archivo": "5470d010a47c.mp3",
+"archivo": "c397a9ad4852.mp3",
 "tipos": [
 "ficha",
 "vocab",
