@@ -4,10 +4,16 @@ import { icono } from "/js/nucleo/iconos.js";
 import { crearMascota } from "/js/nucleo/mascota.js";
 import { pitido } from "/js/nucleo/sonidos.js";
 import { avisoParcial, leerResultado } from "/js/nucleo/aciertos.js";
-import { traerEjercicios } from "/js/funcionalidades/videos/repositorio.js";
+import {
+  traerEjercicios,
+  traerGuion,
+} from "/js/funcionalidades/videos/repositorio.js";
 import { resumen } from "/js/funcionalidades/videos/progreso.js";
 import { leer, registrar } from "/js/funcionalidades/videos/sesion.js";
-import { formatearMarca } from "/js/funcionalidades/videos/subtitulos.js";
+import {
+  formatearMarca,
+  dialogoEn,
+} from "/js/funcionalidades/videos/subtitulos.js";
 import * as opcionMultiple from "/js/tipos/opcion_multiple.js";
 import * as unir from "/js/tipos/unir_hanzi_pinyin.js";
 import * as ordenar from "/js/tipos/ordenar_oracion.js";
@@ -76,6 +82,38 @@ export async function montarEjercicios(contenedor, { id, vigente }) {
     mensaje: "¡A ver si estabas\natento!",
     compacta: true,
   });
+
+  let guion;
+  function contexto(ej) {
+    if (ej.tipo !== "opcion_multiple" || ej.marca_s == null) return null;
+    const cuerpo = h("div", { "aria-live": "polite", lang: "zh-CN" });
+    const detalle = h(
+      "details",
+      { class: "contexto-video" },
+      h("summary", {}, "Leer el fragmento en chino"),
+      cuerpo,
+    );
+    detalle.addEventListener("toggle", async () => {
+      if (!detalle.open || cuerpo.childElementCount) return;
+      cuerpo.textContent = "…";
+      try {
+        guion ??= traerGuion(id);
+        const lineas = dialogoEn((await guion).transcripcion, ej.marca_s);
+        if (!lineas.length) throw new Error("Sin fragmento");
+        cuerpo.replaceChildren(...lineas.map((l) => h("p", {}, l)));
+      } catch {
+        guion = null;
+        cuerpo.replaceChildren(
+          h(
+            "span",
+            { lang: "es" },
+            "No se pudo cargar el texto. Podés volver a ver el fragmento.",
+          ),
+        );
+      }
+    });
+    return detalle;
+  }
 
   function fragmento(marca) {
     if (marca == null || marca === "") return null;
@@ -151,6 +189,7 @@ export async function montarEjercicios(contenedor, { id, vigente }) {
         ),
         h("p", { class: "muted" }, NOMBRES_TIPO[ej.tipo] || ej.tipo),
         h("p", { class: "consigna" }, ej.consigna),
+        contexto(ej),
         fragmento(ej.marca_s),
         cuerpo,
         pie,

@@ -1054,7 +1054,17 @@ async function practicarLeccion(u, l) {
 }
 function practicarUnidad(u) {
   if (!unidadDesbloqueada(u)) return vistaBloqueada(u);
-  const todo = deUnidad(u);
+  const todo = deUnidad(u).filter((e) => Object.hasOwn(RENDER, e.tipo));
+  if (!todo.length) {
+    app.replaceChildren(
+      h(
+        "p",
+        { class: "vacio" },
+        "No hay ejercicios disponibles para practicar.",
+      ),
+    );
+    return;
+  }
   vistaJuego(muestrear(todo, POR_RONDA), {
     unidad: u,
     nota:
@@ -1298,7 +1308,11 @@ async function vistaExamen(ex) {
     lista = estado.todos.filter((e) => e.unidad <= ex.k);
   }
   if (g !== generacion) return;
-  const ronda = armarExamen(lista, ex.k, ex.preguntas);
+  const ronda = armarExamen(
+    lista.filter((e) => Object.hasOwn(RENDER, e.tipo)),
+    ex.k,
+    ex.preguntas,
+  );
   const esperadas = Array.from({ length: ex.k }, (_, i) => i + 1);
   if (!examenCompleto(ronda, ex.preguntas, esperadas)) {
     app.replaceChildren(

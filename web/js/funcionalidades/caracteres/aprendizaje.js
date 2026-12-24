@@ -100,10 +100,15 @@ export function montarAprendizaje(raiz, deps) {
     `<svg class="icono" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#icono-${nombre}"></use></svg>`;
   function resumen() {
     const cn = juego.cat === "todas" ? "Todas" : porId(juego.cat).nombre;
+    const disponibles = pool().length;
+    const recorte =
+      juego.modo === "mc" && Number(longitud?.value || 10) > disponibles
+        ? " · " + disponibles + " disponibles"
+        : "";
     const modo =
       juego.modo === "mc" ? CORTO[juego.tipo] || juego.tipo : "Tarjetas";
     const txt = $("#g-sum-txt");
-    if (txt) txt.textContent = modo + " · " + cn;
+    if (txt) txt.textContent = modo + " · " + cn + recorte;
   }
   function stats() {
     const festejo = juego.festejo;

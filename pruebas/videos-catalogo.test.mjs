@@ -98,7 +98,7 @@ const DESDE_GUION = [
     video: "unidades-01-07",
     orden: 6,
     tipo: "ordenar_oracion",
-    consigna: "Ordená la frase del video.",
+    consigna: "Ordená las fichas para decir «Hola, profe».",
     opciones: ["老师", "好", "学生", "今天"],
     respuesta: ["老师", "好"],
     tema: "Clase",

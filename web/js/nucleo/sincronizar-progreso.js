@@ -70,8 +70,9 @@ export function crearSincronizador({
 
   async function ciclo() {
     try {
+      const inicial = revision;
       const mezclado = await bajarYFusionar();
-      await subir(mezclado, revision);
+      await subir(mezclado, inicial);
     } catch {
       marcarPendiente(true);
     }

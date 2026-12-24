@@ -145,6 +145,7 @@ describe("Dado el formulario de práctica", () => {
     obtener("[data-q=audio]").click();
     await esperar();
     // Entonces
+    assert.match(obtener("#g-sum-txt").textContent, /4 disponibles/);
     assert.equal(obtener(".big-say").dataset.say, "她");
     assert.deepEqual(
       [...document.querySelectorAll(".opt")].map((b) => b.dataset.h).sort(),

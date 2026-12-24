@@ -477,7 +477,10 @@ function ejercicioOrdenar(linea, vocab) {
   if (tokens.length < 2 || tokens.length > 14) return null;
   const base = {
     tipo: "ordenar_oracion",
-    consigna: "Ordená la frase del video.",
+    consigna:
+      linea.es && linea.es.length <= 950 && !/\p{Script=Han}/u.test(linea.es)
+        ? "Ordená las fichas para decir «" + linea.es + "»."
+        : "Ordená las fichas para formar una oración en chino.",
     opciones: conDistractores(tokens, vocab),
     respuesta: tokens,
     explicacion: "La frase del video es " + linea.hanzi + ".",

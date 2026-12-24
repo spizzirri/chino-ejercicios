@@ -49,6 +49,19 @@ export function cuesEn(transcripcion, tiempo) {
   );
 }
 
+// El turno marcado y sus vecinos dan contexto sin salir de la ronda.
+export function dialogoEn(transcripcion, marca) {
+  if (!Array.isArray(transcripcion) || marca == null) return [];
+  const i = transcripcion.findIndex(
+    (l) => l.inicio_s <= marca && marca < l.fin_s,
+  );
+  if (i < 0) return [];
+  return transcripcion
+    .slice(Math.max(0, i - 2), i + 2)
+    .map((l) => textoCue(l, "hanzi"))
+    .filter(Boolean);
+}
+
 export function formatearDuracion(segundos) {
   const s = Math.max(0, Math.round(Number(segundos) || 0));
   return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");

@@ -32,12 +32,21 @@ const mezclar = (a) => {
   return a;
 };
 const FECHA = "2026-12-12";
+// Agregar contexto en chino cambia la puntuación de asignar(). Mantenemos
+// las lecciones publicadas para no desplazar los ids de la práctica ampliada.
+const leccionesPublicadas = new Map([
+  ["u06-om-4", 1],
+  ["u06-or-4", 3],
+  ["u15-om-3", 2],
+  ["u15-om-2", 3],
+]);
 const ej = [];
 for (const u of U) {
   const base = out.filter((e) => e.unidad === u.n);
   const practica = base.filter((e) => e.tipo !== "comprension_lectora");
   const m = asignar(practica, u.n);
-  for (const e of practica) ej.push({ ...e, leccion: m.get(e.id) });
+  for (const e of practica)
+    ej.push({ ...e, leccion: leccionesPublicadas.get(e.id) ?? m.get(e.id) });
   const tema = "Unidad " + u.n + " · " + u.t,
     pre = "u" + String(u.n).padStart(2, "0") + "-l";
   (EXTRA[u.n] || []).forEach((x, i) => {

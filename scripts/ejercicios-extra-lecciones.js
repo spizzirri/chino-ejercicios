@@ -34,7 +34,7 @@ module.exports = {
     [
       2,
       "om",
-      "Completá: 我 ___ 安妮，我是白家月。",
+      "Completá «我 ___ 安妮，我是白家月» para decir «No soy Annie, soy Bai Jiayue».",
       ["不是", "不叫", "也是", "很"],
       "不 va antes del verbo: 不是.",
     ],
