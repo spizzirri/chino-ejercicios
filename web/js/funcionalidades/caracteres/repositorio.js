@@ -45,6 +45,8 @@ export function crearRepositorio({ fetchImpl = fetch, base = API_BASE } = {}) {
       try {
         const res = await fetchImpl(
           base + "/caracteres/" + encodeURIComponent(hanzi) + "/ilustracion",
+          // Validar el ETag al abrir cada sesión. La pista puede cambiar sin cambiar de URL.
+          { cache: "no-cache" },
         );
         if (!res.ok) return "";
         const svg = (await res.text()).trim();
@@ -64,5 +66,7 @@ export function crearRepositorio({ fetchImpl = fetch, base = API_BASE } = {}) {
 export function svgVisible(svg, ocultarTrazos) {
   if (!svg) return "";
   if (!ocultarTrazos) return svg;
-  return svg.replace(/<g class="trazos">[\s\S]*?<\/g>/, "");
+  return svg
+    .replace(/<g class="trazos">[\s\S]*?<\/g>/, "")
+    .replace(/aria-label="[^"]*"/, 'aria-label="Pista visual"');
 }
