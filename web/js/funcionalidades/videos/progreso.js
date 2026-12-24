@@ -46,12 +46,12 @@ export function estrellasDe(aciertos, intentos, respondidos, total) {
   return 1;
 }
 
-export function resumen(estadoVideo, totalEjercicios) {
+export function resumen(estadoVideo, totalEjercicios, idsEjercicios) {
   const ejercicios = estadoVideo?.ejercicios || {};
   let intentos = 0;
   let aciertos = 0;
   let respondidos = 0;
-  for (const id of Object.keys(ejercicios)) {
+  for (const id of new Set(idsEjercicios ?? Object.keys(ejercicios))) {
     const item = ejercicios[id];
     if (!item || !item.ultimo) continue;
     respondidos++;
@@ -61,10 +61,13 @@ export function resumen(estadoVideo, totalEjercicios) {
   const total = Number(totalEjercicios) || 0;
   return {
     visto: !!estadoVideo?.visto,
-    respondidos,
+    respondidos: Math.min(respondidos, total),
     total,
     aciertos,
     intentos,
-    estrellas: estrellasDe(aciertos, intentos, respondidos, total),
+    estrellas:
+      respondidos > total
+        ? 0
+        : estrellasDe(aciertos, intentos, respondidos, total),
   };
 }

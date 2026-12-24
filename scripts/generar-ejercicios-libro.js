@@ -19,14 +19,14 @@ const U = [
         "您 es la forma respetuosa de 你. Se usa con el profe o con gente mayor.",
       ],
       [
-        "Tu profe te dice 谢谢. ¿Qué le contestás?",
+        "Si te dicen «谢谢», ¿cómo respondés «de nada»?",
         ["不客气", "再见", "你好", "老师"],
         "A 谢谢 se responde 不客气: «de nada».",
       ],
       [
-        "El profe Wang entra al aula y dice «大家好». ¿Qué responden los alumnos?",
+        "Tu profe saluda a la clase con «大家好». ¿Cómo le devolvés el saludo con respeto?",
         ["老师，您好", "不客气", "谢谢", "同学们，再见"],
-        "Como en el libro: 大家好 → 老师，您好.",
+        "大家好 saluda a todo el grupo. Para saludar al profe con respeto, usá 老师，您好.",
       ],
       [
         "¿Cuándo se usa 您 en vez de 你?",
@@ -108,12 +108,12 @@ const U = [
       "请问 叫 什么 名字 我 是 不 对不起 没关系 没事 很 高兴 认识 也 陈天中 白家月 安妮 李文 王一飞",
     om: [
       [
-        "En clase el profe pregunta «请问，你叫什么名字？». ¿Qué te pregunta?",
+        "¿Qué te preguntan con «请问，你叫什么名字？»?",
         ["¿Cómo te llamás?", "¿De dónde sos?", "¿Cómo estás?", "¿Sos alumno?"],
         "请问 = «disculpá, una pregunta»; 叫什么名字 = cómo te llamás.",
       ],
       [
-        "Chen Tianzhong confunde a Bai Jiayue con Annie y le dice «对不起». ¿Qué le contesta ella?",
+        "Alguien se disculpa con «对不起». ¿Cómo le decís que no pasa nada?",
         ["没关系", "谢谢", "再见", "你好"],
         "A 对不起 se responde 没关系 o 没事.",
       ],
@@ -130,7 +130,7 @@ const U = [
           "Me llamo Li Wen",
           "Chau, nos vemos",
         ],
-        "Así se saludan Li Wen y Bai Jiayue la primera vez.",
+        "很高兴认识你 se usa al conocer a alguien por primera vez.",
       ],
     ],
     un: [
@@ -202,17 +202,17 @@ const U = [
       "中国 人 法国 中文 的 吗 这 谁 女朋友 哪 国 泰国 她 他 喂 姐姐 工作 还 忙 对 我们 想 王一雪",
     om: [
       [
-        "Li Wen dice «我是中国人。». ¿De dónde es?",
+        "Una persona dice «我是中国人». ¿De dónde es?",
         ["De China", "De Francia", "De Tailandia", "No lo dice"],
         "中国人 = persona de China.",
       ],
       [
-        "Bai Jiayue es francesa. ¿Cómo lo dice?",
+        "¿Cómo decís «Soy francesa» en chino?",
         ["我是法国人。", "我是中国人。", "我是泰国人。", "我叫法国人。"],
         "País + 人 = nacionalidad.",
       ],
       [
-        "Annie ve una foto de Chen Tianzhong y quiere saber quién es la chica. ¿Qué pregunta?",
+        "Señalás a una chica en una foto. ¿Cómo preguntás quién es?",
         ["这是谁？", "你叫什么名字？", "你是哪国人？", "你忙吗？"],
         "谁 = quién.",
       ],
@@ -243,7 +243,7 @@ const U = [
       [
         "¿Tu hermana mayor sigue con mucho trabajo?",
         ["姐姐", "工作", "还", "忙", "吗"],
-        "Como en la videollamada de Wang Yixue.",
+        "还 significa «todavía». Con 吗 al final preguntás si tu hermana sigue ocupada.",
       ],
     ],
     es: [
@@ -297,7 +297,7 @@ const U = [
       "有 没 两 个 孩子 多少 一 二 三 四 五 六 七 八 九 十 百 千 万 零 哥哥 妹妹 几 口 家 爸爸 妈妈 和 呢 儿子 女儿 多大 岁 今年 刘明 杨同乐",
     om: [
       [
-        "Wang Yixue quiere decir «Tengo dos hijos». ¿Cuál es correcta?",
+        "¿Cómo decís «Tengo dos hijos» en chino?",
         ["我有两个孩子。", "我有二个孩子。", "我是两个孩子。", "我没有孩子。"],
         "Antes de un clasificador se usa 两, no 二.",
       ],
@@ -307,7 +307,7 @@ const U = [
         "Con menores de 10 se pregunta 几岁; con mayores, 多大.",
       ],
       [
-        "Yang Tongle dice «我家有四口人». ¿Cuántos son en su familia?",
+        "¿Cuántas personas forman la familia de quien dice «我家有四口人»?",
         ["Cuatro", "Dos", "Tres", "Diez"],
         "口 es el clasificador para los miembros de la familia.",
       ],
@@ -387,7 +387,7 @@ const U = [
       "今天 天 号 月 日 星期 休息 年 明天 会 做 饭 面条儿 饺子 一些 菜 上班 下班 新 电脑 喜欢 它 好看",
     om: [
       [
-        "Liu Ming pregunta «今天几号？». ¿Qué quiere saber?",
+        "¿Qué quiere saber alguien que pregunta «今天几号？»?",
         [
           "Qué fecha es hoy",
           "Qué día de la semana es",
@@ -407,7 +407,7 @@ const U = [
         "De lo más grande a lo más chico: 年 月 日 星期.",
       ],
       [
-        "Yang Tongle: «我会做面条儿». ¿Qué significa 会 acá?",
+        "¿Qué significa 会 en «我会做面条儿»?",
         ["Saber hacer algo (lo aprendió)", "Querer", "Tener", "Ir"],
         "会 + verbo = habilidad aprendida.",
       ],
@@ -427,7 +427,7 @@ const U = [
       [
         "Hoy descanso.",
         ["今天", "我", "休息"],
-        "Como el título de la lección: 今天我休息.",
+        "今天 puede ir antes o después de 我. Tanto 今天我休息 como 我今天休息 significan «Hoy descanso».",
       ],
       [
         "Sé hacer fideos.",
@@ -437,7 +437,7 @@ const U = [
       [
         "¿Esta es tu computadora nueva?",
         ["这", "是", "你的", "新", "电脑", "吗"],
-        "Pregunta de Wang Yixue a Yang Tongle.",
+        "你的新电脑 significa «tu computadora nueva». Con 吗 preguntás si es la suya.",
       ],
       [
         "Mañana es domingo.",
@@ -496,7 +496,7 @@ const U = [
       "手机 电话 去 哪儿 超市 买 东西 牛奶 吃 晚饭 饭店 包子 好吃 非常 那边 米饭 怎么 坐 出租车 西安饭店 刘小雪 刘小明",
     om: [
       [
-        "Li Wen le pide el número a Bai Jiayue. ¿Qué dice?",
+        "¿Cómo le preguntás a alguien su número de celular?",
         [
           "你的手机号是多少？",
           "你叫什么名字？",
@@ -516,7 +516,7 @@ const U = [
         "去超市买东西: ir al súper a comprar (verbos en serie).",
       ],
       [
-        "La familia de Wang Yixue va al restaurante Xi'an. ¿Cómo van?",
+        "«我们坐出租车去。» ¿Cómo van al restaurante?",
         ["En taxi", "En colectivo", "En tren", "A pie"],
         "坐出租车去 = ir en taxi.",
       ],
@@ -546,7 +546,7 @@ const U = [
       [
         "Mamá, quiero comer arroz.",
         ["妈妈", "我", "想", "吃", "米饭"],
-        "Lo que dice Liu Xiaoming en el libro.",
+        "想吃 significa «querer comer». El alimento va después de 吃.",
       ],
     ],
     es: [
@@ -605,7 +605,7 @@ const U = [
         "Cuando son «diez minutos», 分 no se puede omitir.",
       ],
       [
-        "Bai Jiayue propone verse a las 2 de la tarde. ¿Cuál es correcta?",
+        "¿Cómo proponés encontrarse a las dos de la tarde?",
         [
           "我们下午两点见吧。",
           "我们两点下午见吧。",
@@ -620,7 +620,7 @@ const U = [
         "吧 al final propone o sugiere algo.",
       ],
       [
-        "Liu Ming: «我晚上六点半下班». ¿A qué hora sale del trabajo?",
+        "«我晚上六点半下班。» ¿A qué hora sale del trabajo quien habla?",
         ["18:30", "6:30", "16:30", "18:00"],
         "晚上六点半 = 6 y media de la tarde-noche.",
       ],
@@ -645,12 +645,12 @@ const U = [
       [
         "A la tarde todavía tengo cosas que hacer.",
         ["我", "下午", "还", "有事"],
-        "Lo que contesta Bai Jiayue a Li Wen.",
+        "下午 indica cuándo. 还有事 significa que todavía tenés algo que hacer.",
       ],
       [
         "¿Dónde estás?",
         ["你", "在", "哪儿", "呢"],
-        "Pregunta de Wang Yixue a Liu Ming por teléfono.",
+        "在哪儿 pregunta por la ubicación de alguien. 你在哪儿呢 significa «¿Dónde estás?».",
       ],
     ],
     es: [
@@ -699,7 +699,7 @@ const U = [
       "小猫 猫 只 房间 外 看见 桌子 上 下 前 漂亮 真 书店 书 学校 到 能 午饭 医院 医生 病人 多 大 胡医生",
     om: [
       [
-        "Bai Jiayue ve un gatito afuera de la habitación. ¿Qué dice?",
+        "Ves un gatito afuera de la habitación. ¿Cómo lo decís?",
         [
           "房间外有一只小猫。",
           "房间外有一口小猫。",
@@ -719,7 +719,7 @@ const U = [
         "我在学校吃午饭: 在学校 va antes de 吃.",
       ],
       [
-        "Bai Jiayue pregunta «下午两点你能到吗？». ¿Qué pregunta?",
+        "Le preguntan a Li Wen «下午两点你能到吗？». ¿Qué quieren saber?",
         [
           "Si Li Wen puede llegar a las 2 de la tarde",
           "Qué hora es",
@@ -729,7 +729,7 @@ const U = [
         "能 = poder (tener posibilidad).",
       ],
       [
-        "El doctor Hu dice «我爸爸也在医院工作». ¿Dónde trabaja su papá?",
+        "«我爸爸也在医院工作。» ¿Dónde trabaja el papá de quien habla?",
         ["En un hospital", "En una escuela", "En una librería", "En casa"],
         "医院 = hospital.",
       ],
@@ -813,7 +813,7 @@ const U = [
         "Oración existencial: lugar + 有 + cosa.",
       ],
       [
-        "¿Cuál es el orden correcto?",
+        "¿Cómo decís «Nos vemos a las siete afuera del cine»?",
         [
           "我们七点在电影院外边见。",
           "我们在电影院外边七点见。",
@@ -823,7 +823,7 @@ const U = [
         "Tiempo antes que lugar, y los dos antes del verbo.",
       ],
       [
-        "Chen Tianzhong: «这是我的第二本中文书». ¿Qué libro es?",
+        "«这是我的第二本中文书。» ¿Qué libro está mostrando esta persona?",
         [
           "Su segundo libro de chino",
           "Dos libros de chino",
@@ -833,7 +833,7 @@ const U = [
         "第 + número = ordinal.",
       ],
       [
-        "Wang Yixue le dice a Yang Tongle «你唱歌很好听». ¿Qué le dice?",
+        "Una persona escucha cantar a otra y le dice «你唱歌很好听». ¿Qué le está diciendo?",
         [
           "Que canta muy lindo",
           "Que canta muy fuerte",
@@ -868,7 +868,7 @@ const U = [
       [
         "A la noche voy con amigos a cantar afuera.",
         ["晚上", "和", "朋友们", "去", "外边", "唱歌"],
-        "Lo que cuenta Yang Tongle de su sábado.",
+        "晚上 indica cuándo y 和朋友们 indica con quién salís a cantar.",
       ],
     ],
     es: [
@@ -922,7 +922,7 @@ const U = [
       "这儿 杯子 售货员 这边 这些 那些 钱 块 水果 苹果 斤 便宜 衣服 件 商店 穿 女 男 贵 怎么样 元 毛",
     om: [
       [
-        "Wang Yixue quiere saber cuánto sale cada vaso. ¿Qué dice?",
+        "Estás comprando vasos. ¿Cómo preguntás cuánto sale cada uno?",
         ["多少钱一个？", "几个钱？", "多大一个？", "一个几岁？"],
         "多少钱 = cuánto cuesta.",
       ],
@@ -962,7 +962,7 @@ const U = [
       [
         "Estos cuestan cinco yuanes cada uno.",
         ["这些", "五块钱", "一个"],
-        "Lo que dice el vendedor en el libro.",
+        "五块钱一个 indica el precio por unidad, cinco yuanes cada uno.",
       ],
       [
         "¿Qué tal esta ropa?",
@@ -1026,7 +1026,7 @@ const U = [
       "什么时候 时候 知道 正在 找 后边 开车 开 车 大学 大学生 学医 起床 睡觉 睡 那里 哪里 昨天 问 说 要 小朋友 弟弟",
     om: [
       [
-        "Wang Yifei pregunta «你开车没开车？». ¿Qué tipo de pregunta es?",
+        "¿Qué tipo de pregunta es «你开车没开车？»?",
         [
           "Afirmativa-negativa: ¿manejaste o no?",
           "Una orden",
@@ -1036,7 +1036,7 @@ const U = [
         "Verbo + 没/不 + verbo = pregunta afirmativa-negativa.",
       ],
       [
-        "Li Wen dice «我读大学呢». ¿Qué significa?",
+        "¿Qué significa «我读大学呢»?",
         [
           "Estoy estudiando en la universidad.",
           "Leí un libro.",
@@ -1066,7 +1066,7 @@ const U = [
       [
         "Estoy estudiando en la universidad.",
         ["我", "读", "大学", "呢"],
-        "Título de la lección.",
+        "读大学 significa «estudiar en la universidad». 呢 indica que esa situación continúa.",
       ],
       [
         "¿Está detrás del súper?",
@@ -1081,7 +1081,7 @@ const U = [
       [
         "Todavía no sé, lo estoy buscando.",
         ["还", "不", "知道", "正在", "找", "呢"],
-        "Lo que contesta Li Wen por teléfono.",
+        "还不知道 significa «todavía no sé». 正在找呢 indica que la búsqueda sigue en curso.",
       ],
     ],
     es: [
@@ -1135,7 +1135,7 @@ const U = [
       "天气 雪 雨 了 有点儿 觉得 冷 公司 来 生病 病 看病 太 热 药 半天 再 水 喝 回家 回 这里 一点儿",
     om: [
       [
-        "Wang Yixue pregunta por el clima. ¿Qué dice?",
+        "¿Cómo preguntás qué tal está el tiempo hoy?",
         ["今天天气怎么样？", "今天几号？", "今天星期几？", "今天你忙吗？"],
         "天气 = clima; 怎么样 = qué tal.",
       ],
@@ -1150,12 +1150,12 @@ const U = [
         "了 al final marca una situación nueva.",
       ],
       [
-        "Yang Tongle dice que hizo muchísimo frío. ¿Cuál es correcta?",
+        "¿Cómo exclamás que hizo muchísimo frío?",
         ["太冷了！", "太冷！", "冷太了！", "太了冷！"],
         "太 + adjetivo + 了 = ¡demasiado…!",
       ],
       [
-        "El doctor Hu le dice a Yang Tongle «回家后再喝些热水». ¿Qué le recomienda?",
+        "El médico te dice «回家后再喝些热水». ¿Qué te recomienda?",
         [
           "Tomar agua caliente al volver a casa",
           "Ir a trabajar",
@@ -1172,11 +1172,15 @@ const U = [
       ["热:rè", "喝:hē", "回家:huí jiā", "半天:bàntiān"],
     ],
     or: [
-      ["Ayer nevó.", ["昨天", "下雪", "了"], "Título de la lección."],
+      [
+        "Ayer nevó.",
+        ["昨天", "下雪", "了"],
+        "昨天 indica cuándo ocurrió. 下雪了 significa que nevó.",
+      ],
       [
         "Ayer fui al hospital a que me vean.",
         ["我", "昨天", "去", "医院", "看病", "了"],
-        "Lo que cuenta Yang Tongle.",
+        "去医院 indica el destino y 看病 el motivo de la visita.",
       ],
       [
         "Este vaso es demasiado chico.",
@@ -1235,7 +1239,7 @@ const U = [
       "请 给 杯 茶 可以 问题 卖 打电话 打 一下 服务员 早饭 面包 鸡蛋 一半 先生 坐",
     om: [
       [
-        "En el café, Wang Yixue pide té. ¿Cuál es correcta?",
+        "Estás en un café. ¿Cómo pedís una taza de té con cortesía?",
         [
           "请给我一杯茶。",
           "请我给一杯茶。",
@@ -1245,7 +1249,7 @@ const U = [
         "Doble objeto: 给 + persona + cosa.",
       ],
       [
-        "Bai Jiayue: «我可以再问您一个问题吗？». ¿Qué expresa 可以?",
+        "¿Qué expresa 可以 en «我可以再问您一个问题吗？»?",
         ["Pedir permiso: ¿puedo…?", "Saber hacer algo", "Querer", "Pasado"],
         "可以 = poder (permiso).",
       ],
@@ -1260,14 +1264,14 @@ const U = [
         "Verbo + 一下 = hacerlo un ratito.",
       ],
       [
-        "Liu Ming pide un jin de dumplings y después dice «我要一半吧». ¿Por qué?",
+        "Pedís un jin de ravioles chinos. Te dicen «一斤有四十个» y respondés «太多了，我要一半吧». ¿Por qué pedís la mitad?",
         [
           "Porque un jin era demasiado",
           "Porque no le gustan",
           "Porque son caros",
           "Porque quiere arroz",
         ],
-        "Un jin eran muchos 饺子; pide la mitad.",
+        "太多了 significa «es demasiado». Con 我要一半吧 pedís la mitad de la porción.",
       ],
     ],
     un: [
@@ -1280,7 +1284,7 @@ const U = [
       [
         "Por favor, dame una taza de té.",
         ["请", "给", "我", "一杯", "茶"],
-        "Título de la lección.",
+        "请 hace más cortés el pedido. Después de 给 va la persona que recibe el té y luego lo que se pide.",
       ],
       [
         "¿Puedo hacerle una pregunta más?",
@@ -1290,7 +1294,7 @@ const U = [
       [
         "Déjeme mirar un momento.",
         ["我", "看", "一下"],
-        "Lo que dice Wang Yixue al ver el menú.",
+        "看一下 significa «echar un vistazo». 一下 indica que la acción es breve.",
       ],
       [
         "Quiero un jin de dumplings.",
@@ -1349,7 +1353,7 @@ const U = [
       "火车 有些 有的 汉语 写 汉字 字 都 听 听见 不要 说话 话 明年 上学 小学 中学 小学生 中学生 晚 哪些",
     om: [
       [
-        "Chen Tianzhong: «我看了一个电影». ¿Qué indica 了?",
+        "¿Qué indica 了 en «我看了一个电影»?",
         [
           "Que la acción ya ocurrió",
           "Que va a ocurrir",
@@ -1369,7 +1373,7 @@ const U = [
         "En la negación se usa 没 y desaparece el 了.",
       ],
       [
-        "Elegí la oración correcta: «Todos sabemos escribirlos».",
+        "Hablás de los caracteres de la clase. ¿Cómo decís «Ya todos sabemos escribirlos»?",
         [
           "我们都会写了。",
           "都我们会写了。",
@@ -1379,7 +1383,7 @@ const U = [
         "都 va después de quiénes y antes del verbo.",
       ],
       [
-        "El profe Wang pide silencio. ¿Qué dice?",
+        "¿Cómo pide un docente que todos dejen de hablar?",
         ["请大家不要说话！", "大家说话吧！", "请大家说汉语！", "大家好！"],
         "不要 + verbo = no hagan…",
       ],
@@ -1394,12 +1398,12 @@ const U = [
       [
         "Vi una película.",
         ["我", "看了", "一个", "电影"],
-        "Título de la lección.",
+        "En 看了一个电影, 了 indica que ya viste la película.",
       ],
       [
         "Todos sabemos escribirlos ya.",
         ["我们", "都", "会", "写", "了"],
-        "Respuesta de Bai Jiayue al profe.",
+        "都 incluye a todo el grupo. 会写了 indica que ya saben escribir.",
       ],
       [
         "Profe, no escucho.",
@@ -1463,7 +1467,7 @@ const U = [
       "爱 去年 男朋友 好玩儿 西安 北京 飞机 小时 家人 时间 机场 接 住 那 大兴机场 早",
     om: [
       [
-        "Li Wen pregunta «你们爱吃哪个菜？». ¿Qué quiere saber?",
+        "¿Qué quiere saber alguien que pregunta «你们爱吃哪个菜？»?",
         [
           "Qué plato les gusta",
           "Si saben cocinar",
@@ -1483,12 +1487,12 @@ const U = [
         "Estructura «…，也…»: dos cláusulas paralelas.",
       ],
       [
-        "¿Cuántas horas tarda el avión de Bai Jiayue a Beijing?",
+        "«坐飞机去北京，要九个小时。» ¿Cuánto dura este vuelo a Beijing?",
         ["Nueve horas", "Dos horas", "Ocho horas", "Doce horas"],
-        "白家月: 九个小时。",
+        "九个小时 significa «nueve horas». En esta frase 要 indica cuánto tiempo lleva el viaje.",
       ],
       [
-        "¿Dónde van a encontrarse con la hermana del profe Wang?",
+        "«那我们大兴机场见！» ¿Dónde acuerdan encontrarse?",
         [
           "En el aeropuerto de Daxing",
           "En la casa de Li Wen",
@@ -1508,12 +1512,12 @@ const U = [
       [
         "Me encanta comer comida china, y también me gusta cocinarla.",
         ["我", "爱吃", "中国菜", "也", "喜欢", "做"],
-        "Lo que dice Li Wen: «…，也…».",
+        "也 introduce la segunda actividad que te gusta, cocinar.",
       ],
       [
         "El año pasado fui a Xi'an con mi novio.",
         ["去年", "我", "和", "男朋友", "去了", "西安"],
-        "Lo que cuenta Annie.",
+        "去年 sitúa el viaje el año pasado. 和男朋友 indica con quién viajaste.",
       ],
       [
         "Nos vemos en el aeropuerto de Daxing.",
@@ -1523,7 +1527,7 @@ const U = [
       [
         "Toda mi familia está en Beijing.",
         ["我", "家人", "都", "在", "北京"],
-        "Lo que dice el profe Wang.",
+        "都 va antes de 在 y expresa que toda la familia está en Beijing.",
       ],
     ],
     es: [
@@ -1643,7 +1647,7 @@ for (const u of U) {
       consigna:
         i % 2
           ? "Escuchá y elegí qué significa."
-          : "Escuchá la frase del libro y elegí la opción correcta.",
+          : "Escuchá la frase y elegí su significado.",
       audio: a,
       opciones: mezclar(o),
       respuesta: o[0],

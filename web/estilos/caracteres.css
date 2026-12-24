@@ -38,3 +38,26 @@ html.aprendizaje .g-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1
 html.aprendizaje .g-stats span{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:36px;padding:4px 6px;white-space:nowrap;overflow:visible;text-overflow:clip;box-shadow:none}
 html.aprendizaje .g-stats .icono{width:16px;height:16px;flex:none}
 html.aprendizaje .g-stats .s-new{grid-column:1 / -1}
+
+/* Selector de ronda y cierre del modo de práctica. */
+.caracteres .g-seleccion { display: flex; gap: .4rem; }
+.caracteres .g-seleccion select { min-width: 0; }
+.caracteres #g-longitud { width: auto; flex: none; padding: .3rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; min-height: 44px; font: inherit; }
+.caracteres .g-seleccion #g-cat { flex: 1; }
+.caracteres[data-modo="mc"] .g-controls .qtypes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.caracteres .g-controls .pill { padding: .3rem .2rem; min-height: 44px; }
+@media (width >= 600px) {
+  .caracteres[data-modo="mc"] .g-controls .qtypes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (width < 480px) {
+  .caracteres .g-seleccion { flex-direction: column; }
+  .caracteres .g-seleccion #g-cat { flex: none; }
+}
+@media (height <= 740px) {
+  .caracteres .g-opts[open] ~ :is(.mc, .fc, .g-stats) { display: none; }
+}
+.caracteres .fin-ronda { display: grid; gap: .45rem; text-align: center; margin: auto; max-width: 26rem; }
+.caracteres .fin-ronda :is(p, h2) { margin: 0; }
+.caracteres .fin-ronda :is(button, a) { display: grid; place-items: center; min-height: 46px; margin: 0; padding: .55rem; text-decoration: none; }
+.caracteres .fin-ronda a { color: var(--ink); }
+.caracteres .fin-ronda .fallos { overflow-wrap: anywhere; font-size: 1.4rem; }

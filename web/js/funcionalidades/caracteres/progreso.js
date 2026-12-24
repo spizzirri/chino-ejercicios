@@ -32,7 +32,10 @@ export function crearProgreso(ahora = () => Date.now()) {
       const t = ahora();
       const mapa = niveles();
       const antes = nivelEfectivo(mapa[hanzi], t);
-      mapa[hanzi] = aplicarRespuesta(mapa[hanzi], acierto, t);
+      mapa[hanzi] = {
+        ...mapa[hanzi],
+        ...aplicarRespuesta(mapa[hanzi], acierto, t),
+      };
       guardarNiveles(mapa);
       const paso = pasoRacha(this.racha(), acierto);
       almacen.guardar(RACHA, { actual: paso.actual, record: paso.record });
@@ -45,9 +48,19 @@ export function crearProgreso(ahora = () => Date.now()) {
       };
     },
     marcarDominado(hanzi, si) {
+      this.cambiarDominio([hanzi], si);
+    },
+    cambiarDominio(lista, si) {
       const d = this.dominados();
-      if (si) d[hanzi] = 1;
-      else delete d[hanzi];
+      const mapa = niveles();
+      const t = ahora();
+      for (const h of lista) {
+        if (si) d[h] = 1;
+        else delete d[h];
+        const dominioEn = Math.max(t, (mapa[h]?.dominioEn || 0) + 1);
+        mapa[h] = { ...mapa[h], dominioEn };
+      }
+      guardarNiveles(mapa);
       almacen.guardar(DOMINADOS, d);
       avisarCambioProgreso("caracteres");
     },

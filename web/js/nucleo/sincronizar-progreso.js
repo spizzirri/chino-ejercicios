@@ -26,6 +26,7 @@ export function crearSincronizador({
   let timer = 0;
   let enCurso = null;
   let iniciado = false;
+  let revision = 0;
 
   async function pedir(metodo, cuerpo) {
     const init = {
@@ -54,7 +55,7 @@ export function crearSincronizador({
     return mezclado;
   }
 
-  async function subir(doc) {
+  async function subir(doc, enviada) {
     const data = await pedir("PUT", doc);
     const remoto = data && data.progreso != null ? data.progreso : doc;
     const local = leerInstantanea();
@@ -63,20 +64,22 @@ export function crearSincronizador({
       aplicarInstantanea(mezclado);
       alAplicar(mezclado);
     }
-    marcarPendiente(false);
+    marcarPendiente(enviada !== revision);
     return mezclado;
   }
 
   async function ciclo() {
     try {
+      const inicial = revision;
       const mezclado = await bajarYFusionar();
-      await subir(mezclado);
+      await subir(mezclado, inicial);
     } catch {
       marcarPendiente(true);
     }
   }
 
   function encolar() {
+    revision++;
     marcarPendiente(true);
     if (timer) cancelar(timer);
     timer = programar(() => {
@@ -87,10 +90,22 @@ export function crearSincronizador({
 
   function disparar() {
     if (enCurso) return enCurso;
-    enCurso = ciclo().finally(() => {
-      enCurso = null;
-    });
+    enCurso = procesar();
     return enCurso;
+  }
+
+  async function procesar() {
+    try {
+      let inicial;
+      do {
+        inicial = revision;
+        if (timer) cancelar(timer);
+        timer = 0;
+        await ciclo();
+      } while (revision !== inicial && hayPendiente());
+    } finally {
+      enCurso = null;
+    }
   }
 
   function alVisible() {

@@ -138,6 +138,15 @@ function mejorarOrdenar(e, T, frase) {
   return { ...e, opciones: o, pinyin: pinyin(frase || e.respuesta.join("")) };
 }
 
+// El alumno puede recibir esta pregunta suelta en un examen.
+// Mostramos la intervención en chino y la intención de su propia respuesta.
+function consignaDeDialogo(pregunta, sentido) {
+  const respuesta = sentido.trim().replace(/\.$/, "");
+  return (
+    "«" + pregunta + "» Elegí la respuesta que significa «" + respuesta + "»."
+  );
+}
+
 function ampliar(ej, U, T) {
   const nuevos = [];
   const FECHA = "2026-12-13";
@@ -421,16 +430,7 @@ function ampliar(ej, U, T) {
             return {
               ...base(),
               tipo: "opcion_multiple",
-              consigna:
-                "En «" +
-                f.dialogo.titulo +
-                "», " +
-                f.hablante +
-                " pregunta: «" +
-                f.hz +
-                "». ¿Qué le contesta " +
-                sig[0] +
-                "?",
+              consigna: consignaDeDialogo(f.hz, sig[2]),
               opciones: opcs(sig[1], otras),
               respuesta: sig[1],
               explicacion: sig[1] + " (" + pinyin(sig[1]) + ") = " + sig[2],

@@ -1,4 +1,9 @@
 // Modo aprendizaje: múltiple opción (tres estrategias) y flashcards. Sin scroll.
+import {
+  crearRonda,
+  repasarErrores,
+  lectura,
+} from "/js/funcionalidades/caracteres/rondas.js";
 import { claseTono } from "/js/nucleo/pinyin.js";
 import { emitir } from "/js/nucleo/eventos.js";
 import { calzar, calzarDialogo } from "/js/nucleo/ajuste-pantalla.js";
@@ -25,6 +30,9 @@ export function montarAprendizaje(raiz, deps) {
         ? deps.categoriaInicial
         : "todas",
     tipo: "mixto",
+    ronda: null,
+    errores: [],
+    original: null,
     puntaje: 0,
     total: 0,
     actual: null,
@@ -92,10 +100,15 @@ export function montarAprendizaje(raiz, deps) {
     `<svg class="icono" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#icono-${nombre}"></use></svg>`;
   function resumen() {
     const cn = juego.cat === "todas" ? "Todas" : porId(juego.cat).nombre;
+    const disponibles = pool().length;
+    const recorte =
+      juego.modo === "mc" && Number(longitud?.value || 10) > disponibles
+        ? " · " + disponibles + " disponibles"
+        : "";
     const modo =
       juego.modo === "mc" ? CORTO[juego.tipo] || juego.tipo : "Tarjetas";
     const txt = $("#g-sum-txt");
-    if (txt) txt.textContent = modo + " · " + cn;
+    if (txt) txt.textContent = modo + " · " + cn + recorte;
   }
   function stats() {
     const festejo = juego.festejo;
@@ -260,7 +273,7 @@ export function montarAprendizaje(raiz, deps) {
       `</div></div>` +
       (compacto ? "" : ayuda(d)) +
       `<div class="rv-btns"><button class="say" type="button" data-say="${escapar(d.hanzi)}" aria-label="Escuchar ${escapar(d.hanzi)}">🔊</button>` +
-      `<button ${root.id === "mc" ? 'id="mc-next" ' : ""}class="primary" type="button">Siguiente →</button></div></div>`;
+      `<button ${root.id === "mc" ? 'id="mc-next" ' : ""}class="primary" type="button">${juego.ronda && juego.total === juego.ronda.length ? "Ver resultado" : "Siguiente →"}</button></div></div>`;
     const rv = root.querySelector(".rv-illu");
     if (rv && rv.innerHTML) hacerZoomable(rv);
   }
@@ -280,7 +293,12 @@ export function montarAprendizaje(raiz, deps) {
   function ajustarMC() {
     const mc = $("#mc");
     const d = juego.actual;
-    if (!mc || !d || juego.modo !== "mc") return;
+    if (!mc || juego.modo !== "mc") return;
+    if (!d) {
+      mc.classList.remove("wide");
+      calzar(mc);
+      return;
+    }
     const sondaDe = (compacto) => (el) => {
       const cl = el.cloneNode(true);
       cl.removeAttribute("id");
@@ -320,19 +338,56 @@ export function montarAprendizaje(raiz, deps) {
     if (f) calzar(f, {});
   }
 
+  function terminarRonda() {
+    juego.actual = null;
+    const mc = $("#mc");
+    mc.classList.remove("answered", "help-compact");
+    const { puntaje, total, errores, original } = juego;
+    const pendientes = errores.map(({ d }) => escapar(d.hanzi)).join(" ");
+    mc.innerHTML = `<section class="fin-ronda" role="status">
+      <h2 tabindex="-1">${original ? "Repaso terminado" : "¡Ronda terminada!"}</h2>
+      <p>${original ? "Primera vuelta · " + original + "<br>Repaso · " : ""}<b>${puntaje}/${total}</b> aciertos</p>
+      ${pendientes ? `<p>Para seguir practicando</p><p class="fallos" lang="zh-CN">${pendientes}</p>` : "<p>¡Acertaste todas!</p>"}
+      ${pendientes && !original ? '<button type="button" id="mc-repasar" class="primary">↻ Repasar errores</button>' : ""}
+      <button type="button" id="mc-otra" class="primary">🔀 Otra ronda</button>
+      <a class="ghost" href="#/caracteres">✓ Terminar</a>
+    </section>`;
+    ajustarMC();
+    mc.querySelector("h2")?.focus();
+  }
+
   async function siguienteMC() {
     if (juego.modo !== "mc") return;
     const token = ++juego.token;
     const P = pool();
-    const d = elegirPonderado(P, nivelDe, juego.actual, azar);
-    if (!d) return;
-    const est = juego.tipo === "mixto" ? alAzar(azar) : estrategia(juego.tipo);
+    if (!P.length) {
+      $("#mc").textContent = "No hay caracteres en esta categoría.";
+      return;
+    }
+    if (juego.ronda && juego.total >= juego.ronda.length)
+      return terminarRonda();
+    const turno = juego.ronda?.[juego.total];
+    const d = turno?.d ?? elegirPonderado(P, nivelDe, juego.actual, azar);
+    const formato = turno?.formato ?? juego.tipo;
+    juego.respondido = true;
+    $("#mc").textContent = "Preparando pregunta…";
     const svgEntero = await pedirSvg(d.hanzi, false);
-    const svgPista = svgVisible(svgEntero, true);
     if (token !== juego.token || juego.modo !== "mc") return;
+    const svgPista = svgVisible(svgEntero, true);
+    const porLectura = formato === "pinyin" || formato === "significado";
+    let est =
+      formato === "mixto"
+        ? alAzar(azar)
+        : estrategia(porLectura ? "caracter" : formato);
+    if (
+      (est.id === "dibujo" && !svgPista) ||
+      (est.id === "audio" && !caracteres.some((x) => lectura(x) !== lectura(d)))
+    )
+      est = estrategia("caracter");
     const prep = est.preparar(d, {
       esc: escapar,
       azar,
+      preguntar: porLectura ? formato : undefined,
       svg: svgPista,
       nombreCategoria: porId(d.categoria).nombre,
     });
@@ -341,15 +396,13 @@ export function montarAprendizaje(raiz, deps) {
     juego.preguntar = prep.preguntar;
     juego.tipoPregunta = est.id;
     const clave = prep.preguntar;
-    const mismos = mezclar(
-      P.filter((x) => x !== d && campo(x, clave) !== campo(d, clave)),
-      azar,
-    );
+    const valido = (x) =>
+      x.hanzi !== d.hanzi &&
+      campo(x, clave) !== campo(d, clave) &&
+      (est.id !== "audio" || lectura(x) !== lectura(d));
+    const mismos = mezclar(P.filter(valido), azar);
     const otros = mezclar(
-      caracteres.filter(
-        (x) =>
-          x !== d && campo(x, clave) !== campo(d, clave) && !mismos.includes(x),
-      ),
+      caracteres.filter((x) => valido(x) && !mismos.includes(x)),
       azar,
     );
     const opts = [d];
@@ -377,7 +430,13 @@ export function montarAprendizaje(raiz, deps) {
     mc.dataset.qt = est.id;
     mc.dataset.mini = svgVisible(svgEntero, false);
     mc.classList.remove("answered");
-    mc.innerHTML = `<div class="q-side"><div class="q-type">${est.etiqueta}</div>${prep.html}</div><div class="a-side"><div class="opts">${botones}</div><div id="mc-reveal"></div></div>`;
+    const paso = juego.ronda
+      ? (juego.original ? "Repaso " : "Pregunta ") +
+        (juego.total + 1) +
+        "/" +
+        juego.ronda.length
+      : "Libre";
+    mc.innerHTML = `<div class="q-side"><div class="q-type" aria-live="polite">${paso} · ${est.etiqueta}</div>${prep.html}</div><div class="a-side"><div class="opts">${botones}</div><div id="mc-reveal"></div></div>`;
     const qi = mc.querySelector(".q-illu");
     if (qi) qi.dataset.svg = svgVisible(svgEntero, false);
     stats();
@@ -395,7 +454,10 @@ export function montarAprendizaje(raiz, deps) {
     if (!d) {
       fc.innerHTML = `<div class="fc-end"><p>🎉 ¡Terminaste el mazo!</p><p>Dominaste las ${juego.mazoTotal} tarjetas de esta selección.</p><button class="primary" id="fc-restart" type="button">Volver a empezar</button></div>`;
       $("#fc-restart").addEventListener("click", () => {
-        for (const x of pool()) progreso.marcarDominado(x.hanzi, false);
+        progreso.cambiarDominio(
+          pool().map((x) => x.hanzi),
+          false,
+        );
         empezarMazo();
       });
       return;
@@ -475,17 +537,34 @@ export function montarAprendizaje(raiz, deps) {
     juego.tarjeta = null;
     mostrarTarjeta();
   }
-  function empezar() {
+  const longitud = $("#g-longitud");
+  function empezar(repaso = false) {
+    juego.token++;
     resumen();
     raiz.dataset.modo = juego.modo;
     if (juego.modo === "mc") {
+      juego.original = repaso ? juego.puntaje + "/" + juego.total : null;
+      juego.ronda = repaso
+        ? repasarErrores(juego.errores, azar)
+        : crearRonda(
+            pool(),
+            Number(longitud?.value || 10),
+            juego.tipo,
+            nivelDe,
+            azar,
+            juego.actual,
+          );
+      juego.errores = [];
       juego.puntaje = 0;
       juego.total = 0;
-      juego.actual = null;
       siguienteMC();
     } else empezarMazo();
   }
 
+  longitud?.addEventListener("change", () => {
+    $("#g-opts").open = false;
+    empezar();
+  });
   const cat = $("#g-cat");
   cat.innerHTML =
     `<option value="todas">Todas las categorías (${caracteres.length})</option>` +
@@ -519,8 +598,7 @@ export function montarAprendizaje(raiz, deps) {
       .querySelectorAll("[data-q]")
       .forEach((x) => x.classList.toggle("on", x === b));
     $("#g-opts").open = false;
-    resumen();
-    siguienteMC();
+    empezar();
   });
   const alDecir = (e) => {
     const boton = e.target.closest && e.target.closest("[data-say]");
@@ -530,6 +608,8 @@ export function montarAprendizaje(raiz, deps) {
   };
   raiz.addEventListener("click", alDecir);
   $("#mc").addEventListener("click", (e) => {
+    if (e.target.closest("#mc-otra")) return empezar();
+    if (e.target.closest("#mc-repasar")) return empezar(true);
     const ayudaBtn = e.target.closest(".help-open");
     if (ayudaBtn) {
       e.stopPropagation();
@@ -547,6 +627,7 @@ export function montarAprendizaje(raiz, deps) {
     const acierto = b.dataset.h === d.hanzi;
     juego.total++;
     if (acierto) juego.puntaje++;
+    else if (juego.ronda) juego.errores.push({ d, formato: juego.preguntar });
     $("#g-opts").open = false;
     const cambio = registrarRespuesta(d, acierto, b, true);
     const mc = $("#mc");

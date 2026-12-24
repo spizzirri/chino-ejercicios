@@ -55,3 +55,6 @@
 @media (prefers-reduced-motion: reduce) {
   .videos .tog { transition: none; }
 }
+
+.videos .contexto-video summary { min-height: 44px; line-height: 1.4; padding-block: .75rem; cursor: pointer; font-weight: 600; }
+.videos .contexto-video p { margin: .4rem 0; font-size: 1.2rem; line-height: 1.55; }

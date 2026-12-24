@@ -287,7 +287,7 @@ for (const e of banco.filter((e) => e.tipo === "ordenar_oracion")) {
   ok(!/\p{Script=Han}/u.test(e.consigna), e.id + " sin spoiler");
 }
 
-// --- % realizado: cuenta lecciones 1–3 (no ejercicios)
+// --- % realizado: incluye las lecturas con la misma regla del mapa
 {
   mem.clear();
   const banco = [];
@@ -297,19 +297,22 @@ for (const e of banco.filter((e) => e.tipo === "ordenar_oracion")) {
         banco.push({ id: "t" + u + "-" + l + "-" + k, unidad: u, leccion: l });
   let r = S.porcentajeRealizado(banco, 8);
   ok(
-    r.total === 45 && r.hechas === 0 && r.pct === 0,
-    "45 lecciones (15 x 3), la lectura L4 no cuenta",
+    r.total === 60 && r.hechas === 0 && r.pct === 0,
+    "60 lecciones (15 x 4), incluidas las lecturas",
   );
   S.registrarLeccionCompletada(1, 1);
   S.registrarLeccionCompletada(1, 1);
   S.registrarLeccionCompletada(2, 3);
   r = S.porcentajeRealizado(banco, 8);
   ok(
-    r.hechas === 2 && r.pct === 4,
-    "repetir una lección no suma dos veces (2/45 = 4 %)",
+    r.hechas === 2 && r.pct === 3,
+    "repetir una lección no suma dos veces (2/60 ≈ 3 %)",
   );
   S.registrarLeccionCompletada(3, 4);
-  ok(S.porcentajeRealizado(banco, 8).hechas === 2, "completar L4 no suma al %");
+  ok(
+    S.porcentajeRealizado(banco, 8).hechas === 2,
+    "marcar L4 sin responder sus lecturas no suma",
+  );
   const p = { ejercicios: {}, racha: 0, mejorRacha: 0, temas: {} };
   for (let k = 0; k < 7; k++)
     p.ejercicios["t5-2-" + k] = { ultimo: "ok", intentos: 1, aciertos: 1 };
@@ -334,9 +337,25 @@ for (const e of banco.filter((e) => e.tipo === "ordenar_oracion")) {
     S.porcentajeRealizado(
       banco.filter((e) => e.unidad <= 2),
       8,
-    ).total === 6,
+    ).total === 8,
     "el total sale de los datos",
   );
+  for (let k = 0; k < 2; k++)
+    p.ejercicios["t3-4-" + k] = { ultimo: "ok", intentos: 1, aciertos: 1 };
+  mem.set("chinito.progreso.v1", JSON.stringify(p));
+  ok(
+    S.porcentajeRealizado(banco, 8).hechas === 3,
+    "dos de tres lecturas no completan la lección",
+  );
+  p.ejercicios["t3-4-2"] = { ultimo: "ok", intentos: 1, aciertos: 1 };
+  mem.set("chinito.progreso.v1", JSON.stringify(p));
+  r = S.porcentajeRealizado(banco, 8);
+  ok(r.hechas === 4 && r.pct === 7, "tres de tres lecturas suman una lección");
+  for (const e of banco)
+    p.ejercicios[e.id] = { ultimo: "ok", intentos: 1, aciertos: 1 };
+  mem.set("chinito.progreso.v1", JSON.stringify(p));
+  r = S.porcentajeRealizado(banco, 8);
+  ok(r.hechas === 60 && r.pct === 100, "el curso completo llega al 100 %");
   S.resetear();
   ok(
     !mem.has("chinito.lecciones.v1") &&

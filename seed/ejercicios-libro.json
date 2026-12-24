@@ -110,7 +110,7 @@
   {
     "id": "u01-es-1",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "老师，您好！",
     "opciones": [
       "¡Hola a todos!",
@@ -523,7 +523,7 @@
   {
     "id": "u01-om-3",
     "tipo": "opcion_multiple",
-    "consigna": "El profe Wang entra al aula y dice «大家好». ¿Qué responden los alumnos?",
+    "consigna": "Tu profe saluda a la clase con «大家好». ¿Cómo le devolvés el saludo con respeto?",
     "opciones": [
       "同学们，再见",
       "不客气",
@@ -531,7 +531,7 @@
       "老师，您好"
     ],
     "respuesta": "老师，您好",
-    "explicacion": "Como en el libro: 大家好 → 老师，您好.",
+    "explicacion": "大家好 saluda a todo el grupo. Para saludar al profe con respeto, usá 老师，您好.",
     "tema": "Unidad 1 · AI小语，你好!",
     "fecha": "2026-12-12",
     "unidad": 1,
@@ -1024,7 +1024,7 @@
   {
     "id": "u01-om-2",
     "tipo": "opcion_multiple",
-    "consigna": "Tu profe te dice 谢谢. ¿Qué le contestás?",
+    "consigna": "Si te dicen «谢谢», ¿cómo respondés «de nada»?",
     "opciones": [
       "不客气",
       "再见",
@@ -1143,7 +1143,7 @@
   {
     "id": "u01-es-3",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "谢谢！",
     "opciones": [
       "¡Chau!",
@@ -1691,7 +1691,7 @@
   {
     "id": "u02-om-1",
     "tipo": "opcion_multiple",
-    "consigna": "En clase el profe pregunta «请问，你叫什么名字？». ¿Qué te pregunta?",
+    "consigna": "¿Qué te preguntan con «请问，你叫什么名字？»?",
     "opciones": [
       "¿Cómo te llamás?",
       "¿Cómo estás?",
@@ -1802,7 +1802,7 @@
   {
     "id": "u02-es-3",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "你叫什么名字？",
     "opciones": [
       "Mucho gusto.",
@@ -1981,7 +1981,7 @@
     "unidad": 2,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿Cómo te llamás?», 王一飞 pregunta: «请问，你叫什么名字？». ¿Qué le contesta 陈天中?",
+    "consigna": "«请问，你叫什么名字？» Elegí la respuesta que significa «Me llamo Chen Tianzhong».",
     "opciones": [
       "小语，你好！",
       "我叫陈天中。",
@@ -2208,7 +2208,7 @@
   {
     "id": "u02-om-2",
     "tipo": "opcion_multiple",
-    "consigna": "Chen Tianzhong confunde a Bai Jiayue con Annie y le dice «对不起». ¿Qué le contesta ella?",
+    "consigna": "Alguien se disculpa con «对不起». ¿Cómo le decís que no pasa nada?",
     "opciones": [
       "没关系",
       "再见",
@@ -2323,7 +2323,7 @@
   {
     "id": "u02-es-1",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "对不起。",
     "opciones": [
       "Hola.",
@@ -2363,7 +2363,7 @@
     "unidad": 2,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "Completá: 我 ___ 安妮，我是白家月。",
+    "consigna": "Completá «我 ___ 安妮，我是白家月» para decir «No soy Annie, soy Bai Jiayue».",
     "opciones": [
       "不是",
       "不叫",
@@ -2774,7 +2774,7 @@
       "Chau, nos vemos"
     ],
     "respuesta": "Mucho gusto en conocerte",
-    "explicacion": "Así se saludan Li Wen y Bai Jiayue la primera vez.",
+    "explicacion": "很高兴认识你 se usa al conocer a alguien por primera vez.",
     "tema": "Unidad 2 · 我叫李文",
     "fecha": "2026-12-12",
     "unidad": 2,
@@ -3400,7 +3400,7 @@
   {
     "id": "u03-om-1",
     "tipo": "opcion_multiple",
-    "consigna": "Li Wen dice «我是中国人。». ¿De dónde es?",
+    "consigna": "Una persona dice «我是中国人». ¿De dónde es?",
     "opciones": [
       "De China",
       "De Francia",
@@ -3417,7 +3417,7 @@
   {
     "id": "u03-om-2",
     "tipo": "opcion_multiple",
-    "consigna": "Bai Jiayue es francesa. ¿Cómo lo dice?",
+    "consigna": "¿Cómo decís «Soy francesa» en chino?",
     "opciones": [
       "我叫法国人。",
       "我是中国人。",
@@ -3520,7 +3520,7 @@
   {
     "id": "u03-es-1",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "她是法国人。",
     "opciones": [
       "Ella es profesora.",
@@ -3707,7 +3707,7 @@
     "unidad": 3,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿De dónde sos?», 李文 pregunta: «我是中国人。你是哪国人？». ¿Qué le contesta 白家月?",
+    "consigna": "«我是中国人。你是哪国人？» Elegí la respuesta que significa «Soy francesa. Mi profe de chino también es chino».",
     "opciones": [
       "我是法国人。我的中文老师也是中国人。",
       "你好！我叫李文。",
@@ -3953,7 +3953,7 @@
   {
     "id": "u03-om-3",
     "tipo": "opcion_multiple",
-    "consigna": "Annie ve una foto de Chen Tianzhong y quiere saber quién es la chica. ¿Qué pregunta?",
+    "consigna": "Señalás a una chica en una foto. ¿Cómo preguntás quién es?",
     "opciones": [
       "这是谁？",
       "你是哪国人？",
@@ -4224,7 +4224,7 @@
     "unidad": 3,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿Quién es?», 安妮 pregunta: «这是谁？». ¿Qué le contesta 陈天中?",
+    "consigna": "«这是谁？» Elegí la respuesta que significa «Es mi novia».",
     "opciones": [
       "很高兴认识你。",
       "这是我的女朋友。",
@@ -4405,7 +4405,7 @@
     "unidad": 3,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿Quién es?», 安妮 pregunta: «你女朋友是哪国人？». ¿Qué le contesta 陈天中?",
+    "consigna": "«你女朋友是哪国人？» Elegí la respuesta que significa «Ella también es tailandesa».",
     "opciones": [
       "很高兴认识你。",
       "你好！我叫白家月。",
@@ -4558,7 +4558,7 @@
       "忙",
       "吗"
     ],
-    "explicacion": "Como en la videollamada de Wang Yixue.",
+    "explicacion": "还 significa «todavía». Con 吗 al final preguntás si tu hermana sigue ocupada.",
     "tema": "Unidad 3 · 我是中国人",
     "fecha": "2026-12-12",
     "unidad": 3,
@@ -4568,7 +4568,7 @@
   {
     "id": "u03-es-3",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "我也想你们。",
     "opciones": [
       "Yo también estoy ocupado.",
@@ -4783,7 +4783,7 @@
     "unidad": 3,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «¡Hola, Yifei!», 王一雪 pregunta: «你工作还忙吗？». ¿Qué le contesta 王一飞?",
+    "consigna": "«你工作还忙吗？» Elegí la respuesta que significa «Sí, sigo muy ocupado. ¿Vos también estás ocupada?».",
     "opciones": [
       "很高兴认识你。",
       "对，我还很忙。你也忙吗？",
@@ -4967,7 +4967,7 @@
     "unidad": 3,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «¡Hola, Yifei!», 王一飞 pregunta: «对，我还很忙。你也忙吗？». ¿Qué le contesta 王一雪?",
+    "consigna": "«对，我还很忙。你也忙吗？» Elegí la respuesta que significa «No estoy ocupada. Te extrañamos mucho».",
     "opciones": [
       "你好！我叫李文。",
       "我不忙。我们很想你。",
@@ -5217,7 +5217,7 @@
   {
     "id": "u04-es-1",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "她有二十个学生。",
     "opciones": [
       "Tiene veinte años.",
@@ -5235,7 +5235,7 @@
   {
     "id": "u04-es-3",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "我没有哥哥。",
     "opciones": [
       "Mi hermano no tiene hijos.",
@@ -5445,7 +5445,7 @@
     "unidad": 4,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «Veinte alumnos», 刘明 pregunta: «一飞忙吗？». ¿Qué le contesta 王一雪?",
+    "consigna": "«一飞忙吗？» Elegí la respuesta que significa «Está muy ocupado».",
     "opciones": [
       "他很忙。",
       "我是法国人。我的中文老师也是中国人。",
@@ -5624,7 +5624,7 @@
     "unidad": 4,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «Veinte alumnos», 刘明 pregunta: «他有多少个学生？». ¿Qué le contesta 王一雪?",
+    "consigna": "«他有多少个学生？» Elegí la respuesta que significa «Tiene veinte alumnos».",
     "opciones": [
       "他有二十个学生。",
       "你好！我叫李文。",
@@ -5684,7 +5684,7 @@
   {
     "id": "u04-om-3",
     "tipo": "opcion_multiple",
-    "consigna": "Yang Tongle dice «我家有四口人». ¿Cuántos son en su familia?",
+    "consigna": "¿Cuántas personas forman la familia de quien dice «我家有四口人»?",
     "opciones": [
       "Tres",
       "Dos",
@@ -5991,7 +5991,7 @@
     "unidad": 4,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «Cuatro en la familia», 王一雪 pregunta: «你家有几口人？». ¿Qué le contesta 杨同乐?",
+    "consigna": "«你家有几口人？» Elegí la respuesta que significa «Somos cuatro: papá, mamá, mi hermana menor y yo».",
     "opciones": [
       "我家有四口人，爸爸、妈妈、妹妹和我。",
       "你好，陈天中！我不是安妮，我是白家月。",
@@ -6145,7 +6145,7 @@
     "unidad": 4,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «Cuatro en la familia», 王一雪 pregunta: «我有两个哥哥，你呢？». ¿Qué le contesta 杨同乐?",
+    "consigna": "«我有两个哥哥，你呢？» Elegí la respuesta que significa «No tengo hermanos mayores».",
     "opciones": [
       "你好，安妮！",
       "老师，再见！",
@@ -6229,7 +6229,7 @@
   {
     "id": "u04-om-1",
     "tipo": "opcion_multiple",
-    "consigna": "Wang Yixue quiere decir «Tengo dos hijos». ¿Cuál es correcta?",
+    "consigna": "¿Cómo decís «Tengo dos hijos» en chino?",
     "opciones": [
       "我没有孩子。",
       "我有两个孩子。",
@@ -6506,7 +6506,7 @@
     "unidad": 4,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿Cuántos años tiene?», 杨同乐 pregunta: «这是你儿子吗？». ¿Qué le contesta 王一雪?",
+    "consigna": "«这是你儿子吗？» Elegí la respuesta que significa «Sí. Tengo dos hijos».",
     "opciones": [
       "很高兴认识你。",
       "你好，陈天中！我不是安妮，我是白家月。",
@@ -6681,7 +6681,7 @@
     "unidad": 4,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿Cuántos años tiene?», 杨同乐 pregunta: «你女儿多大？». ¿Qué le contesta 王一雪?",
+    "consigna": "«你女儿多大？» Elegí la respuesta que significa «Este año cumple doce».",
     "opciones": [
       "她今年十二岁。",
       "你好！我叫李文。",
@@ -6860,7 +6860,7 @@
   {
     "id": "u05-om-1",
     "tipo": "opcion_multiple",
-    "consigna": "Liu Ming pregunta «今天几号？». ¿Qué quiere saber?",
+    "consigna": "¿Qué quiere saber alguien que pregunta «今天几号？»?",
     "opciones": [
       "Qué día de la semana es",
       "Cuántos años tenés",
@@ -6952,7 +6952,7 @@
   {
     "id": "u05-es-1",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "今天星期日。",
     "opciones": [
       "Hoy es sábado.",
@@ -7147,7 +7147,7 @@
     "unidad": 5,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «Hoy descanso», 王一雪 pregunta: «今天星期几？». ¿Qué le contesta 刘明?",
+    "consigna": "«今天星期几？» Elegí la respuesta que significa «Domingo. Hoy descanso».",
     "opciones": [
       "星期日。今天我休息。",
       "同学们，再见！",
@@ -7322,7 +7322,7 @@
     "unidad": 5,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «Hoy descanso», 王一雪 pregunta: «今天几号？». ¿Qué le contesta 刘明?",
+    "consigna": "«今天几号？» Elegí la respuesta que significa «8 de septiembre».",
     "opciones": [
       "你好！我叫李文。",
       "我也想你们。",
@@ -7394,7 +7394,7 @@
   {
     "id": "u05-om-3",
     "tipo": "opcion_multiple",
-    "consigna": "Yang Tongle: «我会做面条儿». ¿Qué significa 会 acá?",
+    "consigna": "¿Qué significa 会 en «我会做面条儿»?",
     "opciones": [
       "Tener",
       "Ir",
@@ -7666,7 +7666,7 @@
     "unidad": 5,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «Sé hacer fideos», 王一雪 pregunta: «你会做饭吗？». ¿Qué le contesta 杨同乐?",
+    "consigna": "«你会做饭吗？» Elegí la respuesta que significa «Sé hacer fideos y también algunos platos».",
     "opciones": [
       "你好！我叫白家月。",
       "她今年十二岁。",
@@ -7840,7 +7840,7 @@
     "unidad": 5,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «Sé hacer fideos», 王一雪 pregunta: «你会做饺子吗？». ¿Qué le contesta 杨同乐?",
+    "consigna": "«你会做饺子吗？» Elegí la respuesta que significa «No sé».",
     "opciones": [
       "同学们好！",
       "我不会。",
@@ -8007,7 +8007,7 @@
       "我",
       "休息"
     ],
-    "explicacion": "Como el título de la lección: 今天我休息.",
+    "explicacion": "今天 puede ir antes o después de 我. Tanto 今天我休息 como 我今天休息 significan «Hoy descanso».",
     "tema": "Unidad 5 · 今天我休息",
     "fecha": "2026-12-12",
     "unidad": 5,
@@ -8037,7 +8037,7 @@
       "电脑",
       "吗"
     ],
-    "explicacion": "Pregunta de Wang Yixue a Yang Tongle.",
+    "explicacion": "你的新电脑 significa «tu computadora nueva». Con 吗 preguntás si es la suya.",
     "tema": "Unidad 5 · 今天我休息",
     "fecha": "2026-12-12",
     "unidad": 5,
@@ -8047,7 +8047,7 @@
   {
     "id": "u05-es-3",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "我也很喜欢它。",
     "opciones": [
       "Es nueva.",
@@ -8226,7 +8226,7 @@
     "unidad": 5,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «La computadora nueva», 王一雪 pregunta: «同乐，你下班吗？». ¿Qué le contesta 杨同乐?",
+    "consigna": "«同乐，你下班吗？» Elegí la respuesta que significa «Sí».",
     "opciones": [
       "老师，再见！",
       "是的。",
@@ -8399,7 +8399,7 @@
     "unidad": 5,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «La computadora nueva», 王一雪 pregunta: «这是你的新电脑吗？». ¿Qué le contesta 杨同乐?",
+    "consigna": "«这是你的新电脑吗？» Elegí la respuesta que significa «Sí, me gusta mucho».",
     "opciones": [
       "是，我很喜欢它。",
       "我也想你们。",
@@ -8564,7 +8564,7 @@
   {
     "id": "u06-om-1",
     "tipo": "opcion_multiple",
-    "consigna": "Li Wen le pide el número a Bai Jiayue. ¿Qué dice?",
+    "consigna": "¿Cómo le preguntás a alguien su número de celular?",
     "opciones": [
       "你的手机号是多少？",
       "你家有几口人？",
@@ -8598,7 +8598,7 @@
   {
     "id": "u06-om-4",
     "tipo": "opcion_multiple",
-    "consigna": "La familia de Wang Yixue va al restaurante Xi'an. ¿Cómo van?",
+    "consigna": "«我们坐出租车去。» ¿Cómo van al restaurante?",
     "opciones": [
       "En tren",
       "En taxi",
@@ -8839,7 +8839,7 @@
     "unidad": 6,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «El número de celular», 李文 pregunta: «家月，你的手机号是多少？». ¿Qué le contesta 白家月?",
+    "consigna": "«家月，你的手机号是多少？» Elegí la respuesta que significa «Mi número es 139…».",
     "opciones": [
       "我的手机号是一三九……",
       "我不忙。我们很想你。",
@@ -9192,7 +9192,7 @@
   {
     "id": "u06-es-1",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "你去超市买什么？",
     "opciones": [
       "¿Qué vas a comprar al súper?",
@@ -9397,7 +9397,7 @@
     "unidad": 6,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «Voy al súper», 陈天中 pregunta: «你去超市买什么？». ¿Qué le contesta 白家月?",
+    "consigna": "«你去超市买什么？» Elegí la respuesta que significa «Quiero comprar un poco de leche».",
     "opciones": [
       "她也是泰国人。",
       "这是我的女朋友。",
@@ -9575,7 +9575,7 @@
     "unidad": 6,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «Voy al súper», 陈天中 pregunta: «家月，你去哪儿？». ¿Qué le contesta 白家月?",
+    "consigna": "«家月，你去哪儿？» Elegí la respuesta que significa «Quiero ir al súper».",
     "opciones": [
       "星期日。今天我休息。",
       "我想去超市。",
@@ -9765,7 +9765,7 @@
       "吃",
       "米饭"
     ],
-    "explicacion": "Lo que dice Liu Xiaoming en el libro.",
+    "explicacion": "想吃 significa «querer comer». El alimento va después de 吃.",
     "tema": "Unidad 6 · 你的手机号是多少?",
     "fecha": "2026-12-12",
     "unidad": 6,
@@ -9793,7 +9793,7 @@
   {
     "id": "u06-es-3",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "我不想吃包子。",
     "opciones": [
       "No sé hacer baozi.",
@@ -9984,7 +9984,7 @@
     "unidad": 6,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «Cena del domingo», 王一雪 pregunta: «星期天我们去哪儿吃晚饭？». ¿Qué le contesta 刘明?",
+    "consigna": "«星期天我们去哪儿吃晚饭？» Elegí la respuesta que significa «Quiero volver al restaurante Xi'an».",
     "opciones": [
       "她今年十二岁。",
       "我是法国人。我的中文老师也是中国人。",
@@ -10169,7 +10169,7 @@
     "unidad": 6,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «Cena del domingo», 王一雪 pregunta: «好。我们怎么去？». ¿Qué le contesta 刘明?",
+    "consigna": "«好。我们怎么去？» Elegí la respuesta que significa «Vamos en taxi».",
     "opciones": [
       "谢谢小语！",
       "我们坐出租车去。",
@@ -10326,7 +10326,7 @@
   {
     "id": "u07-om-2",
     "tipo": "opcion_multiple",
-    "consigna": "Bai Jiayue propone verse a las 2 de la tarde. ¿Cuál es correcta?",
+    "consigna": "¿Cómo proponés encontrarse a las dos de la tarde?",
     "opciones": [
       "我们两点下午见吧。",
       "我们下午两点见吧。",
@@ -10438,7 +10438,7 @@
   {
     "id": "u07-es-1",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "现在几点？",
     "opciones": [
       "¿Qué fecha es?",
@@ -10643,7 +10643,7 @@
     "unidad": 7,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «Nos vemos a las dos», 白家月 pregunta: «现在几点？». ¿Qué le contesta 安妮?",
+    "consigna": "«现在几点？» Elegí la respuesta que significa «Las 8:40 de la mañana».",
     "opciones": [
       "我们坐出租车去。",
       "上午八点四十。",
@@ -10994,7 +10994,7 @@
       "还",
       "有事"
     ],
-    "explicacion": "Lo que contesta Bai Jiayue a Li Wen.",
+    "explicacion": "下午 indica cuándo. 还有事 significa que todavía tenés algo que hacer.",
     "tema": "Unidad 7 · 我晚上六点半下班",
     "fecha": "2026-12-12",
     "unidad": 7,
@@ -11004,7 +11004,7 @@
   {
     "id": "u07-es-3",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "我四点半下课。",
     "opciones": [
       "Tengo clase a las 4.",
@@ -11193,7 +11193,7 @@
     "unidad": 7,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿Vamos al cine?», 李文 pregunta: «你几点下课？». ¿Qué le contesta 白家月?",
+    "consigna": "«你几点下课？» Elegí la respuesta que significa «Salgo a las 4:30».",
     "opciones": [
       "那边的包子非常好吃，我想吃。",
       "这是我的女朋友。",
@@ -11490,7 +11490,7 @@
   {
     "id": "u07-om-4",
     "tipo": "opcion_multiple",
-    "consigna": "Liu Ming: «我晚上六点半下班». ¿A qué hora sale del trabajo?",
+    "consigna": "«我晚上六点半下班。» ¿A qué hora sale del trabajo quien habla?",
     "opciones": [
       "18:00",
       "6:30",
@@ -11522,7 +11522,7 @@
       "哪儿",
       "呢"
     ],
-    "explicacion": "Pregunta de Wang Yixue a Liu Ming por teléfono.",
+    "explicacion": "在哪儿 pregunta por la ubicación de alguien. 你在哪儿呢 significa «¿Dónde estás?».",
     "tema": "Unidad 7 · 我晚上六点半下班",
     "fecha": "2026-12-12",
     "unidad": 7,
@@ -11732,7 +11732,7 @@
     "unidad": 7,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿Dónde estás?», 王一雪 pregunta: «喂，你在哪儿呢？». ¿Qué le contesta 刘明?",
+    "consigna": "«喂，你在哪儿呢？» Elegí la respuesta que significa «Estoy en casa».",
     "opciones": [
       "我是法国人。我的中文老师也是中国人。",
       "我在家呢。",
@@ -12135,7 +12135,7 @@
   {
     "id": "u08-om-1",
     "tipo": "opcion_multiple",
-    "consigna": "Bai Jiayue ve un gatito afuera de la habitación. ¿Qué dice?",
+    "consigna": "Ves un gatito afuera de la habitación. ¿Cómo lo decís?",
     "opciones": [
       "房间外有一口小猫。",
       "小猫有一只房间外。",
@@ -12245,7 +12245,7 @@
   {
     "id": "u08-es-1",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "小雪的手机在桌子上呢。",
     "opciones": [
       "El celular de Xiaoxue está sobre la mesa.",
@@ -12458,7 +12458,7 @@
     "unidad": 8,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «El gatito», 陈天中 pregunta: «我没看见。它在哪儿？». ¿Qué le contesta 白家月?",
+    "consigna": "«我没看见。它在哪儿？» Elegí la respuesta que significa «Debajo de la mesa».",
     "opciones": [
       "在桌子下。",
       "老师，您好！",
@@ -12681,7 +12681,7 @@
   {
     "id": "u08-om-3",
     "tipo": "opcion_multiple",
-    "consigna": "Bai Jiayue pregunta «下午两点你能到吗？». ¿Qué pregunta?",
+    "consigna": "Le preguntan a Li Wen «下午两点你能到吗？». ¿Qué quieren saber?",
     "opciones": [
       "Dónde está la librería",
       "Qué hora es",
@@ -12973,7 +12973,7 @@
     "unidad": 8,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «Frente a la librería», 白家月 pregunta: «我们在哪儿见？». ¿Qué le contesta 李文?",
+    "consigna": "«我们在哪儿见？» Elegí la respuesta que significa «Veámonos frente a la librería de la escuela».",
     "opciones": [
       "在学校书店前见吧。",
       "我的手机号是一三九……",
@@ -13155,7 +13155,7 @@
     "unidad": 8,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «Frente a la librería», 白家月 pregunta: «好。下午两点你能到吗？». ¿Qué le contesta 李文?",
+    "consigna": "«好。下午两点你能到吗？» Elegí la respuesta que significa «Sí. Almuerzo en la escuela».",
     "opciones": [
       "能。我在学校吃午饭。",
       "我叫陈天中。",
@@ -13255,7 +13255,7 @@
   {
     "id": "u08-om-4",
     "tipo": "opcion_multiple",
-    "consigna": "El doctor Hu dice «我爸爸也在医院工作». ¿Dónde trabaja su papá?",
+    "consigna": "«我爸爸也在医院工作。» ¿Dónde trabaja el papá de quien habla?",
     "opciones": [
       "En una escuela",
       "En una librería",
@@ -13336,7 +13336,7 @@
   {
     "id": "u08-es-3",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "大医院病人多。",
     "opciones": [
       "Hay pocos médicos.",
@@ -13527,7 +13527,7 @@
     "unidad": 8,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «Mucho trabajo en el hospital», 刘明 pregunta: «小胡，你还没吃午饭吗？». ¿Qué le contesta 胡医生?",
+    "consigna": "«小胡，你还没吃午饭吗？» Elegí la respuesta que significa «No. Hoy hay muchos pacientes».",
     "opciones": [
       "她也是泰国人。",
       "他有二十个学生。",
@@ -13939,7 +13939,7 @@
   {
     "id": "u09-om-2",
     "tipo": "opcion_multiple",
-    "consigna": "¿Cuál es el orden correcto?",
+    "consigna": "¿Cómo decís «Nos vemos a las siete afuera del cine»?",
     "opciones": [
       "我们在电影院外边七点见。",
       "我们七点在电影院外边见。",
@@ -14468,7 +14468,7 @@
   {
     "id": "u09-om-3",
     "tipo": "opcion_multiple",
-    "consigna": "Chen Tianzhong: «这是我的第二本中文书». ¿Qué libro es?",
+    "consigna": "«这是我的第二本中文书。» ¿Qué libro está mostrando esta persona?",
     "opciones": [
       "El libro de Bai Jiayue",
       "Un libro de chino viejo",
@@ -14541,7 +14541,7 @@
   {
     "id": "u09-es-1",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "明天星期六，你做什么？",
     "opciones": [
       "Mañana es domingo.",
@@ -14559,7 +14559,7 @@
   {
     "id": "u09-es-3",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "椅子上的书是谁的？",
     "opciones": [
       "¿Es tu libro de chino?",
@@ -14746,7 +14746,7 @@
     "unidad": 9,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿De quién es el libro?», 白家月 pregunta: «不客气。你明天上午在哪儿？». ¿Qué le contesta 陈天中?",
+    "consigna": "«不客气。你明天上午在哪儿？» Elegí la respuesta que significa «Mañana a la mañana estudio en la escuela».",
     "opciones": [
       "我也想你们。",
       "我的手机号是一八六……",
@@ -14899,7 +14899,7 @@
     "unidad": 9,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿De quién es el libro?», 白家月 pregunta: «椅子上有一本中文书，那是谁的书？». ¿Qué le contesta 陈天中?",
+    "consigna": "«椅子上有一本中文书，那是谁的书？» Elegí la respuesta que significa «Es mío, ¡gracias! Es mi segundo libro de chino».",
     "opciones": [
       "我的手机号是一八六……",
       "很高兴认识你。",
@@ -14983,7 +14983,7 @@
   {
     "id": "u09-om-4",
     "tipo": "opcion_multiple",
-    "consigna": "Wang Yixue le dice a Yang Tongle «你唱歌很好听». ¿Qué le dice?",
+    "consigna": "Una persona escucha cantar a otra y le dice «你唱歌很好听». ¿Qué le está diciendo?",
     "opciones": [
       "Que no sabe cantar",
       "Que canta muy lindo",
@@ -15121,7 +15121,7 @@
       "外边",
       "唱歌"
     ],
-    "explicacion": "Lo que cuenta Yang Tongle de su sábado.",
+    "explicacion": "晚上 indica cuándo y 和朋友们 indica con quién salís a cantar.",
     "tema": "Unidad 9 · 我明天上午在学校学习",
     "fecha": "2026-12-12",
     "unidad": 9,
@@ -15336,7 +15336,7 @@
     "unidad": 9,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «El sábado», 王一雪 pregunta: «明天星期六，你做什么？». ¿Qué le contesta 杨同乐?",
+    "consigna": "«明天星期六，你做什么？» Elegí la respuesta que significa «De día leo en casa y a la noche salgo a cantar con amigos».",
     "opciones": [
       "白天我在家读书，晚上和朋友们去外边唱歌。",
       "我的手机号是一三九……",
@@ -15485,7 +15485,7 @@
     "unidad": 9,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «El sábado», 杨同乐 pregunta: «谢谢！你做什么？». ¿Qué le contesta 王一雪?",
+    "consigna": "«谢谢！你做什么？» Elegí la respuesta que significa «Cocino en casa, miro tele y juego con el perrito».",
     "opciones": [
       "那边的包子非常好吃，我想吃。",
       "我是法国人。我的中文老师也是中国人。",
@@ -15699,7 +15699,7 @@
   {
     "id": "u10-om-1",
     "tipo": "opcion_multiple",
-    "consigna": "Wang Yixue quiere saber cuánto sale cada vaso. ¿Qué dice?",
+    "consigna": "Estás comprando vasos. ¿Cómo preguntás cuánto sale cada uno?",
     "opciones": [
       "多少钱一个？",
       "几个钱？",
@@ -15815,7 +15815,7 @@
       "五块钱",
       "一个"
     ],
-    "explicacion": "Lo que dice el vendedor en el libro.",
+    "explicacion": "五块钱一个 indica el precio por unidad, cinco yuanes cada uno.",
     "tema": "Unidad 10 · 这儿的苹果真便宜!",
     "fecha": "2026-12-12",
     "unidad": 10,
@@ -15998,7 +15998,7 @@
     "unidad": 10,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «Comprar un vaso», 王一雪 pregunta: «这个杯子多少钱？». ¿Qué le contesta 售货员?",
+    "consigna": "«这个杯子多少钱？» Elegí la respuesta que significa «Los vasos de este lado salen cinco yuanes».",
     "opciones": [
       "这边的杯子五块钱一个。",
       "我晚上六点半下班。你去店里买菜吧。",
@@ -16319,7 +16319,7 @@
   {
     "id": "u10-es-1",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "苹果三块五一斤。",
     "opciones": [
       "Las manzanas salen 5,30 el jin.",
@@ -16521,7 +16521,7 @@
     "unidad": 10,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «Manzanas baratas», 王一雪 pregunta: «苹果多少钱一斤？». ¿Qué le contesta 售货员?",
+    "consigna": "«苹果多少钱一斤？» Elegí la respuesta que significa «3,50 el jin».",
     "opciones": [
       "苹果三块五一斤。",
       "那边的包子非常好吃，我想吃。",
@@ -16840,7 +16840,7 @@
   {
     "id": "u10-es-3",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "这个杯子怎么样？",
     "opciones": [
       "¿Dónde hay vasos?",
@@ -17057,7 +17057,7 @@
     "unidad": 10,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿Qué tal esta ropa?», 刘明 pregunta: «好。小明能穿吗？». ¿Qué le contesta 王一雪?",
+    "consigna": "«好。小明能穿吗？» Elegí la respuesta que significa «No, esta es ropa de nena».",
     "opciones": [
       "认识你我也很高兴。",
       "不能，这些是女孩子穿的衣服。",
@@ -17245,7 +17245,7 @@
     "unidad": 10,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿Qué tal esta ropa?», 王一雪 pregunta: «这个商店的衣服真多！这件衣服怎么样？». ¿Qué le contesta 刘明?",
+    "consigna": "«这个商店的衣服真多！这件衣服怎么样？» Elegí la respuesta que significa «Muy linda, y no es cara».",
     "opciones": [
       "我不想看电影。下午我还有事。",
       "学校前边有一家电影院。",
@@ -17469,7 +17469,7 @@
   {
     "id": "u11-om-1",
     "tipo": "opcion_multiple",
-    "consigna": "Wang Yifei pregunta «你开车没开车？». ¿Qué tipo de pregunta es?",
+    "consigna": "¿Qué tipo de pregunta es «你开车没开车？»?",
     "opciones": [
       "Una orden",
       "Una sugerencia",
@@ -17568,7 +17568,7 @@
       "找",
       "呢"
     ],
-    "explicacion": "Lo que contesta Li Wen por teléfono.",
+    "explicacion": "还不知道 significa «todavía no sé». 正在找呢 indica que la búsqueda sigue en curso.",
     "tema": "Unidad 11 · 我读大学呢",
     "fecha": "2026-12-12",
     "unidad": 11,
@@ -17578,7 +17578,7 @@
   {
     "id": "u11-es-1",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "你什么时候能到饭店？",
     "opciones": [
       "¿Dónde está el restaurante?",
@@ -17782,7 +17782,7 @@
     "unidad": 11,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿Cuándo llegás?», 王一飞 pregunta: «你好，李文！你什么时候能到饭店？». ¿Qué le contesta 李文?",
+    "consigna": "«你好，李文！你什么时候能到饭店？» Elegí la respuesta que significa «Todavía no sé, lo estoy buscando. ¿Está atrás del súper?».",
     "opciones": [
       "我想再去西安饭店。",
       "上午八点四十。",
@@ -17964,7 +17964,7 @@
     "unidad": 11,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿Cuándo llegás?», 李文 pregunta: «还不知道，我正在找呢。它是不是在超市后边？». ¿Qué le contesta 王一飞?",
+    "consigna": "«还不知道，我正在找呢。它是不是在超市后边？» Elegí la respuesta que significa «Sí. ¿Venís manejando?».",
     "opciones": [
       "是。你开车没开车？",
       "在学校书店前见吧。",
@@ -18013,7 +18013,7 @@
   {
     "id": "u11-om-2",
     "tipo": "opcion_multiple",
-    "consigna": "Li Wen dice «我读大学呢». ¿Qué significa?",
+    "consigna": "¿Qué significa «我读大学呢»?",
     "opciones": [
       "Estoy estudiando en la universidad.",
       "Leí un libro.",
@@ -18097,7 +18097,7 @@
       "大学",
       "呢"
     ],
-    "explicacion": "Título de la lección.",
+    "explicacion": "读大学 significa «estudiar en la universidad». 呢 indica que esa situación continúa.",
     "tema": "Unidad 11 · 我读大学呢",
     "fecha": "2026-12-12",
     "unidad": 11,
@@ -18295,7 +18295,7 @@
     "unidad": 11,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «Estudio medicina», 王一飞 pregunta: «你还读大学呢？». ¿Qué le contesta 李文?",
+    "consigna": "«你还读大学呢？» Elegí la respuesta que significa «Sí, soy universitario».",
     "opciones": [
       "我家有四口人，爸爸、妈妈、妹妹和我。",
       "我在家呢。",
@@ -18468,7 +18468,7 @@
     "unidad": 11,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «Estudio medicina», 王一飞 pregunta: «学习忙吗？». ¿Qué le contesta 李文?",
+    "consigna": "«学习忙吗？» Elegí la respuesta que significa «Muy ocupado. Estudio medicina y tenemos muchas clases».",
     "opciones": [
       "星期日。今天我休息。",
       "很忙。我学医，我们的课很多。",
@@ -18659,7 +18659,7 @@
   {
     "id": "u11-es-3",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "弟弟起床没起床？",
     "opciones": [
       "¿El hermanito se levantó o no?",
@@ -18838,7 +18838,7 @@
     "unidad": 11,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «Todavía duerme», 刘明 pregunta: «弟弟起床没起床？». ¿Qué le contesta 刘小雪?",
+    "consigna": "«弟弟起床没起床？» Elegí la respuesta que significa «No, todavía está durmiendo».",
     "opciones": [
       "没起床，他还在睡觉呢。",
       "他有二十个学生。",
@@ -19023,7 +19023,7 @@
     "unidad": 11,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «Todavía duerme», 刘明 pregunta: «今天他要去超市吗？». ¿Qué le contesta 刘小雪?",
+    "consigna": "«今天他要去超市吗？» Elegí la respuesta que significa «Ayer le pregunté y dijo que no. Va a jugar con sus amiguitos».",
     "opciones": [
       "认识你我也很高兴。",
       "你好！我叫白家月。",
@@ -19413,7 +19413,7 @@
   {
     "id": "u12-om-1",
     "tipo": "opcion_multiple",
-    "consigna": "Wang Yixue pregunta por el clima. ¿Qué dice?",
+    "consigna": "¿Cómo preguntás qué tal está el tiempo hoy?",
     "opciones": [
       "今天天气怎么样？",
       "今天几号？",
@@ -19528,7 +19528,7 @@
       "下雪",
       "了"
     ],
-    "explicacion": "Título de la lección.",
+    "explicacion": "昨天 indica cuándo ocurrió. 下雪了 significa que nevó.",
     "tema": "Unidad 12 · 昨天下雪了",
     "fecha": "2026-12-12",
     "unidad": 12,
@@ -19735,7 +19735,7 @@
     "unidad": 12,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿Cómo está el tiempo?», 王一雪 pregunta: «雨大吗？». ¿Qué le contesta 王一飞?",
+    "consigna": "«雨大吗？» Elegí la respuesta que significa «Bastante, y tengo mucho frío».",
     "opciones": [
       "你好！我叫李文。",
       "我叫陈天中。",
@@ -19913,7 +19913,7 @@
     "unidad": 12,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿Cómo está el tiempo?», 王一雪 pregunta: «你那里今天天气怎么样？». ¿Qué le contesta 王一飞?",
+    "consigna": "«你那里今天天气怎么样？» Elegí la respuesta que significa «Acá no está lindo, está lloviendo».",
     "opciones": [
       "他有二十个学生。",
       "我会做面条儿，也会做一些菜。",
@@ -20023,7 +20023,7 @@
       "看病",
       "了"
     ],
-    "explicacion": "Lo que cuenta Yang Tongle.",
+    "explicacion": "去医院 indica el destino y 看病 el motivo de la visita.",
     "tema": "Unidad 12 · 昨天下雪了",
     "fecha": "2026-12-12",
     "unidad": 12,
@@ -20079,7 +20079,7 @@
   {
     "id": "u12-es-3",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "医生，我病了。",
     "opciones": [
       "Doctor, estoy bien.",
@@ -20257,7 +20257,7 @@
     "unidad": 12,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «Ayer nevó», 王一雪 pregunta: «你昨天没来公司，生病了吗？». ¿Qué le contesta 杨同乐?",
+    "consigna": "«你昨天没来公司，生病了吗？» Elegí la respuesta que significa «Sí, ayer fui al médico».",
     "opciones": [
       "是，我昨天去医院看病了。",
       "我晚上六点半下班。你去店里买菜吧。",
@@ -20523,7 +20523,7 @@
   {
     "id": "u12-om-3",
     "tipo": "opcion_multiple",
-    "consigna": "Yang Tongle dice que hizo muchísimo frío. ¿Cuál es correcta?",
+    "consigna": "¿Cómo exclamás que hizo muchísimo frío?",
     "opciones": [
       "太冷！",
       "太了冷！",
@@ -20540,7 +20540,7 @@
   {
     "id": "u12-om-4",
     "tipo": "opcion_multiple",
-    "consigna": "El doctor Hu le dice a Yang Tongle «回家后再喝些热水». ¿Qué le recomienda?",
+    "consigna": "El médico te dice «回家后再喝些热水». ¿Qué te recomienda?",
     "opciones": [
       "Tomar leche fría",
       "Tomar agua caliente al volver a casa",
@@ -20591,7 +20591,7 @@
   {
     "id": "u12-es-1",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "雨大吗？",
     "opciones": [
       "¿Hace frío?",
@@ -20802,7 +20802,7 @@
     "unidad": 12,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «En el consultorio», 胡医生 pregunta: «我看一看。你觉得怎么样？». ¿Qué le contesta 杨同乐?",
+    "consigna": "«我看一看。你觉得怎么样？» Elegí la respuesta que significa «Tengo mucho frío».",
     "opciones": [
       "我觉得很冷。",
       "她也是泰国人。",
@@ -21296,7 +21296,7 @@
   {
     "id": "u13-om-2",
     "tipo": "opcion_multiple",
-    "consigna": "Bai Jiayue: «我可以再问您一个问题吗？». ¿Qué expresa 可以?",
+    "consigna": "¿Qué expresa 可以 en «我可以再问您一个问题吗？»?",
     "opciones": [
       "Querer",
       "Pasado",
@@ -21412,7 +21412,7 @@
       "看",
       "一下"
     ],
-    "explicacion": "Lo que dice Wang Yixue al ver el menú.",
+    "explicacion": "看一下 significa «echar un vistazo». 一下 indica que la acción es breve.",
     "tema": "Unidad 13 · 请给我一杯茶",
     "fecha": "2026-12-12",
     "unidad": 13,
@@ -21605,7 +21605,7 @@
     "unidad": 13,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «Una pregunta más», 白家月 pregunta: «那个小店卖不卖中文书？». ¿Qué le contesta 王一飞?",
+    "consigna": "«那个小店卖不卖中文书？» Elegí la respuesta que significa «No sé. Podés llamar y preguntar».",
     "opciones": [
       "我昨天问他，他说不去。他要和小朋友玩。",
       "能。我在学校吃午饭。",
@@ -21790,7 +21790,7 @@
     "unidad": 13,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «Una pregunta más», 白家月 pregunta: «王老师，我可以再问您一个问题吗？». ¿Qué le contesta 王一飞?",
+    "consigna": "«王老师，我可以再问您一个问题吗？» Elegí la respuesta que significa «Sí. ¿Qué pregunta?».",
     "opciones": [
       "我想再去西安饭店。",
       "这只小猫真漂亮！",
@@ -21873,7 +21873,7 @@
   {
     "id": "u13-om-1",
     "tipo": "opcion_multiple",
-    "consigna": "En el café, Wang Yixue pide té. ¿Cuál es correcta?",
+    "consigna": "Estás en un café. ¿Cómo pedís una taza de té con cortesía?",
     "opciones": [
       "请我给一杯茶。",
       "请给一杯我茶。",
@@ -21976,7 +21976,7 @@
       "一杯",
       "茶"
     ],
-    "explicacion": "Título de la lección.",
+    "explicacion": "请 hace más cortés el pedido. Después de 给 va la persona que recibe el té y luego lo que se pide.",
     "tema": "Unidad 13 · 请给我一杯茶",
     "fecha": "2026-12-12",
     "unidad": 13,
@@ -21986,7 +21986,7 @@
   {
     "id": "u13-es-1",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "请坐，您喝什么？",
     "opciones": [
       "Siéntese, ¿qué va a comer?",
@@ -22004,7 +22004,7 @@
   {
     "id": "u13-es-3",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "我还没吃早饭。",
     "opciones": [
       "No quiero desayunar.",
@@ -22190,7 +22190,7 @@
     "unidad": 13,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «En el café», 服务员 pregunta: «请坐！您喝什么？». ¿Qué le contesta 王一雪?",
+    "consigna": "«请坐！您喝什么？» Elegí la respuesta que significa «Déjeme ver. Un vaso de leche, por favor».",
     "opciones": [
       "吃一点儿药，今天休息半天吧。回家后再喝些热水。",
       "我叫陈天中。",
@@ -22379,7 +22379,7 @@
     "unidad": 13,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «En el café», 服务员 pregunta: «好的。您还要什么？». ¿Qué le contesta 王一雪?",
+    "consigna": "«好的。您还要什么？» Elegí la respuesta que significa «Todavía no desayuné; pan y huevo, por favor».",
     "opciones": [
       "九月八号。",
       "我还没吃早饭，请给我面包和鸡蛋。",
@@ -22428,7 +22428,7 @@
   {
     "id": "u13-om-4",
     "tipo": "opcion_multiple",
-    "consigna": "Liu Ming pide un jin de dumplings y después dice «我要一半吧». ¿Por qué?",
+    "consigna": "Pedís un jin de ravioles chinos. Te dicen «一斤有四十个» y respondés «太多了，我要一半吧». ¿Por qué pedís la mitad?",
     "opciones": [
       "Porque un jin era demasiado",
       "Porque quiere arroz",
@@ -22436,7 +22436,7 @@
       "Porque son caros"
     ],
     "respuesta": "Porque un jin era demasiado",
-    "explicacion": "Un jin eran muchos 饺子; pide la mitad.",
+    "explicacion": "太多了 significa «es demasiado». Con 我要一半吧 pedís la mitad de la porción.",
     "tema": "Unidad 13 · 请给我一杯茶",
     "fecha": "2026-12-12",
     "unidad": 13,
@@ -22710,7 +22710,7 @@
     "unidad": 13,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «Medio jin de jiaozi», 服务员 pregunta: «先生，您要什么？». ¿Qué le contesta 刘明?",
+    "consigna": "«先生，您要什么？» Elegí la respuesta que significa «Un jin de jiaozi».",
     "opciones": [
       "我要一斤饺子。",
       "老师，再见！",
@@ -23300,7 +23300,7 @@
   {
     "id": "u14-om-1",
     "tipo": "opcion_multiple",
-    "consigna": "Chen Tianzhong: «我看了一个电影». ¿Qué indica 了?",
+    "consigna": "¿Qué indica 了 en «我看了一个电影»?",
     "opciones": [
       "Que va a ocurrir",
       "Una sugerencia",
@@ -23366,7 +23366,7 @@
       "一个",
       "电影"
     ],
-    "explicacion": "Título de la lección.",
+    "explicacion": "En 看了一个电影, 了 indica que ya viste la película.",
     "tema": "Unidad 14 · 我看了一个电影",
     "fecha": "2026-12-12",
     "unidad": 14,
@@ -23376,7 +23376,7 @@
   {
     "id": "u14-es-1",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "你们上火车后看见王老师了吗？",
     "opciones": [
       "¿El profe Wang subió al tren?",
@@ -23585,7 +23585,7 @@
     "unidad": 14,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «En el tren», 白家月 pregunta: «你们上火车后看见王老师了吗？». ¿Qué le contesta 陈天中?",
+    "consigna": "«你们上火车后看见王老师了吗？» Elegí la respuesta que significa «Sí. Algunos se durmieron y yo vi una película».",
     "opciones": [
       "我的手机号是一三九……",
       "那边的包子非常好吃，我想吃。",
@@ -23832,7 +23832,7 @@
   {
     "id": "u14-om-3",
     "tipo": "opcion_multiple",
-    "consigna": "Elegí la oración correcta: «Todos sabemos escribirlos».",
+    "consigna": "Hablás de los caracteres de la clase. ¿Cómo decís «Ya todos sabemos escribirlos»?",
     "opciones": [
       "我们会写了都。",
       "我们会都写了。",
@@ -23849,7 +23849,7 @@
   {
     "id": "u14-om-4",
     "tipo": "opcion_multiple",
-    "consigna": "El profe Wang pide silencio. ¿Qué dice?",
+    "consigna": "¿Cómo pide un docente que todos dejen de hablar?",
     "opciones": [
       "请大家不要说话！",
       "大家好！",
@@ -23951,7 +23951,7 @@
       "写",
       "了"
     ],
-    "explicacion": "Respuesta de Bai Jiayue al profe.",
+    "explicacion": "都 incluye a todo el grupo. 会写了 indica que ya saben escribir.",
     "tema": "Unidad 14 · 我看了一个电影",
     "fecha": "2026-12-12",
     "unidad": 14,
@@ -23961,7 +23961,7 @@
   {
     "id": "u14-es-3",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "你们会说汉语了。",
     "opciones": [
       "Hablen chino.",
@@ -24147,7 +24147,7 @@
     "unidad": 14,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «¿Saben escribir hanzi?», 王一飞 pregunta: «你们会说汉语了，也会写汉字吗？». ¿Qué le contesta 白家月?",
+    "consigna": "«你们会说汉语了，也会写汉字吗？» Elegí la respuesta que significa «Ya todos sabemos escribirlos».",
     "opciones": [
       "上午八点四十。",
       "太多了，我要一半吧。",
@@ -25163,7 +25163,7 @@
   {
     "id": "u15-om-1",
     "tipo": "opcion_multiple",
-    "consigna": "Li Wen pregunta «你们爱吃哪个菜？». ¿Qué quiere saber?",
+    "consigna": "¿Qué quiere saber alguien que pregunta «你们爱吃哪个菜？»?",
     "opciones": [
       "Qué plato les gusta",
       "Cuánto cuesta el plato",
@@ -25234,7 +25234,7 @@
       "喜欢",
       "做"
     ],
-    "explicacion": "Lo que dice Li Wen: «…，也…».",
+    "explicacion": "也 introduce la segunda actividad que te gusta, cocinar.",
     "tema": "Unidad 15 · 大兴机场见!",
     "fecha": "2026-12-12",
     "unidad": 15,
@@ -25244,7 +25244,7 @@
   {
     "id": "u15-es-1",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "这些菜都好吃，还很好看。",
     "opciones": [
       "Estos platos son caros.",
@@ -25454,7 +25454,7 @@
     "unidad": 15,
     "leccion": 1,
     "tipo": "opcion_multiple",
-    "consigna": "En «La cena en lo de Li Wen», 李文 pregunta: «你们爱吃哪个菜？». ¿Qué le contesta 白家月?",
+    "consigna": "«你们爱吃哪个菜？» Elegí la respuesta que significa «Me gusta este y también aquel».",
     "opciones": [
       "有点儿大，我觉得很冷。",
       "我喜欢这个，也喜欢那个。",
@@ -25696,7 +25696,7 @@
   {
     "id": "u15-om-3",
     "tipo": "opcion_multiple",
-    "consigna": "¿Cuántas horas tarda el avión de Bai Jiayue a Beijing?",
+    "consigna": "«坐飞机去北京，要九个小时。» ¿Cuánto dura este vuelo a Beijing?",
     "opciones": [
       "Dos horas",
       "Nueve horas",
@@ -25704,7 +25704,7 @@
       "Ocho horas"
     ],
     "respuesta": "Nueve horas",
-    "explicacion": "白家月: 九个小时。",
+    "explicacion": "九个小时 significa «nueve horas». En esta frase 要 indica cuánto tiempo lleva el viaje.",
     "tema": "Unidad 15 · 大兴机场见!",
     "fecha": "2026-12-12",
     "unidad": 15,
@@ -25801,7 +25801,7 @@
       "去了",
       "西安"
     ],
-    "explicacion": "Lo que cuenta Annie.",
+    "explicacion": "去年 sitúa el viaje el año pasado. 和男朋友 indica con quién viajaste.",
     "tema": "Unidad 15 · 大兴机场见!",
     "fecha": "2026-12-12",
     "unidad": 15,
@@ -25828,7 +25828,7 @@
       "在",
       "北京"
     ],
-    "explicacion": "Lo que dice el profe Wang.",
+    "explicacion": "都 va antes de 在 y expresa que toda la familia está en Beijing.",
     "tema": "Unidad 15 · 大兴机场见!",
     "fecha": "2026-12-12",
     "unidad": 15,
@@ -25838,7 +25838,7 @@
   {
     "id": "u15-es-3",
     "tipo": "escuchar_elegir",
-    "consigna": "Escuchá la frase del libro y elegí la opción correcta.",
+    "consigna": "Escuchá la frase y elegí su significado.",
     "audio": "今年我也想去北京。",
     "opciones": [
       "Este año no voy a Beijing.",
@@ -26027,7 +26027,7 @@
     "unidad": 15,
     "leccion": 2,
     "tipo": "opcion_multiple",
-    "consigna": "En «Planes de viaje», 李文 pregunta: «今年你们想去哪儿？». ¿Qué le contesta 安妮?",
+    "consigna": "«今年你们想去哪儿？» Elegí la respuesta que significa «Mi novio y yo queremos ir a Xi'an».",
     "opciones": [
       "苹果三块五一斤。",
       "我们晚上去电影院看电影吧。",
@@ -26267,7 +26267,7 @@
   {
     "id": "u15-om-4",
     "tipo": "opcion_multiple",
-    "consigna": "¿Dónde van a encontrarse con la hermana del profe Wang?",
+    "consigna": "«那我们大兴机场见！» ¿Dónde acuerdan encontrarse?",
     "opciones": [
       "En el aeropuerto de Daxing",
       "En la escuela",
@@ -26556,7 +26556,7 @@
     "unidad": 15,
     "leccion": 3,
     "tipo": "opcion_multiple",
-    "consigna": "En «Nos vemos en Daxing», 王一飞 pregunta: «你们的飞机到北京要几个小时？». ¿Qué le contesta 白家月?",
+    "consigna": "«你们的飞机到北京要几个小时？» Elegí la respuesta que significa «Tres horas».",
     "opciones": [
       "太多了，我要一半吧。",
       "我们家有一个中学生和一个小学生了。",

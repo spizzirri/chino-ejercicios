@@ -503,8 +503,26 @@ describe("Dado las otras lecciones de la unidad 1", () => {
     await ir({ vista: "practicar", n: 1 });
 
     // Entonces
-    assert.equal(app.textContent.includes("ejercicios al azar"), true);
+    assert.equal(app.textContent.includes("8 ejercicios al azar de 8"), true);
     assert.equal(app.querySelector(".consigna") !== null, true);
+  });
+
+  test("cuando no quedan ejercicios, entonces la práctica no registra una ronda vacía", async (t) => {
+    // Dado
+    const clave = "chinito.validadas.v1";
+    const inicial = localStorage.getItem(clave);
+    t.after(() =>
+      inicial === null
+        ? localStorage.removeItem(clave)
+        : localStorage.setItem(clave, inicial),
+    );
+    localStorage.setItem(clave, JSON.stringify([1, 2]));
+    const antes = localStorage.getItem("chinito.progreso.v1");
+    // Cuando
+    await ir({ vista: "practicar", n: 3 });
+    // Entonces
+    assert.match(app.textContent, /No hay ejercicios disponibles/);
+    assert.equal(localStorage.getItem("chinito.progreso.v1"), antes);
   });
 });
 
@@ -606,9 +624,44 @@ describe("Dado un integrador 1–2 aprobado sin haber hecho las lecciones", () =
 });
 
 describe("Dado el examen de la unidad y el integrador", () => {
-  test("cuando se aprueba el examen de la unidad, entonces se abre la siguiente", async () => {
+  test("cuando la unidad tiene menos de 14 ejercicios válidos, entonces no se puede comenzar el examen", async () => {
     // Dado
     localStorage.clear();
+    // Cuando
+    await ir({ vista: "examen-unidad", n: 1 });
+    // Entonces
+    assert.match(app.textContent, /Faltan ejercicios/);
+    assert.equal(boton("Empezar"), undefined);
+    assert.equal(localStorage.getItem("chinito.examenes_unidad.v1"), null);
+  });
+
+  test("cuando el integrador solo tiene la primera unidad, entonces no se puede validar la segunda", async (t) => {
+    // Dado
+    localStorage.clear();
+    const ejercicios = Array.from({ length: 20 }, (_, i) =>
+      opcion("parcial" + i, 1, "hola"),
+    );
+    t.mock.method(globalThis, "fetch", async () =>
+      json({ ejercicios, total: ejercicios.length }),
+    );
+    // Cuando
+    await ir({ vista: "examen", k: 2 });
+    // Entonces
+    assert.match(app.textContent, /Faltan ejercicios/);
+    assert.equal(boton("Empezar"), undefined);
+    assert.equal(localStorage.getItem("chinito.validadas.v1"), null);
+  });
+
+  test("cuando se aprueba el examen de la unidad, entonces se abre la siguiente", async (t) => {
+    // Dado
+    localStorage.clear();
+    const ejercicios = [
+      ...BANCO.filter((e) => e.unidad === 1 && e.leccion <= 4),
+      ...Array.from({ length: 7 }, (_, i) => opcion("ex" + i, 1, "hola")),
+    ];
+    t.mock.method(globalThis, "fetch", async () =>
+      json({ ejercicios, total: ejercicios.length }),
+    );
     await ir({ vista: "examen-unidad", n: 1 });
 
     // Cuando
@@ -660,7 +713,13 @@ describe("Dado el examen de la unidad y el integrador", () => {
     }
 
     // Entonces
+    assert.equal(guard, 14);
     assert.equal(app.textContent.includes("Examen aprobado"), true);
+    assert.equal(
+      JSON.parse(localStorage.getItem("chinito.examenes_unidad.v1"))[1]
+        .aprobado,
+      true,
+    );
   });
 
   test("cuando el examen pedido no está en el plan, entonces avisa", async () => {
@@ -737,8 +796,20 @@ describe("Dado un banco para un examen integrador", () => {
 });
 
 describe("Dado una lectura de 3 preguntas en la lección", () => {
+  function prepararLectura() {
+    localStorage.clear();
+    localStorage.setItem(
+      "chinito.lecciones.v1",
+      JSON.stringify({
+        "1-1": { veces: 1 },
+        "1-2": { veces: 1 },
+        "1-3": { veces: 1 },
+      }),
+    );
+  }
   test("cuando acierta 2 de 3, entonces no pierde vida y lo dice", async () => {
     // Dado
+    prepararLectura();
     await ir({ vista: "leccion", n: 1, l: 4, consulta: new URLSearchParams() });
 
     // Cuando
@@ -755,6 +826,7 @@ describe("Dado una lectura de 3 preguntas en la lección", () => {
 
   test("cuando acierta 1 de 3, entonces pierde una vida", async () => {
     // Dado
+    prepararLectura();
     await ir({ vista: "leccion", n: 1, l: 4, consulta: new URLSearchParams() });
 
     // Cuando
