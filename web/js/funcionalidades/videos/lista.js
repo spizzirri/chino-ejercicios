@@ -27,7 +27,7 @@ function estrellasEl(n) {
 }
 
 function tarjeta(video, estado) {
-  const r = resumen(estado, video.ejercicios || 0);
+  const r = resumen(estado, video.ejercicios || 0, video.idsEjercicios);
   const meta = [
     textoUnidades(video.unidades),
     formatearDuracion(video.duracion_s),

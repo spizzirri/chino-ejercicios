@@ -18,6 +18,7 @@ export async function traerEjercicios({
   unidad_hasta = null,
 } = {}) {
   const todos = [];
+  let total;
   for (let offset = 0; offset < 20000; offset += 500) {
     const p = new URLSearchParams({ limit: "500", offset: String(offset) });
     if (tema) p.set("tema", tema);
@@ -26,11 +27,18 @@ export async function traerEjercicios({
     if (leccion) p.set("leccion", String(leccion));
     if (unidad_hasta) p.set("unidad_hasta", String(unidad_hasta));
     const data = await getJSON("/ejercicios?" + p.toString());
-    const lote = data.ejercicios || [];
+    const lote = data.ejercicios;
+    if (data.offline || !Array.isArray(lote))
+      throw new Error("Banco no disponible");
+    total ??= data.total;
+    if (data.total !== total)
+      throw new Error("El banco cambió durante la carga");
     todos.push(...lote);
-    if (lote.length < 500 || todos.length >= (data.total || 0)) break;
+    if (todos.length === total || (total == null && lote.length < 500))
+      return todos;
+    if (lote.length !== 500 || todos.length > total) break;
   }
-  return todos;
+  throw new Error("Banco incompleto");
 }
 
 export async function traerTemas() {

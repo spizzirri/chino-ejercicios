@@ -5,6 +5,17 @@ let contenedor = null;
 let activa = null;
 let alCambiar = null;
 
+// Refrescar el mapa o un catálogo es seguro. Remontar una actividad
+// descartaría la ronda o la posición del reproductor.
+export function refrescarTrasSincronizar() {
+  const { path } = leerRuta();
+  if (
+    ["/", "/unidades", "/caracteres", "/videos"].includes(path) ||
+    /^\/unidades\/\d+$/.test(path)
+  )
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+}
+
 export function leerRuta() {
   let crudo = location.hash.replace(/^#/, "") || "/";
   if (!crudo.startsWith("/")) crudo = "/" + crudo;

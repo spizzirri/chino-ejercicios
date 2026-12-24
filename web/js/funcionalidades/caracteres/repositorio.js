@@ -42,12 +42,20 @@ export function crearRepositorio({ fetchImpl = fetch, base = API_BASE } = {}) {
     },
     async ilustracion(hanzi) {
       if (dibujos.has(hanzi)) return dibujos.get(hanzi);
-      const res = await fetchImpl(
-        base + "/caracteres/" + encodeURIComponent(hanzi) + "/ilustracion",
-      );
-      const svg = res.ok ? await res.text() : "";
-      dibujos.set(hanzi, svg);
-      return svg;
+      try {
+        const res = await fetchImpl(
+          base + "/caracteres/" + encodeURIComponent(hanzi) + "/ilustracion",
+        );
+        if (!res.ok) return "";
+        const svg = (await res.text()).trim();
+        if (!/^<svg(?:\s|\/?>)/i.test(svg) || !/(?:<\/svg>|\/>)$/i.test(svg))
+          return "";
+        dibujos.set(hanzi, svg);
+        return svg;
+      } catch {
+        // Un fallo transitorio no debe quedar en memoria para el resto de la sesión.
+        return "";
+      }
     },
   };
 }

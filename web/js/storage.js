@@ -131,11 +131,19 @@ export function leccionCompletada(u, l, lista = [], minimo = 8) {
     lista.filter((e) => p.ejercicios[e.id]?.ultimo === "ok").length >= minimo
   );
 }
-// todos = banco completo. Total = pares (unidad, lección 1–3) que existen en los datos (hoy 15 x 3 = 45).
+// La lectura se completa al acertar todos sus ejercicios, como en el mapa.
+export function lecturaCompletada(lista) {
+  const progreso = cargar();
+  return (
+    lista.length > 0 &&
+    lista.every((e) => progreso.ejercicios[e.id]?.ultimo === "ok")
+  );
+}
+
 export function porcentajeRealizado(todos, minimo = 8) {
   const grupos = new Map();
   for (const e of todos)
-    if (e.unidad && e.leccion >= 1 && e.leccion <= 3) {
+    if (e.unidad && e.leccion >= 1 && e.leccion <= 4) {
       const k = e.unidad + "-" + e.leccion;
       if (!grupos.has(k))
         grupos.set(k, { u: e.unidad, l: e.leccion, lista: [] });
@@ -143,7 +151,12 @@ export function porcentajeRealizado(todos, minimo = 8) {
     }
   let hechas = 0;
   for (const g of grupos.values())
-    if (leccionCompletada(g.u, g.l, g.lista, minimo)) hechas++;
+    if (
+      g.l === 4
+        ? lecturaCompletada(g.lista)
+        : leccionCompletada(g.u, g.l, g.lista, minimo)
+    )
+      hechas++;
   const total = grupos.size;
   return { hechas, total, pct: total ? Math.round((hechas / total) * 100) : 0 };
 }

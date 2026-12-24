@@ -100,7 +100,16 @@ function esqueleto(vista) {
             <button class="seg-btn2 on" data-mode="mc" type="button">✅ Múltiple opción</button>
             <button class="seg-btn2" data-mode="fc" type="button">🃏 Flashcards con racha</button>
           </div>
-          <select id="g-cat" aria-label="Categoría"></select>
+          <div class="g-seleccion">
+            <select id="g-cat" aria-label="Categoría"></select>
+            <select id="g-longitud" class="mc-only" aria-label="Tamaño de la ronda">
+              <option value="5">Ronda de 5</option>
+              <option value="10" selected>Ronda de 10</option>
+              <option value="15">Ronda de 15</option>
+              <option value="20">Ronda de 20</option>
+              <option value="0">Libre</option>
+            </select>
+          </div>
           <div class="qtypes mc-only" id="g-qtype">
             <button class="pill on" data-q="mixto" type="button">🔀 Mixto</button>
             <button class="pill" data-q="dibujo" type="button">🎨 Por dibujo</button>

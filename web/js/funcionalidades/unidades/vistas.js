@@ -5,6 +5,7 @@ import {
   leccionCompletada,
   registrarLeccionCompletada,
   porcentajeRealizado,
+  lecturaCompletada,
   muestrear,
   crearVidas,
   corazones,
@@ -18,7 +19,11 @@ import {
   primeraPendiente,
   leccionesLibres,
 } from "/js/storage.js";
-import { armarExamenUnidad } from "/js/examen.js";
+import {
+  armarExamenUnidad,
+  examenCompleto,
+  PREGUNTAS_EXAMEN_UNIDAD,
+} from "/js/examen.js";
 import { colorear } from "/js/lineas.js";
 import { diccionarioHasta, usarProveedor } from "/js/diccionario.js";
 import { hacerTocable } from "/js/popup.js";
@@ -246,10 +251,7 @@ function avisoSiBloqueada(nodo) {
 }
 function leccionHecha(u, lec) {
   const ejercicios = deLeccion(u, lec.numero);
-  if (lec.numero >= 4) {
-    const d = dominio(ejercicios);
-    return d.total > 0 && d.ok === d.total;
-  }
+  if (lec.numero >= 4) return lecturaCompletada(ejercicios);
   return leccionCompletada(u, lec.numero, ejercicios, POR_LECCION);
 }
 
@@ -1297,9 +1299,14 @@ async function vistaExamen(ex) {
   }
   if (g !== generacion) return;
   const ronda = armarExamen(lista, ex.k, ex.preguntas);
-  if (!ronda.length) {
+  const esperadas = Array.from({ length: ex.k }, (_, i) => i + 1);
+  if (!examenCompleto(ronda, ex.preguntas, esperadas)) {
     app.replaceChildren(
-      h("p", { class: "vacio" }, "No hay ejercicios para este examen todavía."),
+      h(
+        "p",
+        { class: "vacio" },
+        "Faltan ejercicios para armar el examen completo. Revisá tu conexión y volvé a intentarlo.",
+      ),
     );
     return;
   }
@@ -1359,9 +1366,13 @@ async function vistaExamenUnidad(u) {
   if (g !== generacion) return;
   if (!lista || !lista.length) lista = deUnidad(u);
   const ronda = armarExamenUnidad(lista, u);
-  if (!ronda.length) {
+  if (!examenCompleto(ronda, PREGUNTAS_EXAMEN_UNIDAD, [u])) {
     app.replaceChildren(
-      h("p", { class: "vacio" }, "No hay ejercicios para este examen todavía."),
+      h(
+        "p",
+        { class: "vacio" },
+        "Faltan ejercicios para armar el examen completo. Revisá tu conexión y volvé a intentarlo.",
+      ),
     );
     return;
   }

@@ -1,5 +1,6 @@
 // Catálogo de Videos: se arma listando el prefijo videos/ en R2.
 // No hay index.json. Un video entra solo si tiene json, mp4 y jpg.
+import { generarEjercicios } from "./ejercicios-video.mjs";
 import { json } from "./respuesta-videos.mjs";
 import { esIdVideo, fechaValida } from "./video-id.mjs";
 
@@ -105,9 +106,13 @@ async function cuentasDeEjercicios(env) {
   if (!env.DB) return cuentas;
   try {
     const { results } = await env.DB.prepare(
-      "SELECT video, COUNT(*) AS n FROM ejercicios_video GROUP BY video",
+      "SELECT video, COUNT(*) AS n, json_group_array(id) AS ids FROM ejercicios_video GROUP BY video",
     ).all();
-    for (const fila of results || []) cuentas.set(fila.video, fila.n);
+    for (const fila of results || [])
+      cuentas.set(fila.video, {
+        ejercicios: fila.n,
+        idsEjercicios: fila.ids ? JSON.parse(fila.ids) : undefined,
+      });
   } catch {
     // La tabla se aplica a mano; sin ella el catálogo igual se lista.
   }
@@ -150,7 +155,13 @@ async function construirCatalogo(env) {
     if (!doc || doc.id !== id) continue;
     const ficha = fichaPublica(doc);
     if (!ficha) continue;
-    ficha.ejercicios = cuentas.get(ficha.id) || 0;
+    const guardados = cuentas.get(id);
+    if (guardados?.ejercicios) Object.assign(ficha, guardados);
+    else {
+      const generados = generarEjercicios(id, doc);
+      ficha.ejercicios = generados.length;
+      if (generados.length) ficha.idsEjercicios = generados.map((e) => e.id);
+    }
     videos.push(ficha);
   }
   return json({ videos: ordenarPorFecha(videos) }, 200, {

@@ -6,6 +6,23 @@ import { hablar } from "/js/tts.js";
 // Las fichas colocadas se reordenan arrastrando (Pointer Events: mouse y touch) o se sacan con un toque corto.
 const UMBRAL = 8; // px: más que esto es arrastre, menos es toque
 
+// Solo se aceptan variantes revisadas. El audio y la lectura siguen
+// el orden que eligió el alumno si su respuesta fue válida.
+export function corregirOrden(ej, fichas) {
+  const clave = ej.respuesta.join("\u0000");
+  const respuesta = fichas.join("\u0000");
+  if (
+    clave === "今天\u0000我\u0000休息" &&
+    respuesta === "我\u0000今天\u0000休息"
+  )
+    return { ok: true, oracion: fichas.join(""), pinyin: "Wǒ jīntiān xiūxi" };
+  return {
+    ok: clave === respuesta,
+    oracion: ej.respuesta.join(""),
+    pinyin: ej.pinyin,
+  };
+}
+
 export function render(ej, cont, onResponder, opts = {}) {
   const n = ej.respuesta.length,
     sobran = ej.opciones.length - n;
@@ -180,18 +197,20 @@ export function render(ej, cont, onResponder, opts = {}) {
     listo = true;
     comprobar.remove();
     zona.classList.add("cerrada");
-    const ok =
-      colocadas.map((x) => x.t).join("\u0000") === ej.respuesta.join("\u0000");
+    const { ok, oracion, pinyin } = corregirOrden(
+      ej,
+      colocadas.map((x) => x.t),
+    );
     zona.style.borderColor = ok ? "var(--ok)" : "var(--mal)";
     for (const f of fichas) f.disabled = true;
-    const oracion = ej.respuesta.join("");
+
     // Recién ahora: oración completa + pinyin + volver a escuchar.
     const hzFinal = h("p", { class: "ordenar-hz", lang: "zh-CN" }, oracion);
     if (opts.glosas && opts.tocable) opts.tocable(hzFinal, oracion, ej.unidad); // palabras tocables SOLO después de comprobar
     final.append(
       ...[
         hzFinal,
-        ej.pinyin ? h("p", { class: "ordenar-pinyin" }, ej.pinyin) : null,
+        pinyin ? h("p", { class: "ordenar-pinyin" }, pinyin) : null,
         h(
           "button",
           {

@@ -38,3 +38,12 @@ html.aprendizaje .g-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1
 html.aprendizaje .g-stats span{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:36px;padding:4px 6px;white-space:nowrap;overflow:visible;text-overflow:clip;box-shadow:none}
 html.aprendizaje .g-stats .icono{width:16px;height:16px;flex:none}
 html.aprendizaje .g-stats .s-new{grid-column:1 / -1}
+
+/* Selector de ronda y cierre del modo de práctica. */
+.caracteres .g-seleccion { display: flex; gap: .4rem; }
+.caracteres .g-seleccion select { min-width: 0; }
+.caracteres #g-longitud { flex: none; padding: .3rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; min-height: 44px; font: inherit; }
+.caracteres .fin-ronda { display: grid; gap: .65rem; text-align: center; margin: auto; max-width: 26rem; }
+.caracteres .fin-ronda :is(p, h2) { margin: 0; }
+.caracteres .fin-ronda :is(button, a) { display: grid; place-items: center; min-height: 44px; text-decoration: none; }
+.caracteres .fin-ronda .fallos { overflow-wrap: anywhere; font-size: 1.4rem; }

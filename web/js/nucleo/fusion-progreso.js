@@ -174,10 +174,13 @@ function fusionarUnidades(a, b) {
 function fusionarNivel(a, b) {
   if (!a) return { ...objeto(b) };
   if (!b) return { ...objeto(a) };
-  return {
-    base: Math.max(numero(a.base), numero(b.base)),
-    cuando: maxFecha(a.cuando, b.cuando),
-  };
+  // El nivel puede bajar. Su base y su fecha pertenecen a la misma respuesta.
+  const fa = numero(a.cuando);
+  const fb = numero(b.cuando);
+  const nivel =
+    fa > fb || (fa === fb && numero(a.base) >= numero(b.base)) ? a : b;
+  const dominioEn = maxFecha(a.dominioEn, b.dominioEn);
+  return dominioEn ? { ...nivel, dominioEn } : { ...nivel };
 }
 
 function actividadCaracteres(c) {
@@ -203,7 +206,14 @@ function fusionarCaracteres(a, b) {
     niveles[h] = fusionarNivel(ca.niveles?.[h], cb.niveles?.[h]);
   const dominados = {};
   for (const h of clavesDe(ca.dominados, cb.dominados)) {
-    if (ca.dominados?.[h] || cb.dominados?.[h]) dominados[h] = 1;
+    // Una práctica normal no cambia la estrella. Las copias antiguas sin
+    // una decisión explícita conservan la unión de los mazos.
+    const fa = numero(ca.niveles?.[h]?.dominioEn);
+    const fb = numero(cb.niveles?.[h]?.dominioEn);
+    const da = ca.dominados?.[h];
+    const db = cb.dominados?.[h];
+    if (fa === fb ? (fa ? da && db : da || db) : fa > fb ? da : db)
+      dominados[h] = 1;
   }
   return {
     niveles,

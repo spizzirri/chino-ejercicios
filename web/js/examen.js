@@ -1,6 +1,16 @@
 import { mezclar } from "/js/ui.js";
 
 export const PREGUNTAS_EXAMEN_UNIDAD = 14;
+export function examenCompleto(ronda, cantidad, unidades) {
+  const ids = new Set(ronda.map((e) => e.id).filter(Boolean));
+  const incluidas = new Set(ronda.map((e) => e.unidad));
+  return (
+    ronda.length === cantidad &&
+    ids.size === cantidad &&
+    unidades.every((u) => incluidas.has(u))
+  );
+}
+
 const TIPOS = [
   "comprension_lectora",
   "opcion_multiple",

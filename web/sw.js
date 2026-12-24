@@ -1,6 +1,6 @@
 // Service worker: app shell precacheada + network-first para TODO (API y estáticos), con caché solo como respaldo offline.
 // Network-first en estáticos evita mezclar módulos viejos y nuevos tras un deploy (el Worker responde con ETag, así que es barato).
-const VERSION = "chinito-v21-audio-ba";
+const VERSION = "chinito-v22-rondas";
 // Audios MP3: cache-first a demanda (no se precachean). Caché aparte que sobrevive a los cambios de versión:
 // el nombre del archivo es un hash del texto, así que si el audio cambia, cambia la URL.
 const AUDIO_CACHE = "chinito-audio-v1";
@@ -57,6 +57,7 @@ const SHELL = [
   "/js/funcionalidades/caracteres/repositorio.js",
   "/js/funcionalidades/caracteres/progreso.js",
   "/js/funcionalidades/caracteres/niveles.js",
+  "/js/funcionalidades/caracteres/rondas.js",
   "/js/funcionalidades/caracteres/texto.js",
   "/js/funcionalidades/caracteres/preguntas/registro.js",
   "/js/funcionalidades/caracteres/preguntas/dibujo.js",
@@ -175,20 +176,22 @@ self.addEventListener("fetch", (e) => {
           caches.match(req).then(
             (r) =>
               r ||
-              new Response(
-                JSON.stringify({
-                  ejercicios: [],
-                  temas: [],
-                  unidades: [],
-                  caracteres: [],
-                  categorias: [],
-                  videos: [],
-                  curiosidades: [],
-                  total: 0,
-                  offline: true,
-                }),
-                { headers: { "Content-Type": "application/json" } },
-              ),
+              (url.pathname.endsWith("/ilustracion")
+                ? new Response(null, { status: 503 })
+                : new Response(
+                    JSON.stringify({
+                      ejercicios: [],
+                      temas: [],
+                      unidades: [],
+                      caracteres: [],
+                      categorias: [],
+                      videos: [],
+                      curiosidades: [],
+                      total: 0,
+                      offline: true,
+                    }),
+                    { headers: { "Content-Type": "application/json" } },
+                  )),
           ),
         ),
     );

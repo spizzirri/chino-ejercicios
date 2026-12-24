@@ -1,6 +1,6 @@
 // Composición: registra las funcionalidades y arranca el router. El núcleo no las importa.
 import { registrar, enMenu } from "/js/nucleo/registro.js";
-import { iniciar } from "/js/nucleo/router.js";
+import { iniciar, refrescarTrasSincronizar } from "/js/nucleo/router.js";
 import { montarSprite } from "/js/nucleo/iconos.js";
 import { pintarBarra, pintarSegmento } from "/js/nucleo/barra.js";
 import { menu } from "/js/funcionalidades/menu/inicio.js";
@@ -50,9 +50,7 @@ const app = document.getElementById("app");
 iniciar(app, { alRuta });
 unidades.preparar();
 iniciarSincronizacion({
-  alAplicar() {
-    window.dispatchEvent(new HashChangeEvent("hashchange"));
-  },
+  alAplicar: refrescarTrasSincronizar,
 });
 
 if ("serviceWorker" in navigator) {

@@ -93,7 +93,11 @@ export async function montarEjercicios(contenedor, { id, vigente }) {
   }
 
   function final() {
-    const r = resumen(leer()[id], ronda.length);
+    const r = resumen(
+      leer()[id],
+      ronda.length,
+      ronda.map((e) => e.id),
+    );
     panda.reaccionar(
       r.estrellas >= 2 ? "festeja" : "consuela",
       mensajeFinal(r.estrellas),
