@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { prepararEscenas } from "./fuentes/escenas.mjs";
 import { fileURLToPath } from "node:url";
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
@@ -33,6 +34,7 @@ export function cargarFuente(dir = fuentes) {
     fs.readFileSync(path.join(dir, "illustrations.js"), "utf8"),
     sandbox,
   );
+  if (sandbox.CHAR_ILLUSTRATIONS) prepararEscenas(sandbox);
   return sandbox;
 }
 
