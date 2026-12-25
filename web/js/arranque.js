@@ -1,7 +1,7 @@
 // Composición: registra las funcionalidades y arranca el router. El núcleo no las importa.
 import { registrar, enMenu } from "/js/nucleo/registro.js";
 import { iniciar, refrescarTrasSincronizar } from "/js/nucleo/router.js";
-import { montarSprite } from "/js/nucleo/iconos.js";
+import { montarSprite, iconoDeSeccion } from "/js/nucleo/iconos.js";
 import { pintarBarra, pintarSegmento } from "/js/nucleo/barra.js";
 import { menu } from "/js/funcionalidades/menu/inicio.js";
 import { centrarProximo } from "/js/funcionalidades/unidades/mapa.js";
@@ -17,12 +17,6 @@ registrar(caracteres);
 registrar(videos);
 registrar(curiosidades);
 
-const ICONOS_BARRA = {
-  unidades: "mapa",
-  caracteres: "practicar",
-  videos: "videos",
-  curiosidades: "curiosidades",
-};
 const NOMBRES_BARRA = {
   unidades: "Mapa",
   caracteres: "Practicar",
@@ -35,12 +29,14 @@ function secciones(ruta) {
     id: f.id,
     titulo: NOMBRES_BARRA[f.id] || f.titulo,
     href: "#/" + f.id,
-    icono: ICONOS_BARRA[f.id] || "categoria",
+    icono: iconoDeSeccion(f.id),
     activo: ruta.path === "/" + f.id || ruta.path.startsWith("/" + f.id + "/"),
   }));
 }
 
 function alRuta(ruta) {
+  if (ruta.path !== "/unidades" && document.scrollingElement)
+    document.scrollingElement.scrollTop = 0;
   const items = secciones(ruta);
   pintarBarra(document.getElementById("barra"), items);
   pintarSegmento(document.getElementById("menu-superior"), items);

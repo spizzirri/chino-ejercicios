@@ -58,6 +58,16 @@ const CATEGORIAS = {
 
 const GENERICA = { icono: "categoria", fondo: "#F4EFE6", tinta: "#1F1A17" };
 
+const SECCIONES = {
+  unidades: "mapa",
+  caracteres: "practicar",
+  videos: "videos",
+  curiosidades: "curiosidades",
+};
+export function iconoDeSeccion(id) {
+  return SECCIONES[id] || "categoria";
+}
+
 export function iconoDeCategoria(id) {
   return (CATEGORIAS[id] || GENERICA).icono;
 }

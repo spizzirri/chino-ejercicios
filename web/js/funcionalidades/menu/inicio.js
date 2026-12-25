@@ -1,5 +1,6 @@
 // Menú de inicio. No conoce a las otras funcionalidades: lee el registro.
 import { enMenu } from "/js/nucleo/registro.js";
+import { icono, iconoDeSeccion } from "/js/nucleo/iconos.js";
 import { h } from "/js/ui.js";
 
 export const menu = {
@@ -16,19 +17,18 @@ export const menu = {
         "section",
         { class: "card menu-inicio" },
         h("h2", {}, "¿Qué querés hacer?"),
-        h(
-          "p",
-          { class: "muted" },
-          "Unidades del libro, caracteres, videos o curiosidades.",
-        ),
+
         ...items.map((f, i) =>
           h(
             "a",
             {
               class: "btn" + (i ? " sec" : ""),
               href: "#/" + f.id,
+              "aria-label": f.titulo,
+              title: f.titulo,
             },
-            f.titulo,
+            icono(iconoDeSeccion(f.id)),
+            h("span", {}, f.titulo),
             f.descripcion
               ? h("small", { class: "menu-desc" }, f.descripcion)
               : null,

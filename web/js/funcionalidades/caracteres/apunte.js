@@ -3,6 +3,7 @@ import {
   llenarCategorias,
   conectarOpciones,
 } from "/js/funcionalidades/caracteres/opciones.js";
+import { abrirDibujo } from "/js/funcionalidades/caracteres/visor.js";
 import { claseTono, sinTildes } from "/js/nucleo/pinyin.js";
 import { ETIQUETAS, DIA } from "/js/funcionalidades/caracteres/niveles.js";
 import { escapar } from "/js/funcionalidades/caracteres/texto.js";
@@ -84,9 +85,12 @@ export function montarApunte(raiz, deps) {
     const d = estado.lista[i];
     if (!d) return;
     estado.idx = i;
-    $("#m-h").textContent = d.hanzi;
+    $("#m-illu").disabled = true;
     const svg = await pedirSvg(d.hanzi, false);
     if (estado.idx !== i) return;
+    $("#m-h").textContent = d.hanzi;
+    $("#m-illu").hidden = !svg;
+    $("#m-illu").disabled = !svg;
     $("#m-illu").innerHTML = svgVisible(svg, false);
     const p = $("#m-p");
     p.textContent = d.pinyin;
@@ -148,7 +152,7 @@ export function montarApunte(raiz, deps) {
   raiz.addEventListener("click", alClick);
   const alTecla = (e) => {
     const modal = $("#modal");
-    if (!modal || !modal.open) return;
+    if (!modal || !modal.open || $("#lightbox[open]")) return;
     if (e.key === "ArrowRight") $("#m-next").click();
     if (e.key === "ArrowLeft") $("#m-prev").click();
   };
@@ -193,6 +197,9 @@ export function montarApunte(raiz, deps) {
       dibujar();
     },
   );
+  $("#m-illu").addEventListener("click", (e) =>
+    abrirDibujo(raiz, e.currentTarget, estado.lista[estado.idx]),
+  );
   $("#m-say").addEventListener("click", () => {
     const d = estado.lista[estado.idx];
     if (d) hablar(d.hanzi);
@@ -204,6 +211,9 @@ export function montarApunte(raiz, deps) {
     if (estado.idx < estado.lista.length - 1) abrir(estado.idx + 1);
   });
   const modal = $("#modal");
+  modal.addEventListener("close", () => {
+    estado.idx = -1;
+  });
   modal.addEventListener("click", (e) => {
     if (e.target === modal && modal.close) modal.close();
   });

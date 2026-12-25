@@ -49,7 +49,7 @@ function tarjeta(item) {
 
 function filtros(categorias, activa, alFiltrar) {
   if (!hayFiltros(categorias)) return null;
-  return h(
+  const opciones = h(
     "div",
     {
       class: "curiosidades-filtros",
@@ -79,6 +79,12 @@ function filtros(categorias, activa, alFiltrar) {
       ),
     ),
   );
+  return h(
+    "details",
+    { class: "ajustes-catalogo" },
+    h("summary", {}, "Categoría · " + (activa === "todas" ? "Todas" : activa)),
+    opciones,
+  );
 }
 
 export function armarLista(items, { categoria, alFiltrar, fallo }) {
@@ -97,13 +103,13 @@ export function armarLista(items, { categoria, alFiltrar, fallo }) {
   });
   return h(
     "section",
-    { class: "curiosidades" },
-    panda.elemento,
-    h("h2", {}, "Curiosidades"),
+    { class: "curiosidades catalogo" },
     h(
-      "p",
-      { class: "muted" },
-      "Píldoras de cultura china. Contenido generado con IA.",
+      "header",
+      { class: "cabecera-catalogo" },
+      panda.elemento,
+      h("h2", {}, "Curiosidades"),
+      h("p", { class: "muted" }, "Cultura china. Contenido generado con IA."),
     ),
     filtros(categorias, activa, alFiltrar),
     h(
@@ -137,6 +143,9 @@ export async function montarLista(contenedor, { vigente }) {
         alFiltrar(siguiente) {
           categoria = siguiente;
           pintar();
+          contenedor
+            .querySelector(".ajustes-catalogo summary")
+            ?.focus({ preventScroll: true });
         },
       }),
     );

@@ -101,6 +101,11 @@ describe("Dado el arranque de la aplicación", () => {
     );
 
     // Entonces
+    const iconos = (zona) =>
+      Array.from(document.querySelectorAll(zona + " a use"), (n) =>
+        n.getAttribute("href"),
+      );
+    assert.deepEqual(iconos(".menu-inicio"), iconos("#barra"));
     assert.deepEqual(etiquetas, [
       "Mapa",
       "Practicar",

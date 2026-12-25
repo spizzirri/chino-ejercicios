@@ -57,6 +57,7 @@ w.HTMLDialogElement.prototype.showModal = function () {
 };
 w.HTMLDialogElement.prototype.close = function () {
   this.open = false;
+  this.dispatchEvent(new w.Event("close"));
 };
 w.AudioContext = function () {
   this.currentTime = 0;
@@ -247,7 +248,114 @@ describe("Dado el apunte con cuatro caracteres", () => {
   });
 });
 
+describe("Dado el visor de la ficha de un carácter", () => {
+  async function abrirVisor(t) {
+    const cont = await montarApunte(t);
+    cont.querySelector(".card").click();
+    await espera(20);
+    cont.querySelector("#m-illu").click();
+    return cont;
+  }
+
+  test("cuando se alternan las capas, entonces se conserva la ficha y se marca solo la opción elegida", async (t) => {
+    // Dado
+    const cont = await abrirVisor(t);
+    const visor = cont.querySelector("#lightbox");
+    const original = cont.querySelector("#m-illu svg");
+    const [dibujo, ambos, trazos] = visor.querySelectorAll(".lb-capas button");
+
+    // Cuando
+    const mostrar = [ambos, dibujo, trazos, ambos].map((b) => {
+      b.click();
+      return [
+        visor.dataset.capa,
+        ...Array.from(
+          visor.querySelectorAll('[aria-pressed="true"]'),
+          (n) => n.textContent,
+        ),
+      ];
+    });
+
+    // Entonces
+    assert.deepEqual(mostrar, [
+      ["ambos", "Ambos"],
+      ["dibujo", "Dibujo"],
+      ["trazos", "Trazos"],
+      ["ambos", "Ambos"],
+    ]);
+    assert.notEqual(visor.querySelector("svg"), original);
+    assert.ok(original.querySelector(".trazos"));
+    assert.equal(visor.querySelector(".lb-cap b").textContent, "人");
+  });
+
+  test("cuando se amplía al máximo y se reajusta, entonces los controles indican la escala y sus límites", async (t) => {
+    // Dado
+    const cont = await abrirVisor(t);
+    const [menos, ajustar, mas] = cont.querySelectorAll(".lb-zoom button");
+
+    // Cuando
+    const estados = [menos, mas, mas, mas, mas, menos, ajustar].map((b) => {
+      b.click();
+      return [ajustar.textContent, menos.disabled, mas.disabled];
+    });
+
+    // Entonces
+    assert.deepEqual(estados, [
+      ["100 %", true, false],
+      ["150 %", false, false],
+      ["200 %", false, false],
+      ["300 %", false, true],
+      ["300 %", false, true],
+      ["200 %", false, false],
+      ["100 %", true, false],
+    ]);
+  });
+
+  test("cuando se navega con las flechas, entonces la ficha solo cambia después de cerrar el visor", async (t) => {
+    // Dado
+    const cont = await abrirVisor(t);
+    const siguiente = () =>
+      document.dispatchEvent(
+        new w.KeyboardEvent("keydown", { key: "ArrowRight" }),
+      );
+
+    // Cuando
+    siguiente();
+    await espera(20);
+    const inicial = cont.querySelector("#m-h").textContent;
+    cont.querySelector(".lb-x").click();
+    siguiente();
+    await espera(20);
+
+    // Entonces
+    assert.equal(inicial, "人");
+    assert.equal(cont.querySelector("#lightbox"), null);
+    assert.equal(cont.querySelector("#modal").open, true);
+    assert.equal(cont.querySelector("#m-h").textContent, "口");
+  });
+});
+
 describe("Dado el modo aprender en «por dibujo», con el azar fijo", () => {
+  test("cuando se amplía la pista antes de responder, entonces no aparecen los trazos ni la respuesta", async (t) => {
+    // Dado
+    const cont = await preguntaPorDibujo(t);
+
+    // Cuando
+    cont.querySelector(".q-illu").click();
+    const visor = cont.querySelector("#lightbox");
+    visor.querySelector('[aria-label="Ampliar"]').click();
+
+    // Entonces
+    assert.equal(visor.open, true);
+    assert.equal(visor.querySelector(".lb-cap").textContent, "Pista visual");
+    assert.equal(
+      visor.querySelector("svg").getAttribute("aria-label"),
+      "Pista visual",
+    );
+    assert.equal(visor.querySelector(".lb-capas, .trazos"), null);
+    assert.equal(cont.querySelector("#mc .opt .o-x"), null);
+  });
+
   test("cuando todavía no se responde, entonces hay cuatro opciones y ninguna revela la solución", async (t) => {
     // Dado
     const cont = await preguntaPorDibujo(t);

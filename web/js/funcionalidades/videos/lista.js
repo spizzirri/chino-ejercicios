@@ -98,16 +98,25 @@ export async function montarLista(contenedor, { vigente }) {
   contenedor.replaceChildren(
     h(
       "section",
-      { class: "videos" },
-      panda.elemento,
-      h("h2", {}, "Videos"),
+      { class: "videos catalogo" },
       h(
-        "p",
-        { class: "muted" },
-        "Las historias de las unidades, con subtítulos y ejercicios.",
+        "header",
+        { class: "cabecera-catalogo" },
+        panda.elemento,
+        h("h2", {}, "Videos"),
+        h(
+          "p",
+          { class: "muted" },
+          "Las historias de las unidades, con subtítulos y ejercicios.",
+        ),
       ),
-      avisos.elemento,
-      ...cuerpo,
+      h(
+        "details",
+        { class: "ajustes-catalogo" },
+        h("summary", {}, "Avisos de videos nuevos"),
+        avisos.elemento,
+      ),
+      h("div", { class: "videos-grilla" }, ...cuerpo),
     ),
   );
 }
