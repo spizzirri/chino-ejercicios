@@ -837,3 +837,34 @@ describe("Dado una lectura de 3 preguntas en la lección", () => {
     assert.equal(app.textContent.includes("Perdiste una vida"), true);
   });
 });
+
+describe("Dado un regreso al mapa después de validar unidades", () => {
+  test("cuando queda un foco viejo en la ruta, entonces centra la lección del panda también al volver a ubicarme", async (t) => {
+    // Dado
+    localStorage.clear();
+    localStorage.setItem("chinito.validadas.v1", "[1]");
+    const destinos = [];
+    w.Element.prototype.scrollIntoView = function (opciones) {
+      destinos.push([this, opciones.block]);
+    };
+    t.after(() => {
+      delete w.Element.prototype.scrollIntoView;
+      localStorage.clear();
+    });
+    // Cuando
+    await ir({
+      vista: "inicio",
+      consulta: new URLSearchParams("foco=unidad-1"),
+    });
+    boton("Ir a donde estoy").click();
+    // Entonces
+    const actual = app.querySelector("#unidad-2 .nodo.actual");
+    assert.ok(actual);
+    assert.equal(actual.getAttribute("aria-current"), "step");
+    assert.ok(actual.closest(".tramo").querySelector(".mascota"));
+    assert.deepEqual(destinos, [
+      [actual, "center"],
+      [actual, "center"],
+    ]);
+  });
+});

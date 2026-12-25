@@ -71,7 +71,7 @@ describe("Dado el service worker y los módulos que carga el arranque", () => {
     );
   });
 
-  test("cuando se lee la versión de la caché, entonces es la del shell con las opciones de práctica", () => {
+  test("cuando se lee la versión de la caché, entonces es la del shell con el mapa centrado", () => {
     // Dado
     const shell = leerServiceWorker();
 
@@ -79,7 +79,7 @@ describe("Dado el service worker y los módulos que carga el arranque", () => {
     const version = shell.version;
 
     // Entonces
-    assert.equal(version, "chinito-v23-practica");
+    assert.equal(version, "chinito-v24-mapa");
   });
 
   test("cuando se mira el precache, entonces ningún mp4 queda adentro y el fetch los pide siempre a la red", () => {

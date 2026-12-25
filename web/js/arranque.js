@@ -4,6 +4,7 @@ import { iniciar, refrescarTrasSincronizar } from "/js/nucleo/router.js";
 import { montarSprite } from "/js/nucleo/iconos.js";
 import { pintarBarra, pintarSegmento } from "/js/nucleo/barra.js";
 import { menu } from "/js/funcionalidades/menu/inicio.js";
+import { centrarProximo } from "/js/funcionalidades/unidades/mapa.js";
 import { unidades } from "/js/funcionalidades/unidades/index.js";
 import { caracteres } from "/js/funcionalidades/caracteres/index.js";
 import { videos } from "/js/funcionalidades/videos/index.js";
@@ -43,6 +44,19 @@ function alRuta(ruta) {
   const items = secciones(ruta);
   pintarBarra(document.getElementById("barra"), items);
   pintarSegmento(document.getElementById("menu-superior"), items);
+  // Repetir el enlace activo no dispara hashchange. No hace falta reconstruir el mapa.
+  if (ruta.path === "/unidades") {
+    for (const enlace of document.querySelectorAll(
+      '#barra a[href="#/unidades"], #menu-superior a[href="#/unidades"]',
+    )) {
+      enlace.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)
+          return;
+        e.preventDefault();
+        centrarProximo(app);
+      });
+    }
+  }
 }
 
 montarSprite();

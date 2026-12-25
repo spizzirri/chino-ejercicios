@@ -11,10 +11,9 @@
 //   La unidad siguiente, si está abierta, sigue abriendo de a una.
 // - Una lección ya completada sigue jugable, aunque esté después de un hueco o en una unidad
 //   que hoy figure cerrada. Completar no se pierde.
-// - El nodo "actual" es la primera pendiente jugable del camino: ahí se para el panda.
-//   Otra primera pendiente de una unidad abierta más adelante queda "disponible".
+// - La última pendiente jugable del recorrido ordenado es la actual. Las demás
+//   pendientes habilitadas se pueden repasar sin mover el punto de avance.
 // - Bloqueada por "unidad": la unidad está cerrada. Por "leccion": falta la anterior.
-// Así no queda una bloqueada antes de la actual.
 //
 // Estrellas, solo en lecciones completadas. No se guardan: salen de aciertos/intentos.
 // 3 si el porcentaje es >= 90, 2 si es >= 70, 1 si es menor o si no hay intentos registrados.
@@ -36,7 +35,6 @@ function clampEstrellas(n) {
 
 export function armarNodos(unidades, consultar) {
   const nodos = [];
-  let hayActual = false;
   const lista = [...(unidades || [])].sort((a, b) => a.unidad - b.unidad);
   for (const u of lista) {
     const lecciones = [...(u.lecciones || [])].sort(
@@ -60,10 +58,6 @@ export function armarNodos(unidades, consultar) {
       } else if (sigueCerrada) {
         estado = "bloqueado";
         motivo = "leccion";
-      } else if (!hayActual) {
-        estado = "actual";
-        hayActual = true;
-        if (!libres) sigueCerrada = true;
       } else {
         estado = "disponible";
         if (!libres) sigueCerrada = true;
@@ -81,10 +75,12 @@ export function armarNodos(unidades, consultar) {
       });
     }
   }
+  const proxima = nodos.findLast((n) => n.estado === "disponible");
+  if (proxima) proxima.estado = "actual";
   return nodos;
 }
 
-// Coherente: como mucho un actual, y ninguna bloqueada antes de un nodo que se puede jugar.
+// El orden se verifica hasta la primera jugable. Puede haber varias unidades abiertas.
 export function esCoherente(nodos) {
   const actuales = nodos.filter((n) => n.estado === "actual").length;
   if (actuales > 1) return false;

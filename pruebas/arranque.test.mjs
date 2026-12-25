@@ -132,3 +132,29 @@ describe("Dado el arranque de la aplicación", () => {
     assert.equal(recargas.n, 1);
   });
 });
+
+describe("Dado el mapa abierto", () => {
+  for (const barra of ["barra", "menu-superior"]) {
+    test(
+      "cuando toco de nuevo Mapa en " +
+        barra +
+        ", entonces vuelve al paso actual sin cambiar la ruta",
+      async () => {
+        // Dado
+        ubicacion.hash = "#/unidades";
+        await new Promise((r) => setTimeout(r, 0));
+        const app = document.getElementById("app");
+        app.innerHTML =
+          '<section class="mapa-camino"><button aria-current="step">Paso</button></section>';
+        const paso = app.querySelector("button");
+        const llamados = [];
+        paso.scrollIntoView = (opts) => llamados.push(opts);
+        // Cuando
+        document.querySelector("#" + barra + ' a[href="#/unidades"]').click();
+        // Entonces
+        assert.equal(ubicacion.hash, "#/unidades");
+        assert.deepEqual(llamados, [{ behavior: "instant", block: "center" }]);
+      },
+    );
+  }
+});

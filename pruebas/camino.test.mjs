@@ -225,7 +225,7 @@ describe("Dado dos unidades abiertas y solo la primera lección de la primera he
     );
   }
 
-  test("cuando se arman los nodos, entonces la primera de la otra unidad queda disponible", () => {
+  test("cuando se arman los nodos, entonces la primera de la unidad más avanzada es la actual", () => {
     // Dado
     // Cuando
     const nodos = camino();
@@ -233,8 +233,8 @@ describe("Dado dos unidades abiertas y solo la primera lección de la primera he
     // Entonces
     assert.deepEqual(nodos, [
       nodo({ unidad: 1, numero: 1, estado: "completado", estrellas: 3 }),
-      nodo({ unidad: 1, numero: 2, estado: "actual" }),
-      nodo({ unidad: 2, numero: 1, estado: "disponible" }),
+      nodo({ unidad: 1, numero: 2, estado: "disponible" }),
+      nodo({ unidad: 2, numero: 1, estado: "actual" }),
       nodo({ unidad: 2, numero: 2, estado: "bloqueado", motivo: "leccion" }),
     ]);
   });
@@ -582,13 +582,13 @@ describe("Dado un integrador que validó las unidades 1 y 2, y la 3 abierta", ()
 
     // Entonces
     assert.deepEqual(nodos, [
-      nodo({ unidad: 1, numero: 1, estado: "actual" }),
+      nodo({ unidad: 1, numero: 1, estado: "disponible" }),
       nodo({ unidad: 1, numero: 2, estado: "disponible" }),
       nodo({ unidad: 1, numero: 3, estado: "disponible" }),
       nodo({ unidad: 2, numero: 1, estado: "disponible" }),
       nodo({ unidad: 2, numero: 2, estado: "disponible" }),
       nodo({ unidad: 2, numero: 3, estado: "disponible" }),
-      nodo({ unidad: 3, numero: 1, estado: "disponible" }),
+      nodo({ unidad: 3, numero: 1, estado: "actual" }),
       nodo({ unidad: 3, numero: 2, estado: "bloqueado", motivo: "leccion" }),
       nodo({ unidad: 3, numero: 3, estado: "bloqueado", motivo: "leccion" }),
     ]);
@@ -636,5 +636,42 @@ describe("Dado varias unidades en cualquier orden", () => {
         lecciones: [],
       },
     ]);
+  });
+});
+
+describe("Dado un mapa con lecciones de repaso y otras por desbloquear", () => {
+  test("cuando avanzo después de un integrador, entonces el panda sigue la unidad nueva", () => {
+    // Dado
+    const datos = unidades(4, 4, 4, 4).reverse();
+    const progreso = consultar({
+      abierta: 3,
+      leccionesLibres: (u) => u < 3,
+      completada: (u, l) => u === 3 && l.numero === 1,
+    });
+    // Cuando
+    const panda = dondeVaElPanda(armarNodos(datos, progreso));
+    // Entonces
+    assert.deepEqual(panda, {
+      tipo: "nodo",
+      unidad: 3,
+      leccion: 2,
+      mensaje: "¡Dale, esta es la tuya!",
+    });
+  });
+  test("cuando una unidad anterior conserva bloqueos, entonces la siguiente abierta tiene prioridad", () => {
+    // Dado
+    const datos = unidades(4, 4, 4);
+    const progreso = consultar({
+      abierta: 2,
+      completada: (u, l) => u === 2 && l.numero !== 3,
+    });
+    // Cuando
+    const nodos = armarNodos(datos, progreso);
+    // Entonces
+    assert.deepEqual(
+      nodos.filter((n) => n.estado === "actual"),
+      [nodo({ unidad: 2, numero: 3, estado: "actual" })],
+    );
+    assert.equal(esCoherente(nodos), true);
   });
 });
