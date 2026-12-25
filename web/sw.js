@@ -1,6 +1,6 @@
 // Service worker: app shell precacheada + network-first para TODO (API y estáticos), con caché solo como respaldo offline.
 // Network-first en estáticos evita mezclar módulos viejos y nuevos tras un deploy (el Worker responde con ETag, así que es barato).
-const VERSION = "chinito-v24-mapa";
+const VERSION = "chinito-v25-pantallas";
 // Audios MP3: cache-first a demanda (no se precachean). Caché aparte que sobrevive a los cambios de versión:
 // el nombre del archivo es un hash del texto, así que si el audio cambia, cambia la URL.
 const AUDIO_CACHE = "chinito-audio-v1";
@@ -51,6 +51,7 @@ const SHELL = [
   "/js/funcionalidades/unidades/mapa.js",
   "/js/funcionalidades/caracteres/index.js",
   "/js/funcionalidades/caracteres/opciones.js",
+  "/js/funcionalidades/caracteres/visor.js",
   "/js/funcionalidades/caracteres/apunte.js",
   "/js/funcionalidades/caracteres/aprendizaje.js",
   "/js/funcionalidades/caracteres/categorias.js",

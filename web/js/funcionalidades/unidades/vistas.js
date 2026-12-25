@@ -832,7 +832,7 @@ async function vistaUnidad(u, tab = "lecciones") {
   if (!unidadDesbloqueada(u)) return vistaBloqueada(u);
   const g = generacion;
   marcarNav("");
-  const cont = h("div");
+  const cont = h("div", { class: "unidad-contenido" });
   const cab = () => {
     const d = dominio(deUnidad(u));
     return h(
@@ -864,6 +864,7 @@ async function vistaUnidad(u, tab = "lecciones") {
           {
             class: "tab" + (tab === "lecciones" ? " activo" : ""),
             role: "tab",
+            "aria-selected": String(tab === "lecciones"),
             onclick: () => aUnidad(u),
           },
           "🎯 Lecciones",
@@ -873,9 +874,10 @@ async function vistaUnidad(u, tab = "lecciones") {
           {
             class: "tab" + (tab === "teoria" ? " activo" : ""),
             role: "tab",
+            "aria-selected": String(tab === "teoria"),
             onclick: () => aUnidad(u, "teoria"),
           },
-          "📖 Teoría y ejemplos",
+          "📖 Teoría",
         ),
       ),
     );
@@ -913,11 +915,7 @@ function tarjetaExamenUnidad(u) {
     h(
       "span",
       { class: "muted" },
-      "14 preguntas al azar · ❤️❤️ 1 solo fallo permitido · si aprobás " +
-        (u < TOTAL_UNIDADES
-          ? "pasás a la Unidad " + (u + 1)
-          : "terminás el libro") +
-        ", sin hacer las lecciones" +
+      "14 preguntas · 1 fallo permitido" +
         (eu
           ? " · Mejor: " +
             eu.mejor +
@@ -950,6 +948,7 @@ function panelLecciones(u, t) {
       "button",
       {
         class: "leccion" + (cerrada ? " bloqueada" : ""),
+        "aria-current": nodo?.estado === "actual" ? "step" : null,
         "aria-disabled": cerrada ? "true" : null,
         disabled: !cerrada && lista.length === 0,
         onclick: () => {
@@ -1010,7 +1009,7 @@ function panelLecciones(u, t) {
     h(
       "p",
       { class: "muted chico", style: "text-align:center" },
-      "Tip: antes de practicar, mirá la pestaña 📖 Teoría y ejemplos.",
+      "En 📖 Teoría tenés ejemplos para preparar la lección.",
     ),
   );
 }
@@ -1212,11 +1211,17 @@ function panelTeoria(t, { completa = false } = {}) {
   }
   return h("div", { class: "teoria" }, secs);
 }
+let cerrarTeoria;
 async function abrirTeoriaRapida(u) {
+  const g = generacion;
   const t = await teoriaDe(u);
+  if (g !== generacion || cerrarTeoria) return;
+  const anterior = document.activeElement;
   const cerrar = () => {
     capa.remove();
     document.removeEventListener("keydown", esc);
+    cerrarTeoria = null;
+    anterior?.focus({ preventScroll: true });
   };
   const esc = (e) => {
     if (e.key === "Escape") cerrar();
@@ -1241,8 +1246,10 @@ async function abrirTeoriaRapida(u) {
       panelTeoria(t),
     ),
   );
+  cerrarTeoria = cerrar;
   document.addEventListener("keydown", esc);
   document.body.append(capa);
+  capa.querySelector(".drawer-cab button").focus();
 }
 
 // ---------- Exámenes integradores ----------
@@ -1461,7 +1468,7 @@ export function preparar() {
 
 export function desmontar() {
   generacion++;
-  document.querySelectorAll(".modal").forEach((m) => m.remove());
+  cerrarTeoria?.();
   if (app) app.replaceChildren();
 }
 

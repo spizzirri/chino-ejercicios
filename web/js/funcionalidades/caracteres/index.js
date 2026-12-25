@@ -92,7 +92,7 @@ function esqueleto(vista) {
     <dialog id="modal" aria-labelledby="m-h">
       <form method="dialog" class="close-row"><button class="close" aria-label="Cerrar">✕</button></form>
       <div class="m-head"><div id="m-h" class="m-hanzi"></div><div class="m-meta"><div id="m-p" class="m-pinyin"></div><div id="m-cat" class="m-cat"></div><button id="m-say" class="say" type="button">🔊 Escuchar</button></div></div>
-      <div id="m-illu" class="m-illu"></div>
+      <button id="m-illu" type="button" class="m-illu zoomable" aria-label="Ampliar ilustración" aria-haspopup="dialog" title="Ampliar ilustración"></button>
       <section><h3 id="m-mean-title">Significado en español</h3><p id="m-mean" class="m-mean"></p></section>
       <section><h3>Nivel de frescura</h3><div id="m-lv" class="m-lv"></div></section>
       <section><h3>Radicales que lo componen</h3><ul id="m-rad" class="rad"></ul><p id="m-mnemo" class="mnemo"></p></section>

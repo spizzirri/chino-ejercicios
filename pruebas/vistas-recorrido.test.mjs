@@ -421,13 +421,17 @@ describe("Dado la lección 1 con tres opciones", () => {
   test("cuando se abre la teoría rápida, entonces el modal se cierra con Escape y al desmontar", async () => {
     // Dado
     await ir({ vista: "leccion", n: 1, l: 1, consulta: new URLSearchParams() });
+    boton("Teoría").focus();
     boton("Teoría").click();
     await tick();
 
     // Cuando
     const abierto = document.querySelector(".modal") !== null;
+    const focoDentro =
+      document.activeElement === document.querySelector(".drawer-cab button");
     document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" }));
     const cerroConTecla = document.querySelector(".modal") === null;
+    const focoRestaurado = document.activeElement === boton("Teoría");
     boton("Teoría").click();
     await tick();
     document.querySelector(".drawer").click();
@@ -438,6 +442,8 @@ describe("Dado la lección 1 con tres opciones", () => {
     // Entonces
     assert.equal(abierto, true);
     assert.equal(cerroConTecla, true);
+    assert.equal(focoDentro, true);
+    assert.equal(focoRestaurado, true);
     assert.equal(sigueAbierto, true);
     assert.equal(document.querySelector(".modal"), null);
     assert.equal(app.childElementCount, 0);
@@ -540,6 +546,11 @@ describe("Dado la ficha de la unidad 1", () => {
     document.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape" }));
 
     // Entonces
+    assert.ok(
+      app
+        .querySelector('[role="tab"][aria-selected="true"]')
+        .textContent.includes("Teoría"),
+    );
     assert.equal(app.textContent.includes("saludar"), true);
     assert.equal(app.textContent.includes("En la calle"), true);
     assert.equal(boton("Mostrar pinyin") !== undefined, true);
@@ -556,6 +567,11 @@ describe("Dado la ficha de la unidad 1", () => {
     app.querySelector("button.leccion").click();
 
     // Entonces
+    assert.ok(
+      app
+        .querySelector('[role="tab"][aria-selected="true"]')
+        .textContent.includes("Lecciones"),
+    );
     assert.equal(practica.disabled, false);
     assert.equal(location.hash, "#/unidades/1/leccion/1");
   });

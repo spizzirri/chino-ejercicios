@@ -347,9 +347,15 @@ describe("Dado la grilla de curiosidades", () => {
     pintar();
 
     // Cuando
+    const ajustes = cont.querySelector("details");
+    const cerrado = !ajustes.open;
+    ajustes.querySelector("summary").click();
+    const abierto = ajustes.open;
     [...cont.querySelectorAll("button")]
       .find((b) => b.textContent === "historia")
       .click();
+    const seleccion = cont.querySelector("summary").textContent;
+    cont.querySelector("summary").click();
     const soloHistoria = [...cont.querySelectorAll("h3")].map(
       (n) => n.textContent,
     );
@@ -361,6 +367,13 @@ describe("Dado la grilla de curiosidades", () => {
       .click();
 
     // Entonces
+    assert.equal(cerrado, true);
+    assert.equal(abierto, true);
+    assert.equal(seleccion, "Categoría · historia");
+    assert.equal(
+      cont.querySelector("summary").textContent,
+      "Categoría · Todas",
+    );
     assert.deepEqual(soloHistoria, ["El caballo"]);
     assert.deepEqual(historiaPresionada, ["false", "false", "true"]);
     assert.equal(cont.querySelectorAll("h3").length, 2);

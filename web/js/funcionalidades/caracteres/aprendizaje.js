@@ -4,6 +4,10 @@ import {
   repasarErrores,
   lectura,
 } from "/js/funcionalidades/caracteres/rondas.js";
+import {
+  abrirDibujo,
+  hacerZoomable,
+} from "/js/funcionalidades/caracteres/visor.js";
 import { claseTono } from "/js/nucleo/pinyin.js";
 import { emitir } from "/js/nucleo/eventos.js";
 import {
@@ -185,23 +189,14 @@ export function montarAprendizaje(raiz, deps) {
     return ev.detail.resultado || { antes: 1, despues: 1 };
   }
 
-  function hacerZoomable(el) {
-    el.classList.add("zoomable");
-    el.setAttribute("role", "button");
-    el.setAttribute("tabindex", "0");
-    el.setAttribute("aria-label", "Ver el dibujo en grande");
-  }
-  function dialogo(id, clase) {
-    let dlg = document.getElementById(id);
+  function dialogoAyuda() {
+    let dlg = raiz.querySelector("#helpsheet");
     if (dlg) return dlg;
     dlg = document.createElement("dialog");
-    dlg.id = id;
-    dlg.className = clase;
+    dlg.id = "helpsheet";
+    dlg.className = "hs";
     dlg.innerHTML = `<button class="lb-x" type="button" aria-label="Cerrar">✕</button><div class="lb-body"></div>`;
-    dlg.setAttribute(
-      "aria-label",
-      clase === "lb" ? "Dibujo ampliado" : "Pista y ejemplos",
-    );
+    dlg.setAttribute("aria-label", "Pista y ejemplos");
     raiz.appendChild(dlg);
     dlg.addEventListener("click", (e) => {
       const decir = e.target.closest("[data-say]");
@@ -210,20 +205,12 @@ export function montarAprendizaje(raiz, deps) {
         hablar(decir.dataset.say);
         return;
       }
-      if (clase === "lb" || e.target === dlg || e.target.closest(".lb-x"))
-        dlg.close?.();
+      if (e.target === dlg || e.target.closest(".lb-x")) dlg.close?.();
     });
     return dlg;
   }
-  function abrirDibujo(d, origen) {
-    const svg = origen.innerHTML;
-    const dlg = dialogo("lightbox", "lb");
-    dlg.querySelector(".lb-body").innerHTML =
-      `<div class="lb-illu">${svg}</div><p class="lb-cap"><b>${escapar(d.hanzi)}</b> ${escapar(d.pinyin)} · ${escapar(d.significado)}</p>`;
-    if (dlg.showModal && !dlg.open) dlg.showModal();
-  }
   function abrirAyuda(d) {
-    const dlg = dialogo("helpsheet", "hs");
+    const dlg = dialogoAyuda();
     const partes = (d.radicales || [])
       .map(
         (r) =>
@@ -390,7 +377,10 @@ export function montarAprendizaje(raiz, deps) {
       : "Libre";
     mc.innerHTML = `<div class="q-side"><div class="q-type" aria-live="polite">${paso} · ${est.etiqueta}</div>${prep.html}</div><div class="a-side"><div class="opts">${botones}</div><div id="mc-reveal"></div></div>`;
     const qi = mc.querySelector(".q-illu");
-    if (qi) qi.dataset.svg = svgVisible(svgEntero, false);
+    if (qi) {
+      qi.dataset.svg = svgVisible(svgEntero, false);
+      hacerZoomable(qi);
+    }
     stats();
     if (est.id === "audio")
       setTimeout(() => {
@@ -432,7 +422,10 @@ export function montarAprendizaje(raiz, deps) {
       if (juego.mostrada !== d || juego.modo !== "fc") return;
       const pista = fc.querySelector(".fc-hint");
       const illu = fc.querySelector(".fc-illu");
-      if (pista) pista.innerHTML = svgVisible(svg, false);
+      if (pista && svg) {
+        pista.innerHTML = svgVisible(svg, false);
+        hacerZoomable(pista);
+      }
       if (!svg) {
         fc.querySelector("#fc-hintbtn").hidden = true;
         if (pista) pista.hidden = true;
@@ -613,10 +606,10 @@ export function montarAprendizaje(raiz, deps) {
     if (!z || !raiz.contains(z)) return;
     if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
     const enMC = !!z.closest("#mc");
-    if (enMC && !juego.respondido) return;
+    const pista = enMC ? !juego.respondido : !!z.closest(".front");
     e.preventDefault();
     e.stopPropagation();
-    abrirDibujo(enMC ? juego.actual : juego.mostrada || juego.tarjeta, z);
+    abrirDibujo(raiz, z, pista ? null : enMC ? juego.actual : juego.mostrada);
   };
   document.addEventListener("click", alZoom, true);
   document.addEventListener("keydown", alZoom, true);
