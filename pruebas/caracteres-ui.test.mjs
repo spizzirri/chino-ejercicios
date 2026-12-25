@@ -175,6 +175,12 @@ async function montarApunte(t) {
   return cont;
 }
 
+function seleccionarPractica(cont, selector) {
+  cont.querySelector("#g-sum").click();
+  cont.querySelector(selector).click();
+  cont.querySelector("#aplicar-juego").click();
+}
+
 async function preguntaPorDibujo(t) {
   const restaurar = azarCero();
   t.after(restaurar);
@@ -188,7 +194,7 @@ async function preguntaPorDibujo(t) {
   });
   await caracteres.montar(cont, { vista: "aprender" });
   await espera(40);
-  cont.querySelector("[data-q=dibujo]").click();
+  seleccionarPractica(cont, "[data-q=dibujo]");
   await espera(40);
   return cont;
 }
@@ -254,6 +260,23 @@ describe("Dado el modo aprender en «por dibujo», con el azar fijo", () => {
     // Entonces
     assert.deepEqual(opciones, ORDEN_OPCIONES);
     assert.equal(cont.querySelector("#mc .opt .o-x"), null);
+  });
+
+  test("cuando se activa la ilustración con el teclado después de responder, entonces se amplía con sus trazos", async (t) => {
+    // Dado
+    const cont = await preguntaPorDibujo(t);
+    cont.querySelector(".opt").click();
+    const dibujo = cont.querySelector(".q-illu");
+
+    // Cuando
+    dibujo.dispatchEvent(
+      new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+    );
+
+    // Entonces
+    assert.equal(cont.querySelector("#lightbox").open, true);
+    assert.ok(cont.querySelector("#lightbox svg .trazos"));
+    assert.match(cont.querySelector(".lb-cap").textContent, /口/);
   });
 
   test("cuando se elige el carácter de la pregunta, entonces el efecto es de acierto y el pitido es seno", async (t) => {
@@ -414,7 +437,6 @@ describe("Dado los parlantes del modo aprendizaje", () => {
   test("cuando las oraciones están en la hoja de ayuda, entonces cada parlante suena y se puede repetir", async (t) => {
     // Dado
     const cont = await preguntaPorDibujo(t);
-    cont.querySelector("#mc").classList.add("help-compact");
     cont.querySelector(`#mc .opt[data-h="${HANZI_PREGUNTA}"]`).click();
     await espera(400);
     cont.querySelector(".help-open").click();
@@ -452,7 +474,7 @@ describe("Dado los parlantes del modo aprendizaje", () => {
     });
     await caracteres.montar(cont, { vista: "aprender" });
     await espera(40);
-    cont.querySelector("[data-q=audio]").click();
+    seleccionarPractica(cont, "[data-q=audio]");
     await espera(300);
     const boton = cont.querySelector(".big-say");
     const hanzi = boton.dataset.say;
@@ -480,7 +502,7 @@ describe("Dado las flashcards del mismo progreso", () => {
       cont.remove();
     });
     await caracteres.montar(cont, { vista: "aprender" });
-    cont.querySelector("[data-mode=fc]").click();
+    seleccionarPractica(cont, "[data-mode=fc]");
     await espera(30);
 
     // Cuando
@@ -503,7 +525,7 @@ describe("Dado las flashcards del mismo progreso", () => {
       cont.remove();
     });
     await caracteres.montar(cont, { vista: "aprender" });
-    cont.querySelector("[data-mode=fc]").click();
+    seleccionarPractica(cont, "[data-mode=fc]");
     await espera(30);
     const parlante = cont.querySelector("#fc .say");
     const hanzi = parlante.dataset.say;
@@ -565,7 +587,9 @@ describe("Dado el apunte ya abierto", () => {
     await espera(150);
     const conFuego = cont.querySelectorAll(".card").length;
     const hanzi = cont.querySelector(".card .hz").textContent;
-    cont.querySelector("[data-lv=5]").click();
+    cont.querySelector("#abrir-filtros").click();
+    cont.querySelector('[data-lv="5"]').click();
+    cont.querySelector("#aplicar-filtros").click();
     const frescos = cont.querySelectorAll(".card").length;
 
     // Entonces
@@ -616,8 +640,9 @@ describe("Dado el apunte ya abierto", () => {
   test("cuando el modo repaso está activo, entonces el primer toque solo muestra la pista", async (t) => {
     // Dado
     const cont = await montarApunte(t);
-    cont.querySelector("#repaso").checked = true;
-    cont.querySelector("#repaso").dispatchEvent(new w.Event("change"));
+    cont.querySelector("#abrir-filtros").click();
+    cont.querySelector("#repaso").click();
+    cont.querySelector("#aplicar-filtros").click();
 
     // Cuando
     cont.querySelector(".card").click();
@@ -630,83 +655,168 @@ describe("Dado el apunte ya abierto", () => {
     assert.equal(cont.querySelector("#modal").open, true);
   });
 
-  test("cuando se mueve el carrusel, entonces las flechas, la rueda y el teclado recorren las categorías", async (t) => {
+  test("cuando cierro sin aplicar, entonces recupero los filtros anteriores", async (t) => {
     // Dado
     const cont = await montarApunte(t);
-    const chips = cont.querySelector("#chips");
-    let left = 40;
-    Object.defineProperty(chips, "scrollWidth", {
-      configurable: true,
-      get: () => 800,
-    });
-    Object.defineProperty(chips, "clientWidth", {
-      configurable: true,
-      get: () => 200,
-    });
-    Object.defineProperty(chips, "scrollLeft", {
-      configurable: true,
-      get: () => left,
-      set: (v) => {
-        left = v;
-      },
-    });
-    chips.scroll = ({ left: destino }) => {
-      left = destino;
-    };
-    const puntero = (tipo, x) => {
-      const ev = new w.MouseEvent(tipo, {
-        bubbles: true,
-        clientX: x,
-        button: 0,
-      });
-      Object.defineProperty(ev, "pointerId", { value: 1 });
-      Object.defineProperty(ev, "pointerType", { value: "mouse" });
-      return ev;
-    };
+    const buscar = (selector) => cont.querySelector(selector);
+    buscar("#abrir-filtros").click();
+    buscar('[data-lv="5"]').click();
+    buscar("#repaso").click();
 
     // Cuando
-    w.dispatchEvent(new w.Event("resize"));
-    cont.querySelector("#chips-next").click();
-    cont.querySelector("#chips-prev").click();
-    chips.dispatchEvent(
-      new w.WheelEvent("wheel", {
-        deltaY: 40,
-        bubbles: true,
-        cancelable: true,
-      }),
+    buscar("#filtros .cerrar").click();
+    buscar("#abrir-filtros").click();
+
+    // Entonces
+    assert.equal(buscar("#filtros").open, true);
+    assert.equal(buscar("#repaso").checked, false);
+    assert.equal(buscar("[data-lv=todos]").checked, true);
+    assert.equal(cont.querySelectorAll(".card").length, 4);
+  });
+
+  test("cuando limpio los tres filtros, entonces reaparece el resultado de la búsqueda", async (t) => {
+    // Dado
+    const cont = await montarApunte(t);
+    const buscar = (selector) => cont.querySelector(selector);
+    buscar("#q").value = "agua";
+    buscar("#q").dispatchEvent(new w.Event("input"));
+    await espera(150);
+    buscar("#abrir-filtros").click();
+    buscar("#tema-apunte").value = "personas";
+    buscar("#repaso").click();
+    buscar('[data-lv="5"]').click();
+    buscar("#aplicar-filtros").click();
+    const activos = buscar("#abrir-filtros span").textContent;
+
+    // Cuando
+    buscar("#abrir-filtros").click();
+    buscar("#limpiar").click();
+    buscar("#aplicar-filtros").click();
+
+    // Entonces
+    assert.equal(activos, "3");
+    assert.equal(buscar("#filtros").open, false);
+    assert.equal(buscar("#abrir-filtros span").hidden, true);
+    assert.equal(buscar("#tema-apunte").value, "todas");
+    assert.equal(buscar(".caracteres").classList.contains("repaso"), false);
+    assert.deepEqual(
+      [...cont.querySelectorAll(".card .hz")].map((el) => el.textContent),
+      ["水"],
     );
-    chips.querySelector(".chip").focus();
-    chips.dispatchEvent(
-      new w.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }),
-    );
-    chips.dispatchEvent(
-      new w.KeyboardEvent("keydown", { key: "End", bubbles: true }),
-    );
-    chips.dispatchEvent(
-      new w.KeyboardEvent("keydown", { key: "Home", bubbles: true }),
-    );
-    chips.dispatchEvent(
-      new w.KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true }),
-    );
-    chips.dispatchEvent(puntero("pointerdown", 80));
-    chips.dispatchEvent(puntero("pointermove", 20));
-    chips.dispatchEvent(puntero("pointerup", 20));
-    chips.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
-    chips
-      .querySelector(".chip")
-      .dispatchEvent(new w.FocusEvent("focusin", { bubbles: true }));
-    cont.querySelector(".card").classList.add("peek");
-    cont.querySelector("#repaso").checked = false;
-    cont.querySelector("#repaso").dispatchEvent(new w.Event("change"));
+  });
+
+  test("cuando avanzo con el teclado en una ficha, entonces se muestra la siguiente", async (t) => {
+    // Dado
+    const cont = await montarApunte(t);
     cont.querySelector(".card").click();
     await espera(20);
+
+    // Cuando
     document.dispatchEvent(
       new w.KeyboardEvent("keydown", { key: "ArrowRight" }),
     );
+    await espera(20);
 
     // Entonces
-    assert.equal(cont.querySelector("#modal").open, true);
-    assert.equal(cont.querySelector(".card.peek"), null);
+    assert.equal(cont.querySelector("#m-h").textContent, "口");
+  });
+});
+
+describe("Dada una práctica con una respuesta registrada", () => {
+  for (const [accion, selector] of [
+    ["cierro las opciones", "#g-opts .cerrar"],
+    ["confirmo sin cambios", "#aplicar-juego"],
+  ]) {
+    test(
+      "cuando " + accion + ", entonces conservo la pregunta y el puntaje",
+      async (t) => {
+        // Dado
+        const cont = await preguntaPorDibujo(t);
+        const buscar = (selector) => cont.querySelector(selector);
+        buscar('.opt[data-h="口"]').click();
+        const boton = buscar("#mc-next");
+
+        // Cuando
+        buscar("#g-sum").click();
+        buscar(selector).click();
+
+        // Entonces
+        assert.equal(buscar("#g-opts").open, false);
+        assert.equal(buscar("#mc-next"), boton);
+        assert.equal(buscar(".s-score b").textContent, "1/1");
+      },
+    );
+  }
+
+  test("cuando cancelo el cambio a tarjetas, entonces al reabrir veo el tipo y el tamaño originales", async (t) => {
+    // Dado
+    const cont = await preguntaPorDibujo(t);
+    const buscar = (selector) => cont.querySelector(selector);
+    buscar("#g-sum").click();
+    buscar("[data-q=audio]").click();
+    buscar("#g-longitud").value = "0";
+    buscar("[data-mode=fc]").click();
+    const ocultas = buscar("#g-qtype").hidden;
+
+    // Cuando
+    buscar("#g-opts").click();
+    buscar("#g-sum").click();
+
+    // Entonces
+    assert.equal(ocultas, true);
+    assert.equal(buscar("[data-mode=mc]").checked, true);
+    assert.equal(buscar("[data-q=dibujo]").checked, true);
+    assert.equal(buscar("#g-longitud").value, "10");
+    assert.equal(buscar("#g-qtype").hidden, false);
+    assert.equal(buscar("#fc-card"), null);
+  });
+
+  test("cuando combino tema, duración y tipo, entonces la ronda cambia recién al confirmar", async (t) => {
+    // Dado
+    const cont = await preguntaPorDibujo(t);
+    const buscar = (selector) => cont.querySelector(selector);
+    buscar(".opt").click();
+    buscar("#g-sum").click();
+    buscar("#g-longitud").value = "0";
+    buscar("#g-cat").value = "personas";
+    buscar("[data-q=caracter]").click();
+    const anterior = buscar(".s-score b").textContent;
+
+    // Cuando
+    buscar("#aplicar-juego").click();
+    await espera(30);
+
+    // Entonces
+    assert.equal(anterior, "0/1");
+    assert.equal(buscar(".s-score b").textContent, "0/0");
+    assert.match(buscar(".q-type").textContent, /Libre/);
+    assert.match(buscar("#g-sum-txt").textContent, /Carácter · Personas/);
+    assert.ok(buscar(".q-hanzi"));
+  });
+
+  test("cuando giro la tarjeta y pido detalles, entonces veo los ejemplos y la cara oculta no recibe foco", async (t) => {
+    // Dado
+    const cont = await preguntaPorDibujo(t);
+    const buscar = (selector) => cont.querySelector(selector);
+    seleccionarPractica(cont, "[data-mode=fc]");
+
+    // Cuando
+    buscar("#fc-hintbtn").dispatchEvent(
+      new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+    );
+    const seguiaDeFrente = buscar(".back").hasAttribute("inert");
+    buscar("#fc-card").dispatchEvent(
+      new w.KeyboardEvent("keydown", { key: "Enter" }),
+    );
+    buscar("#fc .help-open").click();
+
+    // Entonces
+    assert.equal(seguiaDeFrente, true);
+    assert.equal(buscar(".front").hasAttribute("inert"), true);
+    assert.equal(buscar(".back").hasAttribute("inert"), false);
+    assert.equal(buscar("#helpsheet").open, true);
+    assert.equal(cont.querySelectorAll("#helpsheet .ej-say").length, 3);
+    assert.equal(cont.querySelectorAll("#helpsheet .rad li").length, 1);
   });
 });
 

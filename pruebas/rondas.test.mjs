@@ -6,6 +6,8 @@ import { JSDOM } from "jsdom";
 register("./cargar-web.mjs", import.meta.url);
 const { crearRonda, repasarErrores, lectura } =
   await import("/js/funcionalidades/caracteres/rondas.js");
+const { htmlOpcionesJuego } =
+  await import("/js/funcionalidades/caracteres/opciones.js");
 const { montarAprendizaje } =
   await import("/js/funcionalidades/caracteres/aprendizaje.js");
 const { crearRepositorio } =
@@ -100,11 +102,16 @@ describe("Dado un grupo de 13 caracteres distintos", () => {
 const esperar = () => new Promise((resolver) => setImmediate(resolver));
 
 async function montar(t, svg = "<svg/>") {
-  const dom = new JSDOM(`<main>
-    <details id="g-opts"><summary id="g-sum-txt"></summary>
-    <select id="g-cat"></select><select id="g-longitud"><option value="10" selected>10</option><option value="0">Libre</option></select>
-    <div id="g-modes"></div><div id="g-qtype"><button data-q="audio"></button><button data-q="dibujo"></button><button data-q="caracter"></button></div>
-    </details><div id="g-stats"></div><div id="mc"></div></main>`);
+  const dom = new JSDOM(
+    `<main>${htmlOpcionesJuego()}<div id="mc"></div></main>`,
+  );
+  const dialogo = dom.window.document.querySelector("dialog");
+  dialogo.showModal = () => {
+    dialogo.open = true;
+  };
+  dialogo.close = () => {
+    dialogo.open = false;
+  };
   globalThis.window = dom.window;
   globalThis.document = dom.window.document;
   window.matchMedia = () => ({ matches: true });
@@ -142,7 +149,9 @@ describe("Dado el formulario de práctica", () => {
     // Dado
     const { obtener } = await montar(t);
     // Cuando
+    obtener("#g-sum").click();
     obtener("[data-q=audio]").click();
+    obtener("#aplicar-juego").click();
     await esperar();
     // Entonces
     assert.match(obtener("#g-sum-txt").textContent, /4 disponibles/);
@@ -164,7 +173,9 @@ describe("Dado el formulario de práctica", () => {
     // Dado
     const { obtener, respuestas } = await montar(t, "");
     // Cuando
+    obtener("#g-sum").click();
     obtener("[data-q=dibujo]").click();
+    obtener("#aplicar-juego").click();
     await esperar();
     // Entonces
     assert.equal(obtener(".q-hanzi").textContent, "她");
@@ -174,7 +185,9 @@ describe("Dado el formulario de práctica", () => {
   test("cuando termino con un error y vuelvo a fallar, entonces el repaso termina y conserva el primer puntaje", async (t) => {
     // Dado
     const { obtener, respuestas } = await montar(t);
+    obtener("#g-sum").click();
     obtener("[data-q=caracter]").click();
+    obtener("#aplicar-juego").click();
     await esperar();
     // Cuando
     for (const h of ["我", "他", "它", "我"]) {
@@ -224,8 +237,10 @@ describe("Dado el formulario de práctica", () => {
     const { obtener, respuestas } = await montar(t);
     const selector = obtener("#g-longitud");
     // Cuando
+    obtener("#g-sum").click();
     selector.value = "0";
     selector.dispatchEvent(new window.Event("change"));
+    obtener("#aplicar-juego").click();
     await esperar();
     for (let n = 0; n < 5; n++) {
       obtener(".opt").click();

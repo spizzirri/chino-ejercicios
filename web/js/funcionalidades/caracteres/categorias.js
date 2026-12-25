@@ -18,8 +18,7 @@ export function montarCategorias(contenedor, { datos }) {
   raiz.innerHTML =
     htmlModos("temas") +
     `<header class="practicar-cab">
-      <h2>Practicar caracteres</h2>
-      <p class="muted">Elegí un tema. El carácter grande es el que representa a la categoría.</p>
+      <h2>Elegí un tema</h2>
     </header>`;
   if (!categorias.length) {
     const vacio = document.createElement("p");

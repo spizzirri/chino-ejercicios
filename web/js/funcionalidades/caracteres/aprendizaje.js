@@ -6,7 +6,10 @@ import {
 } from "/js/funcionalidades/caracteres/rondas.js";
 import { claseTono } from "/js/nucleo/pinyin.js";
 import { emitir } from "/js/nucleo/eventos.js";
-import { calzar, calzarDialogo } from "/js/nucleo/ajuste-pantalla.js";
+import {
+  llenarCategorias,
+  conectarOpciones,
+} from "/js/funcionalidades/caracteres/opciones.js";
 import { elegirPonderado } from "/js/funcionalidades/caracteres/niveles.js";
 import { escapar, mezclar } from "/js/funcionalidades/caracteres/texto.js";
 import { svgVisible } from "/js/funcionalidades/caracteres/repositorio.js";
@@ -30,6 +33,7 @@ export function montarAprendizaje(raiz, deps) {
         ? deps.categoriaInicial
         : "todas",
     tipo: "mixto",
+    longitud: 10,
     ronda: null,
     errores: [],
     original: null,
@@ -45,7 +49,6 @@ export function montarAprendizaje(raiz, deps) {
     token: 0,
     preguntar: "hanzi",
   };
-  let ajusteTimer = 0;
 
   function puntitos(n, clase) {
     let s = `<span class="${clase || "lv"} l${n}" role="img" aria-label="Nivel ${n} de 5">`;
@@ -102,25 +105,26 @@ export function montarAprendizaje(raiz, deps) {
     const cn = juego.cat === "todas" ? "Todas" : porId(juego.cat).nombre;
     const disponibles = pool().length;
     const recorte =
-      juego.modo === "mc" && Number(longitud?.value || 10) > disponibles
+      juego.modo === "mc" && juego.longitud > disponibles
         ? " · " + disponibles + " disponibles"
         : "";
     const modo =
       juego.modo === "mc" ? CORTO[juego.tipo] || juego.tipo : "Tarjetas";
     const txt = $("#g-sum-txt");
-    if (txt) txt.textContent = modo + " · " + cn + recorte;
+    txt.textContent = "En curso · " + modo + " · " + cn + recorte;
+    $("#g-sum").title = "Opciones de práctica · " + modo + " · " + cn;
   }
   function stats() {
     const festejo = juego.festejo;
     juego.festejo = false;
     const r = progreso.racha();
-    let html = `<span class="s-streak">${ico("racha")} Racha <b>${r.actual}</b></span><span class="s-rec${festejo ? " pulse" : ""}">${ico("record")} Récord <b>${r.record}</b></span>`;
+    let html = `<span class="s-streak" title="Racha">${ico("racha")} <span>Racha</span> <b>${r.actual}</b></span><span title="Récord" class="s-rec${festejo ? " pulse" : ""}">${ico("record")} <span>Récord</span> <b>${r.record}</b></span>`;
     if (festejo) html += `<span class="s-new">¡Nuevo récord!</span>`;
     if (juego.modo === "mc")
-      html += `<span class="s-score">${ico("listo")} <b>${juego.puntaje}/${juego.total}</b></span>`;
+      html += `<span class="s-score" title="Aciertos">${ico("listo")} <b>${juego.puntaje}/${juego.total}</b></span>`;
     else {
       const m = caracteres.filter((d) => progreso.dominados()[d.hanzi]).length;
-      html += `<span class="s-score">${ico("aprender")} <b>${juego.hechas}/${juego.mazoTotal}</b></span><span class="s-score">${ico("estrella")} <b>${m}</b></span>`;
+      html += `<span class="s-score" title="Tarjetas completadas">${ico("aprender")} <b>${juego.hechas}/${juego.mazoTotal}</b></span><span class="s-score" title="Caracteres dominados">${ico("estrella")} <b>${m}</b></span>`;
     }
     $("#g-stats").innerHTML = html;
   }
@@ -194,7 +198,11 @@ export function montarAprendizaje(raiz, deps) {
     dlg.id = id;
     dlg.className = clase;
     dlg.innerHTML = `<button class="lb-x" type="button" aria-label="Cerrar">✕</button><div class="lb-body"></div>`;
-    document.body.appendChild(dlg);
+    dlg.setAttribute(
+      "aria-label",
+      clase === "lb" ? "Dibujo ampliado" : "Pista y ejemplos",
+    );
+    raiz.appendChild(dlg);
     dlg.addEventListener("click", (e) => {
       const decir = e.target.closest("[data-say]");
       if (decir) {
@@ -207,24 +215,28 @@ export function montarAprendizaje(raiz, deps) {
     });
     return dlg;
   }
-  async function abrirDibujo(d, volver) {
-    const svg = svgVisible(await pedirSvg(d.hanzi, false), false);
+  function abrirDibujo(d, origen) {
+    const svg = origen.innerHTML;
     const dlg = dialogo("lightbox", "lb");
     dlg.querySelector(".lb-body").innerHTML =
       `<div class="lb-illu">${svg}</div><p class="lb-cap"><b>${escapar(d.hanzi)}</b> ${escapar(d.pinyin)} · ${escapar(d.significado)}</p>`;
-    dlg._volver = volver;
     if (dlg.showModal && !dlg.open) dlg.showModal();
-    calzarDialogo(dlg);
   }
-  function abrirAyuda(d, volver) {
+  function abrirAyuda(d) {
     const dlg = dialogo("helpsheet", "hs");
-    dlg.querySelector(".lb-body").innerHTML = ayuda(d);
-    dlg._volver = volver;
+    const partes = (d.radicales || [])
+      .map(
+        (r) =>
+          `<li><span class="sym">${escapar(r[0])}</span>${escapar(r[1])}</li>`,
+      )
+      .join("");
+    dlg.querySelector(".lb-body").innerHTML =
+      `<h2>${escapar(d.hanzi)} · ${escapar(d.pinyin)}</h2><p>${escapar(d.significado)}</p>${d.uso ? `<p>${escapar(d.uso)}</p>` : ""}${ayuda(d)}<ul class="rad">${partes}</ul>`;
+    dlg.scrollTop = 0;
     if (dlg.showModal && !dlg.open) dlg.showModal();
-    calzarDialogo(dlg);
   }
 
-  function marcarRespondidas(root, d, boton, acierto, cambio, compacto) {
+  function marcarRespondidas(root, d, boton, acierto, cambio) {
     const porHanzi = new Map(caracteres.map((x) => [x.hanzi, x]));
     root.classList.add("answered");
     root.querySelectorAll(".opt").forEach((x) => {
@@ -262,86 +274,27 @@ export function montarAprendizaje(raiz, deps) {
           : acierto
             ? "(máximo)"
             : "(mínimo)";
-    const botonAyuda = `<button class="help-open" type="button" aria-label="Ver ayuda y 3 oraciones de ejemplo"><span>💡 ${escapar(d.mnemotecnia)}</span> <b>+3 ejemplos ›</b></button>`;
-    const slot = root.querySelector(".reveal-slot, #mc-reveal");
-    if (!slot) return;
+    const error =
+      juego.preguntar === "significado"
+        ? "¡Casi!"
+        : "Era " + escapar(campo(d, juego.preguntar));
+    const slot = root.querySelector("#mc-reveal");
     slot.innerHTML =
       `<div class="reveal ${acierto ? "ok" : "ko"}"><div class="rv-row">${mini}<div class="rv-info">` +
-      `<p class="verdict">${acierto ? "¡Bien! 🎉" : "Casi… era la verde ✔"}</p>` +
+      `<p class="verdict">${acierto ? "¡Bien! 🎉" : error}</p>` +
       `<p class="lvchg ${sube}"><span class="lv-before">${puntitos(cambio.antes)} → </span>${puntitos(cambio.despues)} <b>Nivel ${cambio.despues}/5</b> ${textoNivel}</p>` +
-      (compacto ? botonAyuda : "") +
       `</div></div>` +
-      (compacto ? "" : ayuda(d)) +
       `<div class="rv-btns"><button class="say" type="button" data-say="${escapar(d.hanzi)}" aria-label="Escuchar ${escapar(d.hanzi)}">🔊</button>` +
-      `<button ${root.id === "mc" ? 'id="mc-next" ' : ""}class="primary" type="button">${juego.ronda && juego.total === juego.ronda.length ? "Ver resultado" : "Siguiente →"}</button></div></div>`;
+      `<button class="help-open ghost" type="button" aria-label="Ver pista y ejemplos" title="Ver pista y ejemplos">${ico("apunte")} Ayuda</button>` +
+      `<button id="mc-next" class="primary" type="button">${juego.ronda && juego.total === juego.ronda.length ? "Ver resultado" : "Siguiente →"}</button></div></div>`;
     const rv = root.querySelector(".rv-illu");
     if (rv && rv.innerHTML) hacerZoomable(rv);
-  }
-
-  function ajustar() {
-    clearTimeout(ajusteTimer);
-    ajusteTimer = setTimeout(() => {
-      if (!document.documentElement.classList.contains("aprendizaje")) return;
-      if (juego.modo === "fc") ajustarFC();
-      else ajustarMC();
-      for (const id of ["lightbox", "helpsheet"]) {
-        const dlg = document.getElementById(id);
-        if (dlg && dlg.open) calzarDialogo(dlg);
-      }
-    }, 30);
-  }
-  function ajustarMC() {
-    const mc = $("#mc");
-    const d = juego.actual;
-    if (!mc || juego.modo !== "mc") return;
-    if (!d) {
-      mc.classList.remove("wide");
-      calzar(mc);
-      return;
-    }
-    const sondaDe = (compacto) => (el) => {
-      const cl = el.cloneNode(true);
-      cl.removeAttribute("id");
-      cl.classList.add("mc-probe");
-      cl.classList.toggle("help-compact", compacto);
-      const slot = cl.querySelector("#mc-reveal");
-      if (slot) {
-        slot.removeAttribute("id");
-        slot.classList.add("reveal-slot");
-      }
-      cl.style.position = "absolute";
-      cl.style.visibility = "hidden";
-      cl.style.left = "0";
-      cl.style.top = "0";
-      cl.style.zoom = "1";
-      el.parentNode.appendChild(cl);
-      if (!juego.respondido)
-        marcarRespondidas(
-          cl,
-          d,
-          cl.querySelector(".opt"),
-          false,
-          { antes: 3, despues: 2 },
-          compacto,
-        );
-      return cl;
-    };
-    mc.classList.remove("help-compact");
-    const z = calzar(mc, { wideCls: true, medir: sondaDe(false) });
-    if (z < 0.9) {
-      mc.classList.add("help-compact");
-      calzar(mc, { wideCls: true, medir: sondaDe(true) });
-    }
-  }
-  function ajustarFC() {
-    const f = $("#fc");
-    if (f) calzar(f, {});
   }
 
   function terminarRonda() {
     juego.actual = null;
     const mc = $("#mc");
-    mc.classList.remove("answered", "help-compact");
+    mc.classList.remove("answered");
     const { puntaje, total, errores, original } = juego;
     const pendientes = errores.map(({ d }) => escapar(d.hanzi)).join(" ");
     mc.innerHTML = `<section class="fin-ronda" role="status">
@@ -352,7 +305,6 @@ export function montarAprendizaje(raiz, deps) {
       <button type="button" id="mc-otra" class="primary">🔀 Otra ronda</button>
       <a class="ghost" href="#/caracteres">✓ Terminar</a>
     </section>`;
-    ajustarMC();
     mc.querySelector("h2")?.focus();
   }
 
@@ -440,7 +392,6 @@ export function montarAprendizaje(raiz, deps) {
     const qi = mc.querySelector(".q-illu");
     if (qi) qi.dataset.svg = svgVisible(svgEntero, false);
     stats();
-    ajustarMC();
     if (est.id === "audio")
       setTimeout(() => {
         if (token === juego.token) deps.hablar(d.hanzi);
@@ -451,6 +402,7 @@ export function montarAprendizaje(raiz, deps) {
     stats();
     const d = elegirPonderado(juego.mazo, nivelDe, juego.tarjeta, azar);
     const fc = $("#fc");
+    juego.mostrada = d;
     if (!d) {
       fc.innerHTML = `<div class="fc-end"><p>🎉 ¡Terminaste el mazo!</p><p>Dominaste las ${juego.mazoTotal} tarjetas de esta selección.</p><button class="primary" id="fc-restart" type="button">Volver a empezar</button></div>`;
       $("#fc-restart").addEventListener("click", () => {
@@ -469,32 +421,45 @@ export function montarAprendizaje(raiz, deps) {
     fc.innerHTML =
       `<div class="flip" id="fc-card" tabindex="0" role="button" aria-label="Tocá para dar vuelta"><div class="flip-in">` +
       `<div class="face front"><div class="fc-top">${insignia(d)}${dom}</div><div class="fc-hz">${escapar(d.hanzi)}</div><div class="fc-hint" hidden></div>` +
-      `<div class="fc-actions"><button class="say" type="button" data-say="${escapar(d.hanzi)}">🔊</button><button class="ghost" type="button" id="fc-hintbtn">👁 Ver pista visual</button></div>` +
+      `<div class="fc-actions"><button class="say" type="button" aria-label="Escuchar carácter" title="Escuchar carácter" data-say="${escapar(d.hanzi)}">🔊</button><button class="ghost" type="button" id="fc-hintbtn">👁 Ver pista visual</button></div>` +
       `<p class="tap">Tocá la tarjeta para darla vuelta</p></div>` +
-      `<div class="face back"><div class="fc-lvrow">${insignia(d)}</div><div class="fc-back-top"><div class="fc-illu"></div><div><div class="fc-py ${claseTono(d.pinyin)}">${escapar(d.pinyin)}</div><button class="say" type="button" data-say="${escapar(d.hanzi)}">🔊 Escuchar</button></div></div>` +
-      `<p class="fc-es"><b>${esPart ? "Uso: " : ""}${escapar(d.significado)}</b>${d.uso ? `<br><small>${escapar(d.uso)}</small>` : ""}</p>` +
-      `<ul class="rad mini">${d.radicales.map((r) => `<li><span class="sym">${escapar(r[0])}</span><span><b>${escapar(r[1])}</b></span></li>`).join("")}</ul>${ayuda(d)}</div></div></div>` +
+      `<div class="face back" inert><div class="fc-lvrow">${insignia(d)}</div><div class="fc-back-top"><div class="fc-illu"></div><div><div class="fc-py ${claseTono(d.pinyin)}">${escapar(d.pinyin)}</div><button class="say" type="button" data-say="${escapar(d.hanzi)}">🔊 Escuchar</button></div></div>` +
+      `<p class="fc-es"><b>${esPart ? "Uso: " : ""}${escapar(d.significado)}</b></p>` +
+      `<p class="pista-tarjeta">${escapar(d.mnemotecnia)}</p>` +
+      `<button class="ghost help-open" type="button" title="Ver detalles y ejemplos" aria-label="Ver detalles y ejemplos">${ico("apunte")} Detalles y ejemplos</button></div></div></div>` +
       `<div class="fc-btns"><button class="again" type="button" id="fc-again">Repasar ↻</button><button class="know" type="button" id="fc-know">Lo sé ✓</button></div>`;
-    juego.mostrada = d;
     pedirSvg(d.hanzi, false).then((svg) => {
-      if (juego.mostrada !== d) return;
+      if (juego.mostrada !== d || juego.modo !== "fc") return;
       const pista = fc.querySelector(".fc-hint");
       const illu = fc.querySelector(".fc-illu");
       if (pista) pista.innerHTML = svgVisible(svg, false);
-      if (illu) {
+      if (!svg) {
+        fc.querySelector("#fc-hintbtn").hidden = true;
+        if (pista) pista.hidden = true;
+      }
+      if (illu && svg) {
         illu.innerHTML = svgVisible(svg, false);
         hacerZoomable(illu);
       }
     });
     const card = $("#fc-card");
+    card
+      .querySelector(".help-open")
+      .addEventListener("click", () => abrirAyuda(d));
+    function girar() {
+      const vuelta = card.classList.toggle("flipped");
+      card.querySelector(".front").toggleAttribute("inert", vuelta);
+      card.querySelector(".back").toggleAttribute("inert", !vuelta);
+      card.setAttribute("aria-pressed", String(vuelta));
+    }
     card.addEventListener("click", (e) => {
       if (e.target.closest("button") || e.target.closest(".zoomable")) return;
-      card.classList.toggle("flipped");
+      girar();
     });
     card.addEventListener("keydown", (e) => {
-      if (e.key === " " || e.key === "Enter") {
+      if (e.target === card && (e.key === " " || e.key === "Enter")) {
         e.preventDefault();
-        card.classList.toggle("flipped");
+        girar();
       }
     });
     $("#fc-hintbtn").addEventListener("click", (e) => {
@@ -519,7 +484,6 @@ export function montarAprendizaje(raiz, deps) {
       juego.tarjeta = d;
       mostrarTarjeta();
     });
-    ajustarFC();
   }
   function empezarMazo() {
     const P = pool();
@@ -537,7 +501,6 @@ export function montarAprendizaje(raiz, deps) {
     juego.tarjeta = null;
     mostrarTarjeta();
   }
-  const longitud = $("#g-longitud");
   function empezar(repaso = false) {
     juego.token++;
     resumen();
@@ -548,7 +511,7 @@ export function montarAprendizaje(raiz, deps) {
         ? repasarErrores(juego.errores, azar)
         : crearRonda(
             pool(),
-            Number(longitud?.value || 10),
+            juego.longitud,
             juego.tipo,
             nivelDe,
             azar,
@@ -561,45 +524,56 @@ export function montarAprendizaje(raiz, deps) {
     } else empezarMazo();
   }
 
-  longitud?.addEventListener("change", () => {
-    $("#g-opts").open = false;
-    empezar();
-  });
+  const formulario = $("#g-opts form");
+  const modo = formulario.elements.namedItem("modo");
+  const tipo = formulario.elements.namedItem("tipo");
   const cat = $("#g-cat");
-  cat.innerHTML =
-    `<option value="todas">Todas las categorías (${caracteres.length})</option>` +
-    categorias
-      .map((c) => {
-        const n = caracteres.filter((d) => d.categoria === c.id).length;
-        return `<option value="${escapar(c.id)}">${escapar(c.icono + " " + c.nombre)} (${n})</option>`;
-      })
-      .join("");
+  const longitud = $("#g-longitud");
+  llenarCategorias(cat, datos);
   cat.value = juego.cat;
-  cat.addEventListener("change", () => {
-    juego.cat = cat.value;
-    $("#g-opts").open = false;
-    empezar();
-  });
-  $("#g-modes").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-mode]");
-    if (!b) return;
-    juego.modo = b.dataset.mode;
-    $("#g-modes")
-      .querySelectorAll("[data-mode]")
-      .forEach((x) => x.classList.toggle("on", x === b));
-    $("#g-opts").open = false;
-    empezar();
-  });
-  $("#g-qtype").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-q]");
-    if (!b) return;
-    juego.tipo = b.dataset.q;
-    $("#g-qtype")
-      .querySelectorAll("[data-q]")
-      .forEach((x) => x.classList.toggle("on", x === b));
-    $("#g-opts").open = false;
-    empezar();
-  });
+
+  function cambioDePractica() {
+    return (
+      modo.value !== juego.modo ||
+      cat.value !== juego.cat ||
+      (modo.value === "mc" &&
+        (tipo.value !== juego.tipo ||
+          Number(longitud.value) !== juego.longitud))
+    );
+  }
+  function actualizarOpciones() {
+    const tarjetas = modo.value === "fc";
+    longitud.closest("label").hidden = tarjetas;
+    $("#g-qtype").hidden = tarjetas;
+    $("#aplicar-juego").textContent = cambioDePractica()
+      ? tarjetas
+        ? "Empezar mazo"
+        : "Empezar nueva ronda"
+      : "Continuar";
+  }
+  formulario.addEventListener("change", actualizarOpciones);
+  const cerrarOpciones = conectarOpciones(
+    raiz,
+    "g-opts",
+    () => {
+      modo.value = juego.modo;
+      cat.value = juego.cat;
+      tipo.value = juego.tipo;
+      longitud.value = String(juego.longitud);
+      actualizarOpciones();
+    },
+    () => {
+      if (!cambioDePractica()) return;
+      juego.modo = modo.value;
+      juego.cat = cat.value;
+      if (juego.modo === "mc") {
+        juego.tipo = tipo.value;
+        juego.longitud = Number(longitud.value);
+      }
+      empezar();
+    },
+  );
+
   const alDecir = (e) => {
     const boton = e.target.closest && e.target.closest("[data-say]");
     if (!boton || !raiz.contains(boton)) return;
@@ -613,7 +587,7 @@ export function montarAprendizaje(raiz, deps) {
     const ayudaBtn = e.target.closest(".help-open");
     if (ayudaBtn) {
       e.stopPropagation();
-      abrirAyuda(juego.actual, ayudaBtn);
+      abrirAyuda(juego.actual);
       return;
     }
     if (e.target.closest("#mc-next")) {
@@ -628,19 +602,10 @@ export function montarAprendizaje(raiz, deps) {
     juego.total++;
     if (acierto) juego.puntaje++;
     else if (juego.ronda) juego.errores.push({ d, formato: juego.preguntar });
-    $("#g-opts").open = false;
     const cambio = registrarRespuesta(d, acierto, b, true);
     const mc = $("#mc");
-    marcarRespondidas(
-      mc,
-      d,
-      b,
-      acierto,
-      cambio,
-      mc.classList.contains("help-compact"),
-    );
+    marcarRespondidas(mc, d, b, acierto, cambio);
     stats();
-    ajustarMC();
   });
   const alZoom = (e) => {
     const z =
@@ -655,18 +620,14 @@ export function montarAprendizaje(raiz, deps) {
   };
   document.addEventListener("click", alZoom, true);
   document.addEventListener("keydown", alZoom, true);
-  const alResize = () => ajustar();
-  window.addEventListener("resize", alResize);
-  $("#g-opts").addEventListener("toggle", ajustar);
   empezar();
 
   return () => {
-    clearTimeout(ajusteTimer);
+    cerrarOpciones();
     juego.token++;
     raiz.removeEventListener("click", alDecir);
     document.removeEventListener("click", alZoom, true);
     document.removeEventListener("keydown", alZoom, true);
-    window.removeEventListener("resize", alResize);
     document.getElementById("fx")?.remove();
     document.getElementById("lightbox")?.remove();
     document.getElementById("helpsheet")?.remove();

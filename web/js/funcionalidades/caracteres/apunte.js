@@ -1,4 +1,8 @@
-// Vista Apunte: grilla por categoría, carrusel, búsqueda, frescura y ficha.
+// Vista Apunte: grilla por categoría, búsqueda, frescura y ficha.
+import {
+  llenarCategorias,
+  conectarOpciones,
+} from "/js/funcionalidades/caracteres/opciones.js";
 import { claseTono, sinTildes } from "/js/nucleo/pinyin.js";
 import { ETIQUETAS, DIA } from "/js/funcionalidades/caracteres/niveles.js";
 import { escapar } from "/js/funcionalidades/caracteres/texto.js";
@@ -51,15 +55,6 @@ export function montarApunte(raiz, deps) {
       .join("")}</ul>`;
   }
 
-  function dibujarChips() {
-    const chips = $("#chips");
-    let html = `<button class="chip on" data-cat="todas" type="button">Todas<small>${caracteres.length}</small></button>`;
-    for (const c of categorias) {
-      const n = caracteres.filter((d) => d.categoria === c.id).length;
-      html += `<button class="chip" data-cat="${escapar(c.id)}" type="button">${escapar(c.icono + " " + c.nombre)}<small>${n}</small></button>`;
-    }
-    chips.innerHTML = html;
-  }
   function dibujar() {
     const q = estado.q.trim();
     estado.lista = [];
@@ -131,150 +126,11 @@ export function montarApunte(raiz, deps) {
     modal.scrollTop = 0;
   }
 
-  function armarCarrusel() {
-    const el = $("#chips");
-    const prev = $("#chips-prev");
-    const next = $("#chips-next");
-    const wrap = $("#chips-wrap");
-    const ir = (x) => {
-      const max = el.scrollWidth - el.clientWidth;
-      const destino = Math.max(0, Math.min(max, x));
-      if (el.scroll) el.scroll({ left: destino, behavior: "smooth" });
-      else el.scrollLeft = destino;
-    };
-    const ver = (b) => {
-      const l = b.offsetLeft - el.offsetLeft;
-      const r = l + b.offsetWidth;
-      const pad = 40;
-      if (l < el.scrollLeft + pad) ir(l - pad);
-      else if (r > el.scrollLeft + el.clientWidth - pad)
-        ir(r - el.clientWidth + pad);
-    };
-    const actualizar = () => {
-      const max = el.scrollWidth - el.clientWidth;
-      const izq = el.scrollLeft > 2;
-      const der = el.scrollLeft < max - 2;
-      prev.hidden = !izq;
-      next.hidden = !der;
-      wrap.classList.toggle("fade-l", izq);
-      wrap.classList.toggle("fade-r", der);
-    };
-    const pagina = (dir) =>
-      ir(el.scrollLeft + dir * Math.max(120, el.clientWidth * 0.75));
-    prev.addEventListener("click", () => pagina(-1));
-    next.addEventListener("click", () => pagina(1));
-    el.addEventListener("scroll", actualizar, { passive: true });
-    const alRedimension = () => actualizar();
-    window.addEventListener("resize", alRedimension);
-    el.addEventListener(
-      "wheel",
-      (e) => {
-        if (e.ctrlKey) return;
-        let d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-        if (!d) return;
-        if (e.deltaMode === 1) d *= 32;
-        else if (e.deltaMode === 2) d *= el.clientWidth;
-        const max = el.scrollWidth - el.clientWidth;
-        if (
-          (d < 0 && el.scrollLeft <= 0) ||
-          (d > 0 && el.scrollLeft >= max - 1)
-        )
-          return;
-        e.preventDefault();
-        el.scrollLeft = Math.max(0, Math.min(max, el.scrollLeft + d));
-      },
-      { passive: false },
-    );
-    let arrastre = null;
-    let tragar = false;
-    el.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
-      arrastre = {
-        x: e.clientX,
-        left: el.scrollLeft,
-        id: e.pointerId,
-        moved: false,
-      };
-    });
-    el.addEventListener("pointermove", (e) => {
-      if (!arrastre || e.pointerId !== arrastre.id) return;
-      const dx = e.clientX - arrastre.x;
-      if (!arrastre.moved && Math.abs(dx) > 5) {
-        arrastre.moved = true;
-        el.classList.add("dragging");
-        try {
-          el.setPointerCapture(arrastre.id);
-        } catch {
-          /* el navegador no lo permite */
-        }
-      }
-      if (arrastre.moved) {
-        el.scrollLeft = arrastre.left - dx;
-        e.preventDefault();
-      }
-    });
-    const fin = (e) => {
-      if (!arrastre || (e && e.pointerId !== arrastre.id)) return;
-      if (arrastre.moved) {
-        tragar = true;
-        setTimeout(() => {
-          tragar = false;
-        }, 0);
-      }
-      el.classList.remove("dragging");
-      arrastre = null;
-    };
-    el.addEventListener("pointerup", fin);
-    el.addEventListener("pointercancel", fin);
-    el.addEventListener(
-      "click",
-      (e) => {
-        if (tragar) {
-          e.preventDefault();
-          e.stopPropagation();
-          tragar = false;
-        }
-      },
-      true,
-    );
-    el.addEventListener("keydown", (e) => {
-      const chips = [...el.querySelectorAll(".chip")];
-      const i = chips.indexOf(document.activeElement);
-      let j = -1;
-      if (e.key === "ArrowRight")
-        j = i < 0 ? 0 : Math.min(chips.length - 1, i + 1);
-      else if (e.key === "ArrowLeft") j = i < 0 ? 0 : Math.max(0, i - 1);
-      else if (e.key === "Home") j = 0;
-      else if (e.key === "End") j = chips.length - 1;
-      if (j < 0) return;
-      e.preventDefault();
-      chips[j].focus({ preventScroll: true });
-    });
-    el.addEventListener("focusin", (e) => {
-      const b = e.target.closest && e.target.closest(".chip");
-      if (b) ver(b);
-    });
-    actualizar();
-    return () => window.removeEventListener("resize", alRedimension);
-  }
-
   const alClick = (e) => {
     const decir = e.target.closest && e.target.closest("[data-say]");
     if (decir && raiz.contains(decir)) {
       e.stopPropagation();
       hablar(decir.dataset.say);
-      return;
-    }
-    const chip = e.target.closest && e.target.closest("#chips .chip");
-    if (chip && raiz.contains(chip)) {
-      estado.cat = chip.dataset.cat;
-      $("#chips")
-        .querySelectorAll(".chip")
-        .forEach((x) => {
-          x.classList.toggle("on", x === chip);
-          x.setAttribute("aria-pressed", x === chip ? "true" : "false");
-        });
-      dibujar();
       return;
     }
     const card = e.target.closest && e.target.closest("#groups .card");
@@ -306,21 +162,37 @@ export function montarApunte(raiz, deps) {
       dibujar();
     }, 120);
   });
-  $("#lvfilter").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-lv]");
-    if (!b) return;
-    estado.lv = b.dataset.lv;
-    $("#lvfilter")
-      .querySelectorAll("[data-lv]")
-      .forEach((x) => x.classList.toggle("on", x === b));
-    dibujar();
-  });
-  $("#repaso").addEventListener("change", (e) => {
-    raiz.classList.toggle("repaso", e.target.checked);
-    raiz
-      .querySelectorAll(".card.peek")
-      .forEach((x) => x.classList.remove("peek"));
-  });
+  const tema = $("#tema-apunte");
+  const nivel = $("#filtros form").elements.namedItem("nivel");
+  const repaso = $("#repaso");
+  llenarCategorias(tema, datos);
+  const cerrarFiltros = conectarOpciones(
+    raiz,
+    "filtros",
+    () => {
+      tema.value = estado.cat;
+      nivel.value = estado.lv;
+      repaso.checked = raiz.classList.contains("repaso");
+    },
+    () => {
+      estado.cat = tema.value;
+      estado.lv = nivel.value;
+      raiz.classList.toggle("repaso", repaso.checked);
+      const cantidad = [
+        estado.cat !== "todas",
+        estado.lv !== "todos",
+        repaso.checked,
+      ].filter(Boolean).length;
+      const contador = $("#abrir-filtros span");
+      contador.hidden = cantidad === 0;
+      contador.textContent = String(cantidad);
+      $("#abrir-filtros").setAttribute(
+        "aria-label",
+        cantidad ? "Filtros activos, " + cantidad : "Filtros",
+      );
+      dibujar();
+    },
+  );
   $("#m-say").addEventListener("click", () => {
     const d = estado.lista[estado.idx];
     if (d) hablar(d.hanzi);
@@ -335,14 +207,12 @@ export function montarApunte(raiz, deps) {
   modal.addEventListener("click", (e) => {
     if (e.target === modal && modal.close) modal.close();
   });
-  const soltarResize = armarCarrusel();
-  dibujarChips();
   dibujar();
   return () => {
     clearTimeout(espera);
     raiz.removeEventListener("click", alClick);
     document.removeEventListener("keydown", alTecla);
-    soltarResize();
+    cerrarFiltros();
     if (modal.close && modal.open) modal.close();
   };
 }
