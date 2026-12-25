@@ -39,7 +39,10 @@ import {
   estrellasPorAciertos,
 } from "/js/funcionalidades/unidades/camino.js";
 import { temasDe } from "/js/funcionalidades/unidades/paradas.js";
-import { dibujarMapa } from "/js/funcionalidades/unidades/mapa.js";
+import {
+  dibujarMapa,
+  centrarProximo,
+} from "/js/funcionalidades/unidades/mapa.js";
 import * as opcionMultiple from "/js/tipos/opcion_multiple.js";
 import * as unir from "/js/tipos/unir_hanzi_pinyin.js";
 import * as ordenar from "/js/tipos/ordenar_oracion.js";
@@ -300,6 +303,7 @@ function vistaInicio() {
       alIntegrador: aExamen,
     },
   );
+  centrarProximo(app);
 }
 
 // ---------- Juego (unidad o examen) ----------

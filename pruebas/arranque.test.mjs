@@ -153,9 +153,7 @@ describe("Dado el mapa abierto", () => {
         document.querySelector("#" + barra + ' a[href="#/unidades"]').click();
         // Entonces
         assert.equal(ubicacion.hash, "#/unidades");
-        assert.deepEqual(llamados, [
-          { behavior: "instant", block: "center", inline: "nearest" },
-        ]);
+        assert.deepEqual(llamados, [{ behavior: "instant", block: "center" }]);
       },
     );
   }

@@ -204,12 +204,12 @@ export function centrarProximo(contenedor, animar = false) {
   const destino = contenedor.querySelector(
     '.mapa-camino [aria-current="step"]',
   );
-  const suave =
-    animar && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const reducido = globalThis.matchMedia?.(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
   destino?.scrollIntoView?.({
-    behavior: suave ? "smooth" : "instant",
+    behavior: !animar ? "instant" : reducido ? "auto" : "smooth",
     block: "center",
-    inline: "nearest",
   });
 }
 
@@ -291,5 +291,4 @@ export function dibujarMapa(contenedor, modelo, acciones) {
   const raiz = h("section", { class: "mapa-camino" }, lado, sendero);
   contenedor.replaceChildren(raiz);
   ponerPanda(raiz, modelo.panda);
-  centrarProximo(contenedor);
 }
