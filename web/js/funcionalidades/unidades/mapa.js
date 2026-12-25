@@ -39,6 +39,7 @@ function nodoDe(nodo, alNodo) {
     {
       type: "button",
       class: "nodo " + nodo.estado,
+      "aria-current": nodo.estado === "actual" ? "step" : null,
       "aria-label":
         "Unidad " +
         nodo.unidad +
@@ -63,7 +64,11 @@ function nodoDe(nodo, alNodo) {
     h("span", {}, nodo.titulo),
     nodo.estado === "completado" ? estrellasDe(nodo.estrellas) : null,
     nodo.estado === "actual"
-      ? h("span", { class: "nodo-estado" }, "Ahora")
+      ? h(
+          "span",
+          { class: "nodo-estado" },
+          "Ahora · Unidad\u00a0" + nodo.unidad,
+        )
       : null,
     nodo.estado === "bloqueado"
       ? h("span", { class: "nodo-estado" }, "Bloqueada")
@@ -179,11 +184,33 @@ function ponerPanda(raiz, panda) {
       raiz.querySelector("#unidad-" + panda.unidad + " .parada-extra") ||
       raiz.querySelector("#unidad-" + panda.unidad);
     parada?.append(mascota.elemento);
+    raiz
+      .querySelector("#examen-unidad-" + panda.unidad)
+      ?.setAttribute("aria-current", "step");
     return;
   }
   raiz
     .querySelector(".sendero")
-    ?.append(h("li", { class: "parada-fin" }, mascota.elemento));
+    ?.append(
+      h(
+        "li",
+        { class: "parada-fin", "aria-current": "step" },
+        mascota.elemento,
+      ),
+    );
+}
+
+export function centrarProximo(contenedor, animar = false) {
+  const destino = contenedor.querySelector(
+    '.mapa-camino [aria-current="step"]',
+  );
+  const suave =
+    animar && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  destino?.scrollIntoView?.({
+    behavior: suave ? "smooth" : "instant",
+    block: "center",
+    inline: "nearest",
+  });
 }
 
 export function dibujarMapa(contenedor, modelo, acciones) {
@@ -194,9 +221,6 @@ export function dibujarMapa(contenedor, modelo, acciones) {
     if (!porUnidad.has(nodo.unidad)) porUnidad.set(nodo.unidad, []);
     porUnidad.get(nodo.unidad).push(nodo);
   }
-  const reducido =
-    typeof matchMedia === "function" &&
-    matchMedia("(prefers-reduced-motion: reduce)").matches;
   const irActual =
     modelo.panda?.tipo === "nodo"
       ? h(
@@ -204,21 +228,19 @@ export function dibujarMapa(contenedor, modelo, acciones) {
           {
             type: "button",
             class: "btn sec chico",
-            onclick: () =>
-              document
-                .getElementById("unidad-" + modelo.panda.unidad)
-                ?.scrollIntoView({
-                  behavior: reducido ? "auto" : "smooth",
-                  block: "center",
-                }),
+            onclick: () => centrarProximo(contenedor, true),
           },
           "Ir a donde estoy",
         )
       : null;
+  const postal = h("div", { class: "mapa-cielo", html: escenaChina() });
+  postal
+    .querySelector("svg")
+    ?.setAttribute("preserveAspectRatio", "xMidYMid slice");
   const lado = h(
     "div",
     { class: "mapa-lado" },
-    h("div", { class: "mapa-cielo", html: escenaChina() }),
+    postal,
     h(
       "div",
       { class: "mapa-resumen" },
@@ -226,7 +248,7 @@ export function dibujarMapa(contenedor, modelo, acciones) {
       h(
         "p",
         { class: "muted chico" },
-        "La próxima lección se abre cuando terminás la anterior. Si aprobás un integrador, las lecciones de esas unidades quedan abiertas. La unidad de adelante, cuando aprobás el examen.",
+        "Completá cada lección para abrir la siguiente. Aprobá el examen para pasar de unidad.",
       ),
       h(
         "div",
@@ -269,4 +291,5 @@ export function dibujarMapa(contenedor, modelo, acciones) {
   const raiz = h("section", { class: "mapa-camino" }, lado, sendero);
   contenedor.replaceChildren(raiz);
   ponerPanda(raiz, modelo.panda);
+  centrarProximo(contenedor);
 }

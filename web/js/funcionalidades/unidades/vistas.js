@@ -101,7 +101,7 @@ function vistaBloqueada(u) {
         "button",
         {
           class: "btn",
-          onclick: () => aInicio("unidad-" + primeraPendiente(u)),
+          onclick: () => aUnidad(primeraPendiente(u)),
         },
         "Ir a la Unidad " + primeraPendiente(u),
       ),
@@ -115,8 +115,7 @@ function vistaBloqueada(u) {
 }
 
 function marcarNav() {}
-const aInicio = (foco) =>
-  irA(foco ? "#/unidades?foco=" + encodeURIComponent(foco) : "#/unidades");
+const aInicio = () => irA("#/unidades");
 const aUnidad = (u, tab) =>
   irA("#/unidades/" + u + (tab === "teoria" ? "/teoria" : ""));
 const aLeccion = (u, l) => irA("#/unidades/" + u + "/leccion/" + l);
@@ -256,7 +255,7 @@ function leccionHecha(u, lec) {
 }
 
 // ---------- Inicio: el mapa del camino ----------
-function vistaInicio(scrollA) {
+function vistaInicio() {
   marcarNav("inicio");
   const lista = unidadesParaMapa();
   if (!lista.length) {
@@ -301,15 +300,6 @@ function vistaInicio(scrollA) {
       alIntegrador: aExamen,
     },
   );
-  if (scrollA) {
-    const reducido =
-      typeof matchMedia === "function" &&
-      matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById(scrollA)?.scrollIntoView({
-      behavior: reducido ? "auto" : "smooth",
-      block: "center",
-    });
-  }
 }
 
 // ---------- Juego (unidad o examen) ----------
@@ -624,7 +614,7 @@ function vistaJuego(ronda, ctx = {}) {
         ),
         h(
           "button",
-          { class: "btn sec", onclick: () => aInicio("unidad-" + u) },
+          { class: "btn sec", onclick: () => aInicio() },
           "Volver al recorrido",
         ),
       ),
@@ -676,7 +666,7 @@ function vistaJuego(ronda, ctx = {}) {
             : null,
           h(
             "button",
-            { class: "btn sec", onclick: () => aInicio("unidad-" + u) },
+            { class: "btn sec", onclick: () => aInicio() },
             "Volver al recorrido",
           ),
         ]
@@ -698,7 +688,7 @@ function vistaJuego(ronda, ctx = {}) {
           ),
           h(
             "button",
-            { class: "btn sec", onclick: () => aInicio("unidad-" + u) },
+            { class: "btn sec", onclick: () => aInicio() },
             "Volver al recorrido",
           ),
         ];
@@ -791,7 +781,7 @@ function vistaJuego(ronda, ctx = {}) {
         aprobado && siguiente <= TOTAL_UNIDADES
           ? h(
               "button",
-              { class: "btn", onclick: () => aInicio("unidad-" + siguiente) },
+              { class: "btn", onclick: () => aUnidad(siguiente) },
               "Ir a la Unidad " + siguiente,
             )
           : null,
@@ -825,7 +815,7 @@ function vistaJuego(ronda, ctx = {}) {
           : null,
         h(
           "button",
-          { class: "btn sec", onclick: () => aInicio("examen-" + ex.k) },
+          { class: "btn sec", onclick: () => aInicio() },
           "Volver al recorrido",
         ),
       ),
@@ -844,11 +834,7 @@ async function vistaUnidad(u, tab = "lecciones") {
     return h(
       "section",
       { class: "card unidad-cab" },
-      h(
-        "button",
-        { class: "volver", onclick: () => aInicio("unidad-" + u) },
-        "← Recorrido",
-      ),
+      h("button", { class: "volver", onclick: () => aInicio() }, "← Recorrido"),
       h("p", { class: "muted", style: "margin:.4em 0 0" }, "Unidad " + u),
       h("h2", { class: "hanzi-tit" }, tituloUnidad(u)),
       h("p", { class: "muted", style: "margin:0 0 .6em" }, subtituloUnidad(u)),
@@ -1027,7 +1013,7 @@ function panelLecciones(u, t) {
 async function practicarLeccion(u, l) {
   if (!unidadDesbloqueada(u)) return vistaBloqueada(u);
   const nodo = nodosDelCamino().find((n) => n.unidad === u && n.numero === l);
-  if (avisoSiBloqueada(nodo)) return aInicio("unidad-" + u);
+  if (avisoSiBloqueada(nodo)) return aInicio();
   const g = generacion;
   let lista;
   try {
@@ -1356,11 +1342,7 @@ async function vistaExamen(ex) {
         { class: "btn", onclick: () => vistaJuego(ronda, { examen: ex }) },
         "Empezar",
       ),
-      h(
-        "button",
-        { class: "btn sec", onclick: () => aInicio("examen-" + ex.k) },
-        "Volver",
-      ),
+      h("button", { class: "btn sec", onclick: () => aInicio() }, "Volver"),
     ),
   );
 }
@@ -1482,10 +1464,9 @@ export function desmontar() {
 function unidadOk(n) {
   return Number.isInteger(n) && n >= 1 && n <= TOTAL_UNIDADES;
 }
-function entrar(params, consulta) {
+function entrar(params) {
   if (!params) return aInicio();
-  if (params.vista === "inicio")
-    return vistaInicio(consulta?.get("foco") || undefined);
+  if (params.vista === "inicio") return vistaInicio();
   if (
     (params.vista === "unidad" ||
       params.vista === "leccion" ||
@@ -1524,5 +1505,5 @@ export async function montar(contenedor, ctx) {
     }
     if (g !== generacion) return;
   }
-  entrar(ctx, ctx.consulta);
+  entrar(ctx);
 }
