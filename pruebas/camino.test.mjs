@@ -5,6 +5,7 @@ import {
   dondeVaElPanda,
   esCoherente,
   estrellasPorAciertos,
+  proximoPaso,
 } from "../web/js/funcionalidades/unidades/camino.js";
 import { temaDe, temasDe } from "../web/js/funcionalidades/unidades/paradas.js";
 
@@ -24,12 +25,21 @@ function consultar({
   completada = () => false,
   estrellas = () => 3,
   leccionesLibres,
+  examenUnidadAprobado,
+  integradorDe,
 } = {}) {
   const estaAbierta =
     typeof abierta === "number" ? (u) => u <= abierta : abierta;
   const consulta = { abierta: estaAbierta, completada, estrellas };
   if (leccionesLibres) consulta.leccionesLibres = leccionesLibres;
+  if (examenUnidadAprobado)
+    consulta.examenUnidadAprobado = examenUnidadAprobado;
+  if (integradorDe) consulta.integradorDe = integradorDe;
   return consulta;
+}
+
+function pandaDe(datos, progreso) {
+  return dondeVaElPanda(proximoPaso(datos, progreso));
 }
 
 function nodo({ unidad, numero, titulo, estado, motivo = "", estrellas = 0 }) {
@@ -126,10 +136,15 @@ describe("Dado la unidad 1 abierta, con la primera lección hecha, y la unidad 2
 
   test("cuando se ubica el panda, entonces se sienta en la lección actual", () => {
     // Dado
-    const nodos = camino();
-
     // Cuando
-    const panda = dondeVaElPanda(nodos);
+    const panda = pandaDe(
+      unidades(2, 1),
+      consultar({
+        abierta: 1,
+        completada: (u, lec) => u === 1 && lec.numero === 1,
+        estrellas: () => 3,
+      }),
+    );
 
     // Entonces
     assert.deepEqual(panda, {
@@ -225,7 +240,7 @@ describe("Dado dos unidades abiertas y solo la primera lección de la primera he
     );
   }
 
-  test("cuando se arman los nodos, entonces la primera de la unidad más avanzada es la actual", () => {
+  test("cuando se arman los nodos, entonces la lección pendiente de la primera unidad es la actual", () => {
     // Dado
     // Cuando
     const nodos = camino();
@@ -233,8 +248,8 @@ describe("Dado dos unidades abiertas y solo la primera lección de la primera he
     // Entonces
     assert.deepEqual(nodos, [
       nodo({ unidad: 1, numero: 1, estado: "completado", estrellas: 3 }),
-      nodo({ unidad: 1, numero: 2, estado: "disponible" }),
-      nodo({ unidad: 2, numero: 1, estado: "actual" }),
+      nodo({ unidad: 1, numero: 2, estado: "actual" }),
+      nodo({ unidad: 2, numero: 1, estado: "disponible" }),
       nodo({ unidad: 2, numero: 2, estado: "bloqueado", motivo: "leccion" }),
     ]);
   });
@@ -290,10 +305,15 @@ describe("Dado la unidad 1 completa y la unidad 2 todavía cerrada", () => {
 
   test("cuando se ubica el panda, entonces señala el examen de la unidad recorrida", () => {
     // Dado
-    const nodos = camino();
-
     // Cuando
-    const panda = dondeVaElPanda(nodos);
+    const panda = pandaDe(
+      unidades(2, 2),
+      consultar({
+        abierta: 1,
+        completada: (u) => u === 1,
+        estrellas: () => 1,
+      }),
+    );
 
     // Entonces
     assert.deepEqual(panda, {
@@ -305,14 +325,16 @@ describe("Dado la unidad 1 completa y la unidad 2 todavía cerrada", () => {
 });
 
 describe("Dado un camino en el que todas las lecciones están hechas", () => {
-  function camino() {
-    return armarNodos(
-      unidades(1, 1),
-      consultar({
-        abierta: 2,
-        completada: () => true,
-      }),
-    );
+  function progreso(extra = {}) {
+    return consultar({
+      abierta: 2,
+      completada: () => true,
+      ...extra,
+    });
+  }
+
+  function camino(extra) {
+    return armarNodos(unidades(1, 1), progreso(extra));
   }
 
   test("cuando se arman los nodos, entonces no queda una lección actual", () => {
@@ -327,12 +349,31 @@ describe("Dado un camino en el que todas las lecciones están hechas", () => {
     ]);
   });
 
-  test("cuando se ubica el panda, entonces marca el final del camino", () => {
+  test("cuando falta el examen de la primera unidad, entonces el panda lo señala", () => {
     // Dado
-    const nodos = camino();
+    const datos = unidades(1, 1);
 
     // Cuando
-    const panda = dondeVaElPanda(nodos);
+    const panda = pandaDe(datos, progreso());
+
+    // Entonces
+    assert.deepEqual(panda, {
+      tipo: "examen",
+      unidad: 1,
+      mensaje: "Aprobá el examen y seguimos.",
+    });
+  });
+
+  test("cuando los exámenes y el integrador están aprobados, entonces marca el final del camino", () => {
+    // Dado
+    const datos = unidades(1, 1);
+    const listo = progreso({
+      examenUnidadAprobado: () => true,
+      integradorDe: (u) => (u === 2 ? { k: 2, aprobado: true } : null),
+    });
+
+    // Cuando
+    const panda = pandaDe(datos, listo);
 
     // Entonces
     assert.deepEqual(panda, {
@@ -394,16 +435,18 @@ describe("Dado una lista de estados armada a mano", () => {
 
 const CAMINOS_SIN_JUGABLE = [
   {
-    detalle: "no hay nodos",
-    nodos: [],
+    detalle: "no hay unidades",
+    datos: [],
+    progreso: consultar(),
     panda: {
       tipo: "fin",
       mensaje: "Cuando se abra el camino, arrancamos por acá.",
     },
   },
   {
-    detalle: "todos los nodos están bloqueados",
-    nodos: [{ estado: "bloqueado", unidad: 2, numero: 1 }],
+    detalle: "la primera unidad está cerrada",
+    datos: unidades(1),
+    progreso: consultar({ abierta: () => false }),
     panda: {
       tipo: "fin",
       mensaje: "Cuando se abra el camino, arrancamos por acá.",
@@ -415,15 +458,29 @@ describe("Dado un camino donde el panda no tiene lección ni examen para señala
   for (const caso of CAMINOS_SIN_JUGABLE) {
     test(`cuando ${caso.detalle}, entonces espera a que el camino se abra`, () => {
       // Dado
-      const { nodos } = caso;
+      const { datos, progreso } = caso;
 
       // Cuando
-      const panda = dondeVaElPanda(nodos);
+      const panda = pandaDe(datos, progreso);
 
       // Entonces
       assert.deepEqual(panda, caso.panda);
     });
   }
+
+  test("cuando no llega un paso, entonces espera a que el camino se abra", () => {
+    // Dado
+    const paso = null;
+
+    // Cuando
+    const panda = dondeVaElPanda(paso);
+
+    // Entonces
+    assert.deepEqual(panda, {
+      tipo: "fin",
+      mensaje: "Cuando se abra el camino, arrancamos por acá.",
+    });
+  });
 });
 
 const CANTIDADES = [
@@ -649,7 +706,7 @@ describe("Dado un mapa con lecciones de repaso y otras por desbloquear", () => {
       completada: (u, l) => u === 3 && l.numero === 1,
     });
     // Cuando
-    const panda = dondeVaElPanda(armarNodos(datos, progreso));
+    const panda = pandaDe(datos, progreso);
     // Entonces
     assert.deepEqual(panda, {
       tipo: "nodo",
@@ -658,7 +715,7 @@ describe("Dado un mapa con lecciones de repaso y otras por desbloquear", () => {
       mensaje: "¡Dale, esta es la tuya!",
     });
   });
-  test("cuando una unidad anterior conserva bloqueos, entonces la siguiente abierta tiene prioridad", () => {
+  test("cuando una unidad anterior conserva lecciones pendientes, entonces esa unidad sigue siendo el próximo paso", () => {
     // Dado
     const datos = unidades(4, 4, 4);
     const progreso = consultar({
@@ -670,8 +727,162 @@ describe("Dado un mapa con lecciones de repaso y otras por desbloquear", () => {
     // Entonces
     assert.deepEqual(
       nodos.filter((n) => n.estado === "actual"),
-      [nodo({ unidad: 2, numero: 3, estado: "actual" })],
+      [nodo({ unidad: 1, numero: 1, estado: "actual" })],
     );
     assert.equal(esCoherente(nodos), true);
+  });
+});
+
+describe("Dado la unidad 1 validada por un integrador, con lecciones salteadas, y la unidad 2 en curso", () => {
+  const datos = unidades(3, 3, 2);
+  const base = {
+    abierta: 2,
+    leccionesLibres: (u) => u === 1,
+    integradorDe: (u) => (u === 2 ? { k: 2, aprobado: false } : null),
+  };
+
+  test("cuando la unidad 2 todavía tiene una lección pendiente, entonces esa lección es el próximo paso", () => {
+    // Dado
+    const progreso = consultar({
+      ...base,
+      completada: (u, lec) => u === 2 && lec.numero === 1,
+    });
+
+    // Cuando
+    const nodos = armarNodos(datos, progreso);
+    const panda = pandaDe(datos, progreso);
+
+    // Entonces
+    assert.deepEqual(
+      nodos.filter((n) => n.unidad === 1).map((n) => n.estado),
+      ["disponible", "disponible", "disponible"],
+    );
+    assert.deepEqual(
+      nodos.filter((n) => n.estado === "actual"),
+      [nodo({ unidad: 2, numero: 2, estado: "actual" })],
+    );
+    assert.deepEqual(panda, {
+      tipo: "nodo",
+      unidad: 2,
+      leccion: 2,
+      mensaje: "¡Dale, esta es la tuya!",
+    });
+  });
+
+  test("cuando todas las lecciones de la unidad 2 están hechas, entonces el próximo paso es el examen de esa unidad", () => {
+    // Dado
+    const progreso = consultar({
+      ...base,
+      completada: (u) => u === 2,
+    });
+
+    // Cuando
+    const nodos = armarNodos(datos, progreso);
+    const panda = pandaDe(datos, progreso);
+
+    // Entonces
+    assert.deepEqual(
+      nodos.filter((n) => n.estado === "actual"),
+      [],
+    );
+    assert.deepEqual(
+      nodos.filter((n) => n.unidad === 1).map((n) => n.estado),
+      ["disponible", "disponible", "disponible"],
+    );
+    assert.deepEqual(panda, {
+      tipo: "examen",
+      unidad: 2,
+      mensaje: "Aprobá el examen y seguimos.",
+    });
+  });
+
+  test("cuando el examen de la unidad 2 está aprobado, entonces el próximo paso es el integrador de esa unidad", () => {
+    // Dado
+    const progreso = consultar({
+      ...base,
+      abierta: 3,
+      completada: (u) => u === 2,
+      examenUnidadAprobado: (u) => u === 2,
+    });
+
+    // Cuando
+    const panda = pandaDe(datos, progreso);
+
+    // Entonces
+    assert.deepEqual(panda, {
+      tipo: "integrador",
+      unidad: 2,
+      k: 2,
+      mensaje: "Aprobá el integrador y seguimos.",
+    });
+  });
+
+  test("cuando el integrador de la unidad 2 está aprobado, entonces el próximo paso es la primera lección de la unidad 3", () => {
+    // Dado
+    const progreso = consultar({
+      abierta: 3,
+      leccionesLibres: (u) => u <= 2,
+      completada: (u) => u === 2,
+      examenUnidadAprobado: (u) => u === 2,
+      integradorDe: (u) => (u === 2 ? { k: 2, aprobado: true } : null),
+    });
+
+    // Cuando
+    const nodos = armarNodos(datos, progreso);
+    const panda = pandaDe(datos, progreso);
+
+    // Entonces
+    assert.deepEqual(
+      nodos.filter((n) => n.estado === "actual"),
+      [nodo({ unidad: 3, numero: 1, estado: "actual" })],
+    );
+    assert.deepEqual(panda, {
+      tipo: "nodo",
+      unidad: 3,
+      leccion: 1,
+      mensaje: "¡Dale, esta es la tuya!",
+    });
+  });
+});
+
+describe("Dado una unidad sin integrador, con todas las lecciones hechas", () => {
+  test("cuando falta el examen de la unidad 1, entonces el próximo paso es ese examen", () => {
+    // Dado
+    const datos = unidades(2, 2);
+    const progreso = consultar({
+      abierta: 1,
+      completada: (u) => u === 1,
+    });
+
+    // Cuando
+    const panda = pandaDe(datos, progreso);
+
+    // Entonces
+    assert.deepEqual(panda, {
+      tipo: "examen",
+      unidad: 1,
+      mensaje: "Aprobá el examen y seguimos.",
+    });
+  });
+
+  test("cuando el examen de la unidad 1 está aprobado, entonces el próximo paso es la primera lección de la unidad 2", () => {
+    // Dado
+    const datos = unidades(2, 2);
+    const progreso = consultar({
+      abierta: 2,
+      completada: (u) => u === 1,
+      examenUnidadAprobado: (u) => u === 1,
+    });
+
+    // Cuando
+    const panda = pandaDe(datos, progreso);
+
+    // Entonces
+    assert.deepEqual(panda, {
+      tipo: "nodo",
+      unidad: 2,
+      leccion: 1,
+      mensaje: "¡Dale, esta es la tuya!",
+    });
   });
 });

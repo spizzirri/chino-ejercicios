@@ -140,6 +140,7 @@ function paradaDe(parada, nodos, acciones) {
           class:
             "pill-examen integrador" +
             (parada.integrador.aprobado ? " aprobado" : ""),
+          id: "integrador-" + parada.integrador.k,
           onclick: () => acciones.alIntegrador(parada.integrador.k),
         },
         parada.integrador.aprobado
@@ -179,14 +180,16 @@ function ponerPanda(raiz, panda) {
     tramo?.append(mascota.elemento);
     return;
   }
-  if (panda.tipo === "examen") {
+  if (panda.tipo === "examen" || panda.tipo === "integrador") {
     const parada =
       raiz.querySelector("#unidad-" + panda.unidad + " .parada-extra") ||
       raiz.querySelector("#unidad-" + panda.unidad);
     parada?.append(mascota.elemento);
-    raiz
-      .querySelector("#examen-unidad-" + panda.unidad)
-      ?.setAttribute("aria-current", "step");
+    const marca =
+      panda.tipo === "examen"
+        ? "#examen-unidad-" + panda.unidad
+        : "#integrador-" + (panda.k || panda.unidad);
+    raiz.querySelector(marca)?.setAttribute("aria-current", "step");
     return;
   }
   raiz
@@ -222,7 +225,7 @@ export function dibujarMapa(contenedor, modelo, acciones) {
     porUnidad.get(nodo.unidad).push(nodo);
   }
   const irActual =
-    modelo.panda?.tipo === "nodo"
+    modelo.panda && modelo.panda.tipo !== "fin"
       ? h(
           "button",
           {

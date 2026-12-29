@@ -86,6 +86,8 @@ Los tipos con varios ítems son `comprension_lectora` (preguntas del párrafo) y
 
 Si se aprueba un examen integrador 1–K, las unidades 1..K quedan en `chinito.validadas.v1` y **todas** sus lecciones se pueden jugar, aunque no estén completadas. La unidad K+1 se abre y adentro las lecciones siguen abriéndose de a una. El examen de una sola unidad aprueba esa unidad y abre la siguiente; no libera las lecciones internas. El mapa (`camino.js`), la ficha de la unidad y las rutas `#/unidades/<n>/leccion/<l>` usan la misma regla (`leccionesLibres`).
 
+El próximo paso del mapa no marca lecciones salteadas de unidades validadas. Recorre las unidades en orden y, en la unidad en curso, sigue este orden: primera lección pendiente, examen de esa unidad (`chinito.examenes_unidad.v1`), integrador si esa unidad lo tiene (`chinito.examenes.v1`; hoy en 2, 4, 6, 8, 10, 12, 14 y 15) y recién después la primera lección de la unidad siguiente.
+
 ## Progreso compartido
 
 La app no tiene login: hay un solo perfil. Cualquier dispositivo lee y escribe el mismo documento. El `API_TOKEN` no va en el frontend.
@@ -120,7 +122,7 @@ Reset: `resetear` de una sección guarda `resets.<seccion> = ahora`. En la fusi�
 
 Si la fusión cambia lo que se ve (unidades o lecciones habilitadas), se vuelve a pintar la ruta actual.
 
-El service worker pide `/progreso` siempre a la red y no guarda la respuesta. `VERSION` del SW: `chinito-v21-audio-ba`. Hay que sumar `/progreso` a `run_worker_first`.
+El service worker pide `/progreso` siempre a la red y no guarda la respuesta. `VERSION` del SW: `chinito-v26-proximo-paso`. Hay que sumar `/progreso` a `run_worker_first`.
 
 ## Videos
 

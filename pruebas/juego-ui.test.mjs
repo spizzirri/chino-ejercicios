@@ -538,3 +538,55 @@ describe("Dado el botón para ir a la lección actual", () => {
     });
   }
 });
+
+describe("Dado el mapa cuando el próximo paso es un examen", () => {
+  test("cuando el panda señala el examen de la unidad, entonces esa pastilla queda como paso actual", () => {
+    // Dado
+    limpiarCuerpo();
+    const cont = document.createElement("div");
+    document.body.append(cont);
+    const modelo = modeloDeMapa();
+    modelo.nodos[1].estado = "completado";
+    modelo.panda = {
+      tipo: "examen",
+      unidad: 1,
+      mensaje: "Aprobá el examen y seguimos.",
+    };
+
+    // Cuando
+    dibujarMapa(cont, modelo, accionesDeMapa([]));
+
+    // Entonces
+    assert.equal(
+      cont.querySelector("#examen-unidad-1").getAttribute("aria-current"),
+      "step",
+    );
+    assert.equal(cont.querySelector(".btn.sec.chico") !== null, true);
+    assert.equal(cont.querySelector("#unidad-1 .mascota") !== null, true);
+  });
+
+  test("cuando el panda señala el integrador, entonces esa pastilla queda como paso actual", () => {
+    // Dado
+    limpiarCuerpo();
+    const cont = document.createElement("div");
+    document.body.append(cont);
+    const modelo = modeloDeMapa();
+    modelo.paradas[1].abierta = true;
+    modelo.panda = {
+      tipo: "integrador",
+      unidad: 2,
+      k: 2,
+      mensaje: "Aprobá el integrador y seguimos.",
+    };
+
+    // Cuando
+    dibujarMapa(cont, modelo, accionesDeMapa([]));
+
+    // Entonces
+    assert.equal(
+      cont.querySelector("#integrador-2").getAttribute("aria-current"),
+      "step",
+    );
+    assert.equal(cont.querySelector("#unidad-2 .mascota") !== null, true);
+  });
+});
