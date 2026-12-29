@@ -620,7 +620,8 @@ describe("Dado un integrador 1–2 aprobado sin haber hecho las lecciones", () =
     // Entonces
     assert.equal(nodosUnidad1.length, 4);
     assert.equal(bloqueadas.length, 0);
-    assert.equal(app.querySelector(".nodo.actual") !== null, true);
+    assert.equal(app.querySelector(".nodo.actual"), null);
+    assert.equal(app.querySelector(".nodo.disponible") !== null, true);
   });
 
   test("cuando se entra a la lección 2 de la unidad 1, entonces no vuelve al mapa", async () => {
@@ -851,6 +852,32 @@ describe("Dado una lectura de 3 preguntas en la lección", () => {
     // Entonces
     assert.equal(app.querySelector(".vidas").textContent, "❤️❤️🤍");
     assert.equal(app.textContent.includes("Perdiste una vida"), true);
+  });
+});
+
+describe("Dado la unidad 1 validada, con lecciones salteadas, y la unidad 2 con su lección hecha", () => {
+  test("cuando se abre el mapa, entonces el próximo paso es el examen de la unidad 2", async () => {
+    // Dado
+    localStorage.clear();
+    localStorage.setItem("chinito.validadas.v1", JSON.stringify([1]));
+    localStorage.setItem(
+      "chinito.lecciones.v1",
+      JSON.stringify({ "2-1": { veces: 1, ultimo: 1 } }),
+    );
+
+    // Cuando
+    await ir({ vista: "inicio" });
+
+    // Entonces
+    assert.equal(app.querySelector(".nodo.actual"), null);
+    assert.equal(
+      app.querySelector("#examen-unidad-2").getAttribute("aria-current"),
+      "step",
+    );
+    assert.equal(
+      app.querySelector("#unidad-1 .nodo.disponible") !== null,
+      true,
+    );
   });
 });
 

@@ -11,8 +11,11 @@
 //   La unidad siguiente, si está abierta, sigue abriendo de a una.
 // - Una lección ya completada sigue jugable, aunque esté después de un hueco o en una unidad
 //   que hoy figure cerrada. Completar no se pierde.
-// - La última pendiente jugable del recorrido ordenado es la actual. Las demás
-//   pendientes habilitadas se pueden repasar sin mover el punto de avance.
+// - El próximo paso recorre las unidades en orden y saltea las validadas: esas lecciones
+//   siguen jugables, pero no llevan el marcador. En la unidad en curso el orden es:
+//   primera lección pendiente, examen de la unidad, integrador si esa unidad lo tiene,
+//   y recién después la unidad siguiente. El integrador no existe en todas: hoy está
+//   en 2, 4, 6, 8, 10, 12, 14 y 15.
 // - Bloqueada por "unidad": la unidad está cerrada. Por "leccion": falta la anterior.
 //
 // Estrellas, solo en lecciones completadas. No se guardan: salen de aciertos/intentos.
@@ -33,17 +36,86 @@ function clampEstrellas(n) {
   return Math.min(3, Math.max(1, x));
 }
 
+function unidadesOrdenadas(unidades) {
+  return [...(unidades || [])].sort((a, b) => a.unidad - b.unidad);
+}
+
+function leccionesOrdenadas(unidad) {
+  return [...(unidad.lecciones || [])].sort((a, b) => a.numero - b.numero);
+}
+
+function unidadValidada(consultar, unidad) {
+  return (
+    typeof consultar.leccionesLibres === "function" &&
+    !!consultar.leccionesLibres(unidad)
+  );
+}
+
+function examenDeUnidadAprobado(consultar, unidad) {
+  return (
+    typeof consultar.examenUnidadAprobado === "function" &&
+    !!consultar.examenUnidadAprobado(unidad)
+  );
+}
+
+function integradorDe(consultar, unidad) {
+  if (typeof consultar.integradorDe !== "function") return null;
+  return consultar.integradorDe(unidad) || null;
+}
+
+function pasoFin(mensaje) {
+  return { tipo: "fin", mensaje };
+}
+
+// Próximo paso del recorrido. No marca lecciones salteadas de unidades validadas.
+export function proximoPaso(unidades, consultar) {
+  const lista = unidadesOrdenadas(unidades);
+  if (!lista.length) {
+    return pasoFin("Cuando se abra el camino, arrancamos por acá.");
+  }
+  for (const u of lista) {
+    if (unidadValidada(consultar, u.unidad)) continue;
+    if (!consultar.abierta(u.unidad)) {
+      return pasoFin("Cuando se abra el camino, arrancamos por acá.");
+    }
+    const pendiente = leccionesOrdenadas(u).find(
+      (lec) => !consultar.completada(u.unidad, lec),
+    );
+    if (pendiente) {
+      return {
+        tipo: "nodo",
+        unidad: u.unidad,
+        leccion: pendiente.numero,
+        mensaje: "¡Dale, esta es la tuya!",
+      };
+    }
+    if (!examenDeUnidadAprobado(consultar, u.unidad)) {
+      return {
+        tipo: "examen",
+        unidad: u.unidad,
+        mensaje: "Aprobá el examen y seguimos.",
+      };
+    }
+    const integrador = integradorDe(consultar, u.unidad);
+    if (integrador && !integrador.aprobado) {
+      return {
+        tipo: "integrador",
+        unidad: u.unidad,
+        k: integrador.k,
+        mensaje: "Aprobá el integrador y seguimos.",
+      };
+    }
+  }
+  return pasoFin("¡Llegaste al final del camino!");
+}
+
 export function armarNodos(unidades, consultar) {
   const nodos = [];
-  const lista = [...(unidades || [])].sort((a, b) => a.unidad - b.unidad);
+  const lista = unidadesOrdenadas(unidades);
   for (const u of lista) {
-    const lecciones = [...(u.lecciones || [])].sort(
-      (a, b) => a.numero - b.numero,
-    );
+    const lecciones = leccionesOrdenadas(u);
     const abierta = !!consultar.abierta(u.unidad);
-    const libres =
-      typeof consultar.leccionesLibres === "function" &&
-      !!consultar.leccionesLibres(u.unidad);
+    const libres = unidadValidada(consultar, u.unidad);
     // Se cierra al encontrar la primera lección sin completar: las de después esperan.
     // Con lecciones libres (integrador) no se cierra: todas quedan jugables.
     let sigueCerrada = false;
@@ -75,8 +147,13 @@ export function armarNodos(unidades, consultar) {
       });
     }
   }
-  const proxima = nodos.findLast((n) => n.estado === "disponible");
-  if (proxima) proxima.estado = "actual";
+  const paso = proximoPaso(lista, consultar);
+  if (paso.tipo === "nodo") {
+    const actual = nodos.find(
+      (n) => n.unidad === paso.unidad && n.numero === paso.leccion,
+    );
+    if (actual && actual.estado === "disponible") actual.estado = "actual";
+  }
   return nodos;
 }
 
@@ -91,31 +168,33 @@ export function esCoherente(nodos) {
   return nodos.slice(0, primeroJugable).every((n) => n.estado !== "bloqueado");
 }
 
-// Dónde se sienta el panda. No inventa otro desbloqueo: si no hay lección actual,
-// señala el examen de la última unidad ya recorrida, o el final del camino.
-export function dondeVaElPanda(nodos) {
-  const actual = (nodos || []).find((n) => n.estado === "actual");
-  if (actual)
+// Dónde se sienta el panda. El paso sale de `proximoPaso`: lección, examen,
+// integrador o el final del camino.
+export function dondeVaElPanda(paso) {
+  if (!paso || paso.tipo === "fin") {
+    return pasoFin(
+      paso?.mensaje || "Cuando se abra el camino, arrancamos por acá.",
+    );
+  }
+  if (paso.tipo === "nodo") {
     return {
       tipo: "nodo",
-      unidad: actual.unidad,
-      leccion: actual.numero,
-      mensaje: "¡Dale, esta es la tuya!",
-    };
-  const ultima = [...(nodos || [])]
-    .reverse()
-    .find((n) => n.estado !== "bloqueado");
-  if (!ultima)
-    return {
-      tipo: "fin",
-      mensaje: "Cuando se abra el camino, arrancamos por acá.",
-    };
-  if ((nodos || []).some((n) => n.estado === "bloqueado")) {
-    return {
-      tipo: "examen",
-      unidad: ultima.unidad,
-      mensaje: "Aprobá el examen y seguimos.",
+      unidad: paso.unidad,
+      leccion: paso.leccion,
+      mensaje: paso.mensaje,
     };
   }
-  return { tipo: "fin", mensaje: "¡Llegaste al final del camino!" };
+  if (paso.tipo === "examen") {
+    return {
+      tipo: "examen",
+      unidad: paso.unidad,
+      mensaje: paso.mensaje,
+    };
+  }
+  return {
+    tipo: "integrador",
+    unidad: paso.unidad,
+    k: paso.k,
+    mensaje: paso.mensaje,
+  };
 }

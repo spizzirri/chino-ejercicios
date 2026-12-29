@@ -37,6 +37,7 @@ import {
   armarNodos,
   dondeVaElPanda,
   estrellasPorAciertos,
+  proximoPaso,
 } from "/js/funcionalidades/unidades/camino.js";
 import { temasDe } from "/js/funcionalidades/unidades/paradas.js";
 import {
@@ -234,13 +235,23 @@ function aciertosDeLeccion(u, numero) {
   }
   return estrellasPorAciertos(aciertos, intentos);
 }
-function nodosDelCamino() {
-  return armarNodos(temasDe(unidadesParaMapa()), {
+function consultaDelCamino() {
+  const ex = examenes();
+  const exu = examenesUnidad();
+  return {
     abierta: (u) => unidadDesbloqueada(u),
     completada: (u, lec) => leccionHecha(u, lec),
     estrellas: (u, lec) => aciertosDeLeccion(u, lec.numero),
     leccionesLibres: (u) => leccionesLibres(u),
-  });
+    examenUnidadAprobado: (u) => exu[u]?.aprobado === true,
+    integradorDe: (u) => {
+      const exa = EXAMENES.find((x) => x.k === u);
+      return exa ? { k: exa.k, aprobado: ex[exa.k]?.aprobado === true } : null;
+    },
+  };
+}
+function nodosDelCamino() {
+  return armarNodos(temasDe(unidadesParaMapa()), consultaDelCamino());
 }
 function avisoSiBloqueada(nodo) {
   if (!nodo || nodo.estado !== "bloqueado") return false;
@@ -274,7 +285,8 @@ function vistaInicio() {
     return;
   }
   const temas = temasDe(lista);
-  const nodos = nodosDelCamino();
+  const consulta = consultaDelCamino();
+  const nodos = armarNodos(temas, consulta);
   const ex = examenes(),
     exu = examenesUnidad();
   const paradas = temas.map((t) => {
@@ -291,7 +303,12 @@ function vistaInicio() {
   const r = porcentajeRealizado(estado.todos, POR_LECCION);
   dibujarMapa(
     app,
-    { resumen: r, paradas, nodos, panda: dondeVaElPanda(nodos) },
+    {
+      resumen: r,
+      paradas,
+      nodos,
+      panda: dondeVaElPanda(proximoPaso(temas, consulta)),
+    },
     {
       alNodo(nodo) {
         if (!avisoSiBloqueada(nodo)) aLeccion(nodo.unidad, nodo.numero);
