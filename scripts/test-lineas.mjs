@@ -312,6 +312,7 @@ const rw = (f, out) =>
   );
 fs.mkdirSync(path.join(tmp, "nucleo"));
 rw("nucleo/aciertos.js", "nucleo/aciertos.js");
+rw("nucleo/orden-alternativo.js", "nucleo/orden-alternativo.js");
 rw("tipos/comprension_lectora.js", "lectora.js");
 rw("tipos/ordenar_oracion.js", "ordenar.js");
 const lectora = await import(path.join(tmp, "lectora.js")),

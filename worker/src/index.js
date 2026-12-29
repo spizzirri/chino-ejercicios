@@ -234,7 +234,68 @@ function validar(e) {
       break;
     }
   }
+  validarAlternativas(e, err);
   return err;
+}
+
+function validarAlternativas(e, err) {
+  if (e.alternativas === undefined || e.alternativas === null) return;
+  if (e.tipo !== "ordenar_oracion") {
+    err.push("alternativas solo vale en ordenar_oracion");
+    return;
+  }
+  const alts = e.alternativas;
+  if (!Array.isArray(alts) || alts.length < 1 || alts.length > 8) {
+    err.push("alternativas debe ser un array de 1 a 8 órdenes");
+    return;
+  }
+  const r = e.respuesta;
+  const vistas = new Set();
+  alts.forEach((alt, i) => {
+    if (
+      !Array.isArray(alt) ||
+      alt.length < 2 ||
+      alt.length > 14 ||
+      !alt.every(esTexto)
+    ) {
+      err.push("alternativas[" + i + "] debe ser un array de 2 a 14 strings");
+      return;
+    }
+    const clave = alt.join("\u0000");
+    if (vistas.has(clave)) {
+      err.push("alternativas no puede repetir un orden");
+      return;
+    }
+    vistas.add(clave);
+    if (!Array.isArray(r) || !r.every(esTexto)) return;
+    if (clave === r.join("\u0000")) {
+      err.push("alternativas[" + i + "] no puede repetir respuesta");
+      return;
+    }
+    if (alt.length !== r.length || !mismasFichasOrden(alt, r))
+      err.push(
+        "alternativas[" +
+          i +
+          "] tiene que usar las mismas fichas que respuesta",
+      );
+  });
+}
+
+function mismasFichasOrden(a, b) {
+  const cuenta = new Map();
+  for (const t of a) cuenta.set(t, (cuenta.get(t) || 0) + 1);
+  for (const t of b) {
+    const c = cuenta.get(t) || 0;
+    if (c < 1) return false;
+    cuenta.set(t, c - 1);
+  }
+  return true;
+}
+
+function faltaColumnaAlternativas(error) {
+  return /no such column: alternativas/i.test(
+    String((error && error.message) || error),
+  );
 }
 
 // Teoría de una unidad (tabla unidades_teoria).
@@ -329,6 +390,17 @@ function fila(row) {
   if (out.unidad === null) delete out.unidad;
   if (out.leccion === null) delete out.leccion;
   if (out.pinyin === null || out.pinyin === undefined) delete out.pinyin;
+  if (out.alternativas === null || out.alternativas === undefined)
+    delete out.alternativas;
+  else if (typeof out.alternativas === "string") {
+    try {
+      out.alternativas = JSON.parse(out.alternativas);
+    } catch {
+      delete out.alternativas;
+    }
+  }
+  if (!Array.isArray(out.alternativas) || !out.alternativas.length)
+    delete out.alternativas;
   return out;
 }
 
@@ -374,16 +446,26 @@ async function listar(url, env) {
   limit = Math.min(limit, 500);
   let offset = parseInt(p.get("offset") || "0", 10);
   if (!(offset >= 0)) offset = 0;
-  const [rows, tot] = await env.DB.batch([
-    env.DB.prepare(
-      "SELECT id, tipo, consigna, opciones, respuesta, tema, fecha, explicacion, audio, unidad, leccion, pinyin, created_at FROM ejercicios" +
-        w +
-        " ORDER BY (unidad IS NULL), unidad, leccion, fecha DESC, created_at DESC, id LIMIT ? OFFSET ?",
-    ).bind(...args, limit, offset),
-    env.DB.prepare("SELECT COUNT(*) AS total FROM ejercicios" + w).bind(
-      ...args,
-    ),
-  ]);
+  const columnas = (conAlternativas) =>
+    "SELECT id, tipo, consigna, opciones, respuesta, tema, fecha, explicacion, audio, unidad, leccion, pinyin, created_at" +
+    (conAlternativas ? ", alternativas" : "") +
+    " FROM ejercicios" +
+    w +
+    " ORDER BY (unidad IS NULL), unidad, leccion, fecha DESC, created_at DESC, id LIMIT ? OFFSET ?";
+  const consultar = (conAlternativas) =>
+    env.DB.batch([
+      env.DB.prepare(columnas(conAlternativas)).bind(...args, limit, offset),
+      env.DB.prepare("SELECT COUNT(*) AS total FROM ejercicios" + w).bind(
+        ...args,
+      ),
+    ]);
+  let rows, tot;
+  try {
+    [rows, tot] = await consultar(true);
+  } catch (error) {
+    if (!faltaColumnaAlternativas(error)) throw error;
+    [rows, tot] = await consultar(false);
+  }
   return json({
     ejercicios: rows.results.map(fila),
     total: tot.results[0].total,
@@ -414,28 +496,48 @@ async function guardar(request, env) {
   if (detalles.length)
     return json({ error: "Validación fallida", detalles }, 400);
   const ids = items.map((e) => e.id || crypto.randomUUID());
-  const sql =
+  const sqlSin =
     "INSERT INTO ejercicios (id, tipo, consigna, opciones, respuesta, tema, fecha, explicacion, audio, unidad, leccion, pinyin) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) " +
     "ON CONFLICT(id) DO UPDATE SET tipo=excluded.tipo, consigna=excluded.consigna, opciones=excluded.opciones, respuesta=excluded.respuesta, tema=excluded.tema, fecha=excluded.fecha, explicacion=excluded.explicacion, audio=excluded.audio, unidad=excluded.unidad, leccion=excluded.leccion, pinyin=excluded.pinyin";
+  const sqlCon =
+    "INSERT INTO ejercicios (id, tipo, consigna, opciones, respuesta, tema, fecha, explicacion, audio, unidad, leccion, pinyin, alternativas) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) " +
+    "ON CONFLICT(id) DO UPDATE SET tipo=excluded.tipo, consigna=excluded.consigna, opciones=excluded.opciones, respuesta=excluded.respuesta, tema=excluded.tema, fecha=excluded.fecha, explicacion=excluded.explicacion, audio=excluded.audio, unidad=excluded.unidad, leccion=excluded.leccion, pinyin=excluded.pinyin, alternativas=excluded.alternativas";
+  const binds = (e, i, conAlternativas) => {
+    const args = [
+      ids[i],
+      e.tipo,
+      e.consigna.trim(),
+      JSON.stringify(e.opciones),
+      JSON.stringify(e.respuesta),
+      e.tema.trim(),
+      e.fecha,
+      e.explicacion ?? null,
+      e.audio ?? null,
+      e.unidad ?? null,
+      e.leccion ?? null,
+      e.pinyin ?? null,
+    ];
+    if (conAlternativas)
+      args.push(
+        Array.isArray(e.alternativas) ? JSON.stringify(e.alternativas) : null,
+      );
+    return args;
+  };
   // batch() corre en una transacción: o se guardan todos o ninguno.
-  await env.DB.batch(
-    items.map((e, i) =>
-      env.DB.prepare(sql).bind(
-        ids[i],
-        e.tipo,
-        e.consigna.trim(),
-        JSON.stringify(e.opciones),
-        JSON.stringify(e.respuesta),
-        e.tema.trim(),
-        e.fecha,
-        e.explicacion ?? null,
-        e.audio ?? null,
-        e.unidad ?? null,
-        e.leccion ?? null,
-        e.pinyin ?? null,
-      ),
-    ),
-  );
+  try {
+    await env.DB.batch(
+      items.map((e, i) => env.DB.prepare(sqlCon).bind(...binds(e, i, true))),
+    );
+  } catch (error) {
+    if (!faltaColumnaAlternativas(error)) throw error;
+    if (
+      items.some((e) => Array.isArray(e.alternativas) && e.alternativas.length)
+    )
+      return json({ error: "Falta la migración de alternativas" }, 503);
+    await env.DB.batch(
+      items.map((e, i) => env.DB.prepare(sqlSin).bind(...binds(e, i, false))),
+    );
+  }
   return json({ guardados: ids.length, ids }, 201);
 }
 

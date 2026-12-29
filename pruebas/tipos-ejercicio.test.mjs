@@ -367,6 +367,36 @@ describe("Dado ordenar una oración con una ficha de más", () => {
     ]);
   });
 
+  test("cuando el orden es una alternativa de tiempo, entonces lo da por bueno y muestra el original", () => {
+    // Dado
+    const cont = caja();
+    const resultados = [];
+    renderOrdenar(
+      {
+        opciones: ["她", "今年", "十", "二", "岁", "他"],
+        respuesta: ["她", "今年", "十", "二", "岁"],
+        pinyin: "Tā jīnnián shí'èr suì.",
+      },
+      cont,
+      (ok, detalle) => resultados.push({ ok, detalle }),
+    );
+
+    // Cuando
+    boton(cont, "今年").click();
+    boton(cont, "她").click();
+    boton(cont, "十").click();
+    boton(cont, "二").click();
+    boton(cont, "岁").click();
+    boton(cont, "Comprobar").click();
+
+    // Entonces
+    assert.equal(cont.querySelector(".ordenar-hz").textContent, "今年她十二岁");
+    assert.equal(cont.querySelector(".ordenar-pinyin"), null);
+    assert.deepEqual(resultados, [
+      { ok: true, detalle: "También se dice: 她 今年 十 二 岁" },
+    ]);
+  });
+
   test("cuando se toca una ficha colocada, entonces vuelve al banco y comprobar sigue apagado", () => {
     // Dado
     const cont = caja();

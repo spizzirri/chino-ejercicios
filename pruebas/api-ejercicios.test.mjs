@@ -7,8 +7,11 @@ function crearBase(inicial = {}) {
   const db = {
     ejercicios: [...(inicial.ejercicios || [])],
     teoria: [...(inicial.teoria || [])],
+    sinAlternativas: !!inicial.sinAlternativas,
   };
   function consultar(sql, args) {
+    if (db.sinAlternativas && sql.includes("alternativas"))
+      throw new Error("no such column: alternativas");
     if (sql.startsWith("INSERT INTO ejercicios")) {
       const [
         id,
@@ -23,6 +26,7 @@ function crearBase(inicial = {}) {
         unidad,
         leccion,
         pinyin,
+        alternativas,
       ] = args;
       const row = {
         id,
@@ -37,6 +41,7 @@ function crearBase(inicial = {}) {
         unidad,
         leccion,
         pinyin,
+        alternativas: alternativas ?? null,
         created_at: "2026-01-01",
       };
       const i = db.ejercicios.findIndex((e) => e.id === id);
@@ -1498,4 +1503,262 @@ describe("Dado el rango de 3 a 5 ítems en POST /ejercicios", () => {
       assert.equal(respuesta.status, fila.status);
     });
   }
+});
+
+const ORDENAR_ALT = {
+  id: "ord-alt",
+  tipo: "ordenar_oracion",
+  consigna: "Ordená: este año cumple doce.",
+  tema: "edad",
+  fecha: "2026-01-01",
+  opciones: ["她", "今年", "十", "二", "岁", "他"],
+  respuesta: ["她", "今年", "十", "二", "岁"],
+  alternativas: [["今年", "她", "十", "二", "岁"]],
+};
+
+describe("Dado un ordenar_oracion con alternativas", () => {
+  test("cuando el POST trae alternativas válidas, entonces las guarda y el GET las devuelve", async () => {
+    // Dado
+    const db = crearBase();
+
+    // Cuando
+    const alta = await pedir(
+      "/ejercicios",
+      {
+        method: "POST",
+        headers: { Authorization: "Bearer " + TOKEN },
+        body: JSON.stringify(ORDENAR_ALT),
+      },
+      entorno(db),
+    );
+    const lista = await pedir(
+      "/ejercicios?tipo=ordenar_oracion",
+      undefined,
+      entorno(db),
+    );
+    const uno = await pedir("/ejercicios/ord-alt", undefined, entorno(db));
+    const cuerpoLista = await lista.json();
+    const cuerpoUno = await uno.json();
+
+    // Entonces
+    assert.equal(alta.status, 201);
+    assert.deepEqual(JSON.parse(db.db.ejercicios[0].alternativas), [
+      ["今年", "她", "十", "二", "岁"],
+    ]);
+    assert.deepEqual(cuerpoLista.ejercicios[0].alternativas, [
+      ["今年", "她", "十", "二", "岁"],
+    ]);
+    assert.deepEqual(cuerpoUno.alternativas, [
+      ["今年", "她", "十", "二", "岁"],
+    ]);
+  });
+
+  test("cuando un GET trae alternativas rotas, entonces las omite", async () => {
+    // Dado
+    const db = crearBase({
+      ejercicios: [
+        {
+          id: "roto",
+          tipo: "ordenar_oracion",
+          consigna: "Ordená",
+          opciones: '["我","好"]',
+          respuesta: '["我","好"]',
+          tema: "t",
+          fecha: "2026-01-01",
+          explicacion: null,
+          audio: null,
+          unidad: 1,
+          leccion: 1,
+          pinyin: null,
+          alternativas: "{no json",
+        },
+      ],
+    });
+
+    // Cuando
+    const respuesta = await pedir("/ejercicios/roto", undefined, entorno(db));
+    const cuerpo = await respuesta.json();
+
+    // Entonces
+    assert.equal(respuesta.status, 200);
+    assert.equal("alternativas" in cuerpo, false);
+  });
+
+  test("cuando alternativas usa otras fichas, entonces responde 400 y no guarda", async () => {
+    // Dado
+    const db = crearBase();
+    const cuerpo = {
+      ...ORDENAR_ALT,
+      alternativas: [["她", "今年", "十", "二", "他"]],
+    };
+
+    // Cuando
+    const respuesta = await pedir(
+      "/ejercicios",
+      {
+        method: "POST",
+        headers: { Authorization: "Bearer " + TOKEN },
+        body: JSON.stringify(cuerpo),
+      },
+      entorno(db),
+    );
+    const json = await respuesta.json();
+
+    // Entonces
+    assert.equal(respuesta.status, 400);
+    assert.deepEqual(json, {
+      error: "Validación fallida",
+      detalles: [
+        {
+          index: 0,
+          errores: [
+            "alternativas[0] tiene que usar las mismas fichas que respuesta",
+          ],
+        },
+      ],
+    });
+    assert.equal(db.db.ejercicios.length, 0);
+  });
+});
+
+const RECHAZOS_ALTERNATIVAS = [
+  {
+    detalle: "alternativas viene en un tipo que no es ordenar",
+    cuerpo: { ...EJERCICIO, alternativas: [["hola"]] },
+    errores: ["alternativas solo vale en ordenar_oracion"],
+  },
+  {
+    detalle: "alternativas no es un array",
+    cuerpo: { ...ORDENAR_ALT, alternativas: "今年她" },
+    errores: ["alternativas debe ser un array de 1 a 8 órdenes"],
+  },
+  {
+    detalle: "un orden de alternativas no es lista de fichas",
+    cuerpo: { ...ORDENAR_ALT, alternativas: ["今年她十二岁"] },
+    errores: ["alternativas[0] debe ser un array de 2 a 14 strings"],
+  },
+  {
+    detalle: "alternativas repite el mismo orden",
+    cuerpo: {
+      ...ORDENAR_ALT,
+      alternativas: [
+        ["今年", "她", "十", "二", "岁"],
+        ["今年", "她", "十", "二", "岁"],
+      ],
+    },
+    errores: ["alternativas no puede repetir un orden"],
+  },
+  {
+    detalle: "alternativas copia la respuesta",
+    cuerpo: {
+      ...ORDENAR_ALT,
+      alternativas: [["她", "今年", "十", "二", "岁"]],
+    },
+    errores: ["alternativas[0] no puede repetir respuesta"],
+  },
+];
+
+describe("Dado alternativas que no cumplen el contrato", () => {
+  for (const caso of RECHAZOS_ALTERNATIVAS) {
+    test(`cuando ${caso.detalle}, entonces responde 400 con ese error y no guarda`, async () => {
+      // Dado
+      const db = crearBase();
+
+      // Cuando
+      const respuesta = await pedir(
+        "/ejercicios",
+        {
+          method: "POST",
+          headers: { Authorization: "Bearer " + TOKEN },
+          body: JSON.stringify(caso.cuerpo),
+        },
+        entorno(db),
+      );
+      const cuerpo = await respuesta.json();
+
+      // Entonces
+      assert.equal(respuesta.status, 400);
+      assert.deepEqual(cuerpo, {
+        error: "Validación fallida",
+        detalles: [{ index: 0, errores: caso.errores }],
+      });
+      assert.deepEqual(db.db.ejercicios, []);
+    });
+  }
+});
+
+describe("Dado una base todavía sin la columna alternativas", () => {
+  test("cuando se lista, entonces responde igual sin romper", async () => {
+    // Dado
+    const db = crearBase({
+      sinAlternativas: true,
+      ejercicios: [
+        {
+          id: "e1",
+          tipo: "opcion_multiple",
+          consigna: "¿Hola?",
+          opciones: '["hola","chao"]',
+          respuesta: '"hola"',
+          tema: "saludos",
+          fecha: "2026-01-01",
+          explicacion: null,
+          audio: null,
+          unidad: 1,
+          leccion: 1,
+          pinyin: null,
+        },
+      ],
+    });
+
+    // Cuando
+    const respuesta = await pedir("/ejercicios", undefined, entorno(db));
+    const cuerpo = await respuesta.json();
+
+    // Entonces
+    assert.equal(respuesta.status, 200);
+    assert.equal(cuerpo.total, 1);
+    assert.equal("alternativas" in cuerpo.ejercicios[0], false);
+  });
+
+  test("cuando el POST no trae alternativas, entonces guarda sin esa columna", async () => {
+    // Dado
+    const db = crearBase({ sinAlternativas: true });
+
+    // Cuando
+    const respuesta = await pedir(
+      "/ejercicios",
+      {
+        method: "POST",
+        headers: { Authorization: "Bearer " + TOKEN },
+        body: JSON.stringify(EJERCICIO),
+      },
+      entorno(db),
+    );
+
+    // Entonces
+    assert.equal(respuesta.status, 201);
+    assert.equal(db.db.ejercicios.length, 1);
+  });
+
+  test("cuando el POST trae alternativas, entonces responde 503", async () => {
+    // Dado
+    const db = crearBase({ sinAlternativas: true });
+
+    // Cuando
+    const respuesta = await pedir(
+      "/ejercicios",
+      {
+        method: "POST",
+        headers: { Authorization: "Bearer " + TOKEN },
+        body: JSON.stringify(ORDENAR_ALT),
+      },
+      entorno(db),
+    );
+    const cuerpo = await respuesta.json();
+
+    // Entonces
+    assert.equal(respuesta.status, 503);
+    assert.deepEqual(cuerpo, { error: "Falta la migración de alternativas" });
+    assert.equal(db.db.ejercicios.length, 0);
+  });
 });

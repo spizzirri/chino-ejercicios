@@ -21,11 +21,11 @@ const { resumen } = await import("/js/funcionalidades/videos/progreso.js");
 beforeEach(() => localStorage.clear());
 
 describe("Dado el ejercicio Hoy descanso", () => {
-  for (const [fichas, ok, oracion, pinyin] of [
-    [["今天", "我", "休息"], true, "今天我休息", "Jīntiān wǒ xiūxi"],
-    [["我", "今天", "休息"], true, "我今天休息", "Wǒ jīntiān xiūxi"],
-    [["我", "休息", "今天"], false, "今天我休息", "Jīntiān wǒ xiūxi"],
-    [["今天", "我", "菜"], false, "今天我休息", "Jīntiān wǒ xiūxi"],
+  for (const [fichas, ok, oracion, pinyin, porAlternativa] of [
+    [["今天", "我", "休息"], true, "今天我休息", "Jīntiān wǒ xiūxi", false],
+    [["我", "今天", "休息"], true, "我今天休息", null, true],
+    [["我", "休息", "今天"], false, "今天我休息", "Jīntiān wǒ xiūxi", false],
+    [["今天", "我", "菜"], false, "今天我休息", "Jīntiān wǒ xiūxi", false],
   ]) {
     test(
       "cuando ordeno " +
@@ -41,10 +41,71 @@ describe("Dado el ejercicio Hoy descanso", () => {
         // Cuando
         const resultado = corregirOrden(ej, fichas);
         // Entonces
-        assert.deepEqual(resultado, { ok, oracion, pinyin });
+        assert.deepEqual(resultado, { ok, oracion, pinyin, porAlternativa });
       },
     );
   }
+});
+
+describe("Dado el ejercicio Este año cumple doce", () => {
+  const ej = {
+    respuesta: ["她", "今年", "十", "二", "岁"],
+    pinyin: "Tā jīnnián shí'èr suì.",
+  };
+
+  test("cuando ordeno 今年 她 十 二 岁, entonces se acepta y no usa el pinyin original", () => {
+    // Dado
+    const fichas = ["今年", "她", "十", "二", "岁"];
+
+    // Cuando
+    const resultado = corregirOrden(ej, fichas);
+
+    // Entonces
+    assert.deepEqual(resultado, {
+      ok: true,
+      oracion: "今年她十二岁",
+      pinyin: null,
+      porAlternativa: true,
+    });
+  });
+
+  test("cuando 今年 queda después de 岁, entonces se marca incorrecto", () => {
+    // Dado
+    const fichas = ["她", "十", "二", "岁", "今年"];
+
+    // Cuando
+    const resultado = corregirOrden(ej, fichas);
+
+    // Entonces
+    assert.deepEqual(resultado, {
+      ok: false,
+      oracion: "她今年十二岁",
+      pinyin: "Tā jīnnián shí'èr suì.",
+      porAlternativa: false,
+    });
+  });
+});
+
+describe("Dado un ordenar con alternativas guardadas", () => {
+  test("cuando el alumno usa un orden de alternativas, entonces corregirOrden lo acepta", () => {
+    // Dado
+    const ej = {
+      respuesta: ["我", "是", "学生"],
+      alternativas: [["学生", "我", "是"]],
+      pinyin: "Wǒ shì xuéshēng",
+    };
+
+    // Cuando
+    const resultado = corregirOrden(ej, ["学生", "我", "是"]);
+
+    // Entonces
+    assert.deepEqual(resultado, {
+      ok: true,
+      oracion: "学生我是",
+      pinyin: null,
+      porAlternativa: true,
+    });
+  });
 });
 
 describe("Dado un curso con una lección y una lectura de dos preguntas", () => {

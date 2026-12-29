@@ -154,12 +154,21 @@ fs.writeFileSync(
   path.join(tmp, "ui.js"),
   fs.readFileSync(path.join(web, "ui.js"), "utf8"),
 );
+fs.mkdirSync(path.join(tmp, "nucleo"));
+fs.writeFileSync(
+  path.join(tmp, "nucleo/orden-alternativo.js"),
+  fs.readFileSync(path.join(web, "nucleo/orden-alternativo.js"), "utf8"),
+);
 fs.writeFileSync(
   path.join(tmp, "ordenar.js"),
   fs
     .readFileSync(path.join(web, "tipos/ordenar_oracion.js"), "utf8")
     .replaceAll('"/js/ui.js"', '"./ui.js"')
-    .replaceAll('"/js/tts.js"', '"./tts.js"'),
+    .replaceAll('"/js/tts.js"', '"./tts.js"')
+    .replaceAll(
+      '"/js/nucleo/orden-alternativo.js"',
+      '"./nucleo/orden-alternativo.js"',
+    ),
 );
 const { h } = await import(path.join(tmp, "ui.js"));
 const ordenar = await import(path.join(tmp, "ordenar.js"));
