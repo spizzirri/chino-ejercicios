@@ -55,6 +55,7 @@ Los tipos con varios ítems son `comprension_lectora` (preguntas del párrafo) y
 
 1. **Vidas.** Solo se pierde una vida si se acierta menos del 50 % de los ítems (`aciertos * 2 < total`). Con 3 ítems, 1/3 pierde y 2/3 no; con 4, 1/4 pierde y 2/4 no; con 5, 2/5 pierde y 3/5 no. En un ejercicio de un solo ítem (`opcion_multiple`, `escuchar_elegir`, `ordenar_oracion`) el fallo sigue costando una vida. En `unir_hanzi_pinyin` cada par cuenta como acierto solo si el primer intento de ese hanzi fue el pinyin correcto. Si el jugador acierta al menos la mitad pero no todo, el feedback dice cuántos ítems acertó y que no pierde vida. Lecciones, práctica, exámenes y videos usan la misma cuenta.
 2. **Cantidad.** `POST /ejercicios` y `POST /videos/<id>/ejercicios` exigen de 3 a 5 preguntas en `comprension_lectora` (`opciones.preguntas` y `respuesta` del mismo largo) y de 3 a 5 pares en `unir_hanzi_pinyin`. Fuera de ese rango responden 400. El generador de respaldo de videos no arma esos tipos si no llega a 3 ítems, y nunca pasa de 5.
+3. **Ordenar.** En `ordenar_oracion` también vale un orden de `alternativas` (array de arrays de fichas) y el intercambio S+T ↔ T+S de una palabra de tiempo (今年, 明年, 去年, 今天, 明天, 昨天, 现在, 上午, 下午, 中午, 晚上) con un sujeto que sea pronombre o nombre claro. La palabra de tiempo no puede quedar después del predicado. Si se acepta la alternativa, no se pierde vida y se muestra el orden original como «También se dice». La columna `alternativas` está en `worker/migrations/0011_alternativas.sql` y se aplica a mano.
 
 ## Pruebas y entrega
 
@@ -122,7 +123,7 @@ Reset: `resetear` de una sección guarda `resets.<seccion> = ahora`. En la fusi�
 
 Si la fusión cambia lo que se ve (unidades o lecciones habilitadas), se vuelve a pintar la ruta actual.
 
-El service worker pide `/progreso` siempre a la red y no guarda la respuesta. `VERSION` del SW: `chinito-v26-proximo-paso`. Hay que sumar `/progreso` a `run_worker_first`.
+El service worker pide `/progreso` siempre a la red y no guarda la respuesta. `VERSION` del SW: `chinito-v27-orden-alternativo`. Hay que sumar `/progreso` a `run_worker_first`.
 
 ## Videos
 

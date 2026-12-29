@@ -40,13 +40,13 @@ scripts/preparar-deploy.mjs  Respaldo manual de assets por API
 
 Campos comunes: `id` (opcional; si falta se genera un UUID, si existe se actualiza), `tipo`, `consigna`, `opciones`, `respuesta`, `tema`, `fecha` (`YYYY-MM-DD`), `explicacion` (opcional), `audio` (opcional, texto en chino para TTS).
 
-| tipo                  | opciones                                       | respuesta                                        |
-| --------------------- | ---------------------------------------------- | ------------------------------------------------ |
-| `opcion_multiple`     | array de 2 a 6 strings                         | string, una de las opciones                      |
-| `unir_hanzi_pinyin`   | array de 3 a 5 pares `{ "hanzi", "pinyin" }`   | objeto `{ hanzi: pinyin }` con los mismos pares  |
-| `ordenar_oracion`     | array de 2 a 12 tokens                         | array con los mismos tokens en el orden correcto |
-| `escuchar_elegir`     | array de 2 a 6 strings (+ `audio` obligatorio) | string, una de las opciones                      |
-| `comprension_lectora` | `{ texto, preguntas }` con 3 a 5 preguntas     | array con la opción correcta de cada pregunta    |
+| tipo                  | opciones                                       | respuesta                                                                                                                        |
+| --------------------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `opcion_multiple`     | array de 2 a 6 strings                         | string, una de las opciones                                                                                                      |
+| `unir_hanzi_pinyin`   | array de 3 a 5 pares `{ "hanzi", "pinyin" }`   | objeto `{ hanzi: pinyin }` con los mismos pares                                                                                  |
+| `ordenar_oracion`     | array de 2 a 12 tokens                         | array con los mismos tokens en el orden correcto. Opcional: `alternativas`, array de otros órdenes válidos con las mismas fichas |
+| `escuchar_elegir`     | array de 2 a 6 strings (+ `audio` obligatorio) | string, una de las opciones                                                                                                      |
+| `comprension_lectora` | `{ texto, preguntas }` con 3 a 5 preguntas     | array con la opción correcta de cada pregunta                                                                                    |
 
 Ejemplos:
 
@@ -146,7 +146,7 @@ Workers Builds instala las dependencias de `package.json` y corre `npm test` en 
 - **Banco x4:** cada Lección 1–3 tiene 26 ejercicios (1170 de práctica) + 49 lecturas (2 en U1–6, 3 en U7–10, 5 en U11–15) = 1219. Se generan con `node scripts/generar-lecciones.js` (usa `scripts/ampliar-banco.js`: vocabulario por lección, diálogos y ejemplos de gramática del libro).
 - **Juego al azar:** cada partida de L1–L3 saca 8 al azar (ponderando fallados y nuevos, `muestrear()` en `storage.js`); L4 mezcla las lecturas; los exámenes se arman al azar en cada intento.
 - **Vidas:** 3 por lección. Exámenes de unidad e integradores: 2 vidas = 1 solo fallo permitido; al 2.º fallo termina como no aprobado.
-- **ordenar_oracion:** `opciones` suma 2–3 fichas distractoras (superset de `respuesta`, máx. 16) y el campo opcional `pinyin` (migración `0005_pinyin.sql`) se muestra recién al comprobar. Las fichas colocadas se reordenan arrastrando (Pointer Events, anda en Android) y se sacan con un toque.
+- **ordenar_oracion:** `opciones` suma 2–3 fichas distractoras (superset de `respuesta`, máx. 16) y el campo opcional `pinyin` (migración `0005_pinyin.sql`) se muestra recién al comprobar. Las fichas colocadas se reordenan arrastrando (Pointer Events, anda en Android) y se sacan con un toque. También se acepta `alternativas` (migración `0011_alternativas.sql`) y el intercambio de una palabra de tiempo con el sujeto (今年她十二岁 / 她今年十二岁).
 - **API:** `POST /ejercicios/limpiar` con token y `{ conservar: [ids] }` borra los ejercicios con unidad que ya no están en el seed.
 - **Tests:** `node scripts/verificar-ejercicios.js`, `node scripts/test-bloqueo.mjs` (bloqueo, vidas, muestreo, distractores) y `node scripts/test-ordenar-teoria.mjs` (teoría sin "[object …]" y ordenar con arrastre, en un DOM falso).
 

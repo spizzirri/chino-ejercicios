@@ -71,7 +71,7 @@ describe("Dado el service worker y los módulos que carga el arranque", () => {
     );
   });
 
-  test("cuando se lee la versión de la caché, entonces es la del shell con el próximo paso del mapa", () => {
+  test("cuando se lee la versión de la caché, entonces es la del shell con el orden alternativo", () => {
     // Dado
     const shell = leerServiceWorker();
 
@@ -79,7 +79,7 @@ describe("Dado el service worker y los módulos que carga el arranque", () => {
     const version = shell.version;
 
     // Entonces
-    assert.equal(version, "chinito-v26-proximo-paso");
+    assert.equal(version, "chinito-v27-orden-alternativo");
   });
 
   test("cuando se mira el precache, entonces ningún mp4 queda adentro y el fetch los pide siempre a la red", () => {

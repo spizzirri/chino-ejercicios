@@ -1,25 +1,28 @@
 import { h, mezclar } from "/js/ui.js";
 import { hablar } from "/js/tts.js";
+import { juzgarOrden, mismasFichas } from "/js/nucleo/orden-alternativo.js";
 
 // Ordenar la oración. La consigna es solo en español: la oración en chino y su pinyin NUNCA se muestran
 // antes de comprobar. Hay fichas distractoras (sobran 2–3). Tocar una ficha del banco la coloca y suena en zh-CN.
 // Las fichas colocadas se reordenan arrastrando (Pointer Events: mouse y touch) o se sacan con un toque corto.
 const UMBRAL = 8; // px: más que esto es arrastre, menos es toque
 
-// Solo se aceptan variantes revisadas. El audio y la lectura siguen
-// el orden que eligió el alumno si su respuesta fue válida.
+// El audio y la lectura siguen el orden que eligió el alumno si su respuesta fue válida.
 export function corregirOrden(ej, fichas) {
-  const clave = ej.respuesta.join("\u0000");
-  const respuesta = fichas.join("\u0000");
-  if (
-    clave === "今天\u0000我\u0000休息" &&
-    respuesta === "我\u0000今天\u0000休息"
-  )
-    return { ok: true, oracion: fichas.join(""), pinyin: "Wǒ jīntiān xiūxi" };
+  const { ok, porAlternativa } = juzgarOrden(ej, fichas);
+  if (!ok)
+    return {
+      ok: false,
+      oracion: ej.respuesta.join(""),
+      pinyin: ej.pinyin,
+      porAlternativa: false,
+    };
+  const canonico = mismasFichas(fichas, ej.respuesta);
   return {
-    ok: clave === respuesta,
-    oracion: ej.respuesta.join(""),
-    pinyin: ej.pinyin,
+    ok: true,
+    oracion: fichas.join(""),
+    pinyin: canonico ? ej.pinyin : null,
+    porAlternativa,
   };
 }
 
@@ -197,7 +200,7 @@ export function render(ej, cont, onResponder, opts = {}) {
     listo = true;
     comprobar.remove();
     zona.classList.add("cerrada");
-    const { ok, oracion, pinyin } = corregirOrden(
+    const { ok, oracion, pinyin, porAlternativa } = corregirOrden(
       ej,
       colocadas.map((x) => x.t),
     );
@@ -226,7 +229,11 @@ export function render(ej, cont, onResponder, opts = {}) {
     hablar(oracion);
     onResponder(
       ok,
-      ok ? null : "El orden correcto es: " + ej.respuesta.join(" "),
+      ok
+        ? porAlternativa
+          ? "También se dice: " + ej.respuesta.join(" ")
+          : null
+        : "El orden correcto es: " + ej.respuesta.join(" "),
       { aciertos: ok ? 1 : 0, total: 1 },
     );
   }
